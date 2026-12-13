@@ -1,0 +1,329 @@
+{
+  "generated_at": "2026-12-13 20:54:19",
+  "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/closed_loop.py --goals 0 --settle 0.8 --time-budget 22",
+  "sim_only": true,
+  "map": "single anchored map (anchoring.py)",
+  "config": {
+    "arrive_xy_m": 0.25,
+    "arrive_yaw_deg": 20.0,
+    "lateral_tol_m": 0.3,
+    "max_replans": 3,
+    "rescue_radii_m": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.5,
+      2.0
+    ],
+    "goal_standoff_radii_m": [
+      0.3,
+      0.5,
+      0.7,
+      1.0,
+      1.3,
+      1.6
+    ],
+    "safety_front_m": 0.15,
+    "avoid_progress_min_m": 0.1,
+    "avoid_window_ticks": 30,
+    "avoid_streak_deadlock": 2,
+    "deadlock_backoff_m": 0.25
+  },
+  "autocal": {
+    "reset_called": true,
+    "start": {
+      "enabled": true,
+      "distance_factor": 1.15,
+      "angle_factor": 1.16,
+      "arc_curvature_per_m": 0.15,
+      "arc_radius_m": 6.67,
+      "using_defaults": true,
+      "estimators": {
+        "distance": {
+          "name": "distance_factor",
+          "default": 1.15,
+          "estimate": 1.15,
+          "ready": false,
+          "n_total": 0,
+          "n_rejected": 0,
+          "last_step_was_large": false,
+          "window": []
+        },
+        "angle": {
+          "name": "angle_factor",
+          "default": 1.16,
+          "estimate": 1.16,
+          "ready": false,
+          "n_total": 0,
+          "n_rejected": 0,
+          "last_step_was_large": false,
+          "window": []
+        },
+        "arc": {
+          "name": "arc_curvature_per_m",
+          "default": 0.15,
+          "estimate": 0.15,
+          "ready": false,
+          "n_total": 0,
+          "n_rejected": 0,
+          "last_step_was_large": false,
+          "window": []
+        }
+      },
+      "source": "driver_status",
+      "fallback": false
+    },
+    "end": {
+      "enabled": true,
+      "distance_factor": 1.0734,
+      "angle_factor": 0.9989,
+      "arc_curvature_per_m": 0.1448,
+      "arc_radius_m": 6.91,
+      "using_defaults": true,
+      "estimators": {
+        "distance": {
+          "name": "distance_factor",
+          "default": 1.15,
+          "estimate": 1.0734,
+          "ready": false,
+          "n_total": 2,
+          "n_rejected": 0,
+          "last_step_was_large": false,
+          "window": [
+            1.0576,
+            1.0893
+          ]
+        },
+        "angle": {
+          "name": "angle_factor",
+          "default": 1.16,
+          "estimate": 0.9989,
+          "ready": false,
+          "n_total": 2,
+          "n_rejected": 0,
+          "last_step_was_large": false,
+          "window": [
+            1.0002,
+            0.9976
+          ]
+        },
+        "arc": {
+          "name": "arc_curvature_per_m",
+          "default": 0.15,
+          "estimate": 0.1448,
+          "ready": false,
+          "n_total": 2,
+          "n_rejected": 0,
+          "last_step_was_large": false,
+          "window": [
+            0.1475,
+            0.1422
+          ]
+        }
+      },
+      "source": "driver_status",
+      "fallback": false
+    },
+    "plugin_calibration_used": {
+      "arc_curvature_per_m": 0.1448,
+      "command_distance_1m": 1.0735,
+      "command_degrees_1deg": 1.0002,
+      "note": "driver action layer applies its own autocal; plugin does not double-apply command_*; curvature feed-forward uses the driver's live arc_curvature_per_m"
+    },
+    "kappa_values_used": []
+  },
+  "runs": [
+    {
+      "goal_index": 0,
+      "goal_truth": [
+        0.5,
+        1.0
+      ],
+      "start_truth": [
+        1.8,
+        1.7
+      ],
+      "map_points": 16726,
+      "planned": true,
+      "plan_reason": "ok",
+      "goal_actual": [
+        0.5,
+        1.0
+      ],
+      "goal_offset_m": 0.0,
+      "rescue_events": [],
+      "start_blocked_failures": 0,
+      "replans": 0,
+      "replan_reasons": {
+        "lateral": 0,
+        "new_obstacle": 0,
+        "blocked": 0,
+        "start_blocked": 0
+      },
+      "arrival_position": true,
+      "arrival_heading": true,
+      "final_xy_err": 0.072,
+      "final_xy_err_to_requested": 0.072,
+      "final_yaw_err_deg": 8.4,
+      "position_time_s": 10.9,
+      "heading_time_s": 1.49,
+      "lateral_errors": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.616,
+        0.072
+      ],
+      "truth_clearance_min": 0.9123244556396982,
+      "truth_collisions": 0,
+      "sim_collision_events": 0,
+      "trace": [
+        {
+          "it": 1,
+          "x": 1.8,
+          "y": 1.7,
+          "yaw_deg": 0.2,
+          "front": 0.905,
+          "xy_err": 1.476,
+          "lat": 0.0,
+          "path_i": 0,
+          "n_path": 2,
+          "action": "turn -151.9",
+          "ok": true
+        },
+        {
+          "it": 2,
+          "x": 1.8,
+          "y": 1.7,
+          "yaw_deg": -167.4,
+          "front": 1.638,
+          "xy_err": 1.476,
+          "lat": 0.0,
+          "path_i": 0,
+          "n_path": 2,
+          "action": "turn 15.7",
+          "ok": true
+        },
+        {
+          "it": 3,
+          "x": 1.8,
+          "y": 1.7,
+          "yaw_deg": -160.0,
+          "front": 1.649,
+          "xy_err": 1.476,
+          "lat": 0.0,
+          "path_i": 0,
+          "n_path": 2,
+          "action": "turn 8.3",
+          "ok": true
+        },
+        {
+          "it": 4,
+          "x": 1.8,
+          "y": 1.7,
+          "yaw_deg": -157.8,
+          "front": 1.638,
+          "xy_err": 1.476,
+          "lat": 0.0,
+          "path_i": 0,
+          "n_path": 2,
+          "action": "walk 0.80",
+          "moved": 0.872,
+          "ok": true
+        },
+        {
+          "it": 5,
+          "x": 0.994,
+          "y": 1.368,
+          "yaw_deg": -147.9,
+          "front": 2.395,
+          "xy_err": 0.616,
+          "lat": 0.616,
+          "path_i": 1,
+          "n_path": 2,
+          "action": "walk 0.62",
+          "moved": 0.599,
+          "ok": true
+        },
+        {
+          "it": 6,
+          "x": 0.476,
+          "y": 1.068,
+          "yaw_deg": -143.8,
+          "front": 1.331,
+          "xy_err": 0.072,
+          "lat": 0.072,
+          "path_i": 1,
+          "n_path": 2
+        }
+      ],
+      "avoidance_events": [],
+      "avoidance_success_progress": 0,
+      "avoidance_deadlock_streak": 0,
+      "deadlock_recovered": 0,
+      "deadlock_suppressed": 0,
+      "deadlock_recovery_events": [],
+      "segments": 2,
+      "blocked_actions": 0,
+      "duration_s": 12.4,
+      "lateral_at_arrival": 0.072,
+      "stop_geometry": {
+        "front_clearance_m": 1.331,
+        "sector_min_range_m": {
+          "front": 2.117,
+          "front_left": 4.01,
+          "front_right": 1.276,
+          "left": 1.35,
+          "right": 1.052,
+          "back": 1.293
+        },
+        "truth_clearance_m": 0.912,
+        "yaw_err_deg": 8.4,
+        "pose": [
+          0.48,
+          1.07
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "runs": 1,
+    "arrival_position": 1,
+    "arrival_position_rate": 1.0,
+    "arrival_heading": 1,
+    "arrival_heading_rate": 1.0,
+    "start_blocked_failures": 0,
+    "rescue_events": 0,
+    "goal_standoffs": 0,
+    "avoidance_events": 0,
+    "avoidance_success_progress": 0,
+    "avoid_progress_median_m": null,
+    "avoid_progress_p90_m": null,
+    "deadlock_recovered": 0,
+    "deadlock_suppressed": 0,
+    "deadlock_recovery_stats": {
+      "events": 0,
+      "progress_median_m": null,
+      "progress_p90_m": null,
+      "elapsed_median_s": null,
+      "raw": []
+    },
+    "truth_collision_ticks": 0,
+    "sim_collision_events": 0,
+    "replan_reasons": {
+      "lateral": 0,
+      "new_obstacle": 0,
+      "blocked": 0,
+      "start_blocked": 0
+    },
+    "lateral_median": 0.0,
+    "lateral_p90": 0.344,
+    "lateral_max": 0.616,
+    "truth_clearance_min": 0.9123244556396982,
+    "angle_factor_end": 0.9989
+  }
+}

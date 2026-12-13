@@ -1,0 +1,66 @@
+{
+  "clean": {
+    "semantic": {
+      "cells_total": 6175,
+      "cells_known": 5310,
+      "cells_occupied_from_cloud": 857,
+      "cells_impassable": 2926,
+      "cells_passable": 2384,
+      "inflation_m": 0.45,
+      "resolution_m": 0.1
+    },
+    "raw": {
+      "cells_total": 6175,
+      "cells_known": 5310,
+      "cells_occupied_from_cloud": 753,
+      "cells_impassable": 3103,
+      "cells_passable": 2207,
+      "inflation_m": 0.45,
+      "resolution_m": 0.1
+    },
+    "semantic_passable_cells": 2384,
+    "raw_passable_cells": 2207,
+    "raw_cells_blocked_that_semantic_says_free": 325,
+    "reachable_raw_cells_from_start": 2180,
+    "farthest_reachable_toward_bottom_right": [
+      4.048,
+      -2.404
+    ],
+    "raw_plan_ok": true,
+    "raw_plan_reason": "ok",
+    "raw_path_m": 5.402,
+    "semantic_plan_ok": true
+  },
+  "drift": {
+    "semantic": {
+      "cells_total": 6305,
+      "cells_known": 5460,
+      "cells_occupied_from_cloud": 737,
+      "cells_impassable": 3166,
+      "cells_passable": 2294,
+      "inflation_m": 0.45,
+      "resolution_m": 0.1
+    },
+    "raw": {
+      "cells_total": 6305,
+      "cells_known": 5460,
+      "cells_occupied_from_cloud": 946,
+      "cells_impassable": 3372,
+      "cells_passable": 2088,
+      "inflation_m": 0.45,
+      "resolution_m": 0.1
+    },
+    "semantic_passable_cells": 2294,
+    "raw_passable_cells": 2088,
+    "raw_cells_blocked_that_semantic_says_free": 404,
+    "reachable_raw_cells_from_start": 1954,
+    "farthest_reachable_toward_bottom_right": [
+      3.2,
+      -1.0
+    ],
+    "raw_plan_ok": true,
+    "raw_plan_reason": "ok",
+    "raw_path_m": 3.339,
+    "semantic_plan_ok": true
+  }
+}

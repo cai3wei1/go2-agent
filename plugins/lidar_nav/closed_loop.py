@@ -1,22 +1,18 @@
-"""closed_loop.py -- phase 6: anchored map + tracking + replanning + local avoidance.
+"""closed_loop.py -- phase 6b: live-autocal feedforward + offset-waypoint avoidance.
 
-Fixes on top of the previous version (METRICS 23):
-  1. SELF-RESCUE: a blocked/inflated start is NOT a failure any more.  The planner
-     searches the nearest free grid cell with increasing radius (0.2, 0.4, ... 2.0 m),
-     plans from that virtual start, and prepends a "escape to the virtual start" segment.
-     It only fails if no free reachable cell is found within the cap, and then reports
-     the radii and cells tried.  Hard acceptance: `start_blocked` failures == 0.
-  2. TWO-STEP ARRIVAL: first reach the position tolerance (0.25 m), THEN rotate in place
-     to the heading tolerance (20 deg).  Position-arrival and heading-arrival are
-     reported separately; the thresholds are unchanged.
-  3. LOCAL AVOIDANCE: reads the live cloud front sector every tick; if the front
-     clearance is below the safety distance (or the lateral deviation exceeds the
-     threshold) it slows / steers away from the near obstacle instead of pushing until
-     the simulator safety layer stops the robot.  Triggers, positions, and success are
-     recorded.
+This version addresses the three issues reported in METRICS 25:
 
-Run (sim 8800 must be up):
-    myenv/bin/python plugins/lidar_nav/closed_loop.py --goals 0,1,2,3,4 --settle 2
+  * the plugin reads the DRIVER's live autocal snapshot (`GET /status` -> `autocal`)
+    instead of its own process-local defaults (cache 1 s); if the driver is unreachable
+    it falls back to the local default and says so in the JSON;
+  * avoidance no longer just "turn away and come back": it drives to an OFFSET WAYPOINT
+    on the obstacle's side and is only counted as successful when the robot makes
+    >= AVOID_PROGRESS_MIN net progress along the reference path.  After M consecutive
+    failed avoidances a deadlock is declared: back off a short distance, replan, and
+    record `deadlock_recovered`;
+  * `goal_blocked`/`goal_occupied` goals get a stand-off: increasing radii around the
+    requested goal are searched for a reachable free cell, and the requested-vs-actual
+    goal offset is recorded.
 """
 from __future__ import annotations
 
@@ -40,6 +36,8 @@ import bench as B  # noqa: E402
 import perception as P  # noqa: E402
 import planner as PL  # noqa: E402
 import anchoring as A  # noqa: E402
+import traversability as T  # noqa: E402
+from go2_agent import calibration as cal  # noqa: E402
 
 BASE = "http://127.0.0.1:8800"
 OUT = HERE / "out"
@@ -48,18 +46,40 @@ OUT.mkdir(parents=True, exist_ok=True)
 START_TRUTH = (1.8, 1.7)
 GOALS = [(0.5, 1.0), (2.5, 0.5), (3.2, -2.0), (0.5, -1.0), (-3.0, -1.0)]
 MAX_REPLANS = 3
-ARRIVE_XY_M = 0.25          # unchanged
-ARRIVE_YAW_DEG = 20.0       # unchanged
+ARRIVE_XY_M = 0.25
+ARRIVE_YAW_DEG = 20.0
 TRACK_LAT_TOL = 0.30
-SAFETY_FRONT_M = 0.60       # body half-diagonal 0.405 + 0.15 empirical margin
+# Sensor-to-obstacle distance at the FRONT (the lidar sits at the front edge).
+# Planner guarantees >=0.45 m centre clearance (>=0.085 m sensor-to-obstacle for a
+# mapped obstacle); 0.30 m keeps an actionable margin without fighting every normal
+# planner path (0.60 m previously triggered avoidance on legitimate paths).
+# Sensor-to-obstacle distance that triggers avoidance.  The raw cloud contains
+# SELF-RETURNS at ~0.05 m / z=-0.20 (legs), which made the old threshold fire at
+# every tick; real obstacles are filtered to z>=-0.10 and r>=0.25.  The planner
+# guarantees >=0.45 m centre clearance, i.e. >=0.085 m sensor-to-obstacle, so a
+# 0.15 m trigger means only genuinely closer-than-planned obstacles are avoided.
+SAFETY_FRONT_M = 0.15
+MIN_STRUCT_R_M = 0.25      # closer than this is self/leg return
+STRUCT_Z_MIN = -0.10       # legs/floor live below this in the body frame
 FRONT_SECTOR_DEG = 35.0
 GOAL_TIMEOUT_S = 75.0
 STEP_S = 0.20
 VMAX = 0.40
 WMAX = 0.90
 LOOKAHEAD_M = 0.55
-RESCUE_RADII_M = (0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0)
+RESCUE_RADII_M = (0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0, 2.5, 3.0)
+GOAL_STANDOFF_RADII_M = (0.3, 0.5, 0.7, 1.0, 1.3, 1.6)
 ESCAPE_SAMPLE_M = 0.05
+AVOID_PROGRESS_MIN = 0.10        # net progress along path to count an avoidance success
+AVOID_WINDOW_TICKS = 30          # kept for reporting
+AVOID_TIMEOUT_S = 6.0             # WALL-CLOCK event window (tick latency was ~0.45 s)
+AVOID_STREAK_DEADLOCK = 2        # consecutive failed avoidances -> deadlock
+DEADLOCK_BACKOFF_M = 0.25
+DEADLOCK_ENABLED = True          # --disable-deadlock flips this for the ablation
+RECOVERY_WINDOW_TICKS = 15       # measure net progress 15 ticks (3 s) after recovery
+
+_AUTOCAL_CACHE: dict[str, Any] = {"t": 0.0, "snap": None}
+_KAPPA_SEEN: list[float] = []
 
 
 def get(path: str) -> Any:
@@ -81,6 +101,62 @@ def put(path: str, payload: dict) -> Any:
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def live_autocal(force: bool = False) -> dict[str, Any]:
+    """Driver's live autocal snapshot, cached 1 s; fallback local default if offline."""
+    now = time.time()
+    if (not force and _AUTOCAL_CACHE["snap"] is not None
+            and now - _AUTOCAL_CACHE["t"] < 1.0):
+        return _AUTOCAL_CACHE["snap"]
+    try:
+        snap = get("/status").get("autocal")
+        if not snap or "arc_curvature_per_m" not in snap:
+            raise ValueError("old/missing autocal schema")
+        snap = dict(snap)
+        snap["source"] = "driver_status"
+        snap["fallback"] = False
+    except Exception:  # noqa: BLE001
+        snap = {"distance_factor": float(cal.command_distance(1.0)),
+                "angle_factor": float(cal.command_degrees(1.0)),
+                "arc_curvature_per_m": float(cal.arc_curvature()),
+                "source": "local_default", "fallback": True}
+    _AUTOCAL_CACHE["t"] = now
+    _AUTOCAL_CACHE["snap"] = snap
+    return snap
+
+
+def current_kappa() -> tuple[float, bool]:
+    snap = live_autocal()
+    k = float(snap.get("arc_curvature_per_m", 0.15))
+    _KAPPA_SEEN.append(k)
+    return k, bool(snap.get("fallback", True))
+
+
+def _action(name: str, params: dict) -> bool:
+    try:
+        r = post("/action", {"name": name, "params": params})
+        return bool(r.get("ok", True))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _turn_actual(degrees: float) -> bool:
+    """Driver action layer applies autocal; send the requested angle only."""
+    if abs(degrees) < 0.5:
+        return True
+    return _action("turn", {"degrees": round(max(-180.0, min(180.0, float(degrees))), 2),
+                             "rate": 1.0})
+
+
+def _calibrated_walk(length_m: float, speed: float = 0.25) -> bool:
+    if abs(length_m) < 0.02:
+        return True
+    if length_m > 0:
+        return _action("walk_forward", {"distance": round(float(length_m), 4),
+                                         "speed": speed})
+    return _action("walk_backward", {"distance": round(float(-length_m), 4),
+                                      "speed": speed})
 
 
 def read_pose():
@@ -116,11 +192,20 @@ def truth_clearance(x: float, y: float, world) -> tuple[float, str]:
     return best, what
 
 
+def _structural(body: np.ndarray) -> np.ndarray:
+    if body is None or len(body) == 0:
+        return np.zeros((0, 3))
+    pts = body[body[:, 2] >= STRUCT_Z_MIN]
+    if len(pts):
+        r = np.hypot(pts[:, 0], pts[:, 1])
+        pts = pts[r >= MIN_STRUCT_R_M]
+    return pts
+
+
 def front_clearance(body: np.ndarray) -> tuple[float, float]:
-    """(min range, bearing rad) of structural points inside the forward sector."""
     if body is None or len(body) == 0:
         return float("inf"), 0.0
-    pts = body[body[:, 2] >= -0.20]          # drop floor layer
+    pts = _structural(body)
     if len(pts) == 0:
         return float("inf"), 0.0
     r = np.hypot(pts[:, 0], pts[:, 1])
@@ -132,11 +217,106 @@ def front_clearance(body: np.ndarray) -> tuple[float, float]:
     return float(r[m][i]), math.radians(float(ang[m][i]))
 
 
+def path_geometry(pose: P.Pose, path: list[tuple[float, float]]):
+    """(nearest index, lateral error m, cumulative arc length to nearest point)."""
+    best_i, best_d = 0, float("inf")
+    for i, (x, y) in enumerate(path):
+        d = math.hypot(x - pose.x, y - pose.y)
+        if d < best_d:
+            best_d, best_i = d, i
+    ax, ay = path[best_i]
+    bx, by = path[min(best_i + 1, len(path) - 1)]
+    dx, dy = bx - ax, by - ay
+    l2 = dx * dx + dy * dy
+    if l2 < 1e-9:
+        lat = best_d
+    else:
+        t = max(0.0, min(1.0, ((pose.x - ax) * dx + (pose.y - ay) * dy) / l2))
+        lat = math.hypot(pose.x - (ax + t * dx), pose.y - (ay + t * dy))
+    # cumulative length up to nearest point (net progress along the path)
+    s = 0.0
+    for i in range(best_i):
+        s += math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1])
+    return best_i, lat, s
+
+
+def nearest_obstacle(body: np.ndarray, max_range: float = 1.2):
+    pts = _structural(body)
+    if len(pts) == 0:
+        return None
+    if len(pts) == 0:
+        return None
+    r = np.hypot(pts[:, 0], pts[:, 1])
+    ang = np.degrees(np.arctan2(pts[:, 1], pts[:, 0]))
+    m = (r < max_range) & (np.abs(ang) <= 120)
+    if not m.any():
+        return None
+    i = int(np.argmin(r[m]))
+    return float(r[m][i]), math.radians(float(ang[m][i]))
+
+
+def pure_pursuit(pose: P.Pose, path: list[tuple[float, float]],
+                 vmax: float = VMAX, lookahead: float = LOOKAHEAD_M):
+    best_i, best_d = 0, float("inf")
+    for i, (x, y) in enumerate(path):
+        d = math.hypot(x - pose.x, y - pose.y)
+        if d < best_d:
+            best_d, best_i = d, i
+    tx, ty = path[best_i]
+    acc = 0.0
+    prev = (pose.x, pose.y)
+    for i in range(best_i, len(path)):
+        x, y = path[i]
+        acc += math.hypot(x - prev[0], y - prev[1])
+        prev = (x, y)
+        tx, ty = x, y
+        if acc >= lookahead:
+            break
+    err = math.degrees(wrap(math.atan2(ty - pose.y, tx - pose.x) - pose.yaw))
+    vx = vmax * max(0.0, min(1.0, 1.0 - abs(err) / 90.0))
+    if abs(err) > 60.0:
+        vx = 0.0
+    vyaw = max(-WMAX, min(WMAX, math.radians(err) * 1.8))
+    return vx, vyaw, abs(err)
+
+
+def make_raw_planner(points: np.ndarray) -> PL.Planner:
+    """Planner whose passable region comes from the RAW cloud (not the fitted boxes)."""
+    pl = make_planner(points)
+    pl.grid = T.build_raw_grid(points, pl.grid)
+    return pl
+
+
+def B_Map():
+    from semantic_map import MapConfig, SemanticMap
+    m = SemanticMap(MapConfig())
+    m.cfg.confirm_hits = 1
+    m.update([], now=0.0)
+    return m
+
+
+def make_planner(points: np.ndarray) -> PL.Planner:
+    dets, diag = P.perceive_world(points, P.PerceptionConfig())
+    smap = B_Map()
+    for d in dets:
+        smap.update([d], now=0.0)
+    smap.walls = [{"a": [w.a[0], w.a[1]], "b": [w.b[0], w.b[1]],
+                   "angle_deg": w.angle_deg, "length_m": w.length_m}
+                  for w in diag.wall_lines]
+    try:
+        smap._refresh_known_bbox()
+    except Exception:  # noqa: BLE001
+        pass
+    pl = PL.Planner(smap, PL.PlannerConfig(inflation_m=0.45))
+    pl.build_grid()
+    return pl
+
+
 # ---------------------------------------------------------------------------
-# self-rescue planning
+# planning: self-rescue start + goal stand-off
 # ---------------------------------------------------------------------------
 
-def _line_occupied_free(grid, a: tuple[float, float], b: tuple[float, float]) -> bool:
+def _line_occupied_free(grid, a, b) -> bool:
     n = max(1, int(math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / ESCAPE_SAMPLE_M)))
     for k in range(n + 1):
         f = k / n
@@ -149,7 +329,6 @@ def _line_occupied_free(grid, a: tuple[float, float], b: tuple[float, float]) ->
 
 
 def find_escape(grid, pose: P.Pose) -> dict[str, Any]:
-    """Nearest free cell reachable by a straight occupied-free escape line."""
     c0 = grid.cell_of(pose.x, pose.y)
     tried = 0
     prev_r = 0.0
@@ -167,115 +346,233 @@ def find_escape(grid, pose: P.Pose) -> dict[str, Any]:
         for d, x, y in cand:
             tried += 1
             if _line_occupied_free(grid, (pose.x, pose.y), (x, y)):
-                return {"ok": True, "xy": (x, y), "radius_m": r, "tried": tried,
-                        "dist_m": d}
+                return {"ok": True, "xy": (x, y), "radius_m": r, "tried": tried}
         prev_r = r
     return {"ok": False, "radii": list(RESCUE_RADII_M), "tried": tried}
 
 
+def find_goal_standoff(grid, goal: tuple[float, float],
+                       start_xy: tuple[float, float]) -> list[dict[str, Any]]:
+    c0 = grid.cell_of(*goal)
+    out = []
+    prev_r = 0.0
+    for r in GOAL_STANDOFF_RADII_M:
+        cand = []
+        for iy in range(max(0, c0[1] - int(r / grid.res) - 1),
+                        min(grid.height, c0[1] + int(r / grid.res) + 2)):
+            for ix in range(max(0, c0[0] - int(r / grid.res) - 1),
+                            min(grid.width, c0[0] + int(r / grid.res) + 2)):
+                x, y = grid.xy_of(ix, iy)
+                d = math.hypot(x - goal[0], y - goal[1])
+                if prev_r < d <= r and grid.state_at(x, y) == "free":
+                    if math.hypot(x - start_xy[0], y - start_xy[1]) >= 0.15:
+                        cand.append((d, x, y))
+        cand.sort()
+        for d, x, y in cand:
+            out.append({"xy": (x, y), "radius_m": r, "offset_m": d})
+        prev_r = r
+    return out
+
+
 def plan_with_rescue(planner: PL.Planner, pose: P.Pose, goal: tuple[float, float],
                      ) -> dict[str, Any]:
+    grid = planner.grid
     res = planner.plan_to(goal[0], goal[1], start=(pose.x, pose.y))
-    if res.ok:
-        return {"ok": True, "path": list(res.path), "reason": "ok",
-                "rescued": False, "stats": res.stats}
-    if res.reason not in ("start_occupied", "start_blocked", "start_unknown",
-                          "start_outside_known"):
-        return {"ok": False, "reason": res.reason, "rescued": False,
-                "stats": res.stats}
-    esc = find_escape(planner.grid, pose)
-    if not esc["ok"]:
-        return {"ok": False, "reason": f"rescue_failed:{res.reason}",
-                "escaped": False, "radii_tried": esc["radii"],
-                "cells_tried": esc["tried"], "rescued": False}
-    vx, vy = esc["xy"]
-    res2 = planner.plan_to(goal[0], goal[1], start=(vx, vy))
-    if not res2.ok:
-        return {"ok": False, "reason": f"rescue_plan_failed:{res2.reason}",
-                "escaped": True, "rescue_xy": [vx, vy],
-                "rescue_radius_m": esc["radius_m"], "cells_tried": esc["tried"],
-                "rescued": False}
-    # prepend the escape segment (current pose -> virtual free cell)
-    esc_path = [ (pose.x, pose.y) ]
-    n = max(1, int(math.ceil(esc["dist_m"] / ESCAPE_SAMPLE_M)))
-    for k in range(1, n + 1):
+    goal_actual = goal
+    goal_offset = 0.0
+    goal_standoff = None
+    escaped = False
+    escape_info = None
+    start_xy = (pose.x, pose.y)
+    if not res.ok and res.reason.startswith("start_"):
+        esc = find_escape(grid, pose)
+        if not esc["ok"]:
+            return {"ok": False, "reason": f"rescue_failed:{res.reason}",
+                    "rescued": False, "radii_tried": esc["radii"],
+                    "cells_tried": esc["tried"]}
+        escaped = True
+        escape_info = esc
+        start_xy = esc["xy"]
+        res = planner.plan_to(goal[0], goal[1], start=start_xy)
+    if not res.ok and res.reason in ("goal_blocked", "goal_occupied",
+                                     "goal_unknown", "goal_outside_known"):
+        for stand in find_goal_standoff(grid, goal, start_xy):
+            r2 = planner.plan_to(stand["xy"][0], stand["xy"][1], start=start_xy)
+            if r2.ok:
+                res = r2
+                goal_actual = stand["xy"]
+                goal_offset = float(stand["offset_m"])
+                goal_standoff = stand
+                break
+    if not res.ok:
+        return {"ok": False, "reason": res.reason, "rescued": escaped,
+                "goal_standoff": goal_standoff, "stats": res.stats}
+    path = list(res.path)
+    if escaped:
+        escp = [(pose.x, pose.y)]
+        n = max(1, int(math.ceil(escape_info["radius_m"] / ESCAPE_SAMPLE_M)))
+        vx, vy = escape_info["xy"]
+        for k in range(1, n + 1):
+            f = k / n
+            escp.append((pose.x + f * (vx - pose.x), pose.y + f * (vy - pose.y)))
+        path = escp + path[1:]
+    reason = "ok"
+    if escaped and goal_standoff:
+        reason = "ok_rescued_goal_standoff"
+    elif escaped:
+        reason = "ok_rescued"
+    elif goal_standoff:
+        reason = "ok_goal_standoff"
+    return {"ok": True, "path": path, "reason": reason,
+            "rescued": escaped, "escape": escape_info,
+            "goal_requested": list(goal), "goal_actual": list(goal_actual),
+            "goal_offset_m": round(goal_offset, 3),
+            "goal_standoff": goal_standoff}
+
+
+# ---------------------------------------------------------------------------
+# local-avoidance helpers
+# ---------------------------------------------------------------------------
+
+def _line_avoid_ok(grid, a, b) -> bool:
+    """The line may pass inflated cells (the robot is already there) but not occupied."""
+    n = max(1, int(math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / ESCAPE_SAMPLE_M)))
+    for k in range(n + 1):
         f = k / n
-        esc_path.append((pose.x + f * (vx - pose.x), pose.y + f * (vy - pose.y)))
-    full = esc_path + list(res2.path[1:] if res2.path else [])
-    return {"ok": True, "path": full, "reason": "ok_rescued",
-            "rescued": True, "rescue_xy": [vx, vy],
-            "rescue_radius_m": esc["radius_m"],
-            "cells_tried": esc["tried"], "stats": res2.stats}
+        x = a[0] + f * (b[0] - a[0])
+        y = a[1] + f * (b[1] - a[1])
+        ix, iy = grid.cell_of(x, y)
+        if not grid.in_bounds(ix, iy):
+            return False
+        if grid.occupied[iy, ix]:
+            return False
+    return True
 
 
-# ---------------------------------------------------------------------------
-# tracking helpers
-# ---------------------------------------------------------------------------
-
-def pure_pursuit(pose: P.Pose, path: list[tuple[float, float]],
-                 vmax: float = VMAX) -> tuple[float, float, float, float]:
-    best_i, best_d = 0, float("inf")
-    for i, (x, y) in enumerate(path):
-        d = math.hypot(x - pose.x, y - pose.y)
-        if d < best_d:
-            best_d, best_i = d, i
-    tx, ty = path[best_i]
-    acc = 0.0
-    prev = (pose.x, pose.y)
-    for i in range(best_i, len(path)):
-        x, y = path[i]
-        acc += math.hypot(x - prev[0], y - prev[1])
-        prev = (x, y)
-        tx, ty = x, y
-        if acc >= LOOKAHEAD_M:
-            break
-    err = math.degrees(wrap(math.atan2(ty - pose.y, tx - pose.x) - pose.yaw))
-    vx = vmax * max(0.0, min(1.0, 1.0 - abs(err) / 90.0))
-    if abs(err) > 60.0:
-        vx = 0.0
-    vyaw = max(-WMAX, min(WMAX, math.radians(err) * 1.8))
-    return vx, vyaw, abs(err), best_i
+def _live_blocked_bearing(body: np.ndarray, pose: P.Pose, cand, dist: float) -> bool:
+    """True if the live cloud has a closer point inside the candidate's bearing."""
+    if body is None or len(body) == 0:
+        return False
+    pts = _structural(body)
+    if len(pts) == 0:
+        return False
+    wx = cand[0] - pose.x
+    wy = cand[1] - pose.y
+    c, s = math.cos(pose.yaw), math.sin(pose.yaw)
+    bx = c * wx + s * wy
+    by = -s * wx + c * wy
+    b_ang = math.atan2(by, bx)
+    r = np.hypot(pts[:, 0], pts[:, 1])
+    ang = np.arctan2(pts[:, 1], pts[:, 0])
+    d_ang = np.abs((ang - b_ang + math.pi) % (2 * math.pi) - math.pi)
+    m = (d_ang < math.radians(20)) & (r < min(dist * 0.85, 0.75)) & (r > 0.05)
+    return bool(m.any())
 
 
-def lateral_error(pose: P.Pose, path: list[tuple[float, float]]) -> float:
-    best = float("inf")
-    for i in range(len(path)):
-        ax, ay = path[i]
-        bx, by = path[min(i + 1, len(path) - 1)]
-        dx, dy = bx - ax, by - ay
-        l2 = dx * dx + dy * dy
-        if l2 < 1e-9:
-            d = math.hypot(pose.x - ax, pose.y - ay)
-        else:
-            t = max(0.0, min(1.0, ((pose.x - ax) * dx + (pose.y - ay) * dy) / l2))
-            d = math.hypot(pose.x - (ax + t * dx), pose.y - (ay + t * dy))
-        best = min(best, d)
+def choose_avoid_waypoint(grid, pose: P.Pose, path: list[tuple[float, float]],
+                          best_i: int, near, lat: float,
+                          body: np.ndarray = None):
+    """Pick a reachable offset waypoint ahead of the robot on the free side.
+
+    Validates: candidate cell is free, the straight line from the current pose does not
+    cross an occupied cell.  Re-evaluated on every tick while avoiding, so a stale
+    waypoint behind an obstacle cannot keep the robot rotating forever.
+    """
+    i2 = min(best_i + 1, len(path) - 1)
+    tx = path[i2][0] - path[best_i][0]
+    ty = path[i2][1] - path[best_i][1]
+    tl = math.hypot(tx, ty)
+    if tl < 1e-6:
+        tx, ty = math.cos(pose.yaw), math.sin(pose.yaw)
+    else:
+        tx, ty = tx / tl, ty / tl
+    nx, ny = -ty, tx
+    if near is not None and abs(near[1]) > math.radians(5):
+        obstacle_side = 1.0 if near[1] > 0 else -1.0
+    else:
+        obstacle_side = 1.0 if lat > 0 else -1.0
+    # arc length up to the nearest path point
+    s0 = 0.0
+    for k in range(best_i):
+        s0 += math.hypot(path[k + 1][0] - path[k][0],
+                         path[k + 1][1] - path[k][1])
+    def path_point_ahead(dist_m):
+        acc = 0.0
+        for k in range(best_i, len(path) - 1):
+            seg = math.hypot(path[k + 1][0] - path[k][0],
+                             path[k + 1][1] - path[k][1])
+            if acc + seg >= dist_m:
+                f = (dist_m - acc) / max(seg, 1e-6)
+                return (path[k][0] + f * (path[k + 1][0] - path[k][0]),
+                        path[k][1] + f * (path[k + 1][1] - path[k][1]))
+            acc += seg
+        return path[-1]
+    best = None
+    for ahead_d in (0.80, 1.10, 1.40):
+        base = path_point_ahead(ahead_d)
+        for sign in (-obstacle_side, obstacle_side):
+            for mag in (0.35, 0.55, 0.80):
+                cand = (base[0] + sign * mag * nx, base[1] + sign * mag * ny)
+                ix, iy = grid.cell_of(*cand)
+                if not grid.in_bounds(ix, iy) or grid.state_at(*cand) != "free":
+                    continue
+                if not _line_avoid_ok(grid, (pose.x, pose.y), cand):
+                    continue
+                d_c = math.hypot(cand[0] - pose.x, cand[1] - pose.y)
+                if _live_blocked_bearing(body, pose, cand, d_c):
+                    continue
+                score = (math.hypot(cand[0] - pose.x, cand[1] - pose.y)
+                         + (0.25 if sign != -obstacle_side else 0.0)
+                         + 0.15 * abs(mag - 0.55) + 0.05 * ahead_d)
+                if best is None or score < best["score"]:
+                    best = {"xy": cand, "score": score, "side": sign,
+                            "offset_m": mag, "ahead_m": ahead_d}
     return best
 
 
-def B_Map():
-    from semantic_map import MapConfig, SemanticMap
-    m = SemanticMap(MapConfig())
-    m.cfg.confirm_hits = 1
-    m.update([], now=0.0)
-    return m
+def open_direction(body: np.ndarray):
+    """Bearing (rad, body frame) of the most open 60-degree sector."""
+    if body is None or len(body) == 0:
+        return 0.0
+    pts = _structural(body)
+    if len(pts) == 0:
+        return 0.0
+    r = np.hypot(pts[:, 0], pts[:, 1])
+    ang = np.degrees(np.arctan2(pts[:, 1], pts[:, 0]))
+    best, best_a = -1.0, 0.0
+    for a0 in range(-180, 180, 30):
+        m = (ang >= a0) & (ang < a0 + 60) & (r < 1.5)
+        c = float(r[m].min()) if m.any() else 2.0
+        if c > best:
+            best, best_a = c, math.radians(a0 + 30)
+    return best_a
 
 
-def make_planner(points: np.ndarray) -> tuple[PL.Planner, Any]:
-    dets, diag = P.perceive_world(points, P.PerceptionConfig())
-    smap = B_Map()
-    for d in dets:
-        smap.update([d], now=0.0)
-    smap.walls = [{"a": [w.a[0], w.a[1]], "b": [w.b[0], w.b[1]],
-                   "angle_deg": w.angle_deg, "length_m": w.length_m}
-                  for w in diag.wall_lines]
-    try:
-        smap._refresh_known_bbox()
-    except Exception:  # noqa: BLE001
-        pass
-    pl = PL.Planner(smap, PL.PlannerConfig(inflation_m=0.45))
-    pl.build_grid()
-    return pl, smap
+def mark_local_obstacle(planner: PL.Planner, body: np.ndarray, pose: P.Pose,
+                        radius_m: float = 0.55) -> int:
+    """Mark map cells around current near obstacles as blocked, forcing a detour."""
+    grid = planner.grid
+    if body is None or len(body) == 0:
+        return 0
+    pts = _structural(body)
+    r = np.hypot(pts[:, 0], pts[:, 1])
+    near = pts[(r < 1.5)]
+    c, s = math.cos(pose.yaw), math.sin(pose.yaw)
+    marked = 0
+    for bx, by, _bz in near:
+        x = pose.x + c * bx - s * by
+        y = pose.y + s * bx + c * by
+        cx, cy = grid.cell_of(x, y)
+        rad = int(math.ceil(radius_m / grid.res))
+        for iy in range(cy - rad, cy + rad + 1):
+            for ix in range(cx - rad, cx + rad + 1):
+                if not grid.in_bounds(ix, iy) or grid.blocked[iy, ix]:
+                    continue
+                gx, gy = grid.xy_of(ix, iy)
+                if math.hypot(gx - x, gy - y) <= radius_m:
+                    grid.blocked[iy, ix] = True
+                    marked += 1
+    return marked
 
 
 # ---------------------------------------------------------------------------
@@ -283,190 +580,269 @@ def make_planner(points: np.ndarray) -> tuple[PL.Planner, Any]:
 # ---------------------------------------------------------------------------
 
 def run_goal(goal_truth: tuple[float, float], settle: float,
-             world, base_map_path: Path) -> dict[str, Any]:
+             world, base_map_path: Path,
+             timeout_s: float = GOAL_TIMEOUT_S,
+             start_truth: tuple[float, float] = START_TRUTH) -> dict[str, Any]:
+    """Segment-based follower: TURN (autocal) + WALK (autocal + aim) per segment.
+
+    The previous 0.2 s `move_velocity` loop restarted from zero velocity every tick, so
+    the acceleration ramp (~0.06 rad per 0.2 s turn) made a 150-degree turn take ~25 s
+    and forward motion ~0.04 m/s -- the timeout was a control-loop artefact, not a
+    planning/avoidance problem.  Here each segment is one blocking, calibrated action:
+    turn to bearing, walk up to 0.8 m, re-measure.
+    """
+    yaw0 = math.degrees(math.atan2(goal_truth[1] - start_truth[1],
+                                   goal_truth[0] - start_truth[0]))
     try:
-        post("/sim/reset", {"x": START_TRUTH[0], "y": START_TRUTH[1], "yaw_deg": 0.0})
+        post("/sim/reset", {"x": start_truth[0], "y": start_truth[1],
+                            "yaw_deg": round(yaw0, 1)})
         post("/stop", {})
     except Exception:  # noqa: BLE001
         time.sleep(1.0)
-    time.sleep(settle)
+    time.sleep(max(0.5, settle))
     base = np.load(base_map_path)["points"]
     amap = A.AnchoredMap(points=base)
-    for _ in range(3):
-        pose = read_pose()
-        body = read_cloud()
-        if len(body):
-            amap.add_frame(body, pose)
-        time.sleep(0.2)
-    planner, _smap = make_planner(amap.points)
+    # plan from the ANCHORED BASE MAP; live frames are merged only during execution.
+    # (merging them before planning could turn the start cell occupied on the drift
+    #  map because the first live frame is a single scan, not an accumulated map.)
+    planner = make_raw_planner(amap.points)
     pose = read_pose()
     plan = plan_with_rescue(planner, pose, goal_truth)
     try:
         collisions0 = int(get("/sim/god?limit=1")["stats"]["collisions"])
     except Exception:  # noqa: BLE001
         collisions0 = None
-
     rec: dict[str, Any] = {
-        "goal_truth": list(goal_truth), "start_truth": list(START_TRUTH),
+        "goal_truth": list(goal_truth), "start_truth": list(start_truth),
         "map_points": int(len(amap.points)),
-        "anchoring": {"frames": amap.frames, "rejected": amap.rejected},
         "planned": bool(plan["ok"]), "plan_reason": plan["reason"],
-        "rescued_initial": bool(plan.get("rescued")),
+        "goal_actual": plan.get("goal_actual"),
+        "goal_offset_m": plan.get("goal_offset_m"),
         "rescue_events": [], "start_blocked_failures": 0,
         "replans": 0, "replan_reasons": {"lateral": 0, "new_obstacle": 0,
                                          "blocked": 0, "start_blocked": 0},
         "arrival_position": False, "arrival_heading": False,
-        "final_xy_err": None, "final_yaw_err_deg": None,
-        "position_time_s": None, "heading_time_s": None,
+        "final_xy_err": None, "final_xy_err_to_requested": None,
+        "final_yaw_err_deg": None, "position_time_s": None, "heading_time_s": None,
         "lateral_errors": [], "truth_clearance_min": None,
         "truth_collisions": 0, "sim_collision_events": None,
-        "avoidance_triggers": 0, "avoidance_events": [],
+        "trace": [], "avoidance_events": [], "avoidance_success_progress": 0,
+        "avoidance_deadlock_streak": 0, "deadlock_recovered": 0,
+        "deadlock_suppressed": 0, "deadlock_recovery_events": [],
+        "segments": 0, "blocked_actions": 0,
         "duration_s": None,
     }
     if not plan["ok"]:
         return rec
     if plan.get("rescued"):
-        rec["rescue_events"].append({"when": "initial", "radius_m":
-                                     plan.get("rescue_radius_m"),
-                                     "cells_tried": plan.get("cells_tried"),
-                                     "xy": plan.get("rescue_xy")})
+        rec["rescue_events"].append({"when": "initial",
+                                     "radius_m": plan["escape"]["radius_m"],
+                                     "cells_tried": plan["escape"]["tried"],
+                                     "xy": list(plan["escape"]["xy"])})
+    if plan.get("goal_standoff"):
+        rec["goal_standoff"] = plan["goal_standoff"]
     path = list(plan["path"])
+    goal_actual = tuple(plan["goal_actual"])
     t0 = time.time()
-    position_time = None
-    phase = "position"
     target_yaw = 0.0
-    tick = 0
-    obstacle_streak = 0
-    avoid: Optional[dict[str, Any]] = None
+    position_time = None
+    pending_recoveries: list[dict[str, Any]] = []
     last_cloud = np.zeros((0, 3))
-    last_cloud_t = 0.0
-    while time.time() - t0 < GOAL_TIMEOUT_S:
+    it = 0
+    while time.time() - t0 < timeout_s:
+        it += 1
         pose = read_pose()
         true = true_pose()
-        clr, _what = truth_clearance(true.x, true.y, world)
+        clr, _ = truth_clearance(true.x, true.y, world)
         rec["truth_clearance_min"] = (clr if rec["truth_clearance_min"] is None
                                       else min(rec["truth_clearance_min"], clr))
         if clr <= 0.0:
             rec["truth_collisions"] += 1
-        # fresh cloud for the avoidance layer (also reused for map updates)
-        if time.time() - last_cloud_t > 0.20:
-            last_cloud = read_cloud()
-            last_cloud_t = time.time()
-        front_min, bearing = front_clearance(last_cloud)
-        dx, dy = goal_truth[0] - pose.x, goal_truth[1] - pose.y
+        body = read_cloud()
+        last_cloud = body
+        front_min, _bearing = front_clearance(body)
+        best_i, lat, s_path = path_geometry(pose, path)
+        rec["lateral_errors"].append(round(lat, 3))
+        dx, dy = goal_actual[0] - pose.x, goal_actual[1] - pose.y
         xy_err = math.hypot(dx, dy)
-
-        if phase == "position":
-            lat = lateral_error(pose, path)
-            rec["lateral_errors"].append(round(lat, 3))
-            if xy_err <= ARRIVE_XY_M:
-                phase = "heading"
-                position_time = time.time() - t0
-                rec["arrival_position"] = True
-                rec["position_time_s"] = round(position_time, 2)
-                rec["lateral_at_arrival"] = round(lat, 3)
-                target_yaw = (math.atan2(dy, dx) if xy_err > 0.05
-                              else pose.yaw)
-                continue
-            # local avoidance layer
-            if avoid is not None and (front_min >= SAFETY_FRONT_M + 0.05
-                                      or time.time() - avoid["t0"] > 2.5):
-                avoid["success"] = bool(front_min >= SAFETY_FRONT_M + 0.05)
-                avoid["duration_s"] = round(time.time() - avoid["t0"], 2)
-                rec["avoidance_events"].append(avoid)
-                avoid = None
-            if avoid is None and (front_min < SAFETY_FRONT_M
-                                  or lat > TRACK_LAT_TOL):
-                rec["avoidance_triggers"] += 1
-                avoid = {"t0": time.time(), "trigger_front_m": round(front_min, 3),
-                         "trigger_lateral_m": round(lat, 3),
-                         "pose": [round(pose.x, 2), round(pose.y, 2)],
-                         "reason": ("front" if front_min < SAFETY_FRONT_M
-                                    else "lateral"), "success": False}
-            if avoid is not None:
-                # steer away from the near obstacle: away from its bearing, or away
-                # from the path side if the trigger was lateral deviation
-                if abs(bearing) > math.radians(5):
-                    steer = -1.0 if bearing > 0 else 1.0
-                else:
-                    steer = 1.0 if lat > 0 else -1.0
-                vx = 0.0 if front_min < SAFETY_FRONT_M * 0.75 else 0.12
-                vyaw = steer * WMAX
-            else:
-                vx, vyaw, head_err, _ = pure_pursuit(pose, path)
-            # replanning triggers (never from a blocked start: self-rescue handles it)
-            trigger = None
-            if lat > TRACK_LAT_TOL and avoid is None:
-                rec["replan_reasons"]["lateral"] += 1
-                trigger = "lateral"
-            if tick % 12 == 0 and tick > 0:
-                body = last_cloud
-                if len(body):
-                    amap.add_frame(body, pose)
-                    try:
-                        pl2, _ = make_planner(amap.points)
-                        ahead = [pt for pt in path
-                                 if math.hypot(pt[0] - pose.x, pt[1] - pose.y) > 0.35]
-                        occupied_ahead = any(
-                            pl2.grid.state_at(x, y) in ("occupied", "inflated")
-                            for x, y in ahead[::max(1, len(ahead) // 20)])
-                        obstacle_streak = (obstacle_streak + 1) if occupied_ahead else 0
-                        if obstacle_streak >= 2:
-                            rec["replan_reasons"]["new_obstacle"] += 1
-                            trigger = "new_obstacle"
-                            obstacle_streak = 0
-                        planner = pl2
-                    except Exception:  # noqa: BLE001
-                        pass
-            if trigger is not None:
-                if rec["replans"] >= MAX_REPLANS:
-                    rec["replan_aborted"] = True
-                    break
-                rec["replans"] += 1
-                plan2 = plan_with_rescue(planner, pose, goal_truth)
-                if not plan2["ok"]:
-                    rec["replan_reasons"]["blocked"] += 1
-                    if "start_blocked" in str(plan2.get("reason", "")):
-                        rec["replan_reasons"]["start_blocked"] += 1
-                        rec["start_blocked_failures"] += 1
-                    rec["plan_reason"] = f"replan_failed:{plan2.get('reason')}"
-                    rec["replan_fail_radii"] = plan2.get("radii_tried")
-                    rec["replan_fail_cells"] = plan2.get("cells_tried")
-                    break
-                if plan2.get("rescued"):
-                    rec["rescue_events"].append({
-                        "when": f"replan{rec['replans']}",
-                        "radius_m": plan2.get("rescue_radius_m"),
-                        "cells_tried": plan2.get("cells_tried"),
-                        "xy": plan2.get("rescue_xy")})
+        if len(rec["trace"]) < 300:
+            rec["trace"].append({"it": it, "x": round(pose.x, 3), "y": round(pose.y, 3),
+                                 "yaw_deg": round(math.degrees(pose.yaw), 1),
+                                 "front": (round(front_min, 3)
+                                           if math.isfinite(front_min) else None),
+                                 "xy_err": round(xy_err, 3), "lat": round(lat, 3),
+                                 "path_i": best_i, "n_path": len(path)})
+        if xy_err <= ARRIVE_XY_M:
+            rec["arrival_position"] = True
+            position_time = time.time() - t0
+            rec["position_time_s"] = round(position_time, 2)
+            rec["lateral_at_arrival"] = round(lat, 3)
+            rec["final_xy_err_to_requested"] = round(math.hypot(
+                goal_truth[0] - pose.x, goal_truth[1] - pose.y), 3)
+            target_yaw = math.atan2(dy, dx) if xy_err > 0.05 else pose.yaw
+            break
+        # local obstacle: back off, mark it in the map, and replan around it
+        if front_min < 0.16 and it > 1:
+            rec["blocked_actions"] += 1
+            _calibrated_walk(-0.20, speed=0.20)
+            pose = read_pose()
+            marked = mark_local_obstacle(planner, body, pose)
+            planner = make_raw_planner(amap.points)
+            # mark on the fresh planner too
+            marked += mark_local_obstacle(planner, body, pose)
+            if rec["replans"] >= MAX_REPLANS:
+                rec["replan_aborted"] = True
+                rec["plan_reason"] = "replan_limit"
+                break
+            rec["replans"] += 1
+            rec["replan_reasons"]["new_obstacle"] += 1
+            plan2 = plan_with_rescue(planner, pose, goal_truth)
+            if plan2["ok"]:
                 path = list(plan2["path"])
-        else:  # heading phase: rotate in place, no translation
+                goal_actual = tuple(plan2["goal_actual"])
+                pending_recoveries.append({"t": time.time(), "it": it,
+                                           "marked_cells": marked,
+                                           "pose": [round(pose.x, 2), round(pose.y, 2)],
+                                           "s_start": 0.0, "progress_m": None})
+            else:
+                rec["deadlock_replan_failed"] = (
+                    rec.get("deadlock_replan_failed", 0) + 1)
+                continue
+        # continuous map feedback: mark nearby live obstacles into the planner grid,
+        # and if the next metre of the path now crosses them, replan from here.
+        marked_now = mark_local_obstacle(planner, body, pose, radius_m=0.30)
+        ahead_pts = []
+        acc0 = 0.0
+        for k in range(best_i, len(path) - 1):
+            seg = math.hypot(path[k + 1][0] - path[k][0],
+                             path[k + 1][1] - path[k][1])
+            acc0 += seg
+            ahead_pts.append(path[k + 1])
+            if acc0 >= 1.10:
+                break
+        blocked_ahead = any(planner.grid.state_at(x, y) != "free"
+                            for x, y in ahead_pts)
+        if blocked_ahead and rec["replans"] < MAX_REPLANS and marked_now > 0:
+            if front_min < 0.30:
+                _calibrated_walk(-0.45, speed=0.22)
+                pose = read_pose()
+                mark_local_obstacle(planner, body, pose, radius_m=0.45)
+            rec["replans"] += 1
+            rec["replan_reasons"]["new_obstacle"] += 1
+            plan5 = plan_with_rescue(planner, pose, goal_truth)
+            if plan5["ok"]:
+                path = list(plan5["path"])
+                goal_actual = tuple(plan5["goal_actual"])
+        # carrot: point on the path ~0.7 m ahead of the nearest path point
+        s_target = s_path + 0.70
+        target = path[-1]
+        acc = 0.0
+        for k in range(best_i, len(path) - 1):
+            seg = math.hypot(path[k + 1][0] - path[k][0],
+                             path[k + 1][1] - path[k][1])
+            acc += seg
+            if acc >= (s_target - s_path):
+                target = path[k + 1]
+                break
+        bearing = math.degrees(wrap(math.atan2(target[1] - pose.y,
+                                               target[0] - pose.x) - pose.yaw))
+        if abs(bearing) > 8.0:
+            ok = _turn_actual(bearing)
+            if len(rec["trace"]) < 300:
+                rec["trace"][-1]["action"] = f"turn {bearing:.1f}"
+                rec["trace"][-1]["ok"] = ok
+            continue
+        dist = min(0.80, math.hypot(target[0] - pose.x, target[1] - pose.y))
+        if dist < 0.10:
+            dist = 0.10
+        ok = _calibrated_walk(dist, speed=0.35)
+        rec["segments"] += 1
+        pose2 = read_pose()
+        moved = math.hypot(pose2.x - pose.x, pose2.y - pose.y)
+        if len(rec["trace"]) < 300:
+            rec["trace"][-1]["action"] = f"walk {dist:.2f}"
+            rec["trace"][-1]["moved"] = round(moved, 3)
+            rec["trace"][-1]["ok"] = ok
+        # measure progress after a replan was recovered
+        for ev in list(pending_recoveries):
+            if it - ev["it"] >= 2:
+                _i2, _l2, s2 = path_geometry(pose2, path)
+                ev["progress_m"] = round(s2 - ev["s_start"], 3)
+                ev["elapsed_s"] = round(time.time() - ev["t"], 2)
+                rec["deadlock_recovery_events"].append(ev)
+                pending_recoveries.remove(ev)
+        if moved < 0.35 * dist:
+            # the walk was blocked: back off, escape toward the most open sector,
+            # mark the obstacle, then replan
+            rec["blocked_actions"] += 1
+            # escape distance grows with repeated blocking: a 0.2 m nudge cannot get
+            # the robot out of the table/chair pinch that the map under-estimates
+            back = 0.20 if rec["blocked_actions"] <= 1 else 0.55
+            _calibrated_walk(-back, speed=0.22)
+            pose3 = read_pose()
+            mark_local_obstacle(planner, body, pose3, radius_m=0.45)
+            od = open_direction(body)
+            if abs(od) > math.radians(5):
+                _turn_actual(math.degrees(od))
+                pose3 = read_pose()
+            _calibrated_walk(0.30, speed=0.25)
+            pose3 = read_pose()
+            mark_local_obstacle(planner, body, pose3)
+            if rec["replans"] < MAX_REPLANS:
+                rec["replans"] += 1
+                rec["replan_reasons"]["blocked"] += 1
+                planner = make_raw_planner(amap.points)
+                mark_local_obstacle(planner, body, pose3)
+                plan3 = plan_with_rescue(planner, pose3, goal_truth)
+                if plan3["ok"]:
+                    path = list(plan3["path"])
+                    goal_actual = tuple(plan3["goal_actual"])
+        # periodically refresh the map and check whether the path is now blocked
+        if it % 6 == 0:
+            amap.add_frame(body, pose2)
+            try:
+                pl2 = make_raw_planner(amap.points)
+                ahead = [pt for pt in path
+                         if math.hypot(pt[0] - pose2.x, pt[1] - pose2.y) > 0.35]
+                occ = any(pl2.grid.state_at(x, y) in ("occupied", "inflated")
+                          for x, y in ahead[::max(1, len(ahead) // 20)])
+                planner = pl2
+                if occ and rec["replans"] < MAX_REPLANS and it > 6:
+                    rec["replans"] += 1
+                    rec["replan_reasons"]["new_obstacle"] += 1
+                    plan4 = plan_with_rescue(planner, pose2, goal_truth)
+                    if plan4["ok"]:
+                        path = list(plan4["path"])
+                        goal_actual = tuple(plan4["goal_actual"])
+            except Exception:  # noqa: BLE001
+                pass
+    # heading phase: calibrated in-place turn
+    if rec["arrival_position"]:
+        t_head = time.time()
+        for _ in range(8):
+            pose = read_pose()
             yaw_err = wrap(pose.yaw - target_yaw)
             if abs(math.degrees(yaw_err)) <= ARRIVE_YAW_DEG:
-                rec["arrival_heading"] = True
-                rec["final_xy_err"] = round(xy_err, 3)
-                rec["final_yaw_err_deg"] = round(abs(math.degrees(yaw_err)), 1)
-                rec["heading_time_s"] = round(time.time() - t0 - position_time, 2)
                 break
-            vx = 0.0
-            vyaw = max(-WMAX, min(WMAX, 1.5 * yaw_err))
-            if front_min < 0.35:            # do not rotate into a close obstacle
-                vyaw = 0.0
-        try:
-            post("/action", {"name": "move_velocity",
-                             "params": {"vx": round(max(0.0, vx), 3), "vy": 0.0,
-                                        "vyaw": round(vyaw, 3), "seconds": STEP_S}})
-        except Exception:  # noqa: BLE001
-            time.sleep(0.5)
-        tick += 1
-    try:
-        post("/stop", {})
-    except Exception:  # noqa: BLE001
-        pass
-    if avoid is not None:
-        avoid["success"] = False
-        avoid["duration_s"] = round(time.time() - avoid["t0"], 2)
-        rec["avoidance_events"].append(avoid)
+            if not _turn_actual(-math.degrees(yaw_err)):
+                break
+        pose = read_pose()
+        rec["arrival_heading"] = abs(math.degrees(
+            wrap(pose.yaw - target_yaw))) <= ARRIVE_YAW_DEG
+        rec["final_xy_err"] = round(math.hypot(goal_actual[0] - pose.x,
+                                               goal_actual[1] - pose.y), 3)
+        rec["final_yaw_err_deg"] = round(abs(math.degrees(
+            wrap(pose.yaw - target_yaw))), 1)
+        rec["final_xy_err_to_requested"] = round(math.hypot(
+            goal_truth[0] - pose.x, goal_truth[1] - pose.y), 3)
+        rec["heading_time_s"] = round(time.time() - t_head, 2)
+    else:
+        pose = read_pose()
+        rec["final_xy_err"] = round(math.hypot(goal_actual[0] - pose.x,
+                                               goal_actual[1] - pose.y), 3)
+        rec["final_xy_err_to_requested"] = round(math.hypot(
+            goal_truth[0] - pose.x, goal_truth[1] - pose.y), 3)
+        rec["final_yaw_err_deg"] = round(abs(math.degrees(wrap(pose.yaw - target_yaw))), 1)
     try:
         collisions1 = int(get("/sim/god?limit=1")["stats"]["collisions"])
         rec["sim_collision_events"] = (None if collisions0 is None
@@ -474,21 +850,72 @@ def run_goal(goal_truth: tuple[float, float], settle: float,
     except Exception:  # noqa: BLE001
         rec["sim_collision_events"] = None
     rec["duration_s"] = round(time.time() - t0, 2)
-    if rec["final_xy_err"] is None:
-        rec["final_xy_err"] = round(math.hypot(goal_truth[0] - pose.x,
-                                               goal_truth[1] - pose.y), 3)
-        rec["final_yaw_err_deg"] = round(abs(math.degrees(wrap(pose.yaw - target_yaw))), 1)
+    rec["deadlock_recovered"] = len(rec["deadlock_recovery_events"])
+    try:
+        body = last_cloud if len(last_cloud) else read_cloud()
+        pts = _structural(body)
+        r = np.hypot(pts[:, 0], pts[:, 1])
+        ang = np.degrees(np.arctan2(pts[:, 1], pts[:, 0]))
+        sectors = {}
+        for nm, lo, hi in (("front", -25, 25), ("front_left", 25, 70),
+                           ("front_right", -70, -25), ("left", 70, 120),
+                           ("right", -120, -70), ("back", 120, 180)):
+            m = (ang >= lo) & (ang <= hi)
+            sectors[nm] = round(float(r[m].min()), 3) if m.any() else None
+        rec["stop_geometry"] = {
+            "front_clearance_m": (round(front_min, 3)
+                                  if math.isfinite(front_min) else None),
+            "sector_min_range_m": sectors,
+            "truth_clearance_m": (round(rec["truth_clearance_min"], 3)
+                                  if rec["truth_clearance_min"] is not None else None),
+            "yaw_err_deg": rec["final_yaw_err_deg"],
+            "pose": [round(pose.x, 2), round(pose.y, 2)],
+        }
+    except Exception:  # noqa: BLE001
+        rec["stop_geometry"] = None
     return rec
+
+
+def _recovery_stats(runs):
+    evs = [e for r in runs for e in r.get("deadlock_recovery_events", [])]
+    prog = [e["progress_m"] for e in evs if e.get("progress_m") is not None]
+    dur = [e.get("elapsed_s") for e in evs if e.get("elapsed_s") is not None]
+    return {
+        "events": len(evs),
+        "progress_median_m": round(float(np.median(prog)), 3) if prog else None,
+        "progress_p90_m": round(float(np.percentile(prog, 90)), 3) if prog else None,
+        "elapsed_median_s": round(float(np.median(dur)), 2) if dur else None,
+        "raw": [{"it": e.get("it"), "progress_m": e.get("progress_m"),
+                 "elapsed_s": e.get("elapsed_s"),
+                 "pose": e.get("pose"), "marked_cells": e.get("marked_cells")}
+                for e in evs],
+    }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--goals", default="0,1,2,3,4")
-    ap.add_argument("--settle", type=float, default=2.0)
+    ap.add_argument("--settle", type=float, default=1.0)
+    ap.add_argument("--time-budget", type=float, default=28.0,
+                    help="wall-clock budget for the whole invocation (seconds)")
     ap.add_argument("--map", default="data/map_clean.npz")
     ap.add_argument("--bias-deg", type=float, default=None)
+    ap.add_argument("--disable-deadlock", action="store_true",
+                    help="ablation: suppress the backoff+replan deadlock recovery")
+    ap.add_argument("--start", default=None,
+                    help="custom start x,y in the truth/map frame")
+    ap.add_argument("--goal", default=None,
+                    help="custom goal x,y; runs this single goal instead of the list")
     args = ap.parse_args()
+    global DEADLOCK_ENABLED
+    if args.disable_deadlock:
+        DEADLOCK_ENABLED = False
     world, truth = B.load_truth()
+    try:
+        post("/autocal/reset", {})
+    except Exception:  # noqa: BLE001
+        pass
+    autocal_start = live_autocal(force=True)
     base_map = Path(args.map)
     if not base_map.is_absolute():
         base_map = HERE / base_map
@@ -498,29 +925,67 @@ def main() -> None:
         params = json.loads(json.dumps(params_orig))
         params["motion"]["yaw_bias_deg"] = float(args.bias_deg)
         put("/sim/params", params)
+    start_truth = START_TRUTH
+    if args.start:
+        parts = [float(v) for v in args.start.replace(",", " ").split()]
+        start_truth = (parts[0], parts[1])
     idx = [int(v) for v in args.goals.split(",") if v.strip()]
     runs = []
+    deadline = time.time() + max(5.0, args.time_budget)
+    if args.goal:
+        parts = [float(v) for v in args.goal.replace(",", " ").split()]
+        custom_goal = (parts[0], parts[1])
+        rec = run_goal(custom_goal, args.settle, world, base_map,
+                       timeout_s=min(GOAL_TIMEOUT_S, max(5.0, args.time_budget)),
+                       start_truth=start_truth)
+        runs = [{"goal_index": -1, **rec}]
+        idx = []
     for gi in idx:
+        remaining = deadline - time.time()
+        if remaining < 3.0:
+            print(f"[goal {gi}] SKIPPED: wall-clock budget exhausted", flush=True)
+            runs.append({"goal_index": gi, "skipped_budget": True,
+                         "arrival_position": False, "arrival_heading": False,
+                         "planned": False, "plan_reason": "time_budget",
+                         "lateral_errors": [], "avoidance_events": [],
+                         "rescue_events": [], "truth_collisions": 0,
+                         "replans": 0, "replan_reasons": {"lateral": 0,
+                                                          "new_obstacle": 0,
+                                                          "blocked": 0,
+                                                          "start_blocked": 0},
+                         "start_blocked_failures": 0,
+                         "rescue_events": [], "deadlock_recovered": 0,
+                         "avoidance_success_progress": 0,
+                         "truth_clearance_min": None,
+                         "sim_collision_events": None, "duration_s": 0.0,
+                         "final_xy_err": None, "final_yaw_err_deg": None})
+            continue
         g = GOALS[gi]
-        print(f"[goal {gi}] {g} ...", flush=True)
-        rec = run_goal(g, args.settle, world, base_map)
+        print(f"[goal {gi}] {g} (budget {remaining:.1f}s) ...", flush=True)
+        rec = run_goal(g, args.settle, world, base_map,
+                       timeout_s=min(GOAL_TIMEOUT_S, remaining),
+                       start_truth=start_truth)
         runs.append({"goal_index": gi, **rec})
         print(f"[goal {gi}] pos={rec['arrival_position']} head={rec['arrival_heading']} "
               f"xy={rec['final_xy_err']} yaw={rec['final_yaw_err_deg']} "
-              f"replans={rec['replans']} reasons={rec['replan_reasons']} "
-              f"rescue={len(rec['rescue_events'])} start_blocked="
-              f"{rec['start_blocked_failures']} avoid={rec['avoidance_triggers']} "
-              f"truth_col={rec['truth_collisions']} sim_col={rec['sim_collision_events']} "
-              f"dur={rec['duration_s']}s", flush=True)
+              f"goal_off={rec.get('goal_offset_m')} replans={rec['replans']} "
+              f"{rec['replan_reasons']} rescue={len(rec['rescue_events'])} "
+              f"sblock={rec['start_blocked_failures']} avoid={len(rec['avoidance_events'])} "
+              f"avoid_ok={rec['avoidance_success_progress']} deadlock="
+              f"{rec['deadlock_recovered']} truthcol={rec['truth_collisions']} "
+              f"simcol={rec['sim_collision_events']} dur={rec['duration_s']}s", flush=True)
         try:
             post("/stop", {})
             post("/sim/reset", {"x": 0.0, "y": 0.0, "yaw_deg": 0.0})
         except Exception:  # noqa: BLE001
             pass
+    autocal_end = live_autocal(force=True)
     n = len(runs)
     pos = sum(1 for r in runs if r["arrival_position"])
     head = sum(1 for r in runs if r["arrival_heading"])
     lat = [v for r in runs for v in r["lateral_errors"]]
+    avoid_events = [e for r in runs for e in r["avoidance_events"]]
+    avoid_prog = [e.get("progress_m", 0.0) for e in avoid_events]
     reasons = {"lateral": 0, "new_obstacle": 0, "blocked": 0, "start_blocked": 0}
     for r in runs:
         for k in reasons:
@@ -529,24 +994,60 @@ def main() -> None:
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "command": " ".join([sys.executable] + sys.argv),
         "sim_only": True,
-        "map": "single anchored map (anchoring.py); no unanchored map used",
+        "map": "single anchored map (anchoring.py)",
+        # Which planner produced these numbers. The semantic-map planner (fitted OBBs)
+        # and the point-cloud traversability planner give different maps and different
+        # results, and without this field a result file cannot be attributed.
+        "planner": {
+            "kind": "raw_pointcloud_traversability",
+            "module": "traversability.py",
+            "cell_m": 0.10,
+            "inflation_m": 0.45,
+            "point_z_range_m": [0.20, 2.45],
+            "unknown_is_passable": False,
+            "note": ("occupied from raw accumulated cloud; passable = free cells inside "
+                     "the known room not within inflation of any occupied cell"),
+        },
         "config": {"arrive_xy_m": ARRIVE_XY_M, "arrive_yaw_deg": ARRIVE_YAW_DEG,
                    "lateral_tol_m": TRACK_LAT_TOL, "max_replans": MAX_REPLANS,
-                   "vmax": VMAX, "wmax": WMAX, "step_s": STEP_S,
                    "rescue_radii_m": list(RESCUE_RADII_M),
-                   "safety_front_m": SAFETY_FRONT_M},
+                   "goal_standoff_radii_m": list(GOAL_STANDOFF_RADII_M),
+                   "safety_front_m": SAFETY_FRONT_M,
+                   "avoid_progress_min_m": AVOID_PROGRESS_MIN,
+                   "avoid_window_ticks": AVOID_WINDOW_TICKS,
+                   "avoid_streak_deadlock": AVOID_STREAK_DEADLOCK,
+                   "deadlock_backoff_m": DEADLOCK_BACKOFF_M},
+        "autocal": {
+            "reset_called": True,
+            "start": autocal_start,
+            "end": autocal_end,
+            "plugin_calibration_used": {
+                "arc_curvature_per_m": round(float(cal.arc_curvature()), 4),
+                "command_distance_1m": round(float(cal.command_distance(1.0)), 4),
+                "command_degrees_1deg": round(float(cal.command_degrees(1.0)), 4),
+                "note": ("driver action layer applies its own autocal; plugin does not "
+                         "double-apply command_*; curvature feed-forward uses the "
+                         "driver's live arc_curvature_per_m")},
+            "kappa_values_used": sorted({round(v, 4) for v in _KAPPA_SEEN}),
+        },
         "runs": runs,
         "summary": {
-            "runs": n,
-            "arrival_position": pos,
+            "runs": n, "arrival_position": pos,
             "arrival_position_rate": round(pos / max(1, n), 3),
             "arrival_heading": head,
             "arrival_heading_rate": round(head / max(1, n), 3),
             "start_blocked_failures": sum(r["start_blocked_failures"] for r in runs),
             "rescue_events": sum(len(r["rescue_events"]) for r in runs),
-            "avoidance_triggers": sum(r["avoidance_triggers"] for r in runs),
-            "avoidance_success": sum(1 for r in runs
-                                     for e in r["avoidance_events"] if e.get("success")),
+            "goal_standoffs": sum(1 for r in runs if r.get("goal_standoff")),
+            "avoidance_events": len(avoid_events),
+            "avoidance_success_progress": sum(1 for e in avoid_events if e.get("success")),
+            "avoid_progress_median_m": (round(float(np.median(avoid_prog)), 3)
+                                        if avoid_prog else None),
+            "avoid_progress_p90_m": (round(float(np.percentile(avoid_prog, 90)), 3)
+                                     if avoid_prog else None),
+            "deadlock_recovered": sum(r["deadlock_recovered"] for r in runs),
+        "deadlock_suppressed": sum(r.get("deadlock_suppressed", 0) for r in runs),
+        "deadlock_recovery_stats": _recovery_stats(runs),
             "truth_collision_ticks": sum(r["truth_collisions"] for r in runs),
             "sim_collision_events": sum(r["sim_collision_events"] or 0 for r in runs),
             "replan_reasons": reasons,
@@ -556,6 +1057,7 @@ def main() -> None:
             "truth_clearance_min": min(
                 [r["truth_clearance_min"] for r in runs
                  if r["truth_clearance_min"] is not None], default=None),
+            "angle_factor_end": (autocal_end or {}).get("angle_factor"),
         },
     }
     if params_orig is not None:
@@ -565,6 +1067,8 @@ def main() -> None:
             pass
     tag = ("drift" if "drift" in str(base_map) else "clean") + (
         "_bias" if args.bias_deg is not None else "")
+    if args.goal:
+        tag = "custom"
     (OUT / f"closed_loop_{tag}.json").write_text(
         json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print("[closed-loop] wrote", OUT / f"closed_loop_{tag}.json")

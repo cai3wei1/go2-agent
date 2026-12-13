@@ -1,0 +1,52 @@
+bench_synth.py -- ReplicaCAD synthetic benchmark (truth sigma=0)
+run: myenv/bin/python plugins/visual_angle/bench_synth.py --scene apt_0
+data: /home/student/replicacad-bench (read-only); frames under /home/student/go2-agent/plugins/visual_angle/out/synth_apt_0
+D17/D24 folded psi; scored against psi_folded_deg (unfolded truth not used)
+
+[data] frames rendered: 288, GT-valid (wall in view): 239, focal=291.535 px
+
+[estimator] GT-valid frames processed: 239 (47.0 s)
+
+== 1. PRIMARY: mode A, external f=291.535 px, pitch=0, D18 prior
+   |psi_est-psi_gt|: n=70 median=0.323 p90=3.993 max=8.620 mean=1.236 deg
+   flip (>15 deg): 0/70 = 0.0%
+
+== 2. error by GT angle bucket (folded |psi_gt|)
+   |psi_gt|<=30     n= 26 median=  0.273 p90=  1.182 max=  3.548 flip>15= 0.0%
+   30<|psi_gt|<=60  n= 30 median=  0.407 p90=  4.722 max=  8.620 flip>15= 0.0%
+   |psi_gt|>60      n= 14 median=  0.343 p90=  6.235 max=  7.685 flip>15= 0.0%
+
+   psi_ambiguous=False n= 58 median=  0.267 p90=  4.148 max=  8.620
+   psi_ambiguous=True  n= 12 median=  0.687 p90=  2.747 max=  4.413
+
+== 3. availability (mode A + prior)
+   available=70/239 (29.3%), strict=32 (13.4%), unavailable=169; reasons={'too_few_lines': 71, 'no_orthogonal_pair': 16, 'no_match': 48, 'few_vp_candidates': 34}
+
+== 4. flips (error>15deg) and where they concentrate
+   flips=0/70 (0.0%) by bucket={} by position={}
+
+== 5. without D18 prior (default reference rule 'most_head_on')
+   n=118 median=71.323 p90=89.825 max=89.994; family selection correct (err<=15)=38.1%
+   oracle (best family, NOT deployable): n=118 median=2.354 p90=89.742 max=89.994
+
+== 6. D18 prior +-2.0 deg noise (5 draws/frame): median=0.36 p90=5.442 avail=29.6%
+
+== 7. mode A vs mode B (self-calibrated f)
+   A+prior: n=70 median=0.323 p90=3.993 ; B+prior: n=69 avail=28.9% median=0.931 p90=6.099
+
+== 8. f sensitivity (mode A + prior; error vs folded GT)
+   f scale                 n     median        p90
+   f x0.98 (-2%)          70      0.691      3.544
+   f x1.02 (+2%)          70      0.473      4.117
+   f x0.95 (-5%)          69      1.359      3.101
+   f x1.05 (+5%)          70      1.071      4.897
+   f x0.90 (-10%)         69      2.629      3.690
+   f x1.10 (+10%)         70      1.974      5.118
+
+== 9. latency (640x360, WSL/CPU, no GPU)
+   A+prior: median=14.37 p90=27.954 ms ; B: median=14.65 p90=29.586 ms
+
+== 10. relation to the real-photo benchmark (different quantity, not merged)
+   photos: psi stability median=1.036 deg (p90 21.814), flip frames>15=10
+   synthetic (this table, WITH perfect prior): median=0.323 deg
+

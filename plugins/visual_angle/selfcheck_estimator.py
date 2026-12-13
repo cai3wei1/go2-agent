@@ -20,6 +20,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import dataclasses as _dc
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -89,6 +90,34 @@ def two_family_image(f=F):
 
 
 # --------------------------------------------------------------------------
+def test_determinism(say, check, report) -> bool:
+    say()
+    say("T6. D27 确定性：同一输入连跑 3 次，psi/vps/solver 必须逐位一致；默认路径=solver 穷举")
+    img2, _vp1, _vp2, _d1, _d2 = two_family_image()
+    runs = [E.estimate_wall_angle(img2, mode="A", f_px=F, pitch_deg=0.0,
+                                  return_debug=True) for _ in range(3)]
+    psi_same = all(runs[0].psi_deg == r.psi_deg for r in runs[1:])
+    vps_same = all(runs[0].vps == r.vps for r in runs[1:])
+    solver_same = all((runs[0].debug.get("solver") == r.debug.get("solver"))
+                      for r in runs[1:])
+    degraded_false = all(r.solver_degraded is False for r in runs)
+    say("   psi: %s   vps_equal=%s   solver=%r   solver_degraded=%s"
+        % ([("%.6f" % r.psi_deg) if r.psi_deg is not None else None for r in runs],
+           vps_same, runs[0].debug.get("solver"),
+           [r.solver_degraded for r in runs]))
+    report["results"]["T6_determinism"] = {
+        "psi_values": [r.psi_deg for r in runs],
+        "psi_identical": psi_same, "vps_identical": vps_same,
+        "solver_identical": solver_same,
+        "solver": runs[0].debug.get("solver"),
+        "solver_degraded_all_false": degraded_false}
+    ok = psi_same and vps_same and solver_same and degraded_false
+    return check("T6_determinism", ok,
+                 "psi_equal=%s vps_equal=%s default_exhaustive=%s"
+                 % (psi_same, vps_same, degraded_false))
+
+
+# --------------------------------------------------------------------------
 def main() -> int:
     rows = []
     report = {"script": "plugins/visual_angle/selfcheck_estimator.py",
@@ -120,7 +149,9 @@ def main() -> int:
     psi1 = family_psi(vp1[0])
     psi2 = family_psi(vp2[0])
     psi_expected = min([psi1, psi2], key=abs)      # reference = most head-on family
-    r = E.estimate_wall_angle(img2, mode="A", f_px=F, pitch_deg=0.0)
+    cfg_headon = _dc.replace(E.DEFAULT_CONFIG, reference_rule="most_head_on")
+    r = E.estimate_wall_angle(img2, mode="A", f_px=F, pitch_deg=0.0,
+                              config=cfg_headon)
     say("   drawn lines: %d + %d; expected psi1=%+.3f psi2=%+.3f -> reference=%+.3f"
         % (d1, d2, psi1, psi2, psi_expected))
     say("   estimator: available=%s reason=%s psi=%s f/W=%s n_inl=%s ambiguous=%s facing=%s"
@@ -137,7 +168,7 @@ def main() -> int:
 
     # ---- T2: two families, mode B (self-calibrated f) -----------------------
     say("T2. same image, mode B (f self-calibrated)")
-    rb = E.estimate_wall_angle(img2, mode="B")
+    rb = E.estimate_wall_angle(img2, mode="B", config=cfg_headon)
     say("   available=%s reason=%s psi=%s f/W=%s (true f/W=%.4f)"
         % (rb.available, rb.reason,
            ("%.3f" % rb.psi_deg) if rb.psi_deg is not None else "None",
@@ -194,10 +225,11 @@ def main() -> int:
 
     # ---- T5: RANSAC path is exercised when the pair space is large --------
     say("T5. RANSAC path (force max_candidates=80 and a tiny exhaustive limit)")
-    import dataclasses as _dc
     cfg = _dc.replace(E.DEFAULT_CONFIG, max_candidates=80, ransac_pair_limit=10)
-    r5 = E.estimate_wall_angle(img2, mode="A", f_px=F, pitch_deg=0.0,
-                               config=cfg, return_debug=True)
+    cfg = _dc.replace(cfg, reference_rule="most_head_on")
+    # mode B (f unknown) uses the pair search -> this is the path that can be
+    # degraded to RANSAC; mode A solves each family with the known f
+    r5 = E.estimate_wall_angle(img2, mode="B", config=cfg, return_debug=True)
     solver = r5.debug.get("solver") if isinstance(r5.debug, dict) else None
     err5 = (abs(g.fold180_deg(r5.psi_deg - psi_expected))
             if r5.available and r5.psi_deg is not None else float("inf"))
@@ -205,11 +237,14 @@ def main() -> int:
         % (solver, r5.available,
            ("%.3f" % r5.psi_deg) if r5.psi_deg is not None else "None", err5))
     all_ok &= check("T5_ransac_path_used",
-                    r5.available and isinstance(solver, str) and "ransac" in solver,
-                    "solver=%r" % (solver,))
+                    r5.available and isinstance(solver, str) and "ransac" in solver
+                    and r5.solver_degraded is True,
+                    "solver=%r solver_degraded=%s" % (solver, r5.solver_degraded))
     all_ok &= check("T5_ransac_result", err5 <= 0.5, "|dpsi|=%.3f deg" % err5)
     say()
 
+    t6 = test_determinism(say, check, report)
+    all_ok = all_ok and t6
     report["pass"] = bool(all_ok)
     say("RESULT: %s" % ("PASS" if all_ok else "FAIL"))
     (OUT / "selfcheck_estimator_report.json").write_text(

@@ -34,8 +34,7 @@ ANGLE DEFINITION (D17, authoritative)
 直接算 atan2(n x h, n . h) 会给出 (−180°, 180°]，其中 0° 与 180° 的差别（正对 / 背对）
 在单目单族条件下不可观测；折叠后两者都落到 0°，与 D17 的 (−90°,+90°] 一致。
 **如果调用方另外知道墙在哪一侧**（例如任务一的雷达扇形距离、或多帧跟踪），
-D18 跨模态层负责还原这个 ±180° 分支（接口 ``disambiguate`` 已冻结，实现留到环节
-3/4）。本几何模块只输出 D17 的折叠值 (−90°, +90°]。
+D18 跨模态层负责还原这个 ±180° 分支（``disambiguate`` 在环节 4 已实现最小版）。本几何模块只输出 D17 的折叠值 (−90°, +90°]。
 
 输出字段（D24，见 AngleEstimate）：``psi_deg``（折叠值）、``psi_ambiguous``、
 ``facing``；``usable_for_turning`` 只有在 ``psi_ambiguous=False`` 且 ``facing`` 非空时
@@ -727,38 +726,69 @@ class DisambiguationResult:
 
 
 def disambiguate(candidates: Sequence[AngleEstimate],
-                 wall_directions: Sequence[float]) -> DisambiguationResult:
-    """Pick the visual two-family hypothesis consistent with the lidar wall prior.
+                 wall_directions: Sequence[float],
+                 *, tol_deg: float = 10.0,
+                 margin_deg: float = 3.0) -> DisambiguationResult:
+    """Pick the visual wall-family hypothesis consistent with the lidar wall prior.
 
-    D18: the dominant error is choosing the wrong pair of line families ("翻族");
-    the lidar plugin (task 1) knows the wall directions in the robot frame, so the
-    visual candidates can be ranked/constrained by it instead of relying on the
-    single-frame score margin (which stage 1 showed does NOT predict flips).
+    D18: the dominant error is choosing the wrong pair of line families / the wrong
+    wall ("翻族").  The lidar plugin (task 1) knows the wall directions in the robot
+    frame, so the visual candidates can be constrained by it instead of relying on
+    the single-frame score margin (which stage 1 showed does NOT predict flips).
 
     Parameters
     ----------
     candidates : sequence of AngleEstimate
-        Candidate visual solutions.  Each one is a ψ for a *specific* wall family;
-        the D18 layer resolves both the family choice and the ±180° branch
-        (D24: it may also set ``facing="away"`` when the lidar proves the target
-        wall is behind the robot, and clear ``psi_ambiguous``).
+        Candidate visual solutions, one per detected wall family.  Each ``psi_deg``
+        is the D17 folded angle between the heading and that wall's normal.
     wall_directions : sequence of float
-        Wall normal directions in the robot frame, degrees, CCW positive, as
-        produced by the lidar wall-detection / mapping path (task 1).  This module
-        does not care how they were obtained.
+        Wall normal bearings in the **robot frame**, degrees, CCW positive, mod
+        180 (a wall normal and its opposite describe the same wall).  This is what
+        the lidar wall-detection path (task 1) produces; this function does not care
+        how they were obtained.
+    tol_deg : acceptance tolerance between a candidate's implied wall normal and the
+        nearest lidar direction.
+    margin_deg : the best candidate must beat the second-best by at least this much,
+        otherwise the result is unavailable ("ambiguous") -- never guess.
 
     Returns
     -------
     DisambiguationResult
-
-    TODO (D18, stage 3/4): implement as
-      1. convert each candidate ψ to the wall normal bearing it implies:
-             normal_bearing_robot = -ψ  (mod 180)  [+ branch restored by wall side]
-      2. score each candidate by circular distance to the nearest lidar direction,
-         with a tolerance derived from the lidar angular uncertainty;
-      3. require a unique best candidate within tolerance, otherwise return
-         available=False (reason "ambiguous") -- never guess.
-    This stage only freezes the interface so the lidar side can be built against it.
+        ``candidate_index`` / ``psi_deg`` of the chosen candidate, or
+        ``available=False`` with reason ``"no_prior"``, ``"no_match"`` or
+        ``"ambiguous"``.  When the prior says the wall is behind the robot the
+        caller may additionally set ``facing="away"`` (D24); this function reports
+        the chosen bearing so the caller can do that.
     """
-    raise NotImplementedError(
-        "D18 跨模态消解在阶段 3/4 实现；本阶段只冻结接口（见 docstring）")
+    if not candidates:
+        return DisambiguationResult(available=False, reason="no_candidates")
+    dirs = [fold180_deg(float(d)) for d in wall_directions]
+    if not dirs:
+        return DisambiguationResult(available=False, reason="no_prior")
+    scored = []
+    for idx, cand in enumerate(candidates):
+        if not cand.available or cand.psi_deg is None:
+            continue
+        # psi = angle from the wall normal n to the heading h (D17), so the normal's
+        # bearing relative to the heading is -psi (mod 180).
+        n_rel = fold180_deg(-cand.psi_deg)
+        best = min(abs(fold180_deg(n_rel - d)) for d in dirs)
+        scored.append((best, idx))
+    if not scored:
+        return DisambiguationResult(available=False, reason="no_candidates")
+    scored.sort()
+    best_d, best_idx = scored[0]
+    second_d = scored[1][0] if len(scored) > 1 else float("inf")
+    if best_d > tol_deg:
+        return DisambiguationResult(
+            available=False, reason="no_match",
+            detail="最近雷达墙面方向差 %.2f° > %.1f°" % (best_d, tol_deg))
+    if second_d - best_d < margin_deg and second_d <= tol_deg:
+        return DisambiguationResult(
+            available=False, reason="ambiguous",
+            detail="两个候选的匹配度接近（%.2f° vs %.2f°）" % (best_d, second_d))
+    return DisambiguationResult(
+        available=True, reason=OK, candidate_index=best_idx,
+        psi_deg=candidates[best_idx].psi_deg,
+        supported_by=("lidar_wall_normal",),
+        detail="匹配残差 %.2f°（次优 %.2f°）" % (best_d, second_d))

@@ -5,7 +5,7 @@
   "results": {
     "T1_mode_A_two_families": {
       "pass": true,
-      "detail": "|dpsi|=0.199 deg (tol 0.5), f/W=0.4555"
+      "detail": "|dpsi|=0.209 deg (tol 0.5), f/W=0.4555"
     },
     "T1_D24_two_families": {
       "pass": true,
@@ -13,7 +13,7 @@
     },
     "T2_mode_B_two_families": {
       "pass": true,
-      "detail": "|dpsi|=0.090 deg, f/W err=-0.0032"
+      "detail": "|dpsi|=0.091 deg, f/W err=-0.0031"
     },
     "T2_mode_B_D24": {
       "pass": true,
@@ -37,11 +37,15 @@
     },
     "T5_ransac_path_used": {
       "pass": true,
-      "detail": "solver='ransac+local_exhaustive (36 sampled + 36 local pairs, best RANSAC score 12088)'"
+      "detail": "solver='ransac+local_exhaustive (600 sampled + 91 local pairs, best RANSAC score 9758)' solver_degraded=True"
     },
     "T5_ransac_result": {
       "pass": true,
-      "detail": "|dpsi|=0.199 deg"
+      "detail": "|dpsi|=0.091 deg"
+    },
+    "T6_determinism": {
+      "pass": true,
+      "detail": "psi_equal=True vps_equal=True default_exhaustive=True"
     }
   },
   "pass": true

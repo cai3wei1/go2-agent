@@ -59,8 +59,26 @@ class EstimatorConfig:
     max_side: int = 1200
     blur_ksize: int = 0              # 0 = no blur (LSD is already robust to JPEG)
 
-    # ---- line extraction (LSD) ----
+    # ---- line extraction (LSD, optionally unioned with Canny+HoughLinesP) ----
     lsd_refine: int = cv2.LSD_REFINE_STD   # 1 = standard LSD refinement
+    # Flat synthetic interiors (ReplicaCAD) are texture-poor: LSD alone finds a
+    # median of 11 structural lines per 640x360 frame there.  The reference
+    # implementation's Canny+HoughLinesP pipeline finds additional wall/floor/ceiling
+    # junctions, so both detectors are unioned and near-duplicate segments removed.
+    use_hough: bool = True          # union Canny+HoughLinesP ...
+    use_hough_below_structural: int = 12   # ... only when LSD alone gives fewer
+    # ReplicaCAD renders are dark and flat (mean ~84/255); CLAHE on the *detection
+    # copy* only lifts local contrast for LSD/Canny without touching the colours.
+    use_clahe: bool = True
+    clahe_clip: float = 2.0
+    clahe_tile: int = 8
+    canny_low: int = 30
+    canny_high: int = 90
+    hough_threshold: int = 30
+    hough_min_len_ratio: float = 0.020
+    hough_max_gap_ratio: float = 0.010
+    dedupe_merge_angle_deg: float = 0.6
+    dedupe_merge_dist_px: float = 2.5
     min_len_ratio: float = 0.028     # structural segment >= ratio * diagonal
     metric_len_levels: tuple = (0.05, 0.08, 0.12)   # for reporting only
 
@@ -87,13 +105,25 @@ class EstimatorConfig:
     # ---- refinement ----
     refine_iters: int = 3
 
+    # ---- reference-family selection (which wall the reported psi refers to) ----
+    # "most_head_on": the wall the dog is most nearly facing (smallest |psi|);
+    # "most_central": the family whose inlier lines sit closest to the image centre
+    #                 (the wall actually in front of the camera);
+    # "first": whichever family the solver returned first (deterministic, no claim).
+    # stage 4 picks the better one against the ReplicaCAD ground truth and records
+    # the comparison; the default is set to the winner.
+    # default chosen from the stage-4 ReplicaCAD comparison (see DESIGN 12/bench_synth):
+    # "most_head_on" is the stable one on the real-photo perturbation test; the
+    # "most_central" variant is evaluated in bench_synth against the synthetic GT.
+    reference_rule: str = "most_head_on"
+
     # ---- quality gates ----
-    min_structural_lines: int = 12
+    min_structural_lines: int = 6
     # D24: mode A may report a single-family result, flagged psi_ambiguous=True
     # (the facing/away 180-deg ambiguity is then explicitly marked).  Mode B can
     # never use this: it needs two families for the focal self-calibration.
     allow_single_family: bool = True
-    min_family_inliers: int = 3
+    min_family_inliers: int = 2   # stage 4: 640x360 synthetic frames are line-poor
     min_family_len_ratio: float = 0.10     # family inlier total length / diag
     strict_coverage: float = 0.25
     strict_sigma_psi_deg: float = 2.0
@@ -148,7 +178,8 @@ class WallAngleResult:
     family_len_ratio: tuple[float, ...]
     coverage: float
     # bookkeeping ----------------------------------------------------------
-    latency_ms: float
+    solver_degraded: bool = False      # D27: True when the RANSAC fallback path ran
+    latency_ms: float = 0.0
     debug: dict = field(default_factory=dict)
 
 
@@ -187,8 +218,7 @@ def decode_image(image) -> tuple[Optional[np.ndarray], Optional[str]]:
 # --------------------------------------------------------------------------
 # line extraction
 # --------------------------------------------------------------------------
-def detect_segments(gray: np.ndarray, cfg: EstimatorConfig) -> np.ndarray:
-    """LSD segments as rows (x1, y1, x2, y2, length).  Deterministic."""
+def _lsd_segments(gray: np.ndarray, cfg: EstimatorConfig) -> np.ndarray:
     lsd = cv2.createLineSegmentDetector(cfg.lsd_refine)
     found = lsd.detect(gray)[0]
     if found is None:
@@ -198,6 +228,69 @@ def detect_segments(gray: np.ndarray, cfg: EstimatorConfig) -> np.ndarray:
         x1, y1, x2, y2 = (float(v) for v in ln[0])
         out[i] = (x1, y1, x2, y2, math.hypot(x2 - x1, y2 - y1))
     return out
+
+
+def _hough_segments(gray: np.ndarray, cfg: EstimatorConfig,
+                    diag: float) -> np.ndarray:
+    edges = cv2.Canny(cv2.GaussianBlur(gray, (3, 3), 0), cfg.canny_low,
+                      cfg.canny_high, apertureSize=3)
+    min_len = max(12, int(cfg.hough_min_len_ratio * diag))
+    max_gap = max(4, int(cfg.hough_max_gap_ratio * diag))
+    raw = cv2.HoughLinesP(edges, 1, np.pi / 180.0, threshold=cfg.hough_threshold,
+                          minLineLength=min_len, maxLineGap=max_gap)
+    if raw is None:
+        return np.zeros((0, 5), dtype=float)
+    out = np.empty((len(raw), 5), dtype=float)
+    for i, ln in enumerate(raw):
+        x1, y1, x2, y2 = (float(v) for v in ln[0])
+        out[i] = (x1, y1, x2, y2, math.hypot(x2 - x1, y2 - y1))
+    return out
+
+
+def _dedupe_segments(segs: np.ndarray, cfg: EstimatorConfig) -> np.ndarray:
+    """Drop near-duplicate segments (same infinite line, similar span)."""
+    if len(segs) < 2:
+        return segs
+    A, L = line_forms(segs)
+    order = np.argsort(-L)
+    ang_tol = math.radians(cfg.dedupe_merge_angle_deg)
+    kept = []
+    for k in order:
+        th = math.atan2(A[k, 1], A[k, 0]) % math.pi
+        rh = A[k, 0] * segs[k, 0] + A[k, 1] * segs[k, 1]
+        dup = False
+        for j in kept:
+            tj = math.atan2(A[j, 1], A[j, 0]) % math.pi
+            dth = abs(th - tj) % math.pi
+            dth = min(dth, math.pi - dth)
+            if dth > ang_tol:
+                continue
+            rj = A[j, 0] * segs[j, 0] + A[j, 1] * segs[j, 1]
+            if abs(rh - rj) <= cfg.dedupe_merge_dist_px:
+                dup = True
+                break
+        if not dup:
+            kept.append(int(k))
+    return segs[kept]
+
+
+def detect_segments(gray: np.ndarray, cfg: EstimatorConfig,
+                    with_hough: bool = False) -> np.ndarray:
+    """Line segments as rows (x1, y1, x2, y2, length), deterministic.
+
+    LSD always; optionally unioned with Canny+HoughLinesP (the reference
+    implementation's detector) and deduplicated so the two detectors do not
+    double-count the same wall edge.  The caller enables the union only when LSD
+    alone is starved (``use_hough_below_structural``), which keeps the gallery-photo
+    path unchanged and fast while rescuing flat 640x360 synthetic frames.
+    """
+    diag = math.hypot(gray.shape[1], gray.shape[0])
+    lsd = _lsd_segments(gray, cfg)
+    if cfg.use_hough and with_hough:
+        hough = _hough_segments(gray, cfg, diag)
+        segs = np.vstack([lsd, hough]) if len(hough) else lsd
+        return _dedupe_segments(segs, cfg)
+    return lsd
 
 
 def line_forms(segs: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -258,8 +351,9 @@ def dedupe_candidates(vps, support, n_inl, mask, min_support, min_inl, diag,
         if len(kept) >= cfg.max_candidates:
             break
     if not kept:
+        n_lines = int(mask.shape[1]) if getattr(mask, "size", 0) else 0
         return (np.zeros((0, 2)), np.zeros(0), np.zeros(0, dtype=int),
-                np.zeros((0, len(mask[0])), dtype=bool))
+                np.zeros((0, n_lines), dtype=bool))
     return vps[kept], support[kept], n_inl[kept], np.array(kept_masks)
 
 
@@ -476,9 +570,38 @@ def _single_family_result(a, b, c, L, vp_u, row, sel, spx, su, f_known, pitch_de
         principal_point=(cx, cy), vps=((float(vp_u), float(row)),), n_families=1,
         n_lines_total=n_total, n_lines_structural=n_struct,
         n_inliers=(n_inl,), family_len_ratio=(len_fam / diag,),
-        coverage=round(coverage, 4),
+        coverage=round(coverage, 4), solver_degraded=False,
         latency_ms=round(1000 * (time.perf_counter() - t0), 2),
         debug=dbg)
+
+
+def _family_centrality(use, L, mask, cx):
+    """Weighted mean |mid_u - cx| of a family's inlier lines (smaller = more central)."""
+    mids = 0.5 * (use[:, 0] + use[:, 2])
+    w = L[mask]
+    if float(w.sum()) <= 0:
+        return float("inf")
+    return float(np.sum(w * np.abs(mids[mask] - cx)) / w.sum())
+
+
+def _choose_reference(rule, fams, use, L, mask, cx):
+    """Return (reference index, name) per EstimatorConfig.reference_rule."""
+    if len(fams) < 2:
+        return 0, "single"
+    rule = (rule or "most_central").lower()
+    if rule == "most_head_on":
+        return int(np.argmin([abs(e.psi_deg) for e in fams])), rule
+    if rule == "first":
+        return 0, rule
+    cent = [_family_centrality(use, L, mask[k], cx) for k in range(len(fams))]
+    return int(np.argmin(cent)), "most_central"
+
+
+def _prior_match(psi_deg: float, wall_directions) -> tuple[bool, float]:
+    """D18 sanity check: does this single-family psi agree with the lidar prior?"""
+    n_rel = g.fold180_deg(-float(psi_deg))
+    dist = min(abs(g.fold180_deg(n_rel - float(d))) for d in wall_directions)
+    return (dist <= 10.0), float(dist)
 
 
 def _confidence(n_inl_min: int, coverage: float, sigma_psi_deg: Optional[float]) -> float:
@@ -503,6 +626,7 @@ def estimate_wall_angle(image, *, mode: str = "auto",
                         roll_deg: Optional[float] = None,
                         principal_point: Optional[tuple[float, float]] = None,
                         config: Optional[EstimatorConfig] = None,
+                        wall_directions: Optional[Sequence[float]] = None,
                         return_debug: bool = False) -> WallAngleResult:
     """Full pipeline: image -> structural lines -> two wall families -> D17 angle.
 
@@ -578,15 +702,30 @@ def estimate_wall_angle(image, *, mode: str = "auto",
             pitch_assumed_zero = True
 
     # ---- lines ----
-    segs_all = detect_segments(gray, cfg)
+    gray_det = gray
+    if cfg.use_clahe:
+        try:
+            clahe = cv2.createCLAHE(clipLimit=cfg.clahe_clip,
+                                    tileGridSize=(cfg.clahe_tile, cfg.clahe_tile))
+            gray_det = clahe.apply(gray)
+        except Exception:  # noqa: BLE001 -- CLAHE is an enhancement, never fatal
+            gray_det = gray
     min_len = max(20.0, cfg.min_len_ratio * diag)
+    segs_all = detect_segments(gray_det, cfg, with_hough=False)
     structural = segs_all[segs_all[:, 4] >= min_len] if len(segs_all) else segs_all
+    hough_used = False
+    if (cfg.use_hough and len(structural) < cfg.use_hough_below_structural):
+        segs_all = detect_segments(gray_det, cfg, with_hough=True)
+        structural = segs_all[segs_all[:, 4] >= min_len] if len(segs_all) else segs_all
+        hough_used = True
     n_total = int(len(segs_all))
     n_struct = int(len(structural))
     metric_levels = {("%.2f" % r): int((segs_all[:, 4] >= r * diag).sum())
                      for r in cfg.metric_len_levels} if n_total else {}
     debug: dict[str, Any] = {
         "config": cfg, "image_size": (W, H), "scale": scale,
+        "hough_union_used": hough_used,
+        "clahe_used": bool(cfg.use_clahe),
         "n_lines_total": n_total, "n_lines_structural": n_struct,
         "n_lines_ge": metric_levels, "tol_px": tol_px, "min_len_px": min_len,
         "pitch_source": pitch_src, "pitch_assumed_zero": pitch_assumed_zero,
@@ -615,6 +754,16 @@ def estimate_wall_angle(image, *, mode: str = "auto",
                               cfg.refine_iters, tol_px)
             if r is not None:
                 uu, sel, spx, su = r
+                if wall_directions is not None:
+                    e = g.psi_from_vp(uu, float(f_px), pitch_used, posture,
+                                      principal_x=cx)
+                    if e.available:
+                        okp, dist = _prior_match(e.psi_deg, wall_directions)
+                        if not okp:
+                            return _unavailable(
+                                "no_match",
+                                "单族结果与 D18 先验差 %.1f° > 10°（可能是别的墙）"
+                                % dist, mode_in, t0, W=W, H=H, debug=debug)
                 return _single_family_result(
                     a, b, c, L, uu, row, sel, spx, su, float(f_px), pitch_used,
                     row - cy, mode_in, cx, cy, W, H, n_total, n_struct, diag,
@@ -646,7 +795,9 @@ def estimate_wall_angle(image, *, mode: str = "auto",
         # project candidates onto the known horizon row
         cands = np.stack([cands[:, 0], np.full(len(cands), horizon_row)], axis=1)
 
-    # ---- pair search ----
+    # ---- pair search (both modes: the pair search is what identifies which two
+    # candidate families are the wall families; for mode A the known focal length is
+    # used as the pairing constraint instead of being solved for) ----
     pair = search_two_families(cands, mask, L, cx, cy, W, H, diag, f_known, cfg)
     debug.update({"n_pairs": pair.get("n_pairs"),
                   "solver": pair.get("solver"),
@@ -666,6 +817,16 @@ def estimate_wall_angle(image, *, mode: str = "auto",
             if r is not None:
                 uu, sel, spx, su = r
                 if sel.sum() >= cfg.min_family_inliers:
+                    if wall_directions is not None:
+                        e = g.psi_from_vp(uu, float(f_px), pitch_used, posture,
+                                          principal_x=cx)
+                        if e.available:
+                            okp, dist = _prior_match(e.psi_deg, wall_directions)
+                            if not okp:
+                                return _unavailable(
+                                    "no_match",
+                                    "单族结果与 D18 先验差 %.1f° > 10°（可能是别的墙）"
+                                    % dist, mode_in, t0, W=W, H=H, debug=debug)
                     return _single_family_result(
                         a, b, c, L, uu, row, sel, spx, su, float(f_px), pitch_used,
                         row - cy, mode_in, cx, cy, W, H, n_total, n_struct, diag,
@@ -782,17 +943,52 @@ def estimate_wall_angle(image, *, mode: str = "auto",
                                    "pitch_deg": pitch_final, "n_inliers": n_inl})
 
     # ---- geometry: D17 three-field result ----
-    est = g.estimate_angle(
-        [vp1, vp2], mode=mode_in, f_px=(f_known if mode_in == "a" else None),
-        pitch_deg=(pitch_final if mode_in == "a" else pitch_final),
-        posture=posture, roll_deg=(0.0 if roll_deg is None else float(roll_deg)),
-        principal_point=(cx, cy), width_px=W, sigma_u_px=list(sigma_u),
-        require_two_families=True)
-    if not est.available:
-        return _unavailable(est.reason, est.detail, mode_in, t0, W=W, H=H,
-                            debug=debug, extra={"vps": (vp1, vp2),
-                                                "f_px": f_known,
-                                                "pitch_deg": pitch_final})
+    # One AngleEstimate per detected family; psi refers to that family's wall normal.
+    fams_probe = []
+    for k, vp in enumerate((vp1, vp2)):
+        fams_probe.append(g.psi_from_vp(
+            vp[0], f_known, pitch_final, posture, principal_x=cx,
+            roll_deg=(0.0 if roll_deg is None else float(roll_deg)),
+            sigma_u_px=(sigma_u[k] if math.isfinite(sigma_u[k]) else None)))
+    # reference family: D18 lidar prior if supplied, else the configured rule
+    ref_rule = None
+    if wall_directions is not None and len(wall_directions) > 0:
+        dis = g.disambiguate(fams_probe, wall_directions)
+        debug["disambiguation"] = {"available": dis.available, "reason": dis.reason,
+                                   "detail": dis.detail,
+                                   "candidate_index": dis.candidate_index}
+        if not dis.available:
+            return _unavailable(dis.reason,
+                                "D18 先验无法唯一确定墙面族：%s" % dis.detail,
+                                mode_in, t0, W=W, H=H, debug=debug,
+                                extra={"vps": (vp1, vp2), "f_px": f_known,
+                                       "pitch_deg": pitch_final})
+        ref_idx = int(dis.candidate_index)
+        ref_rule = "d18_prior"
+    else:
+        ref_idx, ref_rule = _choose_reference(cfg.reference_rule, fams_probe,
+                                              use, L, [sel1, sel2], cx)
+    debug["reference_rule"] = ref_rule
+    debug["reference_family"] = int(ref_idx)
+
+    if mode_in == "a":
+        # Mode A: each family's psi is computed directly from the known f; the
+        # orthogonality of the room is NOT required (real rooms are a few degrees off
+        # square), so the two-family consistency is reported in consistency_deg
+        # instead of being a hard gate.  D24: two families -> direction resolved.
+        est = replace(fams_probe[ref_idx], psi_ambiguous=False, facing="wall",
+                      n_families=2, reference_family=int(ref_idx))
+    else:
+        est = g.estimate_angle(
+            [vp1, vp2], mode="b", f_px=None, pitch_deg=pitch_final,
+            posture=posture, roll_deg=(0.0 if roll_deg is None else float(roll_deg)),
+            principal_point=(cx, cy), width_px=W, sigma_u_px=list(sigma_u),
+            require_two_families=True, reference_family=int(ref_idx))
+        if not est.available:
+            return _unavailable(est.reason, est.detail, mode_in, t0, W=W, H=H,
+                                debug=debug, extra={"vps": (vp1, vp2),
+                                                    "f_px": f_known,
+                                                    "pitch_deg": pitch_final})
     # sigma_f (mode B) and total sigma(psi) including the f term
     sigma_f = None
     sigma_f_over_f = None
@@ -829,7 +1025,10 @@ def estimate_wall_angle(image, *, mode: str = "auto",
               and sigma_psi is not None and sigma_psi <= cfg.strict_sigma_psi_deg
               and (sigma_f_over_f is None or sigma_f_over_f <= cfg.strict_sigma_f_over_f))
 
-    debug.update({"consistency_deg": consistency, "confidence": conf})
+    solver_name = debug.get("solver") or ""
+    solver_degraded = isinstance(solver_name, str) and "ransac" in solver_name
+    debug.update({"consistency_deg": consistency, "confidence": conf,
+                  "solver_degraded": solver_degraded})
     return WallAngleResult(
         available=True, reason=g.OK,
         mode=("A_focal_known" if mode_in == "a" else "B_self_calibrated"),
@@ -847,6 +1046,7 @@ def estimate_wall_angle(image, *, mode: str = "auto",
         n_lines_total=n_total, n_lines_structural=n_struct,
         n_inliers=n_inl, family_len_ratio=fam_len_ratio,
         coverage=round(coverage, 4),
+        solver_degraded=solver_degraded,
         latency_ms=round(1000 * (time.perf_counter() - t0), 2),
         debug=(debug if return_debug else {"confidence": conf}))
 
@@ -871,7 +1071,7 @@ def _unavailable(reason: str, detail: str, mode_in: str, t0: float,
         n_lines_structural=int(dbg.get("n_lines_structural", 0)),
         n_inliers=tuple(ex.get("n_inliers", ())),
         family_len_ratio=tuple(dbg.get("family_len_ratio", ())),
-        coverage=0.0,
+        coverage=0.0, solver_degraded=False,
         latency_ms=round(1000 * (time.perf_counter() - t0), 2),
         debug={**dbg, "reason_detail": detail, "image_size": (W, H)})
 

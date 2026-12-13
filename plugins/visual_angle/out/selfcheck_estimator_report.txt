@@ -4,13 +4,13 @@ frame 640x360, f=291.535 px (Go2 95.33 deg at 640 px)
 
 T1. two orthogonal families, mode A (f known)
    drawn lines: 10 + 7; expected psi1=-74.655 psi2=+15.345 -> reference=+15.345
-   estimator: available=True reason=ok psi=15.544 f/W=0.4555 n_inl=(51, 28) ambiguous=False facing=wall
-   T1_mode_A_two_families                         PASS  (|dpsi|=0.199 deg (tol 0.5), f/W=0.4555)
+   estimator: available=True reason=ok psi=15.553 f/W=0.4555 n_inl=(51, 27) ambiguous=False facing=wall
+   T1_mode_A_two_families                         PASS  (|dpsi|=0.209 deg (tol 0.5), f/W=0.4555)
    T1_D24_two_families                            PASS  (ambiguous=False facing=wall)
 
 T2. same image, mode B (f self-calibrated)
-   available=True reason=ok psi=15.435 f/W=0.4523 (true f/W=0.4555)
-   T2_mode_B_two_families                         PASS  (|dpsi|=0.090 deg, f/W err=-0.0032)
+   available=True reason=ok psi=15.435 f/W=0.4524 (true f/W=0.4555)
+   T2_mode_B_two_families                         PASS  (|dpsi|=0.091 deg, f/W err=-0.0031)
    T2_mode_B_D24                                  PASS  (ambiguous=False facing=wall)
 
 T3. single family, mode A -> D24 must flag psi_ambiguous=True / facing=None
@@ -23,8 +23,12 @@ T4. blank image -> structured unavailable
    T4_posture_not_standing                        PASS  (available=False reason=posture_not_standing)
 
 T5. RANSAC path (force max_candidates=80 and a tiny exhaustive limit)
-   solver='ransac+local_exhaustive (36 sampled + 36 local pairs, best RANSAC score 12088)' available=True psi=15.544 |dpsi|=0.199
-   T5_ransac_path_used                            PASS  (solver='ransac+local_exhaustive (36 sampled + 36 local pairs, best RANSAC score 12088)')
-   T5_ransac_result                               PASS  (|dpsi|=0.199 deg)
+   solver='ransac+local_exhaustive (600 sampled + 91 local pairs, best RANSAC score 9758)' available=True psi=15.435 |dpsi|=0.091
+   T5_ransac_path_used                            PASS  (solver='ransac+local_exhaustive (600 sampled + 91 local pairs, best RANSAC score 9758)' solver_degraded=True)
+   T5_ransac_result                               PASS  (|dpsi|=0.091 deg)
 
+
+T6. D27 确定性：同一输入连跑 3 次，psi/vps/solver 必须逐位一致；默认路径=solver 穷举
+   psi: ['15.553386', '15.553386', '15.553386']   vps_equal=True   solver='exhaustive'   solver_degraded=[False, False, False]
+   T6_determinism                                 PASS  (psi_equal=True vps_equal=True default_exhaustive=True)
 RESULT: PASS

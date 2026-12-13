@@ -177,6 +177,11 @@ def run_image(path: Path, raw_bytes: bytes, bgr: np.ndarray, rng, probe: dict) -
             "vps": [[round(v[0], 2), round(v[1], 2)] if v else None for v in base.vps],
             "n_vp_candidates": base.debug.get("n_vp_candidates"),
             "pitch_source": base.debug.get("pitch_source"),
+            "solver": (base.debug.get("solver") if isinstance(base.debug, dict)
+                       else None),
+            "solver_degraded": base.solver_degraded,
+            "reference_rule": (base.debug.get("reference_rule")
+                               if isinstance(base.debug, dict) else None),
         },
         "variants": [],
     }
@@ -201,6 +206,15 @@ def run_image(path: Path, raw_bytes: bytes, bgr: np.ndarray, rng, probe: dict) -
             psis.append(r.psi_deg)
         if r.available and r.f_over_w is not None:
             fws.append(r.f_over_w)
+    # D28: a variant is a "flip" when its psi departs from the baseline by > 15 deg
+    base_psi = base.psi_deg if (base.available and base.psi_deg is not None) else None
+    flip = []
+    for v in rec["variants"]:
+        if base_psi is not None and v["available"] and v["psi_deg"] is not None:
+            dv = abs(circ_diff_mod180(v["psi_deg"], base_psi))
+            if dv > 15.0:
+                flip.append({"variant": v["name"], "psi_deg": v["psi_deg"],
+                             "delta_deg": round(dv, 3)})
     rec["stability"] = {
         "n_runs": 1 + len(VARIANT_NAMES),
         "n_runs_with_result": len(psis),
@@ -209,6 +223,9 @@ def run_image(path: Path, raw_bytes: bytes, bgr: np.ndarray, rng, probe: dict) -
         "f_over_w_sd": (round(float(np.std(fws, ddof=1)), 4) if len(fws) > 1 else None),
         "variant_solve_rate": round(sum(1 for v in rec["variants"] if v["available"])
                                     / len(VARIANT_NAMES), 3),
+        "flip_count_gt15deg": len(flip),
+        "flip_samples": flip,
+        "base_psi_deg": base_psi,
     }
     # mode-A wiring check: external focal length + pitch (D25 bench will do this with
     # exact values).  Uses the probe's self-calibrated f and its pitch estimate as a
@@ -267,14 +284,18 @@ def run_image(path: Path, raw_bytes: bytes, bgr: np.ndarray, rng, probe: dict) -
         cfg_ransac = _dc.replace(E.DEFAULT_CONFIG, max_candidates=80)
         rr = E.estimate_wall_angle(raw_bytes, mode="B", config=cfg_ransac,
                                    return_debug=True)
+        delta = (round(circ_diff_mod180(rr.psi_deg, base.psi_deg), 3)
+                 if (rr.available and rr.psi_deg is not None
+                     and base.available and base.psi_deg is not None) else None)
         rec["solver_check"] = {
             "available": rr.available, "reason": rr.reason, "psi_deg": rr.psi_deg,
             "solver_debug": (rr.debug.get("solver") if isinstance(rr.debug, dict)
                              else None),
-            "delta_psi_vs_default_deg": (round(circ_diff_mod180(
-                rr.psi_deg, base.psi_deg), 3)
-                if (rr.available and rr.psi_deg is not None
-                    and base.available and base.psi_deg is not None) else None)}
+            "solver_degraded": rr.solver_degraded,
+            "delta_psi_vs_default_deg": delta,
+            # D27 agreement definition: |delta psi| <= 1 deg -> the two solver paths
+            # produced the same answer for practical purposes
+            "agrees": (delta is not None and abs(delta) <= 1.0)}
     except Exception as exc:  # noqa: BLE001
         rec["solver_check"] = {"error": "%s: %s" % (type(exc).__name__, exc)}
 
@@ -377,6 +398,15 @@ def main() -> int:
     sc_av = [x for x in sc if x.get("available")]
     sc_delta = [x["delta_psi_vs_default_deg"] for x in sc_av
                 if x.get("delta_psi_vs_default_deg") is not None]
+    sc_cmp = [x for x in sc_av if x.get("delta_psi_vs_default_deg") is not None]
+    sc_agree = sum(1 for x in sc_cmp if x.get("agrees"))
+    sc_disagree = [{"name": r["name"],
+                    "exhaustive_psi_deg": r["base"]["psi_deg"],
+                    "ransac_psi_deg": r["solver_check"]["psi_deg"],
+                    "delta_psi_deg": r["solver_check"]["delta_psi_vs_default_deg"]}
+                   for r in imgs
+                   if r.get("solver_check", {}).get("delta_psi_vs_default_deg")
+                   is not None and not r["solver_check"].get("agrees")]
     ma = [r["mode_a_check"] for r in imgs if r.get("mode_a_check")]
     ma_av = [x for x in ma if x.get("available")]
     ma_delta = [x["delta_psi_vs_mode_b_deg"] for x in ma_av
@@ -398,6 +428,13 @@ def main() -> int:
         "consistency_deg": summarize(cons),
         "psi_circ_sd_mod180_deg": summarize(stab),
         "psi_circ_sd_available_only": summarize(stab_fail),
+        "stability_flip_frames_gt15deg": sum(
+            r["stability"].get("flip_count_gt15deg", 0) for r in imgs),
+        "stability_flip_images": [
+            {"name": r["name"],
+             "flip_count": r["stability"].get("flip_count_gt15deg", 0),
+             "samples": r["stability"].get("flip_samples", [])}
+            for r in imgs if r["stability"].get("flip_count_gt15deg", 0) > 0],
         "variant_solve_rate": summarize(solve_rate),
         "sigma_psi_deg": summarize(sig),
         "confidence": summarize(conf),
@@ -410,6 +447,13 @@ def main() -> int:
         "solver_check_n": len(sc),
         "solver_check_available": len(sc_av),
         "solver_check_delta_psi_deg": summarize(sc_delta),
+        "solver_agreement_n": int(len(sc_cmp)),
+        "solver_agreement_count": int(sc_agree),
+        "solver_agreement_rate": (round(sc_agree / len(sc_cmp), 3)
+                                  if sc_cmp else None),
+        "solver_disagreements": sc_disagree,
+        "solver_degraded_frames_default_config": sum(
+            1 for r in imgs if r["base"].get("solver_degraded")),
         "mode_a_check_n": len(ma),
         "mode_a_check_available": len(ma_av),
         "mode_a_vs_mode_b_delta_psi_deg": summarize(ma_delta),

@@ -31,6 +31,12 @@ TURN_EPS_RAD = math.radians(0.5)
 # 站立不动时采集的一帧中保留的回波比例。
 IDLE_KEEP = 0.02
 
+# 仰角的工作范围。传感器标称覆盖到 -90°，但本仿真的距离噪声是沿射线加的，换算到
+# 高度会乘以 tan(仰角)：-85° 时 1.5 cm 的距离噪声会变成 17 cm 的高度噪声，-89° 时
+# 会变成 86 cm。把范围夹到 [-80°, +15°]，让噪声留在模型适用的区间内。
+ELEV_MIN_RAD = math.radians(-80.0)
+ELEV_MAX_RAD = math.radians(15.0)
+
 
 class LidarSim:
     """一个扫描器，以及它所供给的累积地图。"""
@@ -210,6 +216,10 @@ class LidarSim:
                 # 机器人并不知道自己真实在哪里，它只能按自己相信的位置去放置点。
                 # 正是 true_pose 与 odom_pose 的差，会在重访时造成那条错位接缝。
                 point = _to_world(body, odom_pose)
+                # The floor model is unbounded; a return that lands outside the storey
+                # footprint came through an opening and is not part of the apartment.
+                if not self.world.on_floor(point[0], point[1]):
+                    continue
 
                 # --------------------------------------------------------------
                 # 10) 体素化：把连续的世界坐标量化成整数体素索引
@@ -282,11 +292,16 @@ class LidarSim:
         span = hi - lo
         if getattr(p, "non_repetitive", False):
             width = span / n
-            return [math.radians(lo + width * (i + self.rng.random()))
-                    for i in range(n)]
-        if n == 1:
-            return [math.radians(lo)]
-        return [math.radians(lo + span * i / (n - 1)) for i in range(n)]
+            raw = [math.radians(lo + width * (i + self.rng.random()))
+                   for i in range(n)]
+        elif n == 1:
+            raw = [math.radians(lo)]
+        else:
+            raw = [math.radians(lo + span * i / (n - 1)) for i in range(n)]
+        # Cap the elevation: the range-noise model adds sigma along the ray, and the
+        # height error is sigma * tan(elevation), which explodes near -90 degrees.
+        # Measured consequence of not capping: points 0.45 m below the floor.
+        return [max(ELEV_MIN_RAD, min(ELEV_MAX_RAD, e)) for e in raw]
 
     def _azimuths(self) -> list[float]:
         step = max(0.1, float(self.params.azimuth_step_deg))

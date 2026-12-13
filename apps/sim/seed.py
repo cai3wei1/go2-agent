@@ -24,13 +24,44 @@ def ensure_dirs() -> None:
     PARAMS_DIR.mkdir(parents=True, exist_ok=True)
 
 
+SCENE_ENV = "GO2_SIM_SCENE"
+
+
+def replicacad_room(scene: str = "apt_0") -> World:
+    """The scanned apartment, as the simulator's world.
+
+    Kept in its own function so the choice of scene is explicit at the call site
+    rather than buried in an import side effect.
+    """
+    from . import replicacad
+    return replicacad.load_scene(scene)
+
+
+def room_from_env() -> World:
+    """Pick the world from GO2_SIM_SCENE: 'replicacad:apt_0' (default) or 'box'."""
+    import os
+
+    spec = (os.environ.get(SCENE_ENV) or "replicacad:apt_0").strip()
+    if spec == "box":
+        return _box_room()
+    if spec.startswith("replicacad"):
+        _, _, name = spec.partition(":")
+        return replicacad_room(name or "apt_0")
+    raise SystemExit(f"unknown {SCENE_ENV}={spec!r}; use 'box' or 'replicacad:apt_0'")
+
+
 def default_room() -> World:
-    """A small flat with something to find in each corner.
+    """The world to simulate. Defaults to the scanned apartment."""
+    return room_from_env()
+
+
+def _box_room() -> World:
+    """A small hand-built flat; kept for tests and as a known-shape fallback.
 
     Deliberately not empty: an empty room proves nothing about lidar or navigation.
-    It has a narrow gap to squeeze through, a person standing near the far wall (the
-    thing `find_object` will be asked for), furniture at several heights, and a door
-    that is shut -- so a closed door has to be discovered, not assumed.
+    It has a narrow gap to squeeze through, a person standing near the far wall, and
+    furniture at several heights. The north wall has a doorway opening with no door
+    leaf in it.
     """
     w = World()
     # 9 m x 6 m room, walls 2.6 m high, 12 cm thick.
@@ -47,7 +78,6 @@ def default_room() -> World:
         Wall(1.8, -3.0, 1.8, 0.8),
     ]
     w.objects = [
-        SimObject("door", 0.15, 3.0, state="closed", id="door-north"),
         SimObject("sofa", -3.2, 2.3, yaw=0.0, id="sofa"),
         SimObject("table", -1.4, 1.0, yaw=0.2, id="table"),
         SimObject("chair", -1.4, 2.0, yaw=3.14, id="chair-1"),

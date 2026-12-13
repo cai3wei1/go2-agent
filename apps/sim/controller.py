@@ -80,8 +80,10 @@ class SimGo2Controller(Go2Controller):
         self.sp = params.resolved()
         self.rng = params.rng()
 
-        # Physics truth vs what telemetry reports.
-        self.true_pose = Pose()
+        # Physics truth vs what telemetry reports. A scanned scene need not have a
+        # clear spot at the origin, so the world supplies its own start pose.
+        spawn = getattr(self.world, "spawn", None) or Pose()
+        self.true_pose = Pose(spawn.x, spawn.y, spawn.yaw)
         self._yaw_bias = math.radians(self.sp.motion.yaw_bias_deg)
         self._drift_sign = self.sp.motion.drift_sign
 

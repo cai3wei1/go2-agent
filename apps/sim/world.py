@@ -184,6 +184,12 @@ class SimObject:
     # Door-specific state lives here so a door is just an object with a state.
     state: str = ""            # "" | "open" | "closed" | "ajar"
     id: str = ""
+    # Explicit parts, in the object's local frame: (x0, x1, y0, y1, z0, z1) with
+    # z absolute (metres above the floor). When present these replace the catalogue
+    # entry, which is how scenes built from real geometry supply true extents.
+    parts: tuple = ()
+    # The source template name, kept for traceability (e.g. "furniture/sofa_03").
+    template: str = ""
 
     def boxes(self) -> list[Box]:
         """World-space boxes for this object's parts.
@@ -194,6 +200,20 @@ class SimObject:
         a cosmetic flag.
         """
         from . import catalog
+
+        if self.parts:
+            # Size came from real geometry, not from the catalogue.
+            c, s = math.cos(self.yaw), math.sin(self.yaw)
+            out = []
+            for (x0, x1, y0, y1, z0, z1) in self.parts:
+                lcx, lcy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+                out.append(Box(
+                    cx=self.x + lcx * c - lcy * s,
+                    cy=self.y + lcx * s + lcy * c,
+                    hx=(x1 - x0) / 2.0, hy=(y1 - y0) / 2.0,
+                    angle=self.yaw, z0=z0, z1=z1,
+                    kind=self.kind, tag="part"))
+            return out
 
         entry = catalog.get(self.kind)
         if entry is None:
@@ -252,11 +272,21 @@ class World:
         self.walls: list[Wall] = []
         self.objects: list[SimObject] = []
         self._cache: Optional[list[Box]] = None
+        # Where the robot starts. Scenes built from real geometry are not guaranteed
+        # to have anything sensible at the origin, so the world carries its own.
+        self.spawn: Pose = Pose()
+        # Footprint of the storey floor. The floor itself is modelled as an infinite
+        # plane, so without this a ray that leaves through a window or doorway keeps
+        # going and reports "floor" metres outside the building.
+        self.floor_bounds: Optional[tuple[tuple[float, float],
+                                          tuple[float, float]]] = None
+        self._prepared: Optional[list[tuple]] = None
 
     # -- construction ------------------------------------------------------
 
     def invalidate(self) -> None:
         self._cache = None
+        self._prepared = None
 
     def boxes(self) -> list[Box]:
         if self._cache is None:
@@ -264,7 +294,45 @@ class World:
             for o in self.objects:
                 out.extend(o.boxes())
             self._cache = out
+            # (box, cos, sin, radius): the slab test needs the box's own rotation, and
+            # recomputing cos/sin per ray per box dominated the frame time on a scene
+            # with ~180 primitives.
+            self._prepared = [(b, math.cos(b.angle), math.sin(b.angle),
+                               b.footprint_radius()) for b in out]
         return self._cache
+
+    def on_floor(self, x: float, y: float, margin: float = 0.05) -> bool:
+        """Is this point over the storey floor? Always true when unbounded."""
+        if self.floor_bounds is None:
+            return True
+        (x0, y0), (x1, y1) = self.floor_bounds
+        return (x0 - margin) <= x <= (x1 + margin) and (y0 - margin) <= y <= (y1 + margin)
+
+    def _box_hit(self, box, ca: float, sa: float, ox: float, oy: float,
+                 dx: float, dy: float, max_range: float) -> Optional[float]:
+        """Slab test with the box rotation already in hand."""
+        px, py = ox - box.cx, oy - box.cy
+        lox = px * ca + py * sa
+        loy = -px * sa + py * ca
+        ldx = dx * ca + dy * sa
+        ldy = -dx * sa + dy * ca
+        tmin, tmax = 0.0, max_range
+        for o, d, h in ((lox, ldx, box.hx), (loy, ldy, box.hy)):
+            if abs(d) < 1e-9:
+                if abs(o) > h:
+                    return None
+                continue
+            t1 = (-h - o) / d
+            t2 = (h - o) / d
+            if t1 > t2:
+                t1, t2 = t2, t1
+            if t1 > tmin:
+                tmin = t1
+            if t2 < tmax:
+                tmax = t2
+            if tmin > tmax:
+                return None
+        return tmin if tmin > 0 else None
 
     def clear(self) -> None:
         self.walls.clear()
@@ -279,11 +347,16 @@ class World:
             "units": "metres, world frame, floor at z=0",
             "walls": [w.to_dict() for w in self.walls],
             "objects": [o.to_dict() for o in self.objects],
+            "spawn": {"x": round(self.spawn.x, 3), "y": round(self.spawn.y, 3),
+                      "yaw": round(self.spawn.yaw, 4)},
         }
 
     def load_dict(self, d: dict[str, Any]) -> None:
         self.walls = [Wall.from_dict(w) for w in (d.get("walls") or [])]
         self.objects = [SimObject.from_dict(o) for o in (d.get("objects") or [])]
+        sp = d.get("spawn") or {}
+        self.spawn = Pose(float(sp.get("x", 0.0)), float(sp.get("y", 0.0)),
+                          float(sp.get("yaw", 0.0)))
         self.invalidate()
 
     # -- raycast -----------------------------------------------------------
@@ -298,13 +371,13 @@ class World:
         """
         hits: list[tuple[float, float, float]] = []
         # Cheap circular rejection before the slab test.
-        for box in self.boxes():
+        for box, ca, sa, radius in self._prepared or ():
             dxc = box.cx - ox
             dyc = box.cy - oy
-            reach = max_range + box.footprint_radius()
+            reach = max_range + radius
             if dxc * dxc + dyc * dyc > reach * reach:
                 continue
-            t = box.hit_distance(ox, oy, dx, dy, max_range)
+            t = self._box_hit(box, ca, sa, ox, oy, dx, dy, max_range)
             if t is not None:
                 hits.append((t, box.z0, box.z1))
         hits.sort(key=lambda h: h[0])
@@ -319,13 +392,13 @@ class World:
         alone cannot answer.
         """
         out: list[tuple[float, float, float, Box]] = []
-        for box in self.boxes():
+        for box, ca, sa, radius in self._prepared or ():
             dxc = box.cx - ox
             dyc = box.cy - oy
-            reach = max_range + box.footprint_radius()
+            reach = max_range + radius
             if dxc * dxc + dyc * dyc > reach * reach:
                 continue
-            t = box.hit_distance(ox, oy, dx, dy, max_range)
+            t = self._box_hit(box, ca, sa, ox, oy, dx, dy, max_range)
             if t is not None:
                 out.append((t, box.z0, box.z1, box))
         out.sort(key=lambda h: h[0])

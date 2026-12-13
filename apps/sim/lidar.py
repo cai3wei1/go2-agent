@@ -89,7 +89,8 @@ class LidarSim:
         # ------------------------------------------------------------------
         # elevations 是若干仰角（弧度），代表多线雷达的每一线，
         # 或者单线雷达近似出的若干条假想仰角。同一方位角上要为每条线各打一条射线。
-        elevations = self._elevations()
+        non_rep = bool(getattr(p, "non_repetitive", False))
+        elevations = [] if non_rep else self._elevations()
         # azimuths 是在一圈 360° 内按步长切分出的所有方位角（弧度，机体坐标系）。
         # 方位角是水平方向的扫描角，0 表示机器人正前方。
         azimuths = self._azimuths()
@@ -153,7 +154,11 @@ class LidarSim:
             # ------------------------------------------------------------------
             # 7) 内层循环：对同一条方位角，遍历每一条仰角线
             # ------------------------------------------------------------------
-            for elev in elevations:
+            # Non-repetitive mode redraws the ladder for every azimuth, so no two
+            # azimuths share the same vertical samples. Fixed mode reuses the one
+            # computed above.
+            azimuth_elevations = self._elevations() if non_rep else elevations
+            for elev in azimuth_elevations:
                 # _first_hit 会在 hits 中找出“在该仰角下射线实际撞到的第一个表面”，
                 # 返回对应的距离；如果所有表面都够不着（太高或太低），返回 None。
                 # 之所以要在这里做，是因为水平射线不关心仰角，而倾角射线会随仰角升高，
@@ -178,6 +183,9 @@ class LidarSim:
                 # 噪声后可能变成非正数或超出量程，这类点没有物理意义，直接丢弃。
                 # max(0.0, p.noise_m) 是防御性写法，即使参数被误设为负数也不会崩。
                 if dist <= 0 or dist > p.max_range_m:
+                    continue
+                # Near blind zone: the L1 cannot report anything closer than 5 cm.
+                if dist < getattr(p, "min_range_m", 0.0):
                     continue
 
                 # --------------------------------------------------------------
@@ -254,13 +262,30 @@ class LidarSim:
     # -- 扫描几何 ----------------------------------------------------
 
     def _elevations(self) -> list[float]:
+        """The elevation angles this call will cast at one azimuth.
+
+        With `non_repetitive` on, this returns a *fresh* stratified random set
+        every call: the vertical field is divided into `elev_steps` strata and one
+        angle is drawn uniformly inside each. Calling it per azimuth, per frame,
+        reproduces what the L1's rotating mirror does -- a single frame samples the
+        90 degree field sparsely and differently at every azimuth, and successive
+        frames land in different places, so the vertical gaps fill in over time.
+
+        With it off, the old behaviour is preserved: a fixed ladder of
+        `elev_steps` angles, identical every frame. That mode is kept because it
+        is the v1 model against which earlier measurements were taken.
+        """
         p = self.params
         n = max(1, int(p.elev_steps))
+        lo, hi = p.elev_min_deg, p.elev_max_deg
+        span = hi - lo
+        if getattr(p, "non_repetitive", False):
+            width = span / n
+            return [math.radians(lo + width * (i + self.rng.random()))
+                    for i in range(n)]
         if n == 1:
-            return [math.radians(p.elev_min_deg)]
-        span = p.elev_max_deg - p.elev_min_deg
-        return [math.radians(p.elev_min_deg + span * i / (n - 1))
-                for i in range(n)]
+            return [math.radians(lo)]
+        return [math.radians(lo + span * i / (n - 1)) for i in range(n)]
 
     def _azimuths(self) -> list[float]:
         step = max(0.1, float(self.params.azimuth_step_deg))

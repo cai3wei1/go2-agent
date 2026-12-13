@@ -151,7 +151,10 @@ class SimGo2Controller(Go2Controller):
                 self.lidar.scan(self.true_pose, self.odom_pose(), time.time())
             except Exception as exc:  # noqa: BLE001
                 self.log.warning("sim lidar scan failed: %s", exc)
-            await asyncio.sleep(1.0 / 10.0)
+            # Datasheet azimuth scan rate is 11 Hz; take it from the params so the
+            # loop and the ray budget stay consistent if either changes.
+            rate = max(1.0, float(getattr(self.lidar.params, 'scan_hz', 10.0)))
+            await asyncio.sleep(1.0 / rate)
 
     # -- telemetry ---------------------------------------------------------
 

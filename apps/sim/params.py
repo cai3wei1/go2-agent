@@ -28,19 +28,60 @@ from typing import Any, Optional
 
 @dataclass
 class LidarParams:
-    """The Mid-360-ish scanner and the accumulated map it feeds."""
+    """The Unitree 4D LiDAR L1 that the Go2 actually carries.
+
+    Datasheet figures (unitree.com/cn/mobile/LiDAR, full parameter table):
+      field of view          360 x 90 degrees
+      range                  20 m @90% reflectivity, 10 m @10%  (L1 PM)
+                             30 m @90%, 15 m @10%               (L1 RM)
+      measurement accuracy   +-2.0 cm
+      near blind zone        0.05 m
+      sampling               43,200 points/s
+      effective              21,600 points/s
+      azimuth scan rate      11 Hz
+      vertical scan rate     180 Hz
+      scan pattern           non-repetitive, non-contact brushless rotating mirror
+      wavelength / safety    905 nm, Class 1 (IEC60825-1:2014)
+      IMU                    3-axis accelerometer + 3-axis gyroscope
+
+    NOT MODELLED: the 180 Hz vertical mirror. The simulator samples elevations
+    randomly per azimuth per frame, which reproduces the *coverage* of a
+    non-repetitive scan, not its exact helical trajectory.
+
+    NOT VERIFIED: whether the 90 degree vertical field is symmetric about the
+    sensor's horizontal plane (-45..+45) or biased upward. The product page says
+    "360 x 90 hemispherical" and does not give the offsets. Symmetric is assumed
+    here; it should be confirmed on the real robot by standing 2 m from a flat wall
+    and measuring the vertical extent of the returned points.
+
+    An earlier version of this file described a "Mid-360-ish" scanner with a
+    -7..+52 degree vertical field, which is Livox Mid-360's figure -- the wrong
+    sensor. It also emitted the same eight elevation lines every frame, which is
+    not how either sensor behaves and which starved horizontal surfaces of
+    samples. See apps/sim/lidar.py for the non-repetitive sampling.
+    """
 
     # --- geometry ---------------------------------------------------------
-    # Vertical field of view. The Mid-360 covers roughly -7 to +52 degrees; the
-    # robot only cares about the band that can obstruct it, but casting the whole
-    # fan keeps floor and ceiling noise in the picture, which is realistic.
-    elev_min_deg: float = -7.0
-    elev_max_deg: float = 52.0
-    elev_steps: int = 8
+    elev_min_deg: float = -45.0
+    elev_max_deg: float = 45.0
+    # 43,200 points/s divided by 11 Hz gives 3,927 samples per revolution; over 360
+    # azimuths that is 10.9 elevation samples each, so 11. (8 emitted only 73% of
+    # the datasheet ray budget.)
+    elev_steps: int = 11
     # Azimuth sampling. The real unit is far finer, but the *point count* is what
-    # matters visually and 1 degree already produces a dense cloud.
+    # matters: 360 azimuths x 8 elevations at 15 Hz equals 43,200 rays/s, which is
+    # the datasheet sampling frequency.
     azimuth_step_deg: float = 1.0
-    max_range_m: float = 20.0
+    max_range_m: float = 20.0        # L1 PM at 90% reflectivity
+    # Near blind zone: nothing closer than this returns a point.
+    min_range_m: float = 0.05
+    # Azimuth scan frequency. The datasheet gives 11 Hz; the scan loop previously
+    # ran at a hardcoded 10 Hz.
+    scan_hz: float = 11.0
+    # Non-repetitive scan. Each frame draws fresh elevation samples per azimuth
+    # instead of reusing a fixed ladder, so successive frames fill the vertical
+    # gaps rather than stepping on the same lines.
+    non_repetitive: bool = True
 
     # --- the map ----------------------------------------------------------
     # Voxel edge length. This is the reason chair legs disappear: a 4 cm leg inside

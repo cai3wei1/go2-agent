@@ -136,3 +136,6 @@ plugins/*/probe/out/*.png
 plugins/*/out/*.jpg
 plugins/*/out/*.jpeg
 plugins/*/out/synth_*/
+
+# 探针生成的叠加图（jpg 版），与 png 同理：可重跑，不入库
+plugins/*/out/bench_overlays/

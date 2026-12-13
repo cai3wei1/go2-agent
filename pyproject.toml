@@ -39,6 +39,11 @@ driver = [
     # release of the WebRTC library could drop it and break the driver for a
     # reason with no visible connection to the change.
     "opencv-python==4.13.0.92",
+    # Imported directly by apps/sim/camera.py and apps/sim/textures.py, which
+    # render the simulated view. It was absent from this list and present in the
+    # old venv only as a side effect of torch/ultralytics, so the simulator worked
+    # there and could not even be imported in a clean environment.
+    "pillow==12.1.1",
 ]
 
 # Windows side: the agent backend. `pip install -e ".[agent]"`

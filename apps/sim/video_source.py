@@ -72,8 +72,14 @@ class SimVideoStream:
     async def stop(self) -> None:
         self._started = False
 
+    @property
     def has_track(self) -> bool:
         # The simulator always has a picture; there is no track to wait for.
+        #
+        # A property, matching `go2_agent.media.video.VideoStream`. It was a plain
+        # method, and `media.health()` reads `v.has_track` as an attribute -- so
+        # the check received a bound method, which is always truthy, and passed
+        # for the wrong reason.
         return True
 
     @property

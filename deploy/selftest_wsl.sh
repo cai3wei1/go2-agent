@@ -83,6 +83,7 @@ except Exception:
       case "$dist" in
         python-dotenv) mod=dotenv ;;
         opencv-python) mod=cv2 ;;
+        pillow)        mod=PIL ;;
         *)             mod=$(echo "$dist" | tr '-' '_') ;;
       esac
       "$PY" -c "import $mod" 2>/dev/null && ok "import $dist" || bad "import $dist"

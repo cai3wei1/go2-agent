@@ -149,10 +149,22 @@ class RobotSession:
             # Point the media layer at the renderer. Both /camera/frame and
             # /ws/video pull from the same stream, so the control UI's existing
             # video panel works against the simulator with no changes on its side.
-            with contextlib.suppress(Exception):
+            try:
                 from apps.sim.video_source import install as _install_sim_video
                 await _install_sim_video(self)
                 log.info("sim: video source installed")
+            except Exception as exc:  # noqa: BLE001
+                # Deliberately loud. This used to be inside
+                # contextlib.suppress(Exception), so a missing Pillow produced no
+                # log line at all: the media layer stayed on the real
+                # VideoStream, whose track never arrives in simulation, and
+                # /camera/frame answered 503 "the robot has not delivered a video
+                # track yet" -- blaming the robot for a missing Python package.
+                log.warning(
+                    "sim: video source NOT installed (%s: %s) -- /camera/frame "
+                    "will report 'no track' until this is fixed",
+                    type(exc).__name__, exc,
+                )
             self.connected = True
             self.connected_at = time.monotonic()
             self.last_error = None

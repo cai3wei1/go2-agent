@@ -60,6 +60,11 @@ DEFAULT_ARC_CURVATURE = 0.15
 # Smallest motion worth learning from. Below this the ratio is dominated by noise.
 MIN_DISTANCE_OBS_M = 0.20
 MIN_ANGLE_OBS_DEG = 5.0
+# A turn commanded for less than this delivers only a fraction of its angle, because the
+# body needs about 0.15 s to start rotating. Learning a factor from such a tick teaches
+# the estimator that the robot always under-turns: one closed-loop run drove the angle
+# factor from 1.16 to 1.77 this way.
+MIN_ANGLE_OBS_S = 0.50
 # Smallest measured motion: a robot that did not move tells us nothing about a ratio.
 MIN_MEASURED_M = 0.05
 MIN_MEASURED_DEG = 2.0
@@ -211,10 +216,18 @@ class AutoCalibrator:
             out["arc"] = "skipped:too_small"
         return out
 
-    def observe_rotation(self, commanded_deg: float, measured_deg: float) -> dict[str, str]:
-        """One in-place turn: commanded degrees against odometry degrees."""
+    def observe_rotation(self, commanded_deg: float, measured_deg: float,
+                         seconds: Optional[float] = None) -> dict[str, str]:
+        """One in-place turn: commanded degrees against odometry degrees.
+
+        `seconds` is the commanded duration. Ticks shorter than MIN_ANGLE_OBS_S are
+        rejected outright: the startup ramp dominates them, and learning from them
+        corrupts the factor (observed: 1.16 -> 1.77 in a single closed-loop run).
+        """
         if not self.enabled:
             return {"skipped": "disabled"}
+        if seconds is not None and seconds < MIN_ANGLE_OBS_S:
+            return {"skipped": "too_brief"}
         if abs(commanded_deg) < MIN_ANGLE_OBS_DEG:
             return {"skipped": "too_short"}
         if abs(measured_deg) < MIN_MEASURED_DEG:

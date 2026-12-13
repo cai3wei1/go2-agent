@@ -902,9 +902,17 @@ class Go2Controller:
         body_dx = dx * c + dy * s
         body_dy = -dx * s + dy * c
 
+        # A closed-loop controller issues many 0.2 s ticks; those are gated out by
+        # autocal itself (MIN_ANGLE_OBS_S), because the startup ramp makes their measured
+        # angle much smaller than commanded and would inflate the factor.
         if abs(vyaw) * seconds >= math.radians(5.0):
-            cal_obj.observe_rotation(math.degrees(vyaw * seconds),
-                                     math.degrees(dyaw))
+            # What the body could actually perform in that time: the first
+            # TURN_STARTUP_S is lost to the ramp. Feeding the raw commanded angle made
+            # the estimator learn the deadband as a gain and pushed ANGLE_FACTOR to 1.34.
+            from . import calibration as _cal
+            effective_s = max(0.0, seconds - _cal.TURN_STARTUP_S)
+            cal_obj.observe_rotation(math.degrees(vyaw * effective_s),
+                                     math.degrees(dyaw), seconds=seconds)
 
         speed = math.hypot(vx, vy)
         if speed * seconds >= 0.20:

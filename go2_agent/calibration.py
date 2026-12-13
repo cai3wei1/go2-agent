@@ -81,6 +81,19 @@ def calibration_defaults() -> dict:
 
 DEFAULT_ARC_CURVATURE_M = 0.15      # radius 6.67 m; 0.30 m over 2 m
 
+# Startup deadband of a turn: the body needs this long before it starts rotating, so a
+# turn commanded for t seconds only performs rate*(t - TURN_STARTUP_S).
+#
+# MEASURED ON THE SIMULATOR (commanding 1.0 rad/s): 0.177 s -> 3.15 deg,
+# 0.646 s -> 26.39 deg, 1.500 s -> 78.25 deg, which fits t0 = 0.13-0.19 s.
+# MUST BE RE-MEASURED ON HARDWARE: gait and payload change the ramp.
+#
+# It is used in two places and must be the SAME value in both:
+#   * `actions.locomotion._turn_by` adds it to the commanded duration of a precision turn
+#   * `go2_core._observe_motion` subtracts it when deciding what the robot "should" have
+#     turned, so the auto-calibrator does not learn the deadband as a gain
+TURN_STARTUP_S = 0.15
+
 # Defaults for ordinary, unhurried movement.
 DEFAULT_SPEED_MS = 0.35
 DEFAULT_TURN_RATE = 1.0          # rad/s

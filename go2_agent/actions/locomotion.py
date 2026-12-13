@@ -52,12 +52,9 @@ async def _ensure_standing(go2: Go2Controller) -> None:
 # heading is restored. Measured, that approach recovered only 15-33%.
 WALK_AIM_MIN_DEG = 0.5
 
-# Measured on the simulator: a turn command needs about this long before the body
-# actually starts rotating, so `delivered = rate * (t - TURN_STARTUP_S)`. Without it a
-# short precision turn delivers only 20-40% of the requested angle -- which is exactly
-# what made the aim compensation recover 30% of the lateral error instead of nearly all.
-# MUST be re-measured on hardware: gait and payload change the ramp.
-TURN_STARTUP_S = 0.15
+# Shared with the auto-calibrator through calibration.TURN_STARTUP_S, so the deadband
+# is compensated once rather than learned as a fake gain.
+TURN_STARTUP_S = cal.TURN_STARTUP_S
 
 
 async def _turn_by(go2: Go2Controller, degrees: float, rate: float = TURN_RATE) -> None:

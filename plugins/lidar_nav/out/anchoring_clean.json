@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-13 18:28:09",
+  "generated_at": "2026-12-13 22:48:26",
   "summary": {
     "frames": 10,
-    "rejected": 6,
-    "n_accepted": 4,
-    "cumulative_dyaw_deg": 0.25,
-    "map_points": 16588,
+    "rejected": 9,
+    "n_accepted": 1,
+    "cumulative_dyaw_deg": 0.0,
+    "map_points": 16178,
     "search_range_deg": [
       -10.0,
       10.0
@@ -18,11 +18,11 @@
     {
       "frame": 0,
       "robot_xy": [
-        1.8,
-        1.7
+        -0.58,
+        -0.96
       ],
       "travel_m": 0.0,
-      "n_frame_points": 2082,
+      "n_frame_points": 2169,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": true,
@@ -32,17 +32,17 @@
       "mode": null,
       "best_deg": null,
       "second_deg": null,
-      "audit_true_eps_deg": -0.172,
-      "map_points_after": 2082
+      "audit_true_eps_deg": -0.167,
+      "map_points_after": 2169
     },
     {
       "frame": 1,
       "robot_xy": [
-        -3.6,
-        -1.0
+        -0.28,
+        -3.66
       ],
-      "travel_m": 6.04,
-      "n_frame_points": 2305,
+      "travel_m": 2.72,
+      "n_frame_points": 1933,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
@@ -52,168 +52,168 @@
       "mode": null,
       "best_deg": null,
       "second_deg": null,
-      "audit_true_eps_deg": -0.173,
-      "map_points_after": 4373
+      "audit_true_eps_deg": -0.17,
+      "map_points_after": 4034
     },
     {
       "frame": 2,
       "robot_xy": [
-        3.3,
-        -0.4
+        -0.88,
+        3.84
       ],
-      "travel_m": 12.96,
-      "n_frame_points": 2176,
+      "travel_m": 10.24,
+      "n_frame_points": 1624,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.1262,
+      "score": 0.0464,
       "reason": "rejected_ambiguous",
       "mode": "point_to_map_lines",
-      "best_deg": 5.5,
-      "second_deg": 1.75,
-      "audit_true_eps_deg": -0.167,
-      "map_points_after": 6481
+      "best_deg": -8.75,
+      "second_deg": -5.75,
+      "audit_true_eps_deg": -0.171,
+      "map_points_after": 5647
     },
     {
       "frame": 3,
       "robot_xy": [
-        -3.0,
-        0.2
+        -2.38,
+        -7.86
       ],
-      "travel_m": 19.29,
-      "n_frame_points": 2382,
+      "travel_m": 22.04,
+      "n_frame_points": 697,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.5304,
+      "score": 0.0886,
       "reason": "rejected_ambiguous",
       "mode": "point_to_map_lines",
-      "best_deg": 0.5,
-      "second_deg": -2.5,
-      "audit_true_eps_deg": -0.165,
-      "map_points_after": 8548
+      "best_deg": 2.0,
+      "second_deg": -1.0,
+      "audit_true_eps_deg": -0.162,
+      "map_points_after": 6333
     },
     {
       "frame": 4,
       "robot_xy": [
-        0.6,
-        1.4
+        2.12,
+        -0.06
       ],
-      "travel_m": 23.09,
-      "n_frame_points": 2206,
-      "applied_dyaw_deg": 0.75,
-      "cumulative_dyaw_deg": 0.75,
-      "accepted": true,
-      "rejected": false,
-      "score": 0.5883,
-      "reason": "accepted",
+      "travel_m": 31.04,
+      "n_frame_points": 2235,
+      "applied_dyaw_deg": 0.0,
+      "cumulative_dyaw_deg": 0.0,
+      "accepted": false,
+      "rejected": true,
+      "score": 0.0728,
+      "reason": "rejected_ambiguous",
       "mode": "point_to_map_lines",
-      "best_deg": 0.75,
-      "second_deg": -2.25,
+      "best_deg": -3.0,
+      "second_deg": 0.25,
       "audit_true_eps_deg": -0.17,
-      "map_points_after": 10461
+      "map_points_after": 8524
     },
     {
       "frame": 5,
       "robot_xy": [
-        3.0,
-        0.5
+        0.32,
+        2.04
       ],
-      "travel_m": 25.65,
-      "n_frame_points": 2254,
+      "travel_m": 33.81,
+      "n_frame_points": 2069,
       "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.75,
+      "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.5406,
-      "reason": "rejected_ambiguous",
+      "score": 0.0137,
+      "reason": "rejected_weak_score",
       "mode": "point_to_map_lines",
-      "best_deg": -0.5,
-      "second_deg": 2.5,
+      "best_deg": 10.0,
+      "second_deg": 7.0,
       "audit_true_eps_deg": -0.171,
-      "map_points_after": 12081
+      "map_points_after": 10536
     },
     {
       "frame": 6,
       "robot_xy": [
-        2.7,
-        -0.1
+        -0.58,
+        3.84
       ],
-      "travel_m": 26.32,
-      "n_frame_points": 2201,
+      "travel_m": 35.82,
+      "n_frame_points": 1612,
       "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.75,
+      "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.7488,
+      "score": 0.068,
       "reason": "rejected_ambiguous",
       "mode": "point_to_map_lines",
-      "best_deg": 0.0,
-      "second_deg": -3.0,
-      "audit_true_eps_deg": -0.167,
-      "map_points_after": 13241
+      "best_deg": -1.75,
+      "second_deg": 1.25,
+      "audit_true_eps_deg": -0.164,
+      "map_points_after": 11607
     },
     {
       "frame": 7,
       "robot_xy": [
-        -3.3,
-        0.2
+        3.02,
+        -0.66
       ],
-      "travel_m": 32.33,
-      "n_frame_points": 2363,
-      "applied_dyaw_deg": -0.25,
-      "cumulative_dyaw_deg": 0.5,
-      "accepted": true,
-      "rejected": false,
-      "score": 0.6738,
-      "reason": "accepted",
-      "mode": "histogram",
-      "best_deg": -0.25,
-      "second_deg": 2.75,
-      "audit_true_eps_deg": -0.17,
-      "map_points_after": 14606
-    },
-    {
-      "frame": 8,
-      "robot_xy": [
-        0.9,
-        1.4
-      ],
-      "travel_m": 36.7,
-      "n_frame_points": 2131,
-      "applied_dyaw_deg": -0.25,
-      "cumulative_dyaw_deg": 0.25,
-      "accepted": true,
-      "rejected": false,
-      "score": 0.5915,
-      "reason": "accepted",
-      "mode": "histogram",
-      "best_deg": -0.25,
-      "second_deg": 2.75,
-      "audit_true_eps_deg": -0.173,
-      "map_points_after": 15769
-    },
-    {
-      "frame": 9,
-      "robot_xy": [
-        2.7,
-        0.2
-      ],
-      "travel_m": 38.86,
-      "n_frame_points": 2234,
+      "travel_m": 41.58,
+      "n_frame_points": 2135,
       "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.25,
+      "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.7644,
+      "score": 0.0702,
       "reason": "rejected_ambiguous",
       "mode": "point_to_map_lines",
       "best_deg": 2.75,
       "second_deg": -0.25,
+      "audit_true_eps_deg": -0.166,
+      "map_points_after": 13316
+    },
+    {
+      "frame": 8,
+      "robot_xy": [
+        -0.28,
+        -1.26
+      ],
+      "travel_m": 44.94,
+      "n_frame_points": 2167,
+      "applied_dyaw_deg": 0.0,
+      "cumulative_dyaw_deg": 0.0,
+      "accepted": false,
+      "rejected": true,
+      "score": 0.2989,
+      "reason": "rejected_ambiguous",
+      "mode": "point_to_map_lines",
+      "best_deg": 2.0,
+      "second_deg": -1.25,
+      "audit_true_eps_deg": -0.173,
+      "map_points_after": 14706
+    },
+    {
+      "frame": 9,
+      "robot_xy": [
+        -1.18,
+        -0.36
+      ],
+      "travel_m": 46.21,
+      "n_frame_points": 2149,
+      "applied_dyaw_deg": 0.0,
+      "cumulative_dyaw_deg": 0.0,
+      "accepted": false,
+      "rejected": true,
+      "score": 0.3465,
+      "reason": "rejected_ambiguous",
+      "mode": "point_to_map_lines",
+      "best_deg": -1.75,
+      "second_deg": 1.25,
       "audit_true_eps_deg": -0.165,
-      "map_points_after": 16588
+      "map_points_after": 16178
     }
   ]
 }

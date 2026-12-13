@@ -585,6 +585,131 @@ def match_one_to_one(dets, truth: list[TruthObject], align: Optional[dict],
     return out
 
 
+def _point_segment_distance(px: float, py: float, x1: float, y1: float,
+                            x2: float, y2: float) -> float:
+    dx, dy = x2 - x1, y2 - y1
+    l2 = dx * dx + dy * dy
+    if l2 < 1e-12:
+        return math.hypot(px - x1, py - y1)
+    t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / l2))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def _truth_to_map_xy(x: float, y: float, align: Optional[dict]) -> tuple[float, float]:
+    """Inverse of map->truth: map frame is where the perception output lives."""
+    if not align:
+        return x, y
+    th, dx, dy = align["theta_rad"], align["dx"], align["dy"]
+    c, s = math.cos(-th), math.sin(-th)
+    return c * (x - dx) - s * (y - dy), s * (x - dx) + c * (y - dy)
+
+
+def evaluate_wall_lines(lines, world, align: Optional[dict] = None) -> dict[str, Any]:
+    """Stage-4.5 metric: how good is the detected room shell vs the true walls?
+
+    Each true wall is matched by any detected line with angle within 10 deg,
+    perpendicular offset <= 0.35 m and >=30% projection overlap.  Then:
+      missed     = true wall with no match
+      fragmented = true wall matched by >=2 lines
+      misplaced  = matched but perpendicular offset > 0.15 m or angle > 5 deg
+    Detected lines that match no true wall are counted as false lines.
+    """
+    import perception as P  # local import: keep module import graph as before
+    walls = list(world.walls)
+    def stats(ln):
+        return {"a": [round(ln.a[0], 2), round(ln.a[1], 2)],
+                "b": [round(ln.b[0], 2), round(ln.b[1], 2)],
+                "length_m": round(ln.length_m, 2),
+                "angle_deg": round(ln.angle_deg, 1)}
+    matched_true: dict[int, list] = {}
+    for wi, w in enumerate(walls):
+        x1, y1 = _truth_to_map_xy(w.x1, w.y1, align)
+        x2, y2 = _truth_to_map_xy(w.x2, w.y2, align)
+        aw = math.atan2(y2 - y1, x2 - x1)
+        wx, wy = x2 - x1, y2 - y1
+        Lw = math.hypot(wx, wy)
+        ux, uy = wx / Lw, wy / Lw
+        hits = []
+        for li, ln in enumerate(lines):
+            al = math.radians(ln.angle_deg)
+            d_ang = abs((al - aw + math.pi / 2) % math.pi - math.pi / 2)
+            if math.degrees(d_ang) > 10.0:
+                continue
+            mx, my = 0.5 * (ln.a[0] + ln.b[0]), 0.5 * (ln.a[1] + ln.b[1])
+            perp = abs((mx - x1) * (-uy) + (my - y1) * ux)
+            if perp > 0.35:
+                continue
+            pa = (ln.a[0] - x1) * ux + (ln.a[1] - y1) * uy
+            pb = (ln.b[0] - x1) * ux + (ln.b[1] - y1) * uy
+            lo, hi = min(pa, pb), max(pa, pb)
+            ov = max(0.0, min(hi, Lw) - max(lo, 0.0))
+            if ov / max(1e-6, Lw) < 0.30:
+                continue
+            hits.append({"line": li, "angle_deg": round(math.degrees(d_ang), 2),
+                         "perp_m": round(perp, 2), "overlap_frac": round(ov / Lw, 2)})
+        matched_true[wi] = hits
+    missed, fragmented, misplaced = [], [], []
+    for wi, w in enumerate(walls):
+        hits = matched_true[wi]
+        if not hits:
+            x1, y1 = _truth_to_map_xy(w.x1, w.y1, align)
+            x2, y2 = _truth_to_map_xy(w.x2, w.y2, align)
+            missed.append({"wall": wi, "a": [round(x1, 2), round(y1, 2)],
+                           "b": [round(x2, 2), round(y2, 2)]})
+            continue
+        if len(hits) >= 2:
+            fragmented.append({"wall": wi, "n_lines": len(hits)})
+        best = min(hits, key=lambda h: h["perp_m"])
+        if best["perp_m"] > 0.15 or best["angle_deg"] > 5.0:
+            misplaced.append({"wall": wi, **best})
+    matched_idx = {h["line"] for hits in matched_true.values() for h in hits}
+    false_lines = [stats(ln) for i, ln in enumerate(lines) if i not in matched_idx]
+    return {"n_detected": len(lines), "n_truth_walls": len(walls),
+            "matched_walls": int(sum(1 for h in matched_true.values() if h)),
+            "missed": missed, "fragmented": fragmented,
+            "misplaced": misplaced, "false_lines": false_lines,
+            "lines": [stats(ln) for ln in lines]}
+
+
+def attribute_false_alarms(ev, truth, world,
+                           align: Optional[dict] = None) -> dict[str, Any]:
+    """Split stage-2 false alarms into wall remnants / object fragments / isolated."""
+    rows = []
+    for fa in ev["false_alarms"]:
+        cx, cy = fa["center"]
+        wd = []
+        for w in world.walls:
+            x1, y1 = _truth_to_map_xy(w.x1, w.y1, align)
+            x2, y2 = _truth_to_map_xy(w.x2, w.y2, align)
+            wd.append(_point_segment_distance(cx, cy, x1, y1, x2, y2))
+        wall_d = min(wd, default=float("inf"))
+        obj_d, obj_kind = float("inf"), None
+        for o in world.objects:
+            for b in o.boxes():
+                bc = _truth_to_map_xy(b.cx, b.cy, align)
+                ba = b.angle - (align["theta_rad"] if align else 0.0)
+                d = _point_box_distance(cx, cy, type("B", (), {
+                    "cx": bc[0], "cy": bc[1], "hx": b.hx, "hy": b.hy,
+                    "angle": ba})())
+                if d < obj_d:
+                    obj_d, obj_kind = d, f"{o.id or o.kind}:{b.tag}"
+        if wall_d <= 0.35 and wall_d <= obj_d:
+            cls = "wall_remnant"
+        elif obj_d <= 0.35:
+            cls = "object_fragment"
+        else:
+            cls = "isolated"
+        rows.append({"center": fa["center"], "kind": fa["kind"],
+                     "size_lwh_m": fa["size_lwh_m"],
+                     "nearest_wall_m": round(wall_d, 2),
+                     "nearest_object_m": round(obj_d, 2),
+                     "nearest_object": obj_kind, "class": cls})
+    counts: dict[str, int] = {}
+    for r in rows:
+        counts[r["class"]] = counts.get(r["class"], 0) + 1
+    return {"counts": counts, "rows": rows}
+
+
 def evaluate(dets, truth: list[TruthObject], align: Optional[dict]) -> dict[str, Any]:
     """All required stage-2 accuracy numbers for one dataset."""
     claims_d = [detect_claims(d, truth, align) for d in dets]
@@ -1194,7 +1319,16 @@ def main() -> None:
             "sensitivity": sens,
             "obb_methods": obb,
             "alignment": align,
+            "wall_line_eval": evaluate_wall_lines(diag.wall_lines, world, align),
+            "fa_attribution": attribute_false_alarms(ev, truth, world, align),
         }
+        we = results[name]["wall_line_eval"]
+        print(f"[{name}] wall lines={we['n_detected']} matched_walls="
+              f"{we['matched_walls']}/{we['n_truth_walls']} "
+              f"missed={len(we['missed'])} misplaced={len(we['misplaced'])} "
+              f"fragmented={len(we['fragmented'])} false={len(we['false_lines'])}")
+        fa = results[name]["fa_attribution"]["counts"]
+        print(f"[{name}] FA attribution={fa}")
         print(f"[{name}] detections={ev['n_detections']} "
               f"matched={ev['n_matched_one_to_one']} "
               f"missed={ev['missed_ids']} FA={len(ev['false_alarms'])} "

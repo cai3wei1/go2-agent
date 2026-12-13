@@ -44,8 +44,23 @@ FLOOR_Z_IN_BODY = 0.30
 Z_MIN_WORLD = 0.05
 Z_MAX_WORLD = 2.45
 
-# Wall extraction band: only tall structures produce long straight lines.
-WALL_BAND = (0.80, 2.40)
+# Wall extraction band.  v1-v4 used the tall band (0.80, 2.40) because the simulated
+# sensor looked up to +52 deg.  The real L1 (v5) only sees up to +15.09 deg, so at 2 m
+# it sees a wall only up to 0.2952 + 2*tan(15.09) = 0.83 m; the tall band is starved
+# (measured: wall-band points 10,927 -> 1,459, Hough lines 8 -> 5; see METRICS 21).
+# v5 therefore detects from a LOW band, which is visible at every range, and filters
+# candidate lines by their support height (a real wall is also seen high somewhere).
+LEGACY_WALL_BAND = (0.80, 2.40)     # v1-v4, kept for the archived numbers
+WALL_BAND = (0.08, 0.60)            # v5 measured band (visible up to 0.60 m at 1.15 m)
+WALL_MIN_LINE_M = 2.2               # measured: longest furniture edge 1.90 m (sofa)
+WALL_SUPPORT_Z_MIN = 1.0            # a real wall is seen >=1 m high from >=2.6 m away
+# Top-surface completion.  Measured: the v4 tabletop is split into two components even
+# at DBSCAN eps 0.25 (seam between the ring swaths >0.25 m), while both halves have the
+# same top height.  Joining same-height top points inside an aligned expanded box cannot
+# be done by DBSCAN eps without swallowing neighbours, so it is an explicit step.
+TOP_BAND_M = 0.12
+TOP_EXPAND_L_M = 0.70
+TOP_EXPAND_W_M = 0.50
 
 # Voxel pitch of the source map (apps/sim/params.py:48).
 VOXEL_M = 0.05
@@ -96,6 +111,9 @@ class PerceptionConfig:
     merge_angle_deg: float = 5.0
     merge_perp_m: float = 0.10
     wall_thresh_m: float = 0.12
+    wall_min_line_m: float = WALL_MIN_LINE_M
+    wall_support_z_min: float = WALL_SUPPORT_Z_MIN
+    top_completion: bool = True
 
     eps: float = 0.12
     min_samples: int = 5
@@ -307,13 +325,36 @@ def _merge_segments(segments: list[dict], angle_tol_deg: float,
     return out
 
 
+def _line_support(arr: np.ndarray, line: WallLine, perp_m: float = 0.15
+                  ) -> tuple[int, float]:
+    """(support point count, max support height) for a candidate line."""
+    a = np.asarray(line.a, dtype=float)
+    b = np.asarray(line.b, dtype=float)
+    d = b - a
+    L = float(np.linalg.norm(d))
+    if L < 1e-9:
+        return 0, 0.0
+    u = d / L
+    rel = arr[:, :2] - a
+    t = rel @ u
+    perp = np.abs(rel[:, 0] * u[1] - rel[:, 1] * u[0])
+    sup = (t >= -0.10) & (t <= L + 0.10) & (perp <= perp_m)
+    n = int(sup.sum())
+    return n, (float(arr[sup, 2].max()) if n else 0.0)
+
+
 def extract_wall_lines(points_world: np.ndarray,
                        cfg: PerceptionConfig = PerceptionConfig()
                        ) -> list[WallLine]:
-    """Find long straight structures (room shell) in the tall-point band.
+    """Find the room shell as long straight structures (v5: low band + height support).
 
-    Walls are the only structures long enough to survive `hough_min_line_m`; furniture
-    is at most ~2 m long and is not a straight line across the whole room.
+    Why a low band: the real L1 sees upward only to +15.09 deg, so the height of wall
+    it can see grows with range (measured curve in METRICS 21).  A low band is visible
+    at every range and therefore keeps the shell continuous.  Furniture enters that
+    band too, so each merged candidate must also (a) be at least `wall_min_line_m`
+    long (longest furniture edge 1.90 m) and (b) have been seen at least
+    `wall_support_z_min` high somewhere along its support, which requires a real wall
+    at >=2.6 m range -- the measured geometry, not a per-object truth check.
     """
     arr = np.asarray(points_world, dtype=float)
     if arr.size == 0:
@@ -338,7 +379,15 @@ def extract_wall_lines(points_world: np.ndarray,
             "b": (float(x0 + px2 * cfg.wall_res), float(y0 + py2 * cfg.wall_res)),
         })
     lines = _merge_segments(segments, cfg.merge_angle_deg, cfg.merge_perp_m)
-    return [l for l in lines if l.length_m >= cfg.hough_min_line_m]
+    out: list[WallLine] = []
+    for line in lines:
+        if line.length_m < cfg.wall_min_line_m:
+            continue
+        n_sup, z_max = _line_support(arr, line)
+        if n_sup < 30 or z_max < cfg.wall_support_z_min:
+            continue
+        out.append(line)
+    return out
 
 
 def _distance_to_segment(xy: np.ndarray, a, b) -> np.ndarray:
@@ -585,6 +634,45 @@ def classify_box(box: OrientedBox, n_points: int, z_layers: Optional[int] = None
 # top level
 # ---------------------------------------------------------------------------
 
+def _complete_top(cluster: np.ndarray, kept: np.ndarray, box: OrientedBox,
+                  cfg: PerceptionConfig) -> tuple[np.ndarray, OrientedBox]:
+    """Join same-height top-surface points of an aligned, partially split object.
+
+    Physical basis (measured, METRICS 21): the down-looking v4/v5 sensor samples a
+    horizontal surface as disjoint ring swaths; the seam between swaths can be
+    >0.25 m, so 2-D DBSCAN at the 0.05 m voxel pitch cannot bridge it without also
+    merging neighbours.  Both halves of the table top have the same height and axis
+    direction, so candidates are limited to the cluster's top band and an expanded,
+    yaw-aligned box.  No truth data is used; the expansion is in units of the observed
+    object size.
+    """
+    if not cfg.top_completion or len(cluster) < cfg.min_cluster_points:
+        return cluster, box
+    th = box.yaw_rad
+    ux, uy = math.cos(th), math.sin(th)
+    vx, vy = -uy, ux
+    d = kept[:, :2] - np.asarray(box.center[:2], dtype=float)
+    pu = d[:, 0] * ux + d[:, 1] * uy
+    pv = d[:, 0] * vx + d[:, 1] * vy
+    z = kept[:, 2]
+    half_l = 0.5 * box.size[0]
+    half_w = 0.5 * box.size[1]
+    cand = ((np.abs(pu) <= half_l + TOP_EXPAND_L_M * max(0.5, box.size[0]))
+            & (np.abs(pv) <= half_w + TOP_EXPAND_W_M * max(0.5, box.size[1]))
+            & (z >= box.z1 - TOP_BAND_M) & (z <= box.z1 + 0.10))
+    extra = kept[cand]
+    if len(extra) < 5:
+        return cluster, box
+    union = np.vstack([cluster, extra])
+    if len(union) == len(cluster):
+        return cluster, box
+    box2 = fit_obb_rect(union, cfg)
+    # Never let completion make the object more than the catalog limit; fall back.
+    if box2.size[0] > cfg.max_length_m or box2.size[2] > cfg.max_height_m:
+        return cluster, box
+    return union, box2
+
+
 def perceive_world(points_world: np.ndarray,
                    cfg: PerceptionConfig = PerceptionConfig()
                    ) -> tuple[list[Detection], PerceptionDiagnostics]:
@@ -645,6 +733,7 @@ def _perceive_world(world: np.ndarray,
     detections: list[Detection] = []
     for cluster in clusters:
         box = fit_obb_rect(cluster, cfg)
+        cluster, box = _complete_top(cluster, kept, box, cfg)
         L, W, H = box.size
         # Validity filter: a stack of wall points or a floor sliver is not furniture.
         # (Measured need: without it the live map produces thin wall remnants as

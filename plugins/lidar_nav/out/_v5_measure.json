@@ -1,0 +1,416 @@
+{
+  "height_vs_range": [
+    {
+      "range_m": [
+        0.3,
+        0.5
+      ],
+      "points": 73,
+      "z_max_observed": 0.05,
+      "z_p99": 0.05,
+      "physics_cap_m": 0.403,
+      "n_poses_with_data": 10
+    },
+    {
+      "range_m": [
+        0.5,
+        1.0
+      ],
+      "points": 1114,
+      "z_max_observed": 0.55,
+      "z_p99": 0.539,
+      "physics_cap_m": 0.497,
+      "n_poses_with_data": 10
+    },
+    {
+      "range_m": [
+        1.0,
+        1.5
+      ],
+      "points": 1993,
+      "z_max_observed": 0.7,
+      "z_p99": 0.65,
+      "physics_cap_m": 0.632,
+      "n_poses_with_data": 10
+    },
+    {
+      "range_m": [
+        1.5,
+        2.0
+      ],
+      "points": 1694,
+      "z_max_observed": 0.85,
+      "z_p99": 0.755,
+      "physics_cap_m": 0.767,
+      "n_poses_with_data": 10
+    },
+    {
+      "range_m": [
+        2.0,
+        3.0
+      ],
+      "points": 1806,
+      "z_max_observed": 1.05,
+      "z_p99": 0.975,
+      "physics_cap_m": 0.969,
+      "n_poses_with_data": 10
+    },
+    {
+      "range_m": [
+        3.0,
+        4.0
+      ],
+      "points": 1373,
+      "z_max_observed": 1.35,
+      "z_p99": 1.25,
+      "physics_cap_m": 1.239,
+      "n_poses_with_data": 10
+    },
+    {
+      "range_m": [
+        4.0,
+        5.0
+      ],
+      "points": 502,
+      "z_max_observed": 1.6,
+      "z_p99": 1.49,
+      "physics_cap_m": 1.509,
+      "n_poses_with_data": 8
+    },
+    {
+      "range_m": [
+        5.0,
+        6.0
+      ],
+      "points": 530,
+      "z_max_observed": 1.8,
+      "z_p99": 1.66,
+      "physics_cap_m": 1.778,
+      "n_poses_with_data": 7
+    },
+    {
+      "range_m": [
+        6.0,
+        8.0
+      ],
+      "points": 241,
+      "z_max_observed": 2.35,
+      "z_p99": 2.138,
+      "physics_cap_m": 2.183,
+      "n_poses_with_data": 7
+    }
+  ],
+  "floor_layer": {
+    "clean": {
+      "map_points": 16560,
+      "z_hist": {
+        "-0.15": 112,
+        "-0.10": 235,
+        "-0.05": 871,
+        "+0.00": 6985,
+        "+0.05": 1075,
+        "+0.10": 544,
+        "+0.15": 465,
+        "+0.20": 444,
+        "+0.25": 425,
+        "+0.30": 446
+      },
+      "object_low_points": {
+        "sofa": {
+          "total": 450,
+          "z_lt_0.05": 63,
+          "z_lt_0.10": 92,
+          "z_lt_0.15": 92
+        },
+        "table": {
+          "total": 268,
+          "z_lt_0.05": 98,
+          "z_lt_0.10": 104,
+          "z_lt_0.15": 104
+        },
+        "chair-1": {
+          "total": 68,
+          "z_lt_0.05": 27,
+          "z_lt_0.10": 29,
+          "z_lt_0.15": 29
+        },
+        "chair-2": {
+          "total": 169,
+          "z_lt_0.05": 67,
+          "z_lt_0.10": 72,
+          "z_lt_0.15": 72
+        },
+        "cabinet": {
+          "total": 508,
+          "z_lt_0.05": 98,
+          "z_lt_0.10": 129,
+          "z_lt_0.15": 129
+        },
+        "fridge": {
+          "total": 329,
+          "z_lt_0.05": 52,
+          "z_lt_0.10": 72,
+          "z_lt_0.15": 72
+        },
+        "box": {
+          "total": 159,
+          "z_lt_0.05": 57,
+          "z_lt_0.10": 76,
+          "z_lt_0.15": 76
+        },
+        "plant": {
+          "total": 308,
+          "z_lt_0.05": 79,
+          "z_lt_0.10": 91,
+          "z_lt_0.15": 91
+        },
+        "trash": {
+          "total": 158,
+          "z_lt_0.05": 45,
+          "z_lt_0.10": 54,
+          "z_lt_0.15": 54
+        },
+        "person": {
+          "total": 167,
+          "z_lt_0.05": 45,
+          "z_lt_0.10": 55,
+          "z_lt_0.15": 55
+        }
+      }
+    },
+    "drift": {
+      "map_points": 17937,
+      "z_hist": {
+        "-0.15": 102,
+        "-0.10": 237,
+        "-0.05": 865,
+        "+0.00": 7006,
+        "+0.05": 1192,
+        "+0.10": 607,
+        "+0.15": 579,
+        "+0.20": 542,
+        "+0.25": 582,
+        "+0.30": 584
+      },
+      "object_low_points": {
+        "sofa": {
+          "total": 424,
+          "z_lt_0.05": 64,
+          "z_lt_0.10": 83,
+          "z_lt_0.15": 83
+        },
+        "table": {
+          "total": 212,
+          "z_lt_0.05": 90,
+          "z_lt_0.10": 94,
+          "z_lt_0.15": 94
+        },
+        "chair-1": {
+          "total": 41,
+          "z_lt_0.05": 14,
+          "z_lt_0.10": 15,
+          "z_lt_0.15": 15
+        },
+        "chair-2": {
+          "total": 162,
+          "z_lt_0.05": 71,
+          "z_lt_0.10": 80,
+          "z_lt_0.15": 80
+        },
+        "cabinet": {
+          "total": 612,
+          "z_lt_0.05": 135,
+          "z_lt_0.10": 176,
+          "z_lt_0.15": 176
+        },
+        "fridge": {
+          "total": 380,
+          "z_lt_0.05": 62,
+          "z_lt_0.10": 86,
+          "z_lt_0.15": 86
+        },
+        "box": {
+          "total": 145,
+          "z_lt_0.05": 63,
+          "z_lt_0.10": 70,
+          "z_lt_0.15": 70
+        },
+        "plant": {
+          "total": 189,
+          "z_lt_0.05": 73,
+          "z_lt_0.10": 85,
+          "z_lt_0.15": 85
+        },
+        "trash": {
+          "total": 144,
+          "z_lt_0.05": 49,
+          "z_lt_0.10": 58,
+          "z_lt_0.15": 58
+        },
+        "person": {
+          "total": 182,
+          "z_lt_0.05": 68,
+          "z_lt_0.10": 80,
+          "z_lt_0.15": 80
+        }
+      }
+    }
+  },
+  "table_distribution": {
+    "table_kept_points": 183,
+    "z_range": [
+      0.1,
+      0.75
+    ],
+    "layers": {
+      "z0.00-0.15": {
+        "points": 7,
+        "unique_01m_cells": 6
+      },
+      "z0.15-0.30": {
+        "points": 38,
+        "unique_01m_cells": 19
+      },
+      "z0.30-0.45": {
+        "points": 34,
+        "unique_01m_cells": 15
+      },
+      "z0.45-0.60": {
+        "points": 12,
+        "unique_01m_cells": 9
+      },
+      "z0.60-0.75": {
+        "points": 70,
+        "unique_01m_cells": 32
+      },
+      "z0.70-0.85": {
+        "points": 40,
+        "unique_01m_cells": 29
+      }
+    },
+    "nn_2d": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.05,
+      "max": 0.227
+    },
+    "dbscan_connectivity": {
+      "0.1": {
+        "components": 5,
+        "sizes": [
+          85,
+          42,
+          27,
+          17,
+          5
+        ],
+        "noise": 7
+      },
+      "0.12": {
+        "components": 4,
+        "sizes": [
+          86,
+          85,
+          5,
+          3
+        ],
+        "noise": 4
+      },
+      "0.15": {
+        "components": 4,
+        "sizes": [
+          86,
+          85,
+          5,
+          3
+        ],
+        "noise": 4
+      },
+      "0.2": {
+        "components": 2,
+        "sizes": [
+          91,
+          88
+        ],
+        "noise": 4
+      },
+      "0.25": {
+        "components": 2,
+        "sizes": [
+          93,
+          88
+        ],
+        "noise": 2
+      }
+    }
+  },
+  "candidate_line_support": {
+    "clean": [
+      {
+        "length_m": 8.7,
+        "angle_deg": 0.0,
+        "n_support": 1416,
+        "z_max_support": 2.1,
+        "z_p95_support": 1.4
+      },
+      {
+        "length_m": 7.65,
+        "angle_deg": 0.0,
+        "n_support": 1210,
+        "z_max_support": 2.35,
+        "z_p95_support": 1.15
+      },
+      {
+        "length_m": 2.05,
+        "angle_deg": -90.0,
+        "n_support": 481,
+        "z_max_support": 2.6,
+        "z_p95_support": 1.25
+      },
+      {
+        "length_m": 3.6,
+        "angle_deg": -90.0,
+        "n_support": 1168,
+        "z_max_support": 1.8,
+        "z_p95_support": 1.4
+      },
+      {
+        "length_m": 2.55,
+        "angle_deg": 90.0,
+        "n_support": 464,
+        "z_max_support": 2.35,
+        "z_p95_support": 1.55
+      }
+    ],
+    "drift": [
+      {
+        "length_m": 8.05,
+        "angle_deg": 0.0,
+        "n_support": 957,
+        "z_max_support": 2.0,
+        "z_p95_support": 1.35
+      },
+      {
+        "length_m": 1.78,
+        "angle_deg": -9.7,
+        "n_support": 429,
+        "z_max_support": 1.2,
+        "z_p95_support": 1.0
+      },
+      {
+        "length_m": 2.05,
+        "angle_deg": 77.3,
+        "n_support": 334,
+        "z_max_support": 2.25,
+        "z_p95_support": 1.25
+      },
+      {
+        "length_m": 1.02,
+        "angle_deg": 78.7,
+        "n_support": 511,
+        "z_max_support": 1.75,
+        "z_p95_support": 1.08
+      }
+    ]
+  }
+}

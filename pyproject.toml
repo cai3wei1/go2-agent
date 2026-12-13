@@ -39,6 +39,10 @@ driver = [
     # release of the WebRTC library could drop it and break the driver for a
     # reason with no visible connection to the change.
     "opencv-python==4.13.0.92",
+    # The lidar plugin's benchmark scripts (perception / trajectory planning) run
+    # in this environment, and they import scipy and scikit-learn directly.
+    "scipy==1.15.3",
+    "scikit-learn==1.7.2",
     # Imported directly by apps/sim/camera.py and apps/sim/textures.py, which
     # render the simulated view. It was absent from this list and present in the
     # old venv only as a side effect of torch/ultralytics, so the simulator worked
@@ -54,6 +58,20 @@ driver = [
 # on-demand use. See docs/RETROSPECTIVE.md.
 agent = [
     "langgraph==1.2.14",
+    # The lidar plugin computes perception, the semantic map and planning in the
+    # agent process: scipy for the distance transform that builds the passable
+    # region, scikit-learn for DBSCAN clustering, opencv for the Hough transform
+    # that finds wall lines. Without these the plugin's tools load but every call
+    # raises, so the agent silently loses lidar perception.
+    "scipy==1.15.3",
+    "scikit-learn==1.7.2",
+    "opencv-python==4.13.0.92",
+    # joblib / threadpoolctl / cloudpickle are scikit-learn's own dependencies; they
+    # are listed because the install here uses --no-deps to avoid pulling a second
+    # numpy into the target directory.
+    "joblib==1.5.2",
+    "threadpoolctl==3.6.0",
+    "cloudpickle==3.1.2",
     # Provider-specific, not ChatOpenAI. langchain_openai's own docs state that
     # ChatOpenAI does not preserve third-party response fields such as
     # `reasoning_content`; ChatDeepSeek does, and DeepSeek's reasoning is then

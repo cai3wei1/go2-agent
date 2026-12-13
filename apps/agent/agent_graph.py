@@ -28,7 +28,9 @@ import asyncio
 import json
 import logging
 import math
+import sys
 import time
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Optional
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
@@ -43,6 +45,19 @@ from .safety import SafetyGuard
 from .workspace import (KIND_FACT, KIND_PREFERENCE, MAX_MESSAGES,  # noqa: F401
                         MAX_NOTES, NoteStore, SessionStore, format_for_context)
 from .spatial import SpatialMemory
+
+# The lidar plugin is a research harness under plugins/, not an installed package, so
+# it is loaded by path. Failure here must not take the agent down: the plugin's tools
+# simply do not appear, and the rest of the agent keeps working.
+_PLUGIN_DIR = Path(__file__).resolve().parents[2] / "plugins" / "lidar_nav"
+try:
+    if str(_PLUGIN_DIR) not in sys.path:
+        sys.path.insert(0, str(_PLUGIN_DIR))
+    import agent_tools as lidar_tools
+except Exception as _exc:  # noqa: BLE001
+    lidar_tools = None
+    logging.getLogger("go2.agent.graph").warning(
+        "lidar plugin unavailable (%s); its tools will be missing", _exc)
 
 if TYPE_CHECKING:  # pragma: no cover
     from go2_agent.vision import Go2Vision
@@ -131,31 +146,6 @@ def _extract_json_array(text: str) -> list:
         return out if isinstance(out, list) else []
     except Exception:  # noqa: BLE001
         return []
-
-
-def _sector_for_bearing(bearing_deg: float) -> str:
-    """Which of the eight lidar sectors a bearing falls in.
-
-    Sectors are 45 degrees wide, `front` centred on straight ahead, and the bearing
-    convention here is positive-to-the-right -- the same one `bearing_deg` uses, so
-    no sign flip is needed.
-    """
-    b = ((float(bearing_deg) + 180.0) % 360.0) - 180.0
-    if -22.5 <= b <= 22.5:
-        return "front"
-    if 22.5 < b <= 67.5:
-        return "front_right"
-    if 67.5 < b <= 112.5:
-        return "right"
-    if 112.5 < b <= 157.5:
-        return "back_right"
-    if -67.5 <= b < -22.5:
-        return "front_left"
-    if -112.5 <= b < -67.5:
-        return "left"
-    if -157.5 <= b < -112.5:
-        return "back_left"
-    return "back"
 
 
 def _summarise_sequence(messages: list[Any]) -> str:
@@ -392,7 +382,7 @@ SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户
 
 **当你需要知道"它多远""它多高"时，要主动去量，不要凭感觉说。**
 
-- **距离**：用 `lidar_path_clear` / `lidar_check` 拿真实测距。**但是主要用相机的数据，雷达只能告诉你某个方向是否有东西。**
+- **距离**：用 `see_objects` 拿物体级测距。**但是主要用相机的数据，雷达只能告诉你某个方向是否有东西。**
 - **高度**：结合"它在画面里的上下位置 + 雷达测的距离 + 相机高度 38.5 厘米"能算个大概。
   算出来的值要带上不确定度，说"大概 1.2 米高，误差二三成"，而不是"1.2 米"。
 
@@ -459,7 +449,7 @@ SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户
 
 ## 避障靠激光雷达
 
-`lidar_path_clear` 用雷达**真实测距**，不依赖物体类别。判断"能不能过去"用它。
+`plan_path_to` 用点云可通行区规划路线；`see_objects` 给物体级的位置与尺寸。
 相机只能看见知道类别的东西，**相机说"通畅"不能当保险**。
 
 `blocked: null` 表示雷达**无回波**（无回波）对于前边、左前、右前、左、右这几个方向来说就是表示空旷。
@@ -1095,33 +1085,13 @@ class RobotAgent:
 
             # Each detection gains the geometry in a form that can be acted on: the
             # angle is measured, not guessed, so a turn can be computed from it.
-            # Lidar gives the only true ranges we have. Fetched once for the whole
-            # frame rather than per detection.
-            sectors: dict[str, Any] = {}
-            try:
-                lobs = await client.lidar_obstacles()
-                if lobs.ok:
-                    sectors = (lobs.data or {}).get("sector_distances_m") or {}
-            except Exception as exc:  # noqa: BLE001
-                log.warning("lidar unavailable for distance estimates: %s", exc)
-
+            # Distances are no longer guessed from a lidar sector here: see_objects
+            # reports objects with their own measured position and size, which is a
+            # different (and better) answer than "nearest return in a 45 degree wedge".
             detections = []
             for d in result.detections:
                 row = d.to_dict()
                 row["framing"] = d.framing()
-
-                # Distance: the closest lidar return in the sector the object sits
-                # in. Labelled, because it is a sector minimum and not a
-                # measurement of this object.
-                sector = _sector_for_bearing(d.bearing_deg)
-                dist = sectors.get(sector) if sector else None
-                row["lidar_sector"] = sector
-                row["lidar_distance_m"] = dist
-                if isinstance(dist, (int, float)) and dist > 0:
-                    row["distance_source"] = f"雷达 {sector} 扇区最小值（不是这个物体单独的测距）"
-                    # Height needs a distance; this is the only one available.
-                    row["size_estimate"] = d.approx_height_m(dist)
-
                 detections.append(row)
 
             hints: list[str] = []
@@ -1215,58 +1185,6 @@ class RobotAgent:
         # ------------------------------------------------------------------
 
         @tool
-        async def lidar_check(direction: str = "front") -> str:
-            """用激光雷达测量指定方向的净空距离（真实测距，不依赖物体类别）。
-
-            direction 可选：front / front_left / left / back_left / back /
-            back_right / right / front_right。距离以机器狗自身为原点，单位米。
-
-            **关键**：known=false 表示该方向没有回波，即"未知"，**不等于通畅**。
-            判断能否通行请优先用 lidar_path_clear。
-            """
-            res = await client.lidar_clearance(direction, 30.0)
-            if not res.ok:
-                return json.dumps({"ok": False, "error": res.error,
-                                   "data": res.data}, ensure_ascii=False)
-            data = res.data or {}
-            if data.get("available") is False:
-                return json.dumps({"ok": False,
-                                   "reason": data.get("reason", "雷达不可用")},
-                                  ensure_ascii=False)
-            return json.dumps({"ok": True, **data}, ensure_ascii=False)
-
-        @tool
-        async def lidar_path_clear(min_clearance_m: float = 0.6) -> str:
-            """用激光雷达判断正前方能否通过（真实测距）。
-
-            返回 blocked：true=有障碍、false=前方净空足够、**null=无法确定**。
-            null 不等于安全。同时给出八个方向的最近障碍距离。
-            """
-            res = await client.lidar_obstacles(min_clearance_m, 25.0)
-            if not res.ok:
-                return json.dumps({"ok": False, "error": res.error,
-                                   "data": res.data}, ensure_ascii=False)
-            data = res.data or {}
-            if data.get("available") is False:
-                return json.dumps({"ok": False,
-                                   "reason": data.get("reason", "雷达不可用")},
-                                  ensure_ascii=False)
-            path = data.get("path") or {}
-            out = {
-                "ok": data.get("ok", False),
-                "blocked": path.get("blocked"),
-                "reason": path.get("reason"),
-                "clearance_front_m": path.get("clearance_m"),
-                "sector_distances_m": data.get("sector_distances_m"),
-                "frame": data.get("frame"),
-                "body_points": data.get("body_points"),
-                "touching": path.get("touching"),
-            }
-            if out["blocked"] is None:
-                out["advice"] = "无法确定，建议先小步试探或换个方向"
-            return json.dumps(out, ensure_ascii=False)
-
-        @tool
         async def lidar_status() -> str:
             """查看激光雷达是否正常工作（是否在出数据、解码是否成功）。"""
             res = await client.lidar_status()
@@ -1274,6 +1192,80 @@ class RobotAgent:
                 return json.dumps({"ok": False, "error": res.error,
                                    "data": res.data}, ensure_ascii=False)
             return json.dumps(res.data or {}, ensure_ascii=False)
+
+        # ------------------------------------------------------------------
+        # perception, map and planning come from the lidar plugin
+        #
+        # These replace the earlier per-direction ranging helpers. The plugin works on
+        # objects, not bearings: it fits a box per object with a class, keeps a map
+        # across calls, and plans on a passable region derived from the raw cloud.
+        # ------------------------------------------------------------------
+
+        async def _lidar(fn, *args, **kwargs) -> str:
+            if lidar_tools is None:
+                return json.dumps({"ok": False,
+                                   "error": "lidar plugin unavailable"}, ensure_ascii=False)
+            try:
+                out = await asyncio.to_thread(fn, *args, **kwargs)
+            except Exception as exc:  # noqa: BLE001
+                return json.dumps({"ok": False,
+                                   "error": f"{type(exc).__name__}: {exc}"},
+                                  ensure_ascii=False)
+            return json.dumps(out, ensure_ascii=False, default=str)
+
+        @tool
+        async def see_objects() -> str:
+            """用激光雷达扫描并识别周围物体，返回每个物体的类别、中心位置、长宽、高度和距离。
+
+            这是雷达的物体级输出（拟合包围盒），比"某个方向最近多远"有用得多：
+            返回的坐标是世界坐标，可以直接拿去规划或走过去。
+            识别不到不等于不存在——只覆盖雷达看过的地方。
+            """
+            return await _lidar(lidar_tools.service().see_objects if lidar_tools else None)
+
+        @tool
+        async def update_object_map() -> str:
+            """把当前这一帧扫描并入持久的物体地图，并返回地图现在有多少条目。
+
+            地图是累积的：走一圈再调用几次，就能记住整间屋子的东西。
+            """
+            return await _lidar(lidar_tools.service().update_map if lidar_tools else None)
+
+        @tool
+        async def where_is_object(kind: str) -> str:
+            """查询地图里某一类物体在哪。kind 用英文小写类别，例如 table、chair、box、sofa。
+
+            返回世界坐标、尺寸、是否已确认、被看到过几次。
+            空列表表示"还没看到过这类东西"，不等于屋里没有。
+            """
+            if lidar_tools is None:
+                return json.dumps({"ok": False, "error": "lidar plugin unavailable"},
+                                  ensure_ascii=False)
+            return await _lidar(lidar_tools.service().where_is, kind)
+
+        @tool
+        async def what_is_at_point(x: float, y: float) -> str:
+            """查询世界坐标 (x, y) 处是自由、占据还是未知。"""
+            if lidar_tools is None:
+                return json.dumps({"ok": False, "error": "lidar plugin unavailable"},
+                                  ensure_ascii=False)
+            return await _lidar(lidar_tools.service().what_is_at, x, y)
+
+        @tool
+        async def plan_path_to(x: float = 0.0, y: float = 0.0,
+                               object_kind: str = "") -> str:
+            """规划一条从当前位置到 (x, y) 的路径；给了 object_kind 则规划到该类物体旁边。
+
+            可通行区由点云直接推导（障碍按 0.45 m 膨胀，未知区域不可通行），返回
+            路径点、长度、失败原因。**只规划，不驱动**——要用移动工具去走，这样原有的
+            安全检查仍然生效。
+            """
+            if lidar_tools is None:
+                return json.dumps({"ok": False, "error": "lidar plugin unavailable"},
+                                  ensure_ascii=False)
+            kind = object_kind.strip() if isinstance(object_kind, str) else ""
+            return await _lidar(lidar_tools.service().plan_to, x, y,
+                                kind if kind else None)
 
         # ------------------------------------------------------------------
         # spatial memory + systematic search
@@ -1687,9 +1679,12 @@ class RobotAgent:
             "describe_scene": describe_scene,
             "check_path_clear": check_path_clear,
             "read_text_in_view": read_text_in_view,
-            "lidar_check": lidar_check,
-            "lidar_path_clear": lidar_path_clear,
             "lidar_status": lidar_status,
+            "see_objects": see_objects,
+            "update_object_map": update_object_map,
+            "where_is_object": where_is_object,
+            "what_is_at_point": what_is_at_point,
+            "plan_path_to": plan_path_to,
             "remember_note": remember_note,
             "forget_note": forget_note,
             "list_notes": list_notes,

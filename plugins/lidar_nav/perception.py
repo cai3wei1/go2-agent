@@ -372,8 +372,9 @@ def extract_wall_lines(points_world: np.ndarray,
     if raw is None:
         return []
     segments = []
-    for seg in raw:
-        px1, py1, px2, py2 = seg[0]
+    # OpenCV builds differ here: some return (N, 1, 4) and some return (N, 4).
+    # Normalise to rows of four so the plugin does not depend on the build it runs on.
+    for px1, py1, px2, py2 in np.asarray(raw).reshape(-1, 4):
         segments.append({
             "a": (float(x0 + px1 * cfg.wall_res), float(y0 + py1 * cfg.wall_res)),
             "b": (float(x0 + px2 * cfg.wall_res), float(y0 + py2 * cfg.wall_res)),

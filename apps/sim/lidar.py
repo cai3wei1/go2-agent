@@ -177,9 +177,14 @@ class LidarSim:
                 # rng.random() 返回 [0,1) 均匀随机数，小于概率就丢弃。
                 if p.dropout and self.rng.random() < p.dropout:
                     continue
-                # 模拟薄部件漏检：如果本帧决定某些薄部件看不见（见 thin 的说明），
-                # 那么命中这些部件的回波以 thin_loss 的概率被丢弃。
-                if thin and self.rng.random() < p.thin_loss:
+                # 模拟薄部件漏检：只有**命中的那个盒子**被判为本帧看不清时才丢弃。
+                # 原来是"薄件集合非空就按概率丢所有回波"，等于薄件存在时连墙也会漏。
+                hit_box = None
+                for (_t, _z0, _z1, _box) in hits:
+                    if abs(_t - dist) < 1e-6:
+                        hit_box = _box
+                        break
+                if hit_box is not None and id(hit_box) in thin:
                     continue
 
                 # 距离噪声应该加在距离上，而不是加在坐标上：真实测量值
@@ -304,18 +309,34 @@ class LidarSim:
         return [max(ELEV_MIN_RAD, min(ELEV_MAX_RAD, e)) for e in raw]
 
     def _azimuths(self) -> list[float]:
+        """Azimuths for one frame.
+
+        The real L1 is non-repetitive in azimuth as well as in elevation, and that is
+        not a detail: with a fixed 1-degree grid a 5 cm object at 3 m (0.97 degree
+        wide) can sit exactly between two rays and never be hit, no matter how long
+        the robot stays still. Measured before this change: aiming straight at a
+        kitchen utensil hit it, scanning that pose for 40 frames hit it zero times.
+        The random sub-step offset per ray reproduces the coverage the real sensor
+        gets from its non-repetitive pattern.
+        """
         step = max(0.1, float(self.params.azimuth_step_deg))
-        return [math.radians(a * step) for a in range(int(round(360.0 / step)))]
+        n = int(round(360.0 / step))
+        if getattr(self.params, "non_repetitive", False):
+            return [math.radians((a + self.rng.random()) * step) for a in range(n)]
+        return [math.radians(a * step) for a in range(n)]
 
     def _thin_boxes(self) -> set[int]:
-        """太窄以至于本帧无法被拾取的部件索引，前提是启用了该功能。"""
+        """Box ids that are too narrow to be picked up this frame.
+
+        Returns ids (not indices) so the caller can test the box it actually hit.
+        """
         p = self.params
         if p.min_width_m <= 0 or p.thin_loss <= 0:
             return set()
         out = set()
-        for i, box in enumerate(self.world.boxes()):
+        for box in self.world.boxes():
             if min(box.hx, box.hy) * 2.0 < p.min_width_m and self.rng.random() < p.thin_loss:
-                out.add(i)
+                out.add(id(box))
         return out
 
     @staticmethod

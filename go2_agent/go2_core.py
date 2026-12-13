@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import math
 import json
 import logging
 import random
@@ -855,6 +856,64 @@ class Go2Controller:
             delay = next_at - time.monotonic()
             await asyncio.sleep(delay if delay > 0 else 0.0)
 
+    def _pose_xy_yaw(self) -> Optional[tuple[float, float, float]]:
+        """Odometry pose (x, y, yaw) from telemetry, or None if not available yet.
+
+        Uses the public `telemetry` property rather than the raw `_telemetry` dict: the
+        simulator overrides that property and computes odometry from its own pose, so
+        the private field is empty there.
+        """
+        try:
+            t = self.telemetry or {}
+        except Exception:  # noqa: BLE001
+            t = {}
+        try:
+            pos = t.get("position")
+            rpy = t.get("rpy")
+            if pos is None or rpy is None:
+                return None
+            return (float(pos[0]), float(pos[1]), float(rpy[2]))
+        except (TypeError, IndexError, ValueError):
+            return None
+
+    def _observe_motion(self, pose0, vx: float, vy: float, vyaw: float,
+                        seconds: float) -> None:
+        """Feed one commanded/measured motion pair to the auto-calibrator.
+
+        Called from move_for, which is the only place velocity commands are issued,
+        so every walk, strafe and turn is measured exactly once.
+        """
+        pose1 = self._pose_xy_yaw()
+        if pose0 is None or pose1 is None:
+            return
+        from . import autocal
+        cal_obj = autocal.get()
+        dx = pose1[0] - pose0[0]
+        dy = pose1[1] - pose0[1]
+        dyaw = pose1[2] - pose0[2]
+        while dyaw > math.pi:
+            dyaw -= 2.0 * math.pi
+        while dyaw < -math.pi:
+            dyaw += 2.0 * math.pi
+        # Reference frame: the heading the motion was COMMANDED at. Using the average
+        # of start and end heading rotates the frame with the drift and cancels most of
+        # the arc -- measured 0.2% that way against a true 4.7%.
+        c, s = math.cos(pose0[2]), math.sin(pose0[2])
+        body_dx = dx * c + dy * s
+        body_dy = -dx * s + dy * c
+
+        if abs(vyaw) * seconds >= math.radians(5.0):
+            cal_obj.observe_rotation(math.degrees(vyaw * seconds),
+                                     math.degrees(dyaw))
+
+        speed = math.hypot(vx, vy)
+        if speed * seconds >= 0.20:
+            ux, uy = vx / speed, vy / speed
+            along = body_dx * ux + body_dy * uy
+            across = -body_dx * uy + body_dy * ux
+            cal_obj.observe_translation(speed * seconds, along, across)
+            cal_obj.save()
+
     async def move_for(
         self, vx: float = 0.0, vy: float = 0.0, vyaw: float = 0.0, seconds: float = 1.0
     ) -> None:
@@ -875,11 +934,17 @@ class Go2Controller:
             with contextlib.suppress(asyncio.CancelledError):
                 await self._move_task
 
+        pose_before = self._pose_xy_yaw()
         self._move_task = asyncio.create_task(self._move_publisher(vx, vy, vyaw))
         try:
             await asyncio.sleep(seconds)
         finally:
             await self.stop_move()
+        # Let odometry settle before reading the "after" pose, otherwise the reading
+        # is from before the last command took effect and the ratio looks wrong.
+        await asyncio.sleep(0.20)
+        with contextlib.suppress(Exception):
+            self._observe_motion(pose_before, vx, vy, vyaw, seconds)
 
     async def forward(self, speed: float = 0.3, seconds: float = 1.5) -> None:
         await self.move_for(vx=speed, seconds=seconds)

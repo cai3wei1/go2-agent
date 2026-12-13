@@ -495,7 +495,25 @@ async def health() -> dict[str, Any]:
 
 @app.get("/status")
 async def status() -> dict[str, Any]:
-    return session().status()
+    out = session().status()
+    # Motion factors estimated from odometry (autocal), so a drifted factor is
+    # visible instead of silently degrading every move.
+    try:
+        from go2_agent import autocal
+        out["autocal"] = autocal.get().snapshot()
+    except Exception as exc:  # noqa: BLE001
+        out["autocal"] = {"error": str(exc)}
+    return out
+
+
+@app.post("/autocal/reset")
+async def autocal_reset() -> dict[str, Any]:
+    """Forget the learned factors and go back to the measured defaults."""
+    from go2_agent import autocal
+    ac = autocal.get()
+    ac.reset()
+    ac.save()
+    return {"ok": True, "autocal": ac.snapshot()}
 
 
 @app.get("/actions")

@@ -63,6 +63,24 @@ MAX_SPEED_MS = 2.5
 MAX_DISTANCE_M = 10.0
 MAX_TURN_DEG = 360.0
 
+def arc_curvature() -> float:
+    """Signed curvature of a straight walk, 1/m, as currently estimated.
+
+    The robot has legs, not wheels: this is the body walking an arc, not slipping. A
+    straight walk of length L ends up 0.5 * kappa * L^2 off the commanded line.
+    """
+    from . import autocal
+    return autocal.get().arc_curvature
+
+
+def calibration_defaults() -> dict:
+    """The measured constants, independent of what the estimator currently says."""
+    return {"distance_factor": DISTANCE_FACTOR, "angle_factor": ANGLE_FACTOR,
+            "arc_curvature_per_m": DEFAULT_ARC_CURVATURE_M}
+
+
+DEFAULT_ARC_CURVATURE_M = 0.15      # radius 6.67 m; 0.30 m over 2 m
+
 # Defaults for ordinary, unhurried movement.
 DEFAULT_SPEED_MS = 0.35
 DEFAULT_TURN_RATE = 1.0          # rad/s
@@ -188,17 +206,25 @@ def angle_to_pixel(deg: float, width_px: int = IMAGE_WIDTH_PX,
 # --------------------------------------------------------------------------
 
 def command_distance(distance_m: float) -> float:
-    """Inflate a requested distance into the value to send to the robot."""
-    return distance_m * DISTANCE_FACTOR
+    """Inflate a requested distance into the value to send to the robot.
+
+    The factor is the live estimate from `autocal`, which starts at the measured
+    constant DISTANCE_FACTOR and is refined from odometry as the robot moves. Nothing
+    changes until at least three usable observations exist.
+    """
+    from . import autocal
+    return distance_m * autocal.get().distance_factor
 
 
 def command_degrees(degrees: float) -> float:
     """Inflate a requested rotation into the value to send to the robot.
 
     The sign is preserved, so this is safe for left (positive) and right
-    (negative) turns alike.
+    (negative) turns alike. Like `command_distance`, the factor is the live estimate
+    from `autocal`, defaulting to the measured ANGLE_FACTOR.
     """
-    return degrees * ANGLE_FACTOR
+    from . import autocal
+    return degrees * autocal.get().angle_factor
 
 
 @dataclass
@@ -231,9 +257,13 @@ class CalibrationSummary:
 
 
 def summary() -> CalibrationSummary:
+    # Report what is actually in use, which may be the auto-estimated value rather
+    # than the constant; `calibration_defaults()` still exposes the measured ones.
+    from . import autocal
+    live = autocal.get()
     return CalibrationSummary(
-        distance_factor=DISTANCE_FACTOR,
-        angle_factor=ANGLE_FACTOR,
+        distance_factor=round(live.distance_factor, 4),
+        angle_factor=round(live.angle_factor, 4),
         max_speed_ms=MAX_SPEED_MS,
         fov_center_deg=FOV_CENTER_DEG,
         fov_bottom_deg=FOV_BOTTOM_DEG,

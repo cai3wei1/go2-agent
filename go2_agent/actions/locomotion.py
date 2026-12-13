@@ -39,6 +39,76 @@ async def _ensure_standing(go2: Go2Controller) -> None:
     await ensure_standing(go2)
 
 
+# Straight-walk compensation.
+#
+# The body walks an arc (legs, not wheels) of curvature kappa: over a distance L its
+# heading turns by theta = kappa*L and the path's chord sits at theta/2 from the initial
+# heading. Aiming the initial heading off by -theta/2 puts the chord -- and the end
+# point -- back on the commanded line. The leftover error is O(theta^3), millimetres at
+# room scale.
+#
+# Splitting the walk and straightening between segments does NOT work: each segment
+# still accumulates its own lateral offset, so the displacement survives even though the
+# heading is restored. Measured, that approach recovered only 15-33%.
+WALK_AIM_MIN_DEG = 0.5
+
+# Measured on the simulator: a turn command needs about this long before the body
+# actually starts rotating, so `delivered = rate * (t - TURN_STARTUP_S)`. Without it a
+# short precision turn delivers only 20-40% of the requested angle -- which is exactly
+# what made the aim compensation recover 30% of the lateral error instead of nearly all.
+# MUST be re-measured on hardware: gait and payload change the ramp.
+TURN_STARTUP_S = 0.15
+
+
+async def _turn_by(go2: Go2Controller, degrees: float, rate: float = TURN_RATE) -> None:
+    """Precision in-place turn by `degrees`.
+
+    Requests the RAW angle and adds the startup time, rather than leaning on the learned
+    angle factor: that factor is estimated from a mix of turn durations and already
+    contains the average ramp, so using both here would over-rotate long turns.
+    """
+    import math
+
+    if abs(degrees) < WALK_AIM_MIN_DEG:
+        return
+    seconds = abs(math.radians(degrees)) / rate + TURN_STARTUP_S
+    if degrees > 0:
+        await go2.turn_left(rate=rate, seconds=seconds)
+    else:
+        await go2.turn_right(rate=rate, seconds=seconds)
+
+
+async def _walk_straight(go2: Go2Controller, distance: float, speed: float,
+                         sign: float) -> dict:
+    """Walk a straight line, aiming off by half the arc so the end lands on it.
+
+    `sign` is +1 forward, -1 backward. Returns what was actually done, so the caller can
+    report it instead of pretending a single open-loop command was issued.
+    """
+    import math
+
+    kappa = cal.arc_curvature()
+    drift_deg = math.degrees(kappa * abs(distance)) * sign
+    aim_deg = -drift_deg / 2.0
+    aimed = False
+    if abs(aim_deg) >= WALK_AIM_MIN_DEG:
+        await _turn_by(go2, aim_deg)
+        aimed = True
+    seconds = _seconds_for(distance, speed)
+    if sign > 0:
+        await go2.forward(speed=speed, seconds=seconds)
+    else:
+        await go2.backward(speed=speed, seconds=seconds)
+    if aimed:
+        # the arc leaves the heading rotated by the full drift; taking it back out also
+        # restores the original heading, since the aim was half of it
+        await _turn_by(go2, -aim_deg)
+    return {"segments": 1,
+            "aim_deg": round(aim_deg, 2),
+            "expected_lateral_m": round(0.5 * kappa * distance * distance, 4),
+            "arc_curvature_per_m": round(kappa, 4)}
+
+
 def _seconds_for(distance: float, speed: float) -> float:
     """Duration to cover `distance` at `speed`, corrected for this robot.
 
@@ -65,11 +135,11 @@ def _seconds_for(distance: float, speed: float) -> float:
 async def walk_forward(go2: Go2Controller, distance: float = 1.0,
                        speed: float = DEFAULT_SPEED) -> ActionResult:
     await _ensure_standing(go2)
-    seconds = _seconds_for(distance, speed)
-    await go2.forward(speed=speed, seconds=seconds)
+    arc = await _walk_straight(go2, distance, speed, sign=+1.0)
     return ActionResult(action="walk_forward",
                         message=f"向前走了 {distance} 米（设定 {speed} m/s）",
-                        measured={"requested_distance": distance, "speed": speed})
+                        measured={"requested_distance": distance, "speed": speed,
+                                  **arc})
 
 
 @action(
@@ -81,11 +151,11 @@ async def walk_forward(go2: Go2Controller, distance: float = 1.0,
 async def walk_backward(go2: Go2Controller, distance: float = 0.5,
                         speed: float = DEFAULT_SPEED) -> ActionResult:
     await _ensure_standing(go2)
-    seconds = _seconds_for(distance, speed)
-    await go2.backward(speed=speed, seconds=seconds)
+    arc = await _walk_straight(go2, distance, speed, sign=-1.0)
     return ActionResult(action="walk_backward",
                         message=f"向后退了 {distance} 米",
-                        measured={"requested_distance": distance, "speed": speed})
+                        measured={"requested_distance": distance, "speed": speed,
+                                  **arc})
 
 
 @action(

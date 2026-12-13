@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-12-13 17:21:09",
+  "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/closed_loop.py --goals 0,1 --settle 2 --map data/map_drift.npz --bias-deg 6",
+  "sim_only": true,
+  "map": "single anchored map (anchoring.py); no unanchored map used",
+  "config": {
+    "arrive_xy_m": 0.25,
+    "arrive_yaw_deg": 20.0,
+    "lateral_tol_m": 0.3,
+    "max_replans": 3,
+    "vmax": 0.4,
+    "wmax": 0.9,
+    "step_s": 0.2
+  },
+  "runs": [
+    {
+      "goal_index": 0,
+      "goal_truth": [
+        0.5,
+        1.0
+      ],
+      "start_truth": [
+        1.8,
+        1.7
+      ],
+      "map_points": 18065,
+      "anchoring": {
+        "frames": 3,
+        "rejected": 0,
+        "corrections": [
+          {
+            "frame": 1,
+            "applied_dyaw_deg": 6.0,
+            "accepted": true,
+            "reason": "accepted",
+            "score": 0.6303,
+            "map_points": 17905
+          },
+          {
+            "frame": 2,
+            "applied_dyaw_deg": 5.5,
+            "accepted": true,
+            "reason": "accepted",
+            "score": 0.6639,
+            "map_points": 17976
+          },
+          {
+            "frame": 3,
+            "applied_dyaw_deg": 6.5,
+            "accepted": true,
+            "reason": "accepted",
+            "score": 0.6303,
+            "map_points": 18065
+          }
+        ]
+      },
+      "planned": false,
+      "plan_reason": "start_occupied",
+      "replans": 0,
+      "replan_reasons": {
+        "lateral": 0,
+        "new_obstacle": 0,
+        "blocked": 0
+      },
+      "final_xy_err": null,
+      "final_yaw_err_deg": null,
+      "lateral_errors": [],
+      "truth_clearance_min": null,
+      "truth_collisions": 0,
+      "duration_s": null,
+      "arrived": false
+    },
+    {
+      "goal_index": 1,
+      "goal_truth": [
+        2.5,
+        0.5
+      ],
+      "start_truth": [
+        1.8,
+        1.7
+      ],
+      "map_points": 18221,
+      "anchoring": {
+        "frames": 3,
+        "rejected": 1,
+        "corrections": [
+          {
+            "frame": 1,
+            "applied_dyaw_deg": 5.0,
+            "accepted": true,
+            "reason": "accepted",
+            "score": 0.5938,
+            "map_points": 17904
+          },
+          {
+            "frame": 2,
+            "applied_dyaw_deg": 6.75,
+            "accepted": true,
+            "reason": "accepted",
+            "score": 0.6172,
+            "map_points": 18051
+          },
+          {
+            "frame": 3,
+            "applied_dyaw_deg": 0.0,
+            "accepted": false,
+            "reason": "rejected_ambiguous",
+            "score": 0.7266,
+            "map_points": 18221
+          },
+          {
+            "frame": 4,
+            "applied_dyaw_deg": 6.0,
+            "accepted": true,
+            "reason": "accepted",
+            "score": 0.7566,
+            "map_points": 18464
+          },
+          {
+            "frame": 5,
+            "applied_dyaw_deg": 5.5,
+            "accepted": true,
+            "reason": "accepted",
+            "score": 0.7928,
+            "map_points": 18732
+          },
+          {
+            "frame": 6,
+            "applied_dyaw_deg": 5.5,
+            "accepted": true,
+            "reason": "accepted",
+            "score": 0.5522,
+            "map_points": 19003
+          },
+          {
+            "frame": 7,
+            "applied_dyaw_deg": 5.0,
+            "accepted": true,
+            "reason": "accepted",
+            "score": 0.5047,
+            "map_points": 19281
+          }
+        ]
+      },
+      "planned": true,
+      "plan_reason": "ok",
+      "replans": 3,
+      "replan_reasons": {
+        "lateral": 0,
+        "new_obstacle": 3,
+        "blocked": 0
+      },
+      "final_xy_err": 0.235,
+      "final_yaw_err_deg": 0.1,
+      "lateral_errors": [
+        0.0,
+        0.018,
+        0.033,
+        0.045,
+        0.057,
+        0.07,
+        0.08,
+        0.088,
+        0.096,
+        0.105,
+        0.11,
+        0.114,
+        0.118,
+        0.122,
+        0.123,
+        0.122,
+        0.121,
+        0.119,
+        0.117,
+        0.113,
+        0.108,
+        0.103,
+        0.097,
+        0.09,
+        0.082,
+        0.003,
+        0.005,
+        0.008,
+        0.011,
+        0.013,
+        0.014,
+        0.015,
+        0.017,
+        0.018,
+        0.019,
+        0.02,
+        0.021,
+        0.004,
+        0.006,
+        0.01,
+        0.012,
+        0.014,
+        0.018,
+        0.021,
+        0.023,
+        0.025,
+        0.026,
+        0.027,
+        0.029,
+        0.004,
+        0.006,
+        0.009,
+        0.012
+      ],
+      "truth_clearance_min": 0.6124997959183333,
+      "truth_collisions": 0,
+      "duration_s": 12.61,
+      "arrived": true,
+      "sim_collisions": 0
+    }
+  ],
+  "summary": {
+    "runs": 2,
+    "arrived": 1,
+    "completion_rate": 0.5,
+    "final_xy_err_median": 0.235,
+    "lateral_median": 0.025,
+    "lateral_p90": 0.118,
+    "lateral_max": 0.123,
+    "truth_collision_ticks": 0,
+    "truth_clearance_min": 0.6124997959183333
+  }
+}

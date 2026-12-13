@@ -1,17 +1,16 @@
 {
+  "eps_max_deg": 3.037,
+  "anchoring_accepted": 0,
+  "anchoring_rejected": 0,
+  "anchoring_applied_deg": [],
   "clean_points": 16588,
-  "drift_points": 17734,
-  "has_z": true,
-  "clean_wall_offsets_cm": {
-    "n": 5041,
+  "drift_points": 17298,
+  "clean_wall_offset_cm": {
     "p50": 5.0,
-    "p90": 54.2,
-    "max": 80.0
+    "p90": 54.2
   },
-  "drift_wall_offsets_cm": {
-    "n": 5696,
-    "p50": 10.0,
-    "p90": 50.0,
-    "max": 80.0
+  "drift_3deg_wall_offset_cm": {
+    "p50": 5.0,
+    "p90": 47.5
   }
 }

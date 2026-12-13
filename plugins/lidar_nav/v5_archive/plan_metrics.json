@@ -1,0 +1,1470 @@
+{
+  "manifest": {
+    "generated_at": "2026-12-13 17:08:05",
+    "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench_plan.py --dataset all",
+    "sim_only": true,
+    "dataset": "all",
+    "start_truth": [
+      1.8,
+      1.7
+    ],
+    "goal_points_truth": [
+      [
+        0.5,
+        1.0
+      ],
+      [
+        2.5,
+        0.5
+      ],
+      [
+        3.2,
+        -2.0
+      ],
+      [
+        0.5,
+        -1.0
+      ],
+      [
+        -3.0,
+        -1.0
+      ]
+    ],
+    "object_truth_ids": [
+      "table",
+      "box",
+      "trash",
+      "plant",
+      "cabinet"
+    ],
+    "inflation_default_m": 0.45,
+    "inflation_sweep_m": [
+      0.4,
+      0.45,
+      0.48,
+      0.5
+    ],
+    "validation": "paths are checked against apps/sim ground-truth boxes (SimObject.boxes() + Wall.boxes()), NOT against the map",
+    "truth_z_band_world": [
+      0.06,
+      0.52
+    ]
+  },
+  "start_truth_clearance": {
+    "min_m": 0.9,
+    "closest": "wall:wall"
+  },
+  "clean": {
+    "grid": {
+      "resolution_m": 0.1,
+      "width": 95,
+      "height": 65,
+      "origin": [
+        -4.7,
+        -3.15
+      ],
+      "inflation_m": 0.45,
+      "wall_bbox": [
+        -4.5,
+        4.45,
+        -2.95,
+        2.95
+      ],
+      "cells_total": 6175,
+      "cells_known": 5310,
+      "cells_unknown": 865,
+      "cells_occupied": 857,
+      "cells_blocked": 3791,
+      "cells_free": 2384,
+      "objects_confirmed": 11,
+      "wall_segments": 6
+    },
+    "start_map": [
+      1.8,
+      1.7
+    ],
+    "start_map_state": "free",
+    "start_info": {
+      "used": [
+        1.8,
+        1.7
+      ],
+      "fallback": false,
+      "primary_state": "free"
+    },
+    "point_goals": {
+      "records": [
+        {
+          "goal_truth": [
+            0.5,
+            1.0
+          ],
+          "goal_map": [
+            0.5,
+            1.0
+          ],
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.14,
+          "start_state": "free",
+          "goal_state": "free",
+          "path_length_m": 1.476,
+          "straight_m": 1.476,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.670820393249937,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.764,
+          "closest_truth": "wall:wall",
+          "min_truth_object_clearance_m": 0.951,
+          "closest_truth_object": "part:trash",
+          "truth_violation": false,
+          "truth_collision": false,
+          "truth_object_violation": false,
+          "map_clearance_violation": false
+        },
+        {
+          "goal_truth": [
+            2.5,
+            0.5
+          ],
+          "goal_map": [
+            2.5,
+            0.5
+          ],
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.19,
+          "start_state": "free",
+          "goal_state": "free",
+          "path_length_m": 1.411,
+          "straight_m": 1.389,
+          "ratio": 1.016,
+          "min_map_clearance_m": 0.5,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.506,
+          "closest_truth": "wall:wall",
+          "min_truth_object_clearance_m": 0.78,
+          "closest_truth_object": "part:trash",
+          "truth_violation": false,
+          "truth_collision": false,
+          "truth_object_violation": false,
+          "map_clearance_violation": false
+        },
+        {
+          "goal_truth": [
+            3.2,
+            -2.0
+          ],
+          "goal_map": [
+            3.2,
+            -2.0
+          ],
+          "ok": false,
+          "reason": "no_path",
+          "plan_ms": 7.12,
+          "start_state": "free",
+          "goal_state": "free",
+          "fail_stats": {
+            "expansions": 2123,
+            "start_state": "free",
+            "goal_state": "free"
+          }
+        },
+        {
+          "goal_truth": [
+            0.5,
+            -1.0
+          ],
+          "goal_map": [
+            0.5,
+            -1.0
+          ],
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.57,
+          "start_state": "free",
+          "goal_state": "free",
+          "path_length_m": 3.137,
+          "straight_m": 2.997,
+          "ratio": 1.047,
+          "min_map_clearance_m": 0.5385164807134504,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.62,
+          "closest_truth": "wall:wall",
+          "min_truth_object_clearance_m": 0.951,
+          "closest_truth_object": "part:trash",
+          "truth_violation": false,
+          "truth_collision": false,
+          "truth_object_violation": false,
+          "map_clearance_violation": false
+        },
+        {
+          "goal_truth": [
+            -3.0,
+            -1.0
+          ],
+          "goal_map": [
+            -3.0,
+            -1.0
+          ],
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 1.32,
+          "start_state": "free",
+          "goal_state": "free",
+          "path_length_m": 5.928,
+          "straight_m": 5.507,
+          "ratio": 1.076,
+          "min_map_clearance_m": 0.5,
+          "smoothed": false,
+          "min_truth_clearance_m": 0.215,
+          "closest_truth": "part:table",
+          "min_truth_object_clearance_m": 0.215,
+          "closest_truth_object": "part:table",
+          "truth_violation": true,
+          "truth_collision": false,
+          "truth_object_violation": true,
+          "map_clearance_violation": false
+        }
+      ],
+      "summary": {
+        "n": 5,
+        "success": 4,
+        "success_rate": 0.8,
+        "ratio": {
+          "n": 4,
+          "min": 1.0,
+          "median": 1.031,
+          "max": 1.076,
+          "p90": 1.067
+        },
+        "plan_ms": {
+          "n": 5,
+          "min": 0.14,
+          "median": 0.57,
+          "max": 7.12,
+          "p90": 4.8
+        },
+        "min_map_clearance_m": {
+          "n": 4,
+          "min": 0.5,
+          "median": 0.519,
+          "max": 0.671,
+          "p90": 0.631
+        },
+        "min_truth_clearance_m": {
+          "n": 4,
+          "min": 0.215,
+          "median": 0.563,
+          "max": 0.764,
+          "p90": 0.721
+        },
+        "truth_violations": 1,
+        "truth_collisions": 0,
+        "truth_violation_details": [
+          {
+            "goal": [
+              -3.0,
+              -1.0
+            ],
+            "min_truth_clearance_m": 0.215,
+            "closest": "part:table"
+          }
+        ],
+        "map_clearance_violations": 0,
+        "failures": [
+          {
+            "goal": [
+              3.2,
+              -2.0
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              3.2,
+              -2.0
+            ],
+            "goal_state": "free"
+          }
+        ]
+      }
+    },
+    "object_goals": {
+      "records": [
+        {
+          "truth_id": "table",
+          "entry_id": "obj-0011",
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.31,
+          "path_length_m": 1.729,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.608276253029822,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.766,
+          "closest_truth": "part:person",
+          "truth_violation": false,
+          "truth_collision": false,
+          "standoff_map": [
+            0.128,
+            1.259
+          ],
+          "standoff_truth": [
+            0.128,
+            1.259
+          ],
+          "standoff_to_truth_object_center_m": 1.55,
+          "standoff_radius_stats": {
+            "standoff_radius_m": 0.967,
+            "object_circumscribed_radius_m": 0.417,
+            "standoff_distance_to_center_m": 0.967,
+            "candidates_tried": 1
+          },
+          "map_clearance_violation": false
+        },
+        {
+          "truth_id": "box",
+          "entry_id": "obj-0016",
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.18,
+          "path_length_m": 2.1,
+          "ratio": 1.061,
+          "min_map_clearance_m": 0.5,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.453,
+          "closest_truth": "wall:wall",
+          "truth_violation": false,
+          "truth_collision": false,
+          "standoff_map": [
+            2.313,
+            -0.211
+          ],
+          "standoff_truth": [
+            2.313,
+            -0.211
+          ],
+          "standoff_to_truth_object_center_m": 0.993,
+          "standoff_radius_stats": {
+            "standoff_radius_m": 0.863,
+            "object_circumscribed_radius_m": 0.313,
+            "standoff_distance_to_center_m": 0.863,
+            "candidates_tried": 1
+          },
+          "map_clearance_violation": false
+        },
+        {
+          "truth_id": "trash",
+          "entry_id": "obj-0003",
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.05,
+          "path_length_m": 0.248,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.632455532033676,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.705,
+          "closest_truth": "part:trash",
+          "truth_violation": false,
+          "truth_collision": false,
+          "standoff_map": [
+            2.047,
+            1.688
+          ],
+          "standoff_truth": [
+            2.047,
+            1.688
+          ],
+          "standoff_to_truth_object_center_m": 0.893,
+          "standoff_radius_stats": {
+            "standoff_radius_m": 0.784,
+            "object_circumscribed_radius_m": 0.234,
+            "standoff_distance_to_center_m": 0.784,
+            "candidates_tried": 1
+          },
+          "map_clearance_violation": false
+        },
+        {
+          "truth_id": "plant",
+          "entry_id": "obj-0009",
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 1.38,
+          "path_length_m": 5.941,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.5656854249492381,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.492,
+          "closest_truth": "part:table",
+          "truth_violation": false,
+          "truth_collision": false,
+          "standoff_map": [
+            -3.275,
+            -1.39
+          ],
+          "standoff_truth": [
+            -3.275,
+            -1.39
+          ],
+          "standoff_to_truth_object_center_m": 0.981,
+          "standoff_radius_stats": {
+            "standoff_radius_m": 0.869,
+            "object_circumscribed_radius_m": 0.319,
+            "standoff_distance_to_center_m": 0.869,
+            "candidates_tried": 1
+          },
+          "map_clearance_violation": false
+        },
+        {
+          "truth_id": "cabinet",
+          "entry_id": "obj-0002",
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.2,
+          "path_length_m": 1.596,
+          "ratio": 1.095,
+          "min_map_clearance_m": 0.5,
+          "smoothed": false,
+          "min_truth_clearance_m": 0.534,
+          "closest_truth": "part:trash",
+          "truth_violation": false,
+          "truth_collision": false,
+          "standoff_map": [
+            3.11,
+            1.06
+          ],
+          "standoff_truth": [
+            3.11,
+            1.06
+          ],
+          "standoff_to_truth_object_center_m": 1.19,
+          "standoff_radius_stats": {
+            "standoff_radius_m": 1.097,
+            "object_circumscribed_radius_m": 0.547,
+            "standoff_distance_to_center_m": 1.097,
+            "candidates_tried": 1
+          },
+          "map_clearance_violation": false
+        }
+      ],
+      "summary": {
+        "n": 5,
+        "success": 5,
+        "success_rate": 1.0,
+        "ratio": {
+          "n": 5,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.095,
+          "p90": 1.081
+        },
+        "plan_ms": {
+          "n": 5,
+          "min": 0.05,
+          "median": 0.2,
+          "max": 1.38,
+          "p90": 0.952
+        },
+        "min_map_clearance_m": {
+          "n": 5,
+          "min": 0.5,
+          "median": 0.566,
+          "max": 0.632,
+          "p90": 0.623
+        },
+        "min_truth_clearance_m": {
+          "n": 5,
+          "min": 0.453,
+          "median": 0.534,
+          "max": 0.766,
+          "p90": 0.742
+        },
+        "truth_violations": 0,
+        "truth_collisions": 0,
+        "truth_violation_details": [],
+        "map_clearance_violations": 0,
+        "failures": []
+      }
+    },
+    "kind_goal_demo": [
+      {
+        "kind": "table",
+        "ok": false,
+        "reason": "object_not_found",
+        "target": null
+      },
+      {
+        "kind": "box",
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0016",
+          "kind": "cube",
+          "center": [
+            2.46,
+            -1.06
+          ]
+        }
+      },
+      {
+        "kind": "trash",
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0003",
+          "kind": "other",
+          "center": [
+            2.82,
+            1.82
+          ]
+        }
+      },
+      {
+        "kind": "plant",
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0012",
+          "kind": "other",
+          "center": [
+            0.11,
+            2.19
+          ]
+        }
+      },
+      {
+        "kind": "cabinet",
+        "ok": false,
+        "reason": "object_not_found",
+        "target": null
+      }
+    ],
+    "inflation_sweep": [
+      {
+        "inflation_m": 0.4,
+        "success": 4,
+        "n": 5,
+        "success_rate": 0.8,
+        "ratio_median": 1.0,
+        "ratio_max": 1.041,
+        "min_map_clearance_m": 0.5,
+        "truth_violations": 0,
+        "failures": [
+          {
+            "goal": [
+              3.2,
+              -2.0
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              3.2,
+              -2.0
+            ],
+            "goal_state": "free"
+          }
+        ]
+      },
+      {
+        "inflation_m": 0.45,
+        "success": 4,
+        "n": 5,
+        "success_rate": 0.8,
+        "ratio_median": 1.031,
+        "ratio_max": 1.076,
+        "min_map_clearance_m": 0.519,
+        "truth_violations": 1,
+        "failures": [
+          {
+            "goal": [
+              3.2,
+              -2.0
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              3.2,
+              -2.0
+            ],
+            "goal_state": "free"
+          }
+        ]
+      },
+      {
+        "inflation_m": 0.48,
+        "success": 4,
+        "n": 5,
+        "success_rate": 0.8,
+        "ratio_median": 1.031,
+        "ratio_max": 1.076,
+        "min_map_clearance_m": 0.519,
+        "truth_violations": 1,
+        "failures": [
+          {
+            "goal": [
+              3.2,
+              -2.0
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              3.2,
+              -2.0
+            ],
+            "goal_state": "free"
+          }
+        ]
+      },
+      {
+        "inflation_m": 0.5,
+        "success": 4,
+        "n": 5,
+        "success_rate": 0.8,
+        "ratio_median": 1.044,
+        "ratio_max": 1.076,
+        "min_map_clearance_m": 0.561,
+        "truth_violations": 1,
+        "failures": [
+          {
+            "goal": [
+              3.2,
+              -2.0
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              3.2,
+              -2.0
+            ],
+            "goal_state": "free"
+          }
+        ]
+      }
+    ],
+    "resolution_sensitivity_0p05": [
+      {
+        "goal_truth": [
+          0.5,
+          1.0
+        ],
+        "ok_0p05": true,
+        "reason": "ok",
+        "ratio": 1.0,
+        "path_length_m": 1.476
+      },
+      {
+        "goal_truth": [
+          2.5,
+          0.5
+        ],
+        "ok_0p05": true,
+        "reason": "ok",
+        "ratio": 1.019,
+        "path_length_m": 1.415
+      },
+      {
+        "goal_truth": [
+          3.2,
+          -2.0
+        ],
+        "ok_0p05": false,
+        "reason": "no_path",
+        "ratio": null,
+        "path_length_m": null
+      },
+      {
+        "goal_truth": [
+          0.5,
+          -1.0
+        ],
+        "ok_0p05": true,
+        "reason": "ok",
+        "ratio": 1.022,
+        "path_length_m": 3.062
+      },
+      {
+        "goal_truth": [
+          -3.0,
+          -1.0
+        ],
+        "ok_0p05": true,
+        "reason": "ok",
+        "ratio": 1.001,
+        "path_length_m": 5.512
+      }
+    ],
+    "ghost_filter_sensitivity": {
+      "removed_entries": 0,
+      "n": 0,
+      "success": 0,
+      "note": "semantic map had no unmatched entries"
+    },
+    "elapsed_s": 0.2
+  },
+  "drift": {
+    "grid": {
+      "resolution_m": 0.1,
+      "width": 94,
+      "height": 65,
+      "origin": [
+        -4.75,
+        -3.25
+      ],
+      "inflation_m": 0.45,
+      "wall_bbox": [
+        -4.55,
+        4.3,
+        -3.05,
+        2.9
+      ],
+      "cells_total": 6110,
+      "cells_known": 5340,
+      "cells_unknown": 770,
+      "cells_occupied": 814,
+      "cells_blocked": 3905,
+      "cells_free": 2205,
+      "objects_confirmed": 20,
+      "wall_segments": 4
+    },
+    "start_map": [
+      -3.6,
+      -1.0
+    ],
+    "start_map_state": "free",
+    "start_info": {
+      "used": [
+        -3.6,
+        -1.0
+      ],
+      "fallback": true,
+      "primary": [
+        1.798,
+        1.71
+      ],
+      "primary_state": "occupied"
+    },
+    "point_goals": {
+      "records": [
+        {
+          "goal_truth": [
+            0.5,
+            1.0
+          ],
+          "goal_map": [
+            0.47,
+            1.06
+          ],
+          "ok": false,
+          "reason": "goal_blocked",
+          "plan_ms": 0.01,
+          "start_state": "free",
+          "goal_state": "inflated",
+          "fail_stats": {
+            "expansions": 0,
+            "start_state": "free",
+            "goal_state": "inflated"
+          }
+        },
+        {
+          "goal_truth": [
+            2.5,
+            0.5
+          ],
+          "goal_map": [
+            2.45,
+            0.48
+          ],
+          "ok": false,
+          "reason": "no_path",
+          "plan_ms": 7.84,
+          "start_state": "free",
+          "goal_state": "free",
+          "fail_stats": {
+            "expansions": 2001,
+            "start_state": "free",
+            "goal_state": "free"
+          }
+        },
+        {
+          "goal_truth": [
+            3.2,
+            -2.0
+          ],
+          "goal_map": [
+            3.06,
+            -2.04
+          ],
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 1.59,
+          "start_state": "free",
+          "goal_state": "free",
+          "path_length_m": 7.125,
+          "straight_m": 6.742,
+          "ratio": 1.057,
+          "min_map_clearance_m": 0.5,
+          "smoothed": false,
+          "min_truth_clearance_m": 0.0,
+          "closest_truth": "wall:wall",
+          "min_truth_object_clearance_m": 0.408,
+          "closest_truth_object": "part:box",
+          "truth_violation": true,
+          "truth_collision": true,
+          "truth_object_violation": true,
+          "map_clearance_violation": false
+        },
+        {
+          "goal_truth": [
+            0.5,
+            -1.0
+          ],
+          "goal_map": [
+            0.4,
+            -0.94
+          ],
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.47,
+          "start_state": "free",
+          "goal_state": "free",
+          "path_length_m": 4.0,
+          "straight_m": 4.0,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.7071067811865476,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.668,
+          "closest_truth": "part:plant",
+          "min_truth_object_clearance_m": 0.668,
+          "closest_truth_object": "part:plant",
+          "truth_violation": false,
+          "truth_collision": false,
+          "truth_object_violation": false,
+          "map_clearance_violation": false
+        },
+        {
+          "goal_truth": [
+            -3.0,
+            -1.0
+          ],
+          "goal_map": [
+            -3.1,
+            -0.81
+          ],
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.11,
+          "start_state": "free",
+          "goal_state": "free",
+          "path_length_m": 0.536,
+          "straight_m": 0.536,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.7211102550927979,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.668,
+          "closest_truth": "part:plant",
+          "min_truth_object_clearance_m": 0.668,
+          "closest_truth_object": "part:plant",
+          "truth_violation": false,
+          "truth_collision": false,
+          "truth_object_violation": false,
+          "map_clearance_violation": false
+        }
+      ],
+      "summary": {
+        "n": 5,
+        "success": 3,
+        "success_rate": 0.6,
+        "ratio": {
+          "n": 3,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.057,
+          "p90": 1.046
+        },
+        "plan_ms": {
+          "n": 5,
+          "min": 0.01,
+          "median": 0.47,
+          "max": 7.84,
+          "p90": 5.34
+        },
+        "min_map_clearance_m": {
+          "n": 3,
+          "min": 0.5,
+          "median": 0.707,
+          "max": 0.721,
+          "p90": 0.718
+        },
+        "min_truth_clearance_m": {
+          "n": 3,
+          "min": 0.0,
+          "median": 0.668,
+          "max": 0.668,
+          "p90": 0.668
+        },
+        "truth_violations": 1,
+        "truth_collisions": 1,
+        "truth_violation_details": [
+          {
+            "goal": [
+              3.2,
+              -2.0
+            ],
+            "min_truth_clearance_m": 0.0,
+            "closest": "wall:wall"
+          }
+        ],
+        "map_clearance_violations": 0,
+        "failures": [
+          {
+            "goal": [
+              0.5,
+              1.0
+            ],
+            "reason": "goal_blocked",
+            "goal_map": [
+              0.47,
+              1.06
+            ],
+            "goal_state": "inflated"
+          },
+          {
+            "goal": [
+              2.5,
+              0.5
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              2.45,
+              0.48
+            ],
+            "goal_state": "free"
+          }
+        ]
+      }
+    },
+    "object_goals": {
+      "records": [
+        {
+          "truth_id": "table",
+          "entry_id": "obj-0027",
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.21,
+          "path_length_m": 1.62,
+          "ratio": 1.075,
+          "min_map_clearance_m": 0.5385164807134504,
+          "smoothed": false,
+          "min_truth_clearance_m": 0.668,
+          "closest_truth": "part:plant",
+          "truth_violation": false,
+          "truth_collision": false,
+          "standoff_map": [
+            -2.447,
+            -0.029
+          ],
+          "standoff_truth": [
+            -2.378,
+            -0.192
+          ],
+          "standoff_to_truth_object_center_m": 1.542,
+          "standoff_radius_stats": {
+            "standoff_radius_m": 0.883,
+            "object_circumscribed_radius_m": 0.333,
+            "standoff_distance_to_center_m": 0.883,
+            "candidates_tried": 1
+          },
+          "map_clearance_violation": false
+        },
+        {
+          "truth_id": "box",
+          "entry_id": "obj-0019",
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 1.44,
+          "path_length_m": 6.07,
+          "ratio": 1.056,
+          "min_map_clearance_m": 0.5,
+          "smoothed": false,
+          "min_truth_clearance_m": 0.0,
+          "closest_truth": "wall:wall",
+          "truth_violation": true,
+          "truth_collision": true,
+          "standoff_map": [
+            2.085,
+            -1.852
+          ],
+          "standoff_truth": [
+            2.217,
+            -1.849
+          ],
+          "standoff_to_truth_object_center_m": 0.674,
+          "standoff_radius_stats": {
+            "standoff_radius_m": 0.874,
+            "object_circumscribed_radius_m": 0.324,
+            "standoff_distance_to_center_m": 0.874,
+            "candidates_tried": 1
+          },
+          "map_clearance_violation": false
+        },
+        {
+          "truth_id": "trash",
+          "entry_id": "obj-0003",
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 1.57,
+          "path_length_m": 5.262,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.5830951894845301,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.417,
+          "closest_truth": "wall:wall",
+          "truth_violation": true,
+          "truth_collision": false,
+          "standoff_map": [
+            1.3,
+            0.916
+          ],
+          "standoff_truth": [
+            1.332,
+            0.889
+          ],
+          "standoff_to_truth_object_center_m": 1.878,
+          "standoff_radius_stats": {
+            "standoff_radius_m": 1.887,
+            "object_circumscribed_radius_m": 0.337,
+            "standoff_distance_to_center_m": 1.887,
+            "candidates_tried": 42
+          },
+          "map_clearance_violation": false
+        },
+        {
+          "truth_id": "plant",
+          "entry_id": "obj-0014",
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.06,
+          "path_length_m": 0.095,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.670820393249937,
+          "smoothed": false,
+          "min_truth_clearance_m": 0.601,
+          "closest_truth": "part:plant",
+          "truth_violation": false,
+          "truth_collision": false,
+          "standoff_map": [
+            -3.695,
+            -1.01
+          ],
+          "standoff_truth": [
+            -3.59,
+            -1.218
+          ],
+          "standoff_to_truth_object_center_m": 0.868,
+          "standoff_radius_stats": {
+            "standoff_radius_m": 0.849,
+            "object_circumscribed_radius_m": 0.299,
+            "standoff_distance_to_center_m": 0.849,
+            "candidates_tried": 1
+          },
+          "map_clearance_violation": false
+        },
+        {
+          "truth_id": "cabinet",
+          "entry_id": null,
+          "ok": false,
+          "reason": "object_not_in_map",
+          "plan_ms": 0.0
+        }
+      ],
+      "summary": {
+        "n": 5,
+        "success": 4,
+        "success_rate": 0.8,
+        "ratio": {
+          "n": 4,
+          "min": 1.0,
+          "median": 1.028,
+          "max": 1.075,
+          "p90": 1.069
+        },
+        "plan_ms": {
+          "n": 5,
+          "min": 0.0,
+          "median": 0.21,
+          "max": 1.57,
+          "p90": 1.518
+        },
+        "min_map_clearance_m": {
+          "n": 4,
+          "min": 0.5,
+          "median": 0.561,
+          "max": 0.671,
+          "p90": 0.645
+        },
+        "min_truth_clearance_m": {
+          "n": 4,
+          "min": 0.0,
+          "median": 0.509,
+          "max": 0.668,
+          "p90": 0.648
+        },
+        "truth_violations": 2,
+        "truth_collisions": 1,
+        "truth_violation_details": [
+          {
+            "goal": "box",
+            "min_truth_clearance_m": 0.0,
+            "closest": "wall:wall"
+          },
+          {
+            "goal": "trash",
+            "min_truth_clearance_m": 0.417,
+            "closest": "wall:wall"
+          }
+        ],
+        "map_clearance_violations": 0,
+        "failures": [
+          {
+            "goal": "cabinet",
+            "reason": "object_not_in_map",
+            "goal_map": null,
+            "goal_state": null
+          }
+        ]
+      }
+    },
+    "kind_goal_demo": [
+      {
+        "kind": "table",
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0030",
+          "kind": "table",
+          "center": [
+            -2.24,
+            1.07
+          ]
+        }
+      },
+      {
+        "kind": "box",
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0066",
+          "kind": "cube",
+          "center": [
+            -3.17,
+            0.2
+          ]
+        }
+      },
+      {
+        "kind": "trash",
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0019",
+          "kind": "cube",
+          "center": [
+            2.38,
+            -1.03
+          ]
+        }
+      },
+      {
+        "kind": "plant",
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0014",
+          "kind": "chair",
+          "center": [
+            -4.12,
+            -1.75
+          ]
+        }
+      },
+      {
+        "kind": "cabinet",
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0046",
+          "kind": "other",
+          "center": [
+            -4.38,
+            1.98
+          ]
+        }
+      }
+    ],
+    "inflation_sweep": [
+      {
+        "inflation_m": 0.4,
+        "success": 3,
+        "n": 5,
+        "success_rate": 0.6,
+        "ratio_median": 1.0,
+        "ratio_max": 1.057,
+        "min_map_clearance_m": 0.707,
+        "truth_violations": 1,
+        "failures": [
+          {
+            "goal": [
+              0.5,
+              1.0
+            ],
+            "reason": "goal_blocked",
+            "goal_map": [
+              0.47,
+              1.06
+            ],
+            "goal_state": "inflated"
+          },
+          {
+            "goal": [
+              2.5,
+              0.5
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              2.45,
+              0.48
+            ],
+            "goal_state": "free"
+          }
+        ]
+      },
+      {
+        "inflation_m": 0.45,
+        "success": 3,
+        "n": 5,
+        "success_rate": 0.6,
+        "ratio_median": 1.0,
+        "ratio_max": 1.057,
+        "min_map_clearance_m": 0.707,
+        "truth_violations": 1,
+        "failures": [
+          {
+            "goal": [
+              0.5,
+              1.0
+            ],
+            "reason": "goal_blocked",
+            "goal_map": [
+              0.47,
+              1.06
+            ],
+            "goal_state": "inflated"
+          },
+          {
+            "goal": [
+              2.5,
+              0.5
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              2.45,
+              0.48
+            ],
+            "goal_state": "free"
+          }
+        ]
+      },
+      {
+        "inflation_m": 0.48,
+        "success": 3,
+        "n": 5,
+        "success_rate": 0.6,
+        "ratio_median": 1.0,
+        "ratio_max": 1.057,
+        "min_map_clearance_m": 0.707,
+        "truth_violations": 1,
+        "failures": [
+          {
+            "goal": [
+              0.5,
+              1.0
+            ],
+            "reason": "goal_blocked",
+            "goal_map": [
+              0.47,
+              1.06
+            ],
+            "goal_state": "inflated"
+          },
+          {
+            "goal": [
+              2.5,
+              0.5
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              2.45,
+              0.48
+            ],
+            "goal_state": "free"
+          }
+        ]
+      },
+      {
+        "inflation_m": 0.5,
+        "success": 3,
+        "n": 5,
+        "success_rate": 0.6,
+        "ratio_median": 1.0,
+        "ratio_max": 1.051,
+        "min_map_clearance_m": 0.707,
+        "truth_violations": 1,
+        "failures": [
+          {
+            "goal": [
+              0.5,
+              1.0
+            ],
+            "reason": "goal_blocked",
+            "goal_map": [
+              0.47,
+              1.06
+            ],
+            "goal_state": "inflated"
+          },
+          {
+            "goal": [
+              2.5,
+              0.5
+            ],
+            "reason": "no_path",
+            "goal_map": [
+              2.45,
+              0.48
+            ],
+            "goal_state": "free"
+          }
+        ]
+      }
+    ],
+    "resolution_sensitivity_0p05": [
+      {
+        "goal_truth": [
+          0.5,
+          1.0
+        ],
+        "ok_0p05": false,
+        "reason": "goal_blocked",
+        "ratio": null,
+        "path_length_m": null
+      },
+      {
+        "goal_truth": [
+          2.5,
+          0.5
+        ],
+        "ok_0p05": false,
+        "reason": "no_path",
+        "ratio": null,
+        "path_length_m": null
+      },
+      {
+        "goal_truth": [
+          3.2,
+          -2.0
+        ],
+        "ok_0p05": true,
+        "reason": "ok",
+        "ratio": 1.053,
+        "path_length_m": 7.103
+      },
+      {
+        "goal_truth": [
+          0.5,
+          -1.0
+        ],
+        "ok_0p05": true,
+        "reason": "ok",
+        "ratio": 1.0,
+        "path_length_m": 4.0
+      },
+      {
+        "goal_truth": [
+          -3.0,
+          -1.0
+        ],
+        "ok_0p05": true,
+        "reason": "ok",
+        "ratio": 1.0,
+        "path_length_m": 0.536
+      }
+    ],
+    "ghost_filter_sensitivity": {
+      "removed_entries": 13,
+      "removed_ids": [
+        "obj-0006",
+        "obj-0009",
+        "obj-0010",
+        "obj-0016",
+        "obj-0021",
+        "obj-0024",
+        "obj-0026",
+        "obj-0040",
+        "obj-0046",
+        "obj-0054",
+        "obj-0066",
+        "obj-0074",
+        "obj-0076"
+      ],
+      "n": 5,
+      "success": 5,
+      "success_rate": 1.0,
+      "ratio_median": 1.006,
+      "truth_violations": 2,
+      "failures": []
+    },
+    "elapsed_s": 0.7
+  },
+  "truth_grid_sensitivity": {
+    "success": 5,
+    "n": 5,
+    "success_rate": 1.0,
+    "failures": [],
+    "note": "grid built from apps/sim truth (SimObject catalog footprint + Wall centerlines); diagnosis only, not used as a planning input"
+  },
+  "failure_mode_tests": [
+    {
+      "case": "start_inside_inflation",
+      "expected": "start_blocked",
+      "got": "start_blocked",
+      "ok": true
+    },
+    {
+      "case": "goal_in_unknown",
+      "expected": "goal_unknown",
+      "got": "goal_unknown",
+      "ok": true
+    },
+    {
+      "case": "goal_inside_object",
+      "expected": "goal_occupied",
+      "got": "goal_occupied",
+      "ok": true
+    },
+    {
+      "case": "unreachable_goal",
+      "expected": "no_path",
+      "got": "no_path",
+      "ok": true
+    },
+    {
+      "case": "start_in_unknown",
+      "expected": "start_unknown",
+      "got": "start_unknown",
+      "ok": true
+    }
+  ],
+  "smoothing_revalidation": {
+    "paths_smoothed": 10,
+    "map_clearance_violations_after_smoothing": 0,
+    "ok": true
+  },
+  "meta": {
+    "total_s": 1.6
+  }
+}

@@ -1,6 +1,6 @@
 # bench_plan.py 输出（自动生成，数字与 out/plan_metrics.json 一致）
 
-- generated_at: 2026-12-13 17:08:05
+- generated_at: 2026-12-13 18:28:17
 - command: `/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench_plan.py --dataset all`
 - validation: paths are checked against apps/sim ground-truth boxes (SimObject.boxes() + Wall.boxes()), NOT against the map
 - start_truth [1.8, 1.7] (truth clearance 0.9 m, closest wall:wall)
@@ -15,7 +15,7 @@
 
 - success: **4/5** (0.8)
 - ratio: median **1.031**, max 1.076, p90 1.067
-- plan time: median 0.57 ms, p90 4.8 ms, max 7.12 ms
+- plan time: median 0.5 ms, p90 4.354 ms, max 6.43 ms
 - map clearance: min 0.5 m, median 0.519 m, map-clearance violations 0
 - TRUTH clearance: min 0.215 m, median 0.563 m, clearance violations 1, true collisions 0
 
@@ -31,7 +31,7 @@
 
 - success: **5/5** (1.0)
 - ratio: median **1.0**, max 1.095, p90 1.081
-- plan time: median 0.2 ms, p90 0.952 ms, max 1.38 ms
+- plan time: median 0.2 ms, p90 0.89 ms, max 1.27 ms
 - map clearance: min 0.5 m, median 0.566 m, map-clearance violations 0
 - TRUTH clearance: min 0.453 m, median 0.534 m, clearance violations 0, true collisions 0
 
@@ -70,76 +70,66 @@
 
 ## drift
 
-- grid: 94x65 @ 0.1 m; known 5340, unknown 770, occupied 814, free 2205
-- inflation 0.45 m; wall bbox [-4.55, 4.3, -3.05, 2.9]
-- start_map [-3.6, -1.0] state free  (FALLBACK: primary [1.798, 1.71] was occupied)
+- grid: 97x65 @ 0.1 m; known 5460, unknown 845, occupied 737, free 2294
+- inflation 0.45 m; wall bbox [-4.55, 4.55, -2.95, 3.0]
+- start_map [1.796, 1.671] state free
 
 ### coordinate goals
 
-- success: **3/5** (0.6)
-- ratio: median **1.0**, max 1.057, p90 1.046
-- plan time: median 0.47 ms, p90 5.34 ms, max 7.84 ms
-- map clearance: min 0.5 m, median 0.707 m, map-clearance violations 0
-- TRUTH clearance: min 0.0 m, median 0.668 m, clearance violations 1, true collisions 1
+- success: **4/5** (0.8)
+- ratio: median **1.012**, max 1.055, p90 1.046
+- plan time: median 0.5 ms, p90 4.786 ms, max 7.13 ms
+- map clearance: min 0.5 m, median 0.561 m, map-clearance violations 0
+- TRUTH clearance: min 0.394 m, median 0.598 m, clearance violations 1, true collisions 0
 
 | truth violation | min clearance | closest |
 |---|---|---|
-| [3.2, -2.0] | 0.0 | wall:wall |
+| [-3.0, -1.0] | 0.394 | part:table |
 
 | failure goal | reason | goal_state |
 |---|---|---|
-| [0.5, 1.0] | goal_blocked | inflated |
-| [2.5, 0.5] | no_path | free |
+| [3.2, -2.0] | no_path | free |
 
 ### object goals
 
-- success: **4/5** (0.8)
-- ratio: median **1.028**, max 1.075, p90 1.069
-- plan time: median 0.21 ms, p90 1.518 ms, max 1.57 ms
-- map clearance: min 0.5 m, median 0.561 m, map-clearance violations 0
-- TRUTH clearance: min 0.0 m, median 0.509 m, clearance violations 2, true collisions 1
-
-| truth violation | min clearance | closest |
-|---|---|---|
-| box | 0.0 | wall:wall |
-| trash | 0.417 | wall:wall |
-
-| failure goal | reason | goal_state |
-|---|---|---|
-| cabinet | object_not_in_map | None |
+- success: **5/5** (1.0)
+- ratio: median **1.0**, max 1.063, p90 1.061
+- plan time: median 0.17 ms, p90 0.894 ms, max 1.31 ms
+- map clearance: min 0.5 m, median 0.583 m, map-clearance violations 0
+- TRUTH clearance: min 0.457 m, median 0.534 m, clearance violations 0, true collisions 0
 
 ### object-goal by class (`plan_to_object(kind)`)
 
 | kind | ok | reason | target |
 |---|---|---|---|
-| table | True | ok | {'id': 'obj-0030', 'kind': 'table', 'center': [-2.24, 1.07]} |
-| box | True | ok | {'id': 'obj-0066', 'kind': 'cube', 'center': [-3.17, 0.2]} |
-| trash | True | ok | {'id': 'obj-0019', 'kind': 'cube', 'center': [2.38, -1.03]} |
-| plant | True | ok | {'id': 'obj-0014', 'kind': 'chair', 'center': [-4.12, -1.75]} |
-| cabinet | True | ok | {'id': 'obj-0046', 'kind': 'other', 'center': [-4.38, 1.98]} |
+| table | True | ok | {'id': 'obj-0024', 'kind': 'table', 'center': [-2.23, 1.07]} |
+| box | True | ok | {'id': 'obj-0013', 'kind': 'cube', 'center': [2.45, -1.06]} |
+| trash | True | ok | {'id': 'obj-0002', 'kind': 'other', 'center': [2.84, 1.8]} |
+| plant | True | ok | {'id': 'obj-0003', 'kind': 'other', 'center': [3.93, 0.37]} |
+| cabinet | True | ok | {'id': 'obj-0018', 'kind': 'other', 'center': [1.73, -2.24]} |
 
 ### ghost-filter sensitivity (stage-3 unmatched entries removed)
 
-{"removed_entries": 13, "removed_ids": ["obj-0006", "obj-0009", "obj-0010", "obj-0016", "obj-0021", "obj-0024", "obj-0026", "obj-0040", "obj-0046", "obj-0054", "obj-0066", "obj-0074", "obj-0076"], "n": 5, "success": 5, "success_rate": 1.0, "ratio_median": 1.006, "truth_violations": 2, "failures": []}
+{"removed_entries": 5, "removed_ids": ["obj-0009", "obj-0018", "obj-0045", "obj-0046", "obj-0050"], "n": 5, "success": 4, "success_rate": 0.8, "ratio_median": 1.012, "truth_violations": 1, "failures": [{"goal": [3.2, -2.0], "reason": "no_path", "goal_map": [3.15, -2.05], "goal_state": "free"}]}
 
 ### resolution sensitivity (failed goals retried at 0.05 m)
 
 | goal | ok at 0.05 m | reason | ratio | path (m) |
 |---|---|---|---|---|
-| [0.5, 1.0] | False | goal_blocked | None | None |
-| [2.5, 0.5] | False | no_path | None | None |
-| [3.2, -2.0] | True | ok | 1.053 | 7.103 |
-| [0.5, -1.0] | True | ok | 1.0 | 4.0 |
-| [-3.0, -1.0] | True | ok | 1.0 | 0.536 |
+| [0.5, 1.0] | True | ok | 1.0 | 1.476 |
+| [2.5, 0.5] | True | ok | 1.03 | 1.431 |
+| [3.2, -2.0] | False | no_path | None | None |
+| [0.5, -1.0] | True | ok | 1.028 | 3.081 |
+| [-3.0, -1.0] | True | ok | 1.074 | 5.916 |
 
 ### inflation sweep (coordinate goals)
 
 | inflation (m) | success | ratio median | ratio max | map clearance | truth violations |
 |---|---|---|---|---|---|
-| 0.40 | 3/5 | 1.0 | 1.057 | 0.707 | 1 |
-| 0.45 | 3/5 | 1.0 | 1.057 | 0.707 | 1 |
-| 0.48 | 3/5 | 1.0 | 1.057 | 0.707 | 1 |
-| 0.50 | 3/5 | 1.0 | 1.051 | 0.707 | 1 |
+| 0.40 | 5/5 | 1.013 | 1.102 | 0.5 | 0 |
+| 0.45 | 4/5 | 1.012 | 1.055 | 0.561 | 1 |
+| 0.48 | 4/5 | 1.012 | 1.055 | 0.561 | 1 |
+| 0.50 | 4/5 | 1.022 | 1.095 | 0.583 | 1 |
 
 ## truth-grid sensitivity (diagnosis, truth geometry as the map)
 
@@ -157,5 +147,5 @@
 
 ## smoothing re-validation
 
-{"paths_smoothed": 10, "map_clearance_violations_after_smoothing": 0, "ok": true}
+{"paths_smoothed": 15, "map_clearance_violations_after_smoothing": 0, "ok": true}
 

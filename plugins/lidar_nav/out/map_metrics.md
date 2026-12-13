@@ -1,6 +1,6 @@
 # bench_map.py 输出（自动生成，数字与 out/map_metrics.json 一致）
 
-- generated_at: 2026-12-13 17:08:01
+- generated_at: 2026-12-13 18:28:14
 - command: `/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench_map.py --dataset all`
 
 ## clean
@@ -15,7 +15,7 @@
 - map |L|/|W|/|H| median: 0.144 / 0.161 / 0.193 m
 - map yaw |err| reliable: n=4 median=2.77 max=15.496 deg
 - map class accuracy: 0.8 (8/10)
-- reference single-pass: matched 10, centre median 0.174 m, |L|/|W|/|H| median 0.095 / 0.192 / 0.186 m
+- reference single-pass: matched 10, centre median 0.173 m, |L|/|W|/|H| median 0.137 / 0.184 / 0.186 m
 - dynamics: removal stale latency 4 frames, removed latency 10 frames; addition confirmed latency 2 frames
 - persistence: entries 14, ids match True
 
@@ -37,29 +37,33 @@ per-object:
 ## drift
 
 - frames: 10
-- map entries total/confirmed: 20 / 20 (tentative 13)
-- truth with entry: 6/10; missed: ['sofa', 'chair-1', 'cabinet', 'fridge']
+- map entries total/confirmed: 14 / 14 (tentative 3)
+- truth with entry: 10/10; missed: []
 - duplicate-entry rate: 0.0 (truth ids []); extra entries 0
 - wrong-merge rate: 0.0 (entries [])
-- unmatched entries: 13 (rate 0.65)
-- map centre error mean/median/p90/max: 0.209 / 0.144 / 0.431 / 0.66 m
-- map |L|/|W|/|H| median: 0.173 / 0.153 / 0.114 m
-- map yaw |err| reliable: n=2 median=20.043 max=27.169 deg
-- map class accuracy: 0.5 (3/6)
-- reference single-pass: matched 5, centre median 0.285 m, |L|/|W|/|H| median 0.79 / 0.189 / 0.208 m
+- unmatched entries: 5 (rate 0.357)
+- map centre error mean/median/p90/max: 0.265 / 0.182 / 0.51 / 0.554 m
+- map |L|/|W|/|H| median: 0.124 / 0.172 / 0.128 m
+- map yaw |err| reliable: n=4 median=8.871 max=12.425 deg
+- map class accuracy: 0.7 (7/10)
+- reference single-pass: matched 10, centre median 0.177 m, |L|/|W|/|H| median 0.157 / 0.254 / 0.121 m
 - dynamics: removal stale latency 4 frames, removed latency 10 frames; addition confirmed latency 2 frames
-- persistence: entries 44, ids match True
+- persistence: entries 24, ids match True
 
 per-object:
 
 | truth id | entry | pred | status | seen | c_err(m) | yaw_err(deg) | L/W/H err (m) |
 |---|---|---|---|---|---|---|---|
-| trash | obj-0003 | other | confirmed | 9 | 0.018 | 1.52* | +0.20/+0.06/-0.04 |
-| chair-2 | obj-0030 | table | confirmed | 4 | 0.089 | 8.68* | +0.65/+0.31/-0.15 |
-| plant | obj-0014 | chair | confirmed | 7 | 0.123 | -21.74* | -0.13/-0.19/-0.24 |
-| person | obj-0015 | other | confirmed | 9 | 0.165 | -27.17 | +0.12/-0.01/-0.45 |
-| box | obj-0019 | cube | confirmed | 6 | 0.202 | 40.65* | +0.14/-0.12/-0.05 |
-| table | obj-0027 | chair | confirmed | 7 | 0.66 | 12.92 | -0.62/-0.49/-0.08 |
+| trash | obj-0002 | other | confirmed | 10 | 0.095 | -40.51* | +0.11/-0.06/-0.06 |
+| plant | obj-0008 | chair | confirmed | 9 | 0.11 | 27.27* | +0.02/-0.15/-0.21 |
+| chair-1 | obj-0044 | chair | confirmed | 3 | 0.153 | 0.93* | +0.12/-0.36/-0.08 |
+| cabinet | obj-0003 | other | confirmed | 8 | 0.155 | 10.84 | +0.01/-0.08/-0.85 |
+| chair-2 | obj-0024 | table | confirmed | 6 | 0.161 | 14.47* | +0.83/+0.47/-0.16 |
+| box | obj-0013 | cube | confirmed | 8 | 0.204 | 38.07* | +0.12/-0.12/-0.05 |
+| fridge | obj-0004 | other | confirmed | 8 | 0.214 | -21.05* | +0.01/-0.19/-0.75 |
+| person | obj-0009 | other | confirmed | 12 | 0.498 | -12.42 | +0.21/-0.04/-0.43 |
+| sofa | obj-0007 | other | confirmed | 9 | 0.505 | -1.59 | +0.43/-0.57/-0.07 |
+| table | obj-0025 | other | confirmed | 6 | 0.554 | -6.9 | -0.37/-0.54/-0.10 |
 
 ## query performance
 
@@ -67,11 +71,11 @@ per-object:
 
 | query | median (us) | p90 (us) | max (us) |
 |---|---|---|---|
-| query_all | 54.31 | 63.78 | 238.85 |
-| query_near | 65.49 | 100.0 | 379.31 |
-| query_by_kind | 47.98 | 59.92 | 423.19 |
-| query_at | 220.26 | 259.67 | 1074.11 |
-| nearest | 62.09 | 75.64 | 519.15 |
+| query_all | 50.11 | 60.41 | 305.26 |
+| query_near | 61.07 | 71.96 | 445.79 |
+| query_by_kind | 46.31 | 58.42 | 389.94 |
+| query_at | 203.89 | 218.4 | 672.21 |
+| nearest | 60.77 | 74.33 | 372.14 |
 
 ## persistence 1000-entry round-trip
 

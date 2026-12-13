@@ -1,0 +1,177 @@
+{
+  "generated_at": "2026-12-13 18:10:52",
+  "condition": "drift_3deg",
+  "yaw_bias_deg": 1.55,
+  "health": {
+    "ok": true,
+    "link": "connected",
+    "media": {
+      "state": "ok",
+      "detail": "frames are arriving",
+      "age_s": 0.114,
+      "produced": 11544,
+      "received": 11544
+    },
+    "video_running": true,
+    "sim": true
+  },
+  "params": {
+    "seed": 20260101,
+    "lidar": {
+      "elev_min_deg": -90.0,
+      "elev_max_deg": 15.09,
+      "elev_steps": 6,
+      "azimuth_step_deg": 1.0,
+      "max_range_m": 20.0,
+      "min_range_m": 0.05,
+      "scan_hz": 10.0,
+      "non_repetitive": true,
+      "voxel_m": 0.05,
+      "decay_s": 0.0,
+      "dedupe": true,
+      "noise_m": 0.015,
+      "dropout": 0.06,
+      "min_width_m": 0.0,
+      "thin_loss": 0.0
+    },
+    "motion": {
+      "max_speed_ms": 0.5,
+      "max_vyaw": 1.2,
+      "accel_ms2": 1.2,
+      "yaw_accel": 3.0,
+      "drift_over_m": 2.0,
+      "drift_lateral_m": 0.3,
+      "drift_sign": 1,
+      "publish_hz": 25.0,
+      "enforce_publish_hz": true,
+      "starve_after_s": 0.08,
+      "drop_probability": 0.0,
+      "drop_duration_s": 0.25,
+      "yaw_bias_deg": 1.55,
+      "yaw_drift_deg_per_min": 0.2
+    },
+    "camera": {
+      "width_px": 1280,
+      "height_px": 720,
+      "fov_deg": 95.33,
+      "standing_height_m": 0.385,
+      "sitting_height_m": 0.23,
+      "pitch_deg": 0.0,
+      "sitting_pitch_deg": 60.0,
+      "render_scale": 0.5,
+      "shade": true,
+      "floor_texture": true
+    },
+    "collision_stops": true,
+    "allow_collision": true,
+    "enforce_safety": true
+  },
+  "status": {
+    "link": {
+      "state": "connected",
+      "robot_ip": "192.168.12.1",
+      "connected_for_s": 3086.3,
+      "last_error": null,
+      "channel_open": true,
+      "seconds_since_state": 0.0
+    },
+    "telemetry": {
+      "body_height": 0.325,
+      "position": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": 0,
+      "gait_type": 0,
+      "rpy": [
+        0.0,
+        0.0,
+        -0.19699953562217337
+      ],
+      "temperature": 79,
+      "imu_temperature": 79
+    },
+    "unavailable": {
+      "yaw_speed": "尚未收到该字段的数据",
+      "battery": "尚未收到该字段的数据",
+      "power_v": "尚未收到该字段的数据",
+      "range_obstacle": "字段存在但恒为 [0,0,0,0]（实测 238 次采样无变化），不能用作避障依据",
+      "foot_force": "字段存在但恒为 [0,0,0,0]，本固件不上报足端受力"
+    },
+    "status": {
+      "code": null,
+      "known": false,
+      "name": null,
+      "label": null,
+      "is_fault": null
+    },
+    "media": {
+      "video": {
+        "sim": true,
+        "fps_target": 5.0,
+        "has_track": true,
+        "seq": 11544,
+        "age_s": 0.116,
+        "render_errors": 0,
+        "last_error": null,
+        "render_scale": 0.5,
+        "size_px": [
+          640,
+          360
+        ]
+      },
+      "video_viewers": 1
+    },
+    "media_health": {
+      "state": "ok",
+      "detail": "frames are arriving",
+      "age_s": 0.116,
+      "produced": 11544,
+      "received": 11544
+    }
+  },
+  "god": {
+    "ok": true,
+    "true": {
+      "x": 0.0,
+      "y": 0.0,
+      "yaw_deg": 0.0
+    },
+    "odom": {
+      "x": 0.0,
+      "y": 0.0,
+      "yaw_deg": -11.29
+    },
+    "yaw_error_deg": 11.29,
+    "posture": "standing",
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stats": {
+      "commands": 0,
+      "dropped": 0,
+      "collisions": 0,
+      "distance_m": 0,
+      "turned_deg": 0
+    },
+    "lidar": {
+      "voxels": 38835,
+      "frames": 22926,
+      "voxel_m": 0.05,
+      "decay_s": 0.0,
+      "last_points": 38835
+    },
+    "battery": 94.0,
+    "cloud_total": 38835,
+    "cloud_frame": "world",
+    "camera_height_m": 0.385
+  }
+}

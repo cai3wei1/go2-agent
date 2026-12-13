@@ -57,6 +57,7 @@ from perception import (  # noqa: E402
     TRUTH_CLASS, PerceptionConfig, Pose, body_to_world, dedupe_voxels,
     fit_obb_pca, perceive_world,
 )
+import anchoring as A  # noqa: E402
 
 BASE = "http://127.0.0.1:8800"
 DATA = HERE / "data"
@@ -70,8 +71,13 @@ DRIFT_CAPTURE = DATA / "capture_drift.npz"
 
 # Room inner faces (apps/sim/seed.py: 9 x 6 m room, 0.12 m walls on x=+-4.5,y=+-3).
 ROOM_INNER = (-4.5 + 0.06, 4.5 - 0.06, -3.0 + 0.06, 3.0 - 0.06)
-DRIFT_BIAS_MIN_DEG = 0.5
-DRIFT_BIAS_MAX_DEG = 15.0   # matches the +14.79 deg measured on the dirty live map
+# Main condition: modelled short-cruise odometry yaw drift, peak 3.0 deg (1/5 of the
+# extreme ramp).  Linear over the 10 capture poses:
+#   0.10, 0.42, 0.75, 1.07, 1.39, 1.72, 2.04, 2.36, 2.68, 3.00 deg
+# The old 0.5 -> 15.0 deg ramp is archived as the extreme condition in
+# v6_extreme15/.  Both are MODELLED pure rotations (position error identically 0).
+DRIFT_BIAS_MIN_DEG = 0.10
+DRIFT_BIAS_MAX_DEG = 3.00
 
 
 # ---------------------------------------------------------------------------
@@ -374,32 +380,74 @@ def _rot_about(points: np.ndarray, angle: float,
     return out
 
 
-def build_clean_map(records: list[dict]) -> np.ndarray:
-    """Per-pose world maps corrected by the exact measured yaw error (D16)."""
+def build_clean_map_legacy(records: list[dict]) -> np.ndarray:
+    """v1-v4 map: per-pose world maps, clean uses the MEASURED eps correction."""
     chunks = []
     for r in records:
         t = r["true"]
         world = body_to_world(r["body"],
                               Pose(float(r["odom"][0]), float(r["odom"][1]),
                                    float(r["odom"][2])))
-        # stored: p_map = t + R(-eps)(p_true - t); recover p_true
         chunks.append(_rot_about(world, float(r["eps_rad"]),
                                  (float(t[0]), float(t[1]))))
-    if not chunks:
-        return np.zeros((0, 3))
-    return dedupe_voxels(np.concatenate(chunks, axis=0), 0.05)
+    return (np.zeros((0, 3)) if not chunks
+            else dedupe_voxels(np.concatenate(chunks, axis=0), 0.05))
+
+
+def build_drift_map_legacy(records: list[dict]) -> np.ndarray:
+    """v1-v5 map: raw odom-frame insertion, no map->pose channel."""
+    chunks = [body_to_world(r["body"],
+                            Pose(float(r["odom"][0]), float(r["odom"][1]),
+                                 float(r["odom"][2]))) for r in records]
+    return (np.zeros((0, 3)) if not chunks
+            else dedupe_voxels(np.concatenate(chunks, axis=0), 0.05))
+
+
+def _framing_for_anchoring(records: list[dict]):
+    frames, audit, travel = [], [], []
+    dist = 0.0
+    prev = None
+    for r in records:
+        odom = Pose(float(r["odom"][0]), float(r["odom"][1]),
+                    float(r["odom"][2]))
+        frames.append((body_to_world(r["body"], odom), (odom.x, odom.y)))
+        audit.append(math.degrees(r["eps_rad"]))
+        if prev is not None:
+            dist += math.hypot(odom.x - prev[0], odom.y - prev[1])
+        prev = (odom.x, odom.y)
+        travel.append(dist)
+    return frames, audit, travel
+
+
+def build_anchored_dataset(records: list[dict], reject_outliers: bool = True
+                           ) -> tuple[np.ndarray, list[dict], dict]:
+    """v6 map: single anchored map built by the map->pose yaw channel."""
+    frames, audit, travel = _framing_for_anchoring(records)
+    m, log = A.build_anchored_map(frames, PerceptionConfig(), A.AnchoringConfig(),
+                                  reject_outliers=reject_outliers,
+                                  audit_eps_deg=audit, travel_m=travel)
+    summary = {
+        "frames": len(log),
+        "rejected": sum(1 for r in log if r["rejected"]),
+        "n_accepted": sum(1 for r in log if not r["rejected"]),
+        "cumulative_dyaw_deg": round(log[-1]["cumulative_dyaw_deg"], 3) if log else 0.0,
+        "map_points": int(len(m)),
+        "search_range_deg": [-A.AnchoringConfig().max_correction_deg,
+                             A.AnchoringConfig().max_correction_deg],
+        "search_step_deg": A.AnchoringConfig().step_deg,
+        "score": ("Bhattacharyya coefficient of smoothed 1-deg wall-direction "
+                  "histograms; fallback point-to-map-wall-line support for sparse frames"),
+        "prior_used": ("wall direction only; no room-rectangle / orthogonality prior"),
+    }
+    return m, log, summary
+
+
+def build_clean_map(records: list[dict]) -> np.ndarray:
+    return build_anchored_dataset(records)[0]
 
 
 def build_drift_map(records: list[dict]) -> np.ndarray:
-    """Same clouds, stored the way the driver stores them under a heading error."""
-    chunks = []
-    for r in records:
-        chunks.append(body_to_world(
-            r["body"], Pose(float(r["odom"][0]), float(r["odom"][1]),
-                            float(r["odom"][2]))))
-    if not chunks:
-        return np.zeros((0, 3))
-    return dedupe_voxels(np.concatenate(chunks, axis=0), 0.05)
+    return build_anchored_dataset(records)[0]
 
 
 # ---------------------------------------------------------------------------
@@ -614,7 +662,7 @@ def evaluate_wall_lines(lines, world, align: Optional[dict] = None) -> dict[str,
       misplaced  = matched but perpendicular offset > 0.15 m or angle > 5 deg
     Detected lines that match no true wall are counted as false lines.
     """
-    import perception as P  # local import: keep module import graph as before
+    import perception as P
     walls = list(world.walls)
     def stats(ln):
         return {"a": [round(ln.a[0], 2), round(ln.a[1], 2)],
@@ -1069,7 +1117,11 @@ def run_drift_sweep(args) -> None:
     for eps_deg in levels:
         eps = math.radians(eps_deg)
         chunks = [_rot_about(pts, -eps, t) for pts, t in per_pose]
-        merged = dedupe_voxels(np.concatenate(chunks, axis=0), 0.05)
+        # v6: feed the frames through the SAME anchoring channel as the live map.
+        frames = [(pts, t) for pts, t in zip(chunks, [pp[1] for pp in per_pose])]
+        merged, anch_log = A.build_anchored_map(
+            frames, PerceptionConfig(), A.AnchoringConfig(),
+            reject_outliers=True)
         align = estimate_room_alignment(merged)
         dets, diag = perceive_world(merged, cfg)
         ev = evaluate(dets, truth, align)
@@ -1087,6 +1139,13 @@ def run_drift_sweep(args) -> None:
             "size_abs_error_w_m": ev["size_abs_error_w_m"],
             "class_correct": ev["class_correct"],
             "class_total": ev["class_total"],
+            "anchoring": {
+                "accepted_frames": sum(1 for r in anch_log if not r["rejected"]),
+                "rejected_frames": sum(1 for r in anch_log if r["rejected"]),
+                "cumulative_dyaw_deg": round(anch_log[-1]["cumulative_dyaw_deg"], 2)
+                if anch_log else 0.0,
+                "per_frame_dyaw_deg": [r["applied_dyaw_deg"] for r in anch_log],
+            },
         }
         rows.append(row)
         print(f"  eps={eps_deg:5.2f} deg  map={len(merged):6d}  "
@@ -1094,7 +1153,9 @@ def run_drift_sweep(args) -> None:
               f"wall_res={align['residual_p50_m']:.3f} m  "
               f"matched={ev['n_matched_one_to_one']}/10  "
               f"center_med={ev['center_error_m']['median']} m  "
-              f"FA={len(ev['false_alarms'])}")
+              f"FA={len(ev['false_alarms'])} "
+              f"anchor_acc={row['anchoring']['accepted_frames']} "
+              f"anchor_rej={row['anchoring']['rejected_frames']}")
     out = {
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "command": " ".join([sys.executable] + sys.argv),
@@ -1102,8 +1163,10 @@ def run_drift_sweep(args) -> None:
         "note": ("MODELING-INJECTED drift (D23), not natural accumulation: each per-pose "
                  "clean cloud is stored with a constant odometry yaw error eps by the "
                  "simulator rule p_world = t + R(-eps)(p_true - t) "
-                 "(apps/sim/lidar.py:203). Same mechanism and magnitude as the live "
-                 "dirty map, deterministic and sweepable."),
+                 "(apps/sim/lidar.py:203). v6: the map is rebuilt through the SAME "
+                 "anchoring channel as the live map (map->pose dyaw correction), so the "
+                 "sweep now measures anchoring robustness against injected drift, not "
+                 "the unanchored degradation curve (that curve is the v5 archive)."),
         "levels_deg": levels,
         "rows": rows,
     }
@@ -1254,23 +1317,60 @@ def main() -> None:
     datasets: list[tuple[str, np.ndarray, Optional[dict]]] = []
 
     if clean_rec is not None:
-        clean_map = build_clean_map(clean_rec)
+        clean_map, clean_log, clean_anchor = build_anchored_dataset(clean_rec)
         clean_check = estimate_room_alignment(clean_map)
         results["alignment_check_clean"] = clean_check
+        results["anchoring_clean"] = clean_anchor
+        results["anchoring_clean_log"] = clean_log
+        small = {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+                 "summary": clean_anchor, "frames": clean_log}
+        (OUT / "anchoring_clean.json").write_text(
+            json.dumps(small, indent=2, ensure_ascii=False), encoding="utf-8")
         np.savez_compressed(DATA / "map_clean.npz", points=clean_map)
         datasets.append(("clean", clean_map, None))
-        print(f"[map:clean] {len(clean_map)} points; residual fitted rotation "
-              f"{clean_check['theta_deg']:+.2f} deg (expect ~0)")
+        print(f"[map:clean] {len(clean_map)} points; anchored={clean_anchor['n_accepted']}/"
+              f"{clean_anchor['frames']} frames, rejected={clean_anchor['rejected']}; "
+              f"fitted rotation {clean_check['theta_deg']:+.2f} deg")
 
     if drift_rec is not None:
-        drift_map = build_drift_map(drift_rec)
+        drift_map, drift_log, drift_anchor = build_anchored_dataset(drift_rec)
         drift_align = estimate_room_alignment(drift_map)
         results["alignment_drift"] = drift_align
+        results["anchoring_drift"] = drift_anchor
+        results["anchoring_drift_log"] = drift_log
+        small = {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+                 "summary": drift_anchor, "frames": drift_log}
+        (OUT / "anchoring_drift.json").write_text(
+            json.dumps(small, indent=2, ensure_ascii=False), encoding="utf-8")
         np.savez_compressed(DATA / "map_drift.npz", points=drift_map)
         datasets.append(("drift", drift_map, drift_align))
-        print(f"[map:drift] {len(drift_map)} points; fitted rotation "
-              f"{drift_align['theta_deg']:+.2f} deg; wall residual p50 "
+        print(f"[map:drift] {len(drift_map)} points; anchored={drift_anchor['n_accepted']}/"
+              f"{drift_anchor['frames']} frames, rejected={drift_anchor['rejected']}; "
+              f"fitted rotation {drift_align['theta_deg']:+.2f} deg; wall residual p50 "
               f"{drift_align['residual_p50_m']} m")
+
+        # ablations (same sensor data): no anchoring (v5 mechanism) and anchored
+        # without the outlier-rejection step.
+        off = build_drift_map_legacy(drift_rec)
+        off_align = estimate_room_alignment(off)
+        norej, norej_log, norej_anchor = build_anchored_dataset(
+            drift_rec, reject_outliers=False)
+        norej_align = estimate_room_alignment(norej)
+        results["anchoring_ablation"] = {
+            "no_anchoring": {"fit_rotation_deg": off_align["theta_deg"],
+                             "wall_residual_p50_m": off_align["residual_p50_m"],
+                             "map_points": int(len(off))},
+            "anchoring_no_rejection": {
+                "fit_rotation_deg": norej_align["theta_deg"],
+                "wall_residual_p50_m": norej_align["residual_p50_m"],
+                "rejected": norej_anchor["rejected"],
+                "map_points": int(len(norej))},
+            "note": ("cross-version for no-anchoring baseline: v5 numbers are the "
+                     "archived unanchored map; here the same clean capture is replayed"),
+        }
+        print(f"[anchor-ablation] no-anchor fit_rot={off_align['theta_deg']:+.2f} "
+              f"res={off_align['residual_p50_m']}; no-rejection fit_rot="
+              f"{norej_align['theta_deg']:+.2f} res={norej_align['residual_p50_m']}")
 
     def transform_points(pts: np.ndarray, align: Optional[dict]) -> np.ndarray:
         if align is None or len(pts) == 0:

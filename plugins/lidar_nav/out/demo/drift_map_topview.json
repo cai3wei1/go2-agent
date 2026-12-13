@@ -1,0 +1,17 @@
+{
+  "clean_points": 16588,
+  "drift_points": 17734,
+  "has_z": true,
+  "clean_wall_offsets_cm": {
+    "n": 5041,
+    "p50": 5.0,
+    "p90": 54.2,
+    "max": 80.0
+  },
+  "drift_wall_offsets_cm": {
+    "n": 5696,
+    "p50": 10.0,
+    "p90": 50.0,
+    "max": 80.0
+  }
+}

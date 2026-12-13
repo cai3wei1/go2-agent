@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-13 17:16:24",
+  "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench.py --drift-sweep",
+  "input_capture": "capture_clean.npz",
+  "note": "MODELING-INJECTED drift (D23), not natural accumulation: each per-pose clean cloud is stored with a constant odometry yaw error eps by the simulator rule p_world = t + R(-eps)(p_true - t) (apps/sim/lidar.py:203). v6: the map is rebuilt through the SAME anchoring channel as the live map (map->pose dyaw correction), so the sweep now measures anchoring robustness against injected drift, not the unanchored degradation curve (that curve is the v5 archive).",
+  "levels_deg": [
+    0.5,
+    2.0,
+    5.0,
+    10.0,
+    15.0
+  ],
+  "rows": [
+    {
+      "injected_yaw_error_deg": 0.5,
+      "map_points": 16813,
+      "fitted_rotation_deg": 0.346,
+      "wall_residual_p50_m": 0.026,
+      "n_wall_lines": 6,
+      "matched": 10,
+      "missed_ids": [],
+      "false_alarms": 2,
+      "center_error_m": {
+        "n": 10,
+        "mean": 0.207,
+        "median": 0.168,
+        "p90": 0.414,
+        "max": 0.585
+      },
+      "size_abs_error_l_m": {
+        "n": 10,
+        "mean": 0.186,
+        "median": 0.139,
+        "p90": 0.416,
+        "max": 0.535
+      },
+      "size_abs_error_w_m": {
+        "n": 10,
+        "mean": 0.224,
+        "median": 0.209,
+        "p90": 0.396,
+        "max": 0.54
+      },
+      "class_correct": 8,
+      "class_total": 10,
+      "anchoring": {
+        "accepted_frames": 3,
+        "rejected_frames": 7,
+        "cumulative_dyaw_deg": 4.0,
+        "per_frame_dyaw_deg": [
+          0.0,
+          0.0,
+          0.0,
+          4.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.25,
+          0.0
+        ]
+      }
+    },
+    {
+      "injected_yaw_error_deg": 2.0,
+      "map_points": 17217,
+      "fitted_rotation_deg": 0.094,
+      "wall_residual_p50_m": 0.048,
+      "n_wall_lines": 8,
+      "matched": 10,
+      "missed_ids": [],
+      "false_alarms": 4,
+      "center_error_m": {
+        "n": 10,
+        "mean": 0.225,
+        "median": 0.164,
+        "p90": 0.472,
+        "max": 0.551
+      },
+      "size_abs_error_l_m": {
+        "n": 10,
+        "mean": 0.199,
+        "median": 0.114,
+        "p90": 0.522,
+        "max": 0.537
+      },
+      "size_abs_error_w_m": {
+        "n": 10,
+        "mean": 0.194,
+        "median": 0.188,
+        "p90": 0.367,
+        "max": 0.369
+      },
+      "class_correct": 9,
+      "class_total": 10,
+      "anchoring": {
+        "accepted_frames": 5,
+        "rejected_frames": 5,
+        "cumulative_dyaw_deg": 6.75,
+        "per_frame_dyaw_deg": [
+          0.0,
+          0.0,
+          -0.25,
+          0.0,
+          2.0,
+          0.75,
+          0.0,
+          0.0,
+          4.25,
+          0.0
+        ]
+      }
+    },
+    {
+      "injected_yaw_error_deg": 5.0,
+      "map_points": 17724,
+      "fitted_rotation_deg": 1.274,
+      "wall_residual_p50_m": 0.094,
+      "n_wall_lines": 6,
+      "matched": 9,
+      "missed_ids": [],
+      "false_alarms": 13,
+      "center_error_m": {
+        "n": 9,
+        "mean": 0.223,
+        "median": 0.177,
+        "p90": 0.363,
+        "max": 0.584
+      },
+      "size_abs_error_l_m": {
+        "n": 9,
+        "mean": 0.165,
+        "median": 0.073,
+        "p90": 0.511,
+        "max": 0.515
+      },
+      "size_abs_error_w_m": {
+        "n": 9,
+        "mean": 0.213,
+        "median": 0.17,
+        "p90": 0.408,
+        "max": 0.612
+      },
+      "class_correct": 6,
+      "class_total": 9,
+      "anchoring": {
+        "accepted_frames": 3,
+        "rejected_frames": 7,
+        "cumulative_dyaw_deg": 3.0,
+        "per_frame_dyaw_deg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.25,
+          0.0,
+          0.0,
+          0.0,
+          -1.25,
+          0.0
+        ]
+      }
+    },
+    {
+      "injected_yaw_error_deg": 10.0,
+      "map_points": 18011,
+      "fitted_rotation_deg": 3.767,
+      "wall_residual_p50_m": 0.207,
+      "n_wall_lines": 8,
+      "matched": 9,
+      "missed_ids": [],
+      "false_alarms": 13,
+      "center_error_m": {
+        "n": 9,
+        "mean": 0.356,
+        "median": 0.331,
+        "p90": 0.484,
+        "max": 0.607
+      },
+      "size_abs_error_l_m": {
+        "n": 9,
+        "mean": 0.524,
+        "median": 0.4,
+        "p90": 1.304,
+        "max": 1.46
+      },
+      "size_abs_error_w_m": {
+        "n": 9,
+        "mean": 0.185,
+        "median": 0.152,
+        "p90": 0.432,
+        "max": 0.604
+      },
+      "class_correct": 6,
+      "class_total": 9,
+      "anchoring": {
+        "accepted_frames": 1,
+        "rejected_frames": 9,
+        "cumulative_dyaw_deg": 0.0,
+        "per_frame_dyaw_deg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "injected_yaw_error_deg": 15.0,
+      "map_points": 17972,
+      "fitted_rotation_deg": 11.059,
+      "wall_residual_p50_m": 0.219,
+      "n_wall_lines": 7,
+      "matched": 6,
+      "missed_ids": [
+        "cabinet"
+      ],
+      "false_alarms": 14,
+      "center_error_m": {
+        "n": 6,
+        "mean": 0.343,
+        "median": 0.264,
+        "p90": 0.568,
+        "max": 0.616
+      },
+      "size_abs_error_l_m": {
+        "n": 6,
+        "mean": 0.509,
+        "median": 0.378,
+        "p90": 1.065,
+        "max": 1.518
+      },
+      "size_abs_error_w_m": {
+        "n": 6,
+        "mean": 0.174,
+        "median": 0.141,
+        "p90": 0.317,
+        "max": 0.41
+      },
+      "class_correct": 1,
+      "class_total": 6,
+      "anchoring": {
+        "accepted_frames": 1,
+        "rejected_frames": 9,
+        "cumulative_dyaw_deg": 0.0,
+        "per_frame_dyaw_deg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

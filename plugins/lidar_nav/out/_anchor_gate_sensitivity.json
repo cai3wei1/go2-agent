@@ -1,0 +1,62 @@
+{
+  "default": {
+    "accepted": 1,
+    "rejected": 9,
+    "fit_rotation_deg": 0.79,
+    "wall_residual_p50_m": 0.045,
+    "applied": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "reasons": [
+      "bootstrap_empty_map",
+      "no_wall_lines",
+      "rejected_ambiguous",
+      "rejected_ambiguous",
+      "rejected_ambiguous",
+      "rejected_ambiguous",
+      "rejected_ambiguous",
+      "rejected_ambiguous",
+      "rejected_ambiguous",
+      "rejected_ambiguous"
+    ]
+  },
+  "loose": {
+    "accepted": 9,
+    "rejected": 1,
+    "fit_rotation_deg": -0.867,
+    "wall_residual_p50_m": 0.048,
+    "applied": [
+      0.0,
+      0.0,
+      5.5,
+      2.5,
+      3.0,
+      8.0,
+      6.75,
+      4.25,
+      5.0,
+      9.0
+    ],
+    "reasons": [
+      "bootstrap_empty_map",
+      "no_wall_lines",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted",
+      "accepted"
+    ]
+  }
+}

@@ -48,6 +48,10 @@ from typing import Any, Iterable, Optional
 # camera, at 0.2952 m above the floor. The simulator previously had the lidar at
 # 0.42 m -- 12.5 cm too high, and above the camera when the real unit is below it.
 FLOOR_Z_IN_BODY = 0.3
+
+# Anything whose top is this low is a floor covering (rug, mat), not an obstacle: the
+# robot's feet clear it. Measured rugs in the scanned flat: 7-8 mm, mats 13 mm.
+MIN_WALKABLE_TOP_M = 0.05
 # Camera height in the body frame (measured world height minus the frame origin).
 CAMERA_Z_IN_BODY = 0.0850
 # Lidar height in the body frame: measured camera height plus the URDF's relative
@@ -430,6 +434,12 @@ class World:
         body_z0, body_z1 = -FLOOR_Z_IN_BODY + 0.06, -FLOOR_Z_IN_BODY + 0.52
         corners = self.body_corners(pose)
         for box in self.boxes():
+            # Floor coverings are not obstacles. A rug or a mat is a few millimetres
+            # thick and a legged robot walks over it; treating it as solid made every
+            # crossing a collision (measured: 38 stops during one 190 s goal, all on
+            # frl_apartment_rug_01, which is 8 mm tall).
+            if box.z1 <= MIN_WALKABLE_TOP_M:
+                continue
             if box.z1 <= body_z0 or box.z0 >= body_z1:
                 continue
             if _poly_overlap(corners, box.corners()):
@@ -448,6 +458,10 @@ class World:
         """
         body_z0, body_z1 = -FLOOR_Z_IN_BODY + 0.06, -FLOOR_Z_IN_BODY + 0.52
         for box in self.boxes():
+            # Same rule as collides(): a floor covering is walkable, and turning on
+            # one is not a collision either.
+            if box.z1 <= MIN_WALKABLE_TOP_M:
+                continue
             if box.z1 <= body_z0 or box.z0 >= body_z1:
                 continue
             for cx, cy in box.corners():

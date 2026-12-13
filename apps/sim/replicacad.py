@@ -362,6 +362,18 @@ def choose_spawn(world, lo, hi, step: float = 0.25,
         return Pose(px, py, 0.0)
     return Pose(best[1], best[2], 0.0)
 
+SCENE_SCALE_ENV = "GO2_SIM_SCENE_SCALE"
+
+
+def scene_scale() -> float:
+    """Layout stretch factor (1.0 = the real scan, 2.0 = twice as wide)."""
+    try:
+        k = float(os.environ.get(SCENE_SCALE_ENV, "1.0"))
+    except ValueError:
+        k = 1.0
+    return max(0.25, min(4.0, k))
+
+
 def load_scene(scene: str = "apt_0", assets: Optional[Path] = None,
                wall_z: float = 0.90, min_wall_length: float = 0.50,
                verbose: bool = True) -> World:
@@ -426,7 +438,35 @@ def load_scene(scene: str = "apt_0", assets: Optional[Path] = None,
     world.walls = walls
     world.objects = objects
     world.invalidate()
+
+    # ---- optional layout stretch -------------------------------------
+    # Everything moves apart by `k` about the flat's centre; object dimensions, wall
+    # thickness and heights stay exactly as measured. Scaling the objects too would
+    # merely reproduce the same proportions, which is what makes the measurement
+    # meaningless.
+    k = scene_scale()
+    layout_centre = (0.0, 0.0)
+    if abs(k - 1.0) > 1e-9 and walls:
+        wxs = [v for wl in walls for v in (wl.x1, wl.x2)]
+        wys = [v for wl in walls for v in (wl.y1, wl.y2)]
+        layout_centre = (0.5 * (min(wxs) + max(wxs)), 0.5 * (min(wys) + max(wys)))
+        for wl in walls:
+            wl.x1 = layout_centre[0] + k * (wl.x1 - layout_centre[0])
+            wl.y1 = layout_centre[1] + k * (wl.y1 - layout_centre[1])
+            wl.x2 = layout_centre[0] + k * (wl.x2 - layout_centre[0])
+            wl.y2 = layout_centre[1] + k * (wl.y2 - layout_centre[1])
+        for ob in objects:
+            ob.x = layout_centre[0] + k * (ob.x - layout_centre[0])
+            ob.y = layout_centre[1] + k * (ob.y - layout_centre[1])
+        world.invalidate()
+        print(f"[replicacad] layout stretched x{k:.2f} about "
+              f"({layout_centre[0]:+.2f},{layout_centre[1]:+.2f}); "
+              f"object sizes unchanged")
+
     prefer_xy = PREFERRED_SPAWN
+    if prefer_xy is not None and abs(k - 1.0) > 1e-9:
+        prefer_xy = (layout_centre[0] + k * (prefer_xy[0] - layout_centre[0]),
+                     layout_centre[1] + k * (prefer_xy[1] - layout_centre[1]))
     prefer_clear = (_footprint_clearance(world.boxes(), prefer_xy[0], prefer_xy[1])
                     if prefer_xy is not None else -1.0)
     if prefer_xy is not None and prefer_clear >= PREFERRED_MIN_CLEARANCE_M:
@@ -436,14 +476,29 @@ def load_scene(scene: str = "apt_0", assets: Optional[Path] = None,
         if prefer_xy is not None:
             print(f"[replicacad] preferred spawn {prefer_xy} is not free "
                   f"(clearance {prefer_clear:.2f} m); falling back to the search")
-        spawn = choose_spawn(world, (float(lo[0]), float(lo[1])),
-                             (float(hi[0]), float(hi[1])))
+        if abs(k - 1.0) > 1e-9:
+            bx = (layout_centre[0] + k * (float(lo[0]) - layout_centre[0]),
+                  layout_centre[0] + k * (float(hi[0]) - layout_centre[0]))
+            by = (layout_centre[1] + k * (float(lo[1]) - layout_centre[1]),
+                  layout_centre[1] + k * (float(hi[1]) - layout_centre[1]))
+        else:
+            bx, by = (float(lo[0]), float(hi[0])), (float(lo[1]), float(hi[1]))
+        spawn = choose_spawn(world, (min(bx), min(by)), (max(bx), max(by)))
         spawn.yaw = choose_spawn_yaw(world, spawn.x, spawn.y)
     world.spawn = spawn
-    world.floor_bounds = ((float(lo[0]), float(lo[1])), (float(hi[0]), float(hi[1])))
+    if abs(k - 1.0) > 1e-9:
+        fx = (layout_centre[0] + k * (float(lo[0]) - layout_centre[0]),
+              layout_centre[0] + k * (float(hi[0]) - layout_centre[0]))
+        fy = (layout_centre[1] + k * (float(lo[1]) - layout_centre[1]),
+              layout_centre[1] + k * (float(hi[1]) - layout_centre[1]))
+        world.floor_bounds = ((min(fx), min(fy)), (max(fx), max(fy)))
+    else:
+        world.floor_bounds = ((float(lo[0]), float(lo[1])),
+                              (float(hi[0]), float(hi[1])))
     # Marks the world as backed by real geometry, so the camera renders the actual
     # meshes and textures instead of the flat-shaded box fallback.
-    world.replicacad = {"assets": str(assets), "scene": scene}
+    world.replicacad = {"assets": str(assets), "scene": scene, "scale": k,
+                        "centre": [layout_centre[0], layout_centre[1]]}
     if verbose:
         print(f"[replicacad] {scene}: {len(objects)} objects "
               f"({missing} templates missing, {skipped_floating} degenerate), "

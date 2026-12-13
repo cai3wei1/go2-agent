@@ -144,8 +144,8 @@ class LidarSim:
             # 以及每个面在距离 distance 处的下沿和上沿高度。
             # 这里只需要“有哪些面、在多远处”，还不需要区分是哪一条仰角线命中了它。
             # max_range_m 是雷达的最大量程，超过这个距离的面根本不会被考虑。
-            hits = self.world.cast_azimuth(true_pose.x, true_pose.y,
-                                           ray_dx, ray_dy, p.max_range_m)
+            hits = self.world.cast_azimuth_boxes(true_pose.x, true_pose.y,
+                                                 ray_dx, ray_dy, p.max_range_m)
             # 如果一条水平射线什么都没穿过（比如朝着一片开阔地），
             # 那么无论哪个仰角都不会命中，直接跳过整条方位角。
             if not hits:
@@ -163,7 +163,8 @@ class LidarSim:
                 # 返回对应的距离；如果所有表面都够不着（太高或太低），返回 None。
                 # 之所以要在这里做，是因为水平射线不关心仰角，而倾角射线会随仰角升高，
                 # 可能直接掠过矮墙，或者钻到某个面下沿以下。
-                dist = self._first_hit(hits, elev, sensor_z)
+                dist = self._first_hit(hits, elev, sensor_z, p.max_range_m,
+                                       true_pose.x, true_pose.y, ray_dx, ray_dy)
                 if dist is None:
                     continue
                 # 模拟丢点：每个回波以 dropout 概率被丢弃（例如传感器偶发漏检）。
@@ -303,20 +304,52 @@ class LidarSim:
         return out
 
     @staticmethod
-    def _first_hit(hits: list[tuple[float, float, float]], elev: float,
-                   sensor_z: float) -> Optional[float]:
-        """该仰角实际遇到的第一个表面的距离。
+    def _first_hit(hits, elev: float, sensor_z: float, max_range: float,
+                   ox: float, oy: float, dx: float, dy: float) -> Optional[float]:
+        """Distance to the first surface this elevation actually meets.
 
-        `hits` 是水平射线穿过的所有表面，按由近到远排列，形式为
-        (distance, z_bottom, z_top)。射线会随仰角升高，因此它遇到的表面是
-        在该距离处第一个足够高的表面。
+        `hits` holds the boxes the horizontal ray crosses as
+        (distance, z_bottom, z_top, box), nearest first.
+
+        Three candidate families are considered and the nearest valid one wins:
+
+          * a box's vertical faces -- the ray's height at the crossing distance must
+            fall inside that box's z span, which is the original 2.5D test;
+          * the floor plane at world z = 0, which only exists below the sensor;
+          * a box's top face, entered from above, which requires the descending ray to
+            land inside that box's footprint when it reaches the top height.
+
+        Without the last two, a downward-looking sensor returns nothing at all: the
+        real L1 on a Go2 points mostly at the floor.
         """
         tan_e = math.tan(elev)
-        for dist, z0, z1 in hits:
+        best = float("inf")
+
+        # Floor plane. Height zero, so the distance is fixed per elevation.
+        if tan_e < -1e-9:
+            d_floor = (0.0 - sensor_z) / tan_e
+            if 0.0 < d_floor <= max_range:
+                best = d_floor
+
+        for dist, z0, z1, box in hits:
+            if dist >= best:
+                break
+            # Vertical face: does the ray's height fall inside this box's span?
             height = sensor_z + dist * tan_e
             if z0 <= height <= z1:
-                return dist
-        return None
+                best = dist
+                continue
+            if abs(tan_e) < 1e-9:
+                continue
+            # Top face, approached from above.
+            if sensor_z > z1:
+                d_top = (z1 - sensor_z) / tan_e
+                if 0.0 < d_top < best and d_top <= max_range:
+                    px, py = ox + d_top * dx, oy + d_top * dy
+                    if box.contains_xy(px, py):
+                        best = d_top
+
+        return None if best == float("inf") else best
 
     def _moved(self, pose: Pose) -> bool:
         """自上一帧以来，机器人是否移动得足够多，从而算作新的发现？"""

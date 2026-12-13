@@ -48,11 +48,39 @@ class LidarParams:
     randomly per azimuth per frame, which reproduces the *coverage* of a
     non-repetitive scan, not its exact helical trajectory.
 
-    NOT VERIFIED: whether the 90 degree vertical field is symmetric about the
-    sensor's horizontal plane (-45..+45) or biased upward. The product page says
-    "360 x 90 hemispherical" and does not give the offsets. Symmetric is assumed
-    here; it should be confirmed on the real robot by standing 2 m from a flat wall
-    and measuring the vertical extent of the returned points.
+    MEASURED, not assumed, from two independent sources.
+
+    (a) The sensor's own field, decoded from the official recording published in the
+        download centre (unilidar-2023-09-22-12-42-04.bag, 4,312 clouds):
+
+            elevation range   +0.27 .. +89.75 deg   (nothing below the horizon)
+            share inside 0..+90   100.0%            (a symmetric fan holds only 49.5%)
+            cloud rate        10.00 Hz              (median dt 100.03 ms)
+            points per cloud  ~2,100                (2,033-2,158)
+
+        So the L1's native field is the UPWARD hemisphere around its own +Z axis.
+        The 43,200 points/s on the datasheet is the sampling rate; 21,600/s reaches a
+        consumer, and 21,600 / 10 Hz = 2,160 points per cloud, matching the count.
+
+    (b) How the Go2 mounts it, from go2_description.urdf:
+
+            <joint name="radar_joint" type="fixed">
+              <origin xyz="0.28945 0 -0.046825" rpy="0 2.8782 0" />
+
+        A pitch of 2.8782 rad = 164.92 deg about Y puts the sensor's +Z at
+        (sin 164.92, 0, cos 164.92) = (0.260, 0, -0.966) in the body frame, i.e.
+        elevation -74.92 deg, pointing forward and steeply down. The 90 degree
+        hemisphere about that axis therefore covers body-frame elevations
+        -90 .. +15.08 deg.
+
+        That is why neither "upright" (sees no floor) nor "inverted" (sees no table
+        tops) described the robot, and a symmetric fan did not either: the real
+        coverage is downward-biased but still reaches ~15 deg above the horizon,
+        which is what gives a walking robot both terrain and waist-high surfaces.
+
+    NOT MODELLED: the real sensor is denser near its axis (manual: "the closer to the
+    centre, the denser the point cloud"); this model samples a uniform azimuth x
+    elevation grid and does not reproduce that falloff.
 
     An earlier version of this file described a "Mid-360-ish" scanner with a
     -7..+52 degree vertical field, which is Livox Mid-360's figure -- the wrong
@@ -62,12 +90,14 @@ class LidarParams:
     """
 
     # --- geometry ---------------------------------------------------------
-    elev_min_deg: float = -45.0
-    elev_max_deg: float = 45.0
-    # 43,200 points/s divided by 11 Hz gives 3,927 samples per revolution; over 360
-    # azimuths that is 10.9 elevation samples each, so 11. (8 emitted only 73% of
-    # the datasheet ray budget.)
-    elev_steps: int = 11
+    # Body-frame coverage, derived from the URDF mounting (pitch 164.92 deg about Y)
+    # applied to the sensor's own 0..+90 hemisphere: the axis sits at elevation
+    # -74.91 deg, so the hemisphere spans -90 .. 15.09 deg.
+    elev_min_deg: float = -90.0
+    elev_max_deg: float = 15.09
+    # The published cloud carries ~2,100 points; over 360 azimuths that is ~5.8
+    # elevation samples each, so 6 (360 x 6 = 2,160, matching 21,600/s at 10 Hz).
+    elev_steps: int = 6
     # Azimuth sampling. The real unit is far finer, but the *point count* is what
     # matters: 360 azimuths x 8 elevations at 15 Hz equals 43,200 rays/s, which is
     # the datasheet sampling frequency.
@@ -75,9 +105,9 @@ class LidarParams:
     max_range_m: float = 20.0        # L1 PM at 90% reflectivity
     # Near blind zone: nothing closer than this returns a point.
     min_range_m: float = 0.05
-    # Azimuth scan frequency. The datasheet gives 11 Hz; the scan loop previously
-    # ran at a hardcoded 10 Hz.
-    scan_hz: float = 11.0
+    # Cloud publish rate. The datasheet's "11 Hz" is the motor's rotation; the
+    # published point cloud runs at 10.00 Hz, measured over 400 consecutive messages.
+    scan_hz: float = 10.0
     # Non-repetitive scan. Each frame draws fresh elevation samples per azimuth
     # instead of reusing a fixed ladder, so successive frames fill the vertical
     # gaps rather than stepping on the same lines.

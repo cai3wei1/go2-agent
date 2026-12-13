@@ -33,11 +33,26 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable, Optional
 
 # Where the floor sits in the robot's body frame (see the module note).
-FLOOR_Z_IN_BODY = 0.30
-# Where the lidar sits, in the body frame.
-LIDAR_Z_IN_BODY = 0.12
-# Where the front camera sits when standing, in the body frame.
-CAMERA_Z_IN_BODY = 0.385 - FLOOR_Z_IN_BODY
+#
+# Two sources, and they do not describe the same origin:
+#
+#   * The real robot's accumulated cloud spans z -0.28..0.53 in the body frame, which
+#     puts the floor at -0.28 and the origin about 0.28 m above the floor. This is the
+#     frame the driver publishes, so it is the one that has to stay stable.
+#   * go2_description.urdf puts the camera 0.04297 m above the `base` link and the
+#     lidar 0.046825 m below it. Anchoring the frame on `base` would put the origin at
+#     0.342 m, pushing the floor outside the crop band the perception layer uses.
+#
+# Resolution: absolute heights from measurement, RELATIVE offsets from the URDF.
+# The camera's 0.385 m is the measured value; the lidar is then 0.0898 m below the
+# camera, at 0.2952 m above the floor. The simulator previously had the lidar at
+# 0.42 m -- 12.5 cm too high, and above the camera when the real unit is below it.
+FLOOR_Z_IN_BODY = 0.3
+# Camera height in the body frame (measured world height minus the frame origin).
+CAMERA_Z_IN_BODY = 0.0850
+# Lidar height in the body frame: measured camera height plus the URDF's relative
+# offset between the two (-0.0898 m), minus the frame origin.
+LIDAR_Z_IN_BODY = -0.0048
 
 # Body footprint, from calibration.py.
 BODY_LENGTH_M = 0.73
@@ -69,6 +84,14 @@ class Box:
 
     def footprint_radius(self) -> float:
         return math.hypot(self.hx, self.hy)
+
+    def contains_xy(self, x: float, y: float) -> bool:
+        """Is this world point inside the box's footprint?"""
+        c, s = math.cos(-self.angle), math.sin(-self.angle)
+        px, py = x - self.cx, y - self.cy
+        lx = px * c - py * s
+        ly = px * s + py * c
+        return abs(lx) <= self.hx and abs(ly) <= self.hy
 
     def hit_distance(self, ox: float, oy: float, dx: float, dy: float,
                      max_range: float) -> Optional[float]:
@@ -286,6 +309,27 @@ class World:
                 hits.append((t, box.z0, box.z1))
         hits.sort(key=lambda h: h[0])
         return hits
+
+    def cast_azimuth_boxes(self, ox: float, oy: float, dx: float, dy: float,
+                           max_range: float) -> list[tuple[float, float, float, "Box"]]:
+        """Same as cast_azimuth, but keeps the box so tops can be tested.
+
+        The caller needs the box itself to ask whether a ray that descends onto a
+        top face actually lands on the footprint, which the (distance, z0, z1) triple
+        alone cannot answer.
+        """
+        out: list[tuple[float, float, float, Box]] = []
+        for box in self.boxes():
+            dxc = box.cx - ox
+            dyc = box.cy - oy
+            reach = max_range + box.footprint_radius()
+            if dxc * dxc + dyc * dyc > reach * reach:
+                continue
+            t = box.hit_distance(ox, oy, dx, dy, max_range)
+            if t is not None:
+                out.append((t, box.z0, box.z1, box))
+        out.sort(key=lambda h: h[0])
+        return out
 
     # -- collision ---------------------------------------------------------
 

@@ -61,9 +61,33 @@ note() { echo "         $1"; }
   else
     note "no venv in this tree; run deploy/setup_env.sh to create one"
   fi
-  for pkg in ultralytics torch cv2 numpy fastapi uvicorn httpx; do
-    "$PY" -c "import $pkg" 2>/dev/null && ok "import $pkg" || bad "import $pkg"
-  done
+  # Read the requirement list from pyproject.toml instead of hardcoding it.
+  # The hardcoded list used to contain ultralytics and torch, which the driver
+  # has never needed -- so a correct environment failed the check, and the list
+  # could drift from the manifest without anyone noticing.
+  deps=$("$PY" -c "
+import sys
+try:
+    import tomllib
+    with open('pyproject.toml', 'rb') as fh:
+        data = tomllib.load(fh)
+    print(' '.join(data['project']['optional-dependencies']['driver']))
+except Exception:
+    pass
+" 2>/dev/null)
+  if [ -z "$deps" ]; then
+    bad "could not read the driver extra from pyproject.toml"
+  else
+    for spec in $deps; do
+      dist="${spec%%==*}"
+      case "$dist" in
+        python-dotenv) mod=dotenv ;;
+        opencv-python) mod=cv2 ;;
+        *)             mod=$(echo "$dist" | tr '-' '_') ;;
+      esac
+      "$PY" -c "import $mod" 2>/dev/null && ok "import $dist" || bad "import $dist"
+    done
+  fi
 
   echo
   echo "--- 3. our packages and calibration ---"

@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "generated_at": "2026-12-13 16:25:15",
+    "generated_at": "2026-12-13 16:55:56",
     "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench_plan.py --dataset all",
     "sim_only": true,
     "dataset": "all",
@@ -73,17 +73,25 @@
       "cells_total": 6175,
       "cells_known": 5400,
       "cells_unknown": 775,
-      "cells_occupied": 755,
-      "cells_blocked": 3777,
-      "cells_free": 2398,
-      "objects_confirmed": 10,
-      "wall_segments": 8
+      "cells_occupied": 642,
+      "cells_blocked": 3577,
+      "cells_free": 2598,
+      "objects_confirmed": 13,
+      "wall_segments": 5
     },
     "start_map": [
       1.8,
       1.7
     ],
     "start_map_state": "free",
+    "start_info": {
+      "used": [
+        1.8,
+        1.7
+      ],
+      "fallback": false,
+      "primary_state": "free"
+    },
     "point_goals": {
       "records": [
         {
@@ -103,7 +111,7 @@
           "path_length_m": 1.476,
           "straight_m": 1.476,
           "ratio": 1.0,
-          "min_map_clearance_m": 0.670820393249937,
+          "min_map_clearance_m": 0.8062257748298549,
           "smoothed": true,
           "min_truth_clearance_m": 0.764,
           "closest_truth": "wall:wall",
@@ -125,19 +133,19 @@
           ],
           "ok": true,
           "reason": "ok",
-          "plan_ms": 0.18,
+          "plan_ms": 0.2,
           "start_state": "free",
           "goal_state": "free",
-          "path_length_m": 1.443,
+          "path_length_m": 1.389,
           "straight_m": 1.389,
-          "ratio": 1.039,
-          "min_map_clearance_m": 0.5,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.5385164807134504,
           "smoothed": true,
-          "min_truth_clearance_m": 0.542,
+          "min_truth_clearance_m": 0.402,
           "closest_truth": "wall:wall",
-          "min_truth_object_clearance_m": 0.753,
+          "min_truth_object_clearance_m": 0.846,
           "closest_truth_object": "part:trash",
-          "truth_violation": false,
+          "truth_violation": true,
           "truth_collision": false,
           "truth_object_violation": false,
           "map_clearance_violation": false
@@ -151,16 +159,24 @@
             3.2,
             -2.0
           ],
-          "ok": false,
-          "reason": "no_path",
-          "plan_ms": 7.62,
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 0.71,
           "start_state": "free",
           "goal_state": "free",
-          "fail_stats": {
-            "expansions": 2277,
-            "start_state": "free",
-            "goal_state": "free"
-          }
+          "path_length_m": 4.038,
+          "straight_m": 3.956,
+          "ratio": 1.021,
+          "min_map_clearance_m": 0.5,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.37,
+          "closest_truth": "wall:wall",
+          "min_truth_object_clearance_m": 0.486,
+          "closest_truth_object": "part:box",
+          "truth_violation": true,
+          "truth_collision": false,
+          "truth_object_violation": false,
+          "map_clearance_violation": false
         },
         {
           "goal_truth": [
@@ -173,15 +189,15 @@
           ],
           "ok": true,
           "reason": "ok",
-          "plan_ms": 0.63,
+          "plan_ms": 0.47,
           "start_state": "free",
           "goal_state": "free",
-          "path_length_m": 3.088,
+          "path_length_m": 3.095,
           "straight_m": 2.997,
-          "ratio": 1.03,
-          "min_map_clearance_m": 0.5656854249492381,
+          "ratio": 1.033,
+          "min_map_clearance_m": 0.5385164807134504,
           "smoothed": true,
-          "min_truth_clearance_m": 0.595,
+          "min_truth_clearance_m": 0.555,
           "closest_truth": "wall:wall",
           "min_truth_object_clearance_m": 0.951,
           "closest_truth_object": "part:trash",
@@ -199,24 +215,16 @@
             -3.0,
             -1.0
           ],
-          "ok": true,
-          "reason": "ok",
-          "plan_ms": 1.79,
+          "ok": false,
+          "reason": "goal_blocked",
+          "plan_ms": 0.02,
           "start_state": "free",
-          "goal_state": "free",
-          "path_length_m": 5.507,
-          "straight_m": 5.507,
-          "ratio": 1.0,
-          "min_map_clearance_m": 0.670820393249937,
-          "smoothed": true,
-          "min_truth_clearance_m": 0.387,
-          "closest_truth": "part:table",
-          "min_truth_object_clearance_m": 0.387,
-          "closest_truth_object": "part:table",
-          "truth_violation": true,
-          "truth_collision": false,
-          "truth_object_violation": true,
-          "map_clearance_violation": false
+          "goal_state": "inflated",
+          "fail_stats": {
+            "expansions": 0,
+            "start_state": "free",
+            "goal_state": "inflated"
+          }
         }
       ],
       "summary": {
@@ -226,56 +234,64 @@
         "ratio": {
           "n": 4,
           "min": 1.0,
-          "median": 1.015,
-          "max": 1.039,
-          "p90": 1.036
+          "median": 1.01,
+          "max": 1.033,
+          "p90": 1.029
         },
         "plan_ms": {
           "n": 5,
-          "min": 0.16,
-          "median": 0.63,
-          "max": 7.62,
-          "p90": 5.288
+          "min": 0.02,
+          "median": 0.2,
+          "max": 0.71,
+          "p90": 0.614
         },
         "min_map_clearance_m": {
           "n": 4,
           "min": 0.5,
-          "median": 0.618,
-          "max": 0.671,
-          "p90": 0.671
+          "median": 0.539,
+          "max": 0.806,
+          "p90": 0.726
         },
         "min_truth_clearance_m": {
           "n": 4,
-          "min": 0.387,
-          "median": 0.569,
+          "min": 0.37,
+          "median": 0.479,
           "max": 0.764,
-          "p90": 0.713
+          "p90": 0.701
         },
-        "truth_violations": 1,
+        "truth_violations": 2,
         "truth_collisions": 0,
         "truth_violation_details": [
           {
             "goal": [
-              -3.0,
-              -1.0
+              2.5,
+              0.5
             ],
-            "min_truth_clearance_m": 0.387,
-            "closest": "part:table"
+            "min_truth_clearance_m": 0.402,
+            "closest": "wall:wall"
+          },
+          {
+            "goal": [
+              3.2,
+              -2.0
+            ],
+            "min_truth_clearance_m": 0.37,
+            "closest": "wall:wall"
           }
         ],
         "map_clearance_violations": 0,
         "failures": [
           {
             "goal": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       }
@@ -284,203 +300,191 @@
       "records": [
         {
           "truth_id": "table",
-          "entry_id": "obj-0011",
+          "entry_id": "obj-0033",
           "ok": true,
           "reason": "ok",
-          "plan_ms": 0.57,
-          "path_length_m": 2.649,
+          "plan_ms": 0.2,
+          "path_length_m": 1.75,
           "ratio": 1.0,
           "min_map_clearance_m": 0.608276253029822,
           "smoothed": true,
-          "min_truth_clearance_m": 0.343,
-          "closest_truth": "part:table",
-          "truth_violation": true,
+          "min_truth_clearance_m": 0.753,
+          "closest_truth": "part:person",
+          "truth_violation": false,
           "truth_collision": false,
           "standoff_map": [
-            -0.785,
-            1.122
+            0.104,
+            1.268
           ],
           "standoff_truth": [
-            -0.785,
-            1.122
+            0.104,
+            1.268
           ],
-          "standoff_to_truth_object_center_m": 0.627,
+          "standoff_to_truth_object_center_m": 1.528,
           "standoff_radius_stats": {
-            "standoff_radius_m": 0.97,
-            "object_circumscribed_radius_m": 0.42,
-            "standoff_distance_to_center_m": 0.97,
+            "standoff_radius_m": 0.966,
+            "object_circumscribed_radius_m": 0.416,
+            "standoff_distance_to_center_m": 0.966,
             "candidates_tried": 1
           },
           "map_clearance_violation": false
         },
         {
           "truth_id": "box",
-          "entry_id": "obj-0009",
+          "entry_id": "obj-0017",
           "ok": true,
           "reason": "ok",
           "plan_ms": 0.23,
-          "path_length_m": 2.205,
-          "ratio": 1.099,
+          "path_length_m": 2.033,
+          "ratio": 1.024,
           "min_map_clearance_m": 0.5,
           "smoothed": true,
-          "min_truth_clearance_m": 0.447,
+          "min_truth_clearance_m": 0.371,
           "closest_truth": "wall:wall",
-          "truth_violation": false,
+          "truth_violation": true,
           "truth_collision": false,
           "standoff_map": [
-            2.307,
-            -0.241
+            2.31,
+            -0.217
           ],
           "standoff_truth": [
-            2.307,
-            -0.241
+            2.31,
+            -0.217
           ],
-          "standoff_to_truth_object_center_m": 0.964,
+          "standoff_to_truth_object_center_m": 0.987,
           "standoff_radius_stats": {
-            "standoff_radius_m": 0.856,
-            "object_circumscribed_radius_m": 0.306,
-            "standoff_distance_to_center_m": 0.856,
+            "standoff_radius_m": 0.848,
+            "object_circumscribed_radius_m": 0.298,
+            "standoff_distance_to_center_m": 0.848,
             "candidates_tried": 1
           },
           "map_clearance_violation": false
         },
         {
           "truth_id": "trash",
-          "entry_id": "obj-0008",
+          "entry_id": "obj-0003",
           "ok": true,
           "reason": "ok",
           "plan_ms": 0.06,
-          "path_length_m": 0.238,
+          "path_length_m": 0.252,
           "ratio": 1.0,
           "min_map_clearance_m": 0.632455532033676,
           "smoothed": true,
-          "min_truth_clearance_m": 0.716,
+          "min_truth_clearance_m": 0.701,
           "closest_truth": "part:trash",
           "truth_violation": false,
           "truth_collision": false,
           "standoff_map": [
-            2.037,
-            1.682
+            2.051,
+            1.69
           ],
           "standoff_truth": [
-            2.037,
-            1.682
+            2.051,
+            1.69
           ],
-          "standoff_to_truth_object_center_m": 0.905,
+          "standoff_to_truth_object_center_m": 0.889,
           "standoff_radius_stats": {
-            "standoff_radius_m": 0.803,
-            "object_circumscribed_radius_m": 0.253,
-            "standoff_distance_to_center_m": 0.803,
+            "standoff_radius_m": 0.783,
+            "object_circumscribed_radius_m": 0.233,
+            "standoff_distance_to_center_m": 0.783,
             "candidates_tried": 1
           },
           "map_clearance_violation": false
         },
         {
           "truth_id": "plant",
-          "entry_id": "obj-0005",
+          "entry_id": "obj-0023",
           "ok": true,
           "reason": "ok",
-          "plan_ms": 2.02,
-          "path_length_m": 5.945,
-          "ratio": 1.0,
-          "min_map_clearance_m": 0.670820393249937,
+          "plan_ms": 1.99,
+          "path_length_m": 5.047,
+          "ratio": 1.003,
+          "min_map_clearance_m": 0.5656854249492381,
           "smoothed": true,
-          "min_truth_clearance_m": 0.474,
+          "min_truth_clearance_m": 0.357,
           "closest_truth": "part:table",
-          "truth_violation": false,
+          "truth_violation": true,
           "truth_collision": false,
           "standoff_map": [
-            -3.285,
-            -1.38
+            -2.75,
+            -0.454
           ],
           "standoff_truth": [
-            -3.285,
-            -1.38
+            -2.75,
+            -0.454
           ],
-          "standoff_to_truth_object_center_m": 0.978,
+          "standoff_to_truth_object_center_m": 1.993,
           "standoff_radius_stats": {
-            "standoff_radius_m": 0.883,
-            "object_circumscribed_radius_m": 0.333,
-            "standoff_distance_to_center_m": 0.883,
+            "standoff_radius_m": 1.622,
+            "object_circumscribed_radius_m": 1.072,
+            "standoff_distance_to_center_m": 1.622,
             "candidates_tried": 1
           },
           "map_clearance_violation": false
         },
         {
           "truth_id": "cabinet",
-          "entry_id": "obj-0001",
-          "ok": true,
-          "reason": "ok",
-          "plan_ms": 0.2,
-          "path_length_m": 1.656,
-          "ratio": 1.078,
-          "min_map_clearance_m": 0.5,
-          "smoothed": false,
-          "min_truth_clearance_m": 0.569,
-          "closest_truth": "part:trash",
-          "truth_violation": false,
-          "truth_collision": false,
-          "standoff_map": [
-            3.122,
-            0.917
-          ],
-          "standoff_truth": [
-            3.122,
-            0.917
-          ],
-          "standoff_to_truth_object_center_m": 1.106,
-          "standoff_radius_stats": {
-            "standoff_radius_m": 1.036,
-            "object_circumscribed_radius_m": 0.486,
-            "standoff_distance_to_center_m": 1.036,
-            "candidates_tried": 1
-          },
-          "map_clearance_violation": false
+          "entry_id": null,
+          "ok": false,
+          "reason": "object_not_in_map",
+          "plan_ms": 0.0
         }
       ],
       "summary": {
         "n": 5,
-        "success": 5,
-        "success_rate": 1.0,
+        "success": 4,
+        "success_rate": 0.8,
         "ratio": {
-          "n": 5,
+          "n": 4,
           "min": 1.0,
-          "median": 1.0,
-          "max": 1.099,
-          "p90": 1.091
+          "median": 1.002,
+          "max": 1.024,
+          "p90": 1.018
         },
         "plan_ms": {
           "n": 5,
-          "min": 0.06,
-          "median": 0.23,
-          "max": 2.02,
-          "p90": 1.44
+          "min": 0.0,
+          "median": 0.2,
+          "max": 1.99,
+          "p90": 1.286
         },
         "min_map_clearance_m": {
-          "n": 5,
+          "n": 4,
           "min": 0.5,
-          "median": 0.608,
-          "max": 0.671,
-          "p90": 0.655
+          "median": 0.587,
+          "max": 0.632,
+          "p90": 0.625
         },
         "min_truth_clearance_m": {
-          "n": 5,
-          "min": 0.343,
-          "median": 0.474,
-          "max": 0.716,
-          "p90": 0.657
+          "n": 4,
+          "min": 0.357,
+          "median": 0.536,
+          "max": 0.753,
+          "p90": 0.737
         },
-        "truth_violations": 1,
+        "truth_violations": 2,
         "truth_collisions": 0,
         "truth_violation_details": [
           {
-            "goal": "table",
-            "min_truth_clearance_m": 0.343,
+            "goal": "box",
+            "min_truth_clearance_m": 0.371,
+            "closest": "wall:wall"
+          },
+          {
+            "goal": "plant",
+            "min_truth_clearance_m": 0.357,
             "closest": "part:table"
           }
         ],
         "map_clearance_violations": 0,
-        "failures": []
+        "failures": [
+          {
+            "goal": "cabinet",
+            "reason": "object_not_in_map",
+            "goal_map": null,
+            "goal_state": null
+          }
+        ]
       }
     },
     "kind_goal_demo": [
@@ -489,11 +493,11 @@
         "ok": true,
         "reason": "ok",
         "target": {
-          "id": "obj-0011",
+          "id": "obj-0034",
           "kind": "table",
           "center": [
-            -1.74,
-            0.95
+            1.9,
+            -0.15
           ]
         }
       },
@@ -502,11 +506,11 @@
         "ok": true,
         "reason": "ok",
         "target": {
-          "id": "obj-0009",
+          "id": "obj-0017",
           "kind": "cube",
           "center": [
             2.46,
-            -1.08
+            -1.05
           ]
         }
       },
@@ -515,11 +519,11 @@
         "ok": true,
         "reason": "ok",
         "target": {
-          "id": "obj-0008",
+          "id": "obj-0003",
           "kind": "other",
           "center": [
-            2.83,
-            1.82
+            2.82,
+            1.83
           ]
         }
       },
@@ -528,11 +532,11 @@
         "ok": true,
         "reason": "ok",
         "target": {
-          "id": "obj-0003",
+          "id": "obj-0010",
           "kind": "other",
           "center": [
-            0.13,
-            2.16
+            0.11,
+            2.19
           ]
         }
       },
@@ -541,11 +545,11 @@
         "ok": true,
         "reason": "ok",
         "target": {
-          "id": "obj-0001",
+          "id": "obj-0015",
           "kind": "other",
           "center": [
-            4.02,
-            0.4
+            1.8,
+            -2.02
           ]
         }
       }
@@ -556,22 +560,22 @@
         "success": 4,
         "n": 5,
         "success_rate": 0.8,
-        "ratio_median": 1.011,
-        "ratio_max": 1.023,
-        "min_map_clearance_m": 0.585,
-        "truth_violations": 0,
+        "ratio_median": 1.007,
+        "ratio_max": 1.041,
+        "min_map_clearance_m": 0.519,
+        "truth_violations": 1,
         "failures": [
           {
             "goal": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       },
@@ -580,22 +584,22 @@
         "success": 4,
         "n": 5,
         "success_rate": 0.8,
-        "ratio_median": 1.015,
-        "ratio_max": 1.039,
-        "min_map_clearance_m": 0.618,
-        "truth_violations": 1,
+        "ratio_median": 1.01,
+        "ratio_max": 1.033,
+        "min_map_clearance_m": 0.539,
+        "truth_violations": 2,
         "failures": [
           {
             "goal": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       },
@@ -604,22 +608,22 @@
         "success": 4,
         "n": 5,
         "success_rate": 0.8,
-        "ratio_median": 1.015,
-        "ratio_max": 1.039,
-        "min_map_clearance_m": 0.618,
-        "truth_violations": 1,
+        "ratio_median": 1.01,
+        "ratio_max": 1.033,
+        "min_map_clearance_m": 0.539,
+        "truth_violations": 2,
         "failures": [
           {
             "goal": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       },
@@ -628,22 +632,22 @@
         "success": 4,
         "n": 5,
         "success_rate": 0.8,
-        "ratio_median": 1.026,
-        "ratio_max": 1.07,
-        "min_map_clearance_m": 0.627,
-        "truth_violations": 1,
+        "ratio_median": 1.015,
+        "ratio_max": 1.058,
+        "min_map_clearance_m": 0.585,
+        "truth_violations": 2,
         "failures": [
           {
             "goal": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              3.2,
-              -2.0
+              -3.0,
+              -1.0
             ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       }
@@ -666,18 +670,18 @@
         ],
         "ok_0p05": true,
         "reason": "ok",
-        "ratio": 1.034,
-        "path_length_m": 1.436
+        "ratio": 1.0,
+        "path_length_m": 1.389
       },
       {
         "goal_truth": [
           3.2,
           -2.0
         ],
-        "ok_0p05": false,
-        "reason": "no_path",
-        "ratio": null,
-        "path_length_m": null
+        "ok_0p05": true,
+        "reason": "ok",
+        "ratio": 1.026,
+        "path_length_m": 4.058
       },
       {
         "goal_truth": [
@@ -686,58 +690,79 @@
         ],
         "ok_0p05": true,
         "reason": "ok",
-        "ratio": 1.024,
-        "path_length_m": 3.067
+        "ratio": 1.013,
+        "path_length_m": 3.035
       },
       {
         "goal_truth": [
           -3.0,
           -1.0
         ],
-        "ok_0p05": true,
-        "reason": "ok",
-        "ratio": 1.0,
-        "path_length_m": 5.507
+        "ok_0p05": false,
+        "reason": "goal_blocked",
+        "ratio": null,
+        "path_length_m": null
       }
     ],
     "ghost_filter_sensitivity": {
-      "removed_entries": 0,
-      "n": 0,
-      "success": 0,
-      "note": "semantic map had no unmatched entries"
+      "removed_entries": 4,
+      "removed_ids": [
+        "obj-0007",
+        "obj-0015",
+        "obj-0023",
+        "obj-0034"
+      ],
+      "n": 5,
+      "success": 5,
+      "success_rate": 1.0,
+      "ratio_median": 1.0,
+      "truth_violations": 3,
+      "failures": []
     },
-    "elapsed_s": 0.2
+    "elapsed_s": 0.1
   },
   "drift": {
     "grid": {
       "resolution_m": 0.1,
-      "width": 107,
-      "height": 68,
+      "width": 93,
+      "height": 66,
       "origin": [
-        -5.25,
-        -3.35
+        -4.3,
+        -3.15
       ],
       "inflation_m": 0.45,
       "wall_bbox": [
-        -5.05,
-        5.05,
-        -3.15,
+        -4.1,
+        4.65,
+        -2.95,
         3.15
       ],
-      "cells_total": 7276,
-      "cells_known": 6363,
-      "cells_unknown": 913,
-      "cells_occupied": 1260,
-      "cells_blocked": 5372,
-      "cells_free": 1904,
-      "objects_confirmed": 12,
-      "wall_segments": 32
+      "cells_total": 6138,
+      "cells_known": 5368,
+      "cells_unknown": 770,
+      "cells_occupied": 902,
+      "cells_blocked": 3499,
+      "cells_free": 2639,
+      "objects_confirmed": 19,
+      "wall_segments": 4
     },
     "start_map": [
-      1.832,
-      1.674
+      -3.6,
+      -1.0
     ],
     "start_map_state": "free",
+    "start_info": {
+      "used": [
+        -3.6,
+        -1.0
+      ],
+      "fallback": true,
+      "primary": [
+        1.798,
+        1.71
+      ],
+      "primary_state": "occupied"
+    },
     "point_goals": {
       "records": [
         {
@@ -746,27 +771,19 @@
             1.0
           ],
           "goal_map": [
-            0.51,
-            1.03
+            0.47,
+            1.06
           ],
-          "ok": true,
-          "reason": "ok",
-          "plan_ms": 0.13,
+          "ok": false,
+          "reason": "goal_blocked",
+          "plan_ms": 0.01,
           "start_state": "free",
-          "goal_state": "free",
-          "path_length_m": 1.476,
-          "straight_m": 1.476,
-          "ratio": 1.0,
-          "min_map_clearance_m": 0.6403124237432849,
-          "smoothed": true,
-          "min_truth_clearance_m": 0.764,
-          "closest_truth": "wall:wall",
-          "min_truth_object_clearance_m": 0.951,
-          "closest_truth_object": "part:trash",
-          "truth_violation": false,
-          "truth_collision": false,
-          "truth_object_violation": false,
-          "map_clearance_violation": false
+          "goal_state": "inflated",
+          "fail_stats": {
+            "expansions": 0,
+            "start_state": "free",
+            "goal_state": "inflated"
+          }
         },
         {
           "goal_truth": [
@@ -774,18 +791,18 @@
             0.5
           ],
           "goal_map": [
-            2.48,
-            0.45
+            2.45,
+            0.48
           ],
           "ok": false,
-          "reason": "no_path",
-          "plan_ms": 5.13,
+          "reason": "goal_blocked",
+          "plan_ms": 0.01,
           "start_state": "free",
-          "goal_state": "free",
+          "goal_state": "inflated",
           "fail_stats": {
-            "expansions": 1499,
+            "expansions": 0,
             "start_state": "free",
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         },
         {
@@ -794,19 +811,27 @@
             -2.0
           ],
           "goal_map": [
-            3.09,
-            -2.08
+            3.06,
+            -2.04
           ],
-          "ok": false,
-          "reason": "no_path",
-          "plan_ms": 5.3,
+          "ok": true,
+          "reason": "ok",
+          "plan_ms": 1.58,
           "start_state": "free",
           "goal_state": "free",
-          "fail_stats": {
-            "expansions": 1499,
-            "start_state": "free",
-            "goal_state": "free"
-          }
+          "path_length_m": 6.742,
+          "straight_m": 6.742,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.6000000000000001,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.0,
+          "closest_truth": "wall:wall",
+          "min_truth_object_clearance_m": 0.407,
+          "closest_truth_object": "part:box",
+          "truth_violation": true,
+          "truth_collision": true,
+          "truth_object_violation": true,
+          "map_clearance_violation": false
         },
         {
           "goal_truth": [
@@ -814,23 +839,23 @@
             -1.0
           ],
           "goal_map": [
-            0.43,
-            -0.97
+            0.4,
+            -0.94
           ],
           "ok": true,
           "reason": "ok",
-          "plan_ms": 0.44,
+          "plan_ms": 0.42,
           "start_state": "free",
           "goal_state": "free",
-          "path_length_m": 3.176,
-          "straight_m": 2.997,
-          "ratio": 1.06,
-          "min_map_clearance_m": 0.5385164807134504,
+          "path_length_m": 4.0,
+          "straight_m": 4.0,
+          "ratio": 1.0,
+          "min_map_clearance_m": 0.7211102550927979,
           "smoothed": true,
-          "min_truth_clearance_m": 0.592,
-          "closest_truth": "wall:wall",
-          "min_truth_object_clearance_m": 0.951,
-          "closest_truth_object": "part:trash",
+          "min_truth_clearance_m": 0.668,
+          "closest_truth": "part:plant",
+          "min_truth_object_clearance_m": 0.668,
+          "closest_truth_object": "part:plant",
           "truth_violation": false,
           "truth_collision": false,
           "truth_object_violation": false,
@@ -842,26 +867,26 @@
             -1.0
           ],
           "goal_map": [
-            -3.07,
-            -0.84
+            -3.1,
+            -0.81
           ],
           "ok": true,
           "reason": "ok",
-          "plan_ms": 1.42,
+          "plan_ms": 0.1,
           "start_state": "free",
           "goal_state": "free",
-          "path_length_m": 5.982,
-          "straight_m": 5.507,
-          "ratio": 1.086,
-          "min_map_clearance_m": 0.5,
-          "smoothed": false,
-          "min_truth_clearance_m": 0.09,
-          "closest_truth": "part:table",
-          "min_truth_object_clearance_m": 0.09,
-          "closest_truth_object": "part:table",
-          "truth_violation": true,
+          "path_length_m": 0.536,
+          "straight_m": 0.536,
+          "ratio": 1.0,
+          "min_map_clearance_m": 1.5231546211727818,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.668,
+          "closest_truth": "part:plant",
+          "min_truth_object_clearance_m": 0.668,
+          "closest_truth_object": "part:plant",
+          "truth_violation": false,
           "truth_collision": false,
-          "truth_object_violation": true,
+          "truth_object_violation": false,
           "map_clearance_violation": false
         }
       ],
@@ -872,68 +897,68 @@
         "ratio": {
           "n": 3,
           "min": 1.0,
-          "median": 1.06,
-          "max": 1.086,
-          "p90": 1.081
+          "median": 1.0,
+          "max": 1.0,
+          "p90": 1.0
         },
         "plan_ms": {
           "n": 5,
-          "min": 0.13,
-          "median": 1.42,
-          "max": 5.3,
-          "p90": 5.232
+          "min": 0.01,
+          "median": 0.1,
+          "max": 1.58,
+          "p90": 1.116
         },
         "min_map_clearance_m": {
           "n": 3,
-          "min": 0.5,
-          "median": 0.539,
-          "max": 0.64,
-          "p90": 0.62
+          "min": 0.6,
+          "median": 0.721,
+          "max": 1.523,
+          "p90": 1.363
         },
         "min_truth_clearance_m": {
           "n": 3,
-          "min": 0.09,
-          "median": 0.592,
-          "max": 0.764,
-          "p90": 0.73
+          "min": 0.0,
+          "median": 0.668,
+          "max": 0.668,
+          "p90": 0.668
         },
         "truth_violations": 1,
-        "truth_collisions": 0,
+        "truth_collisions": 1,
         "truth_violation_details": [
           {
             "goal": [
-              -3.0,
-              -1.0
+              3.2,
+              -2.0
             ],
-            "min_truth_clearance_m": 0.09,
-            "closest": "part:table"
+            "min_truth_clearance_m": 0.0,
+            "closest": "wall:wall"
           }
         ],
         "map_clearance_violations": 0,
         "failures": [
           {
             "goal": [
-              2.5,
-              0.5
+              0.5,
+              1.0
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              2.48,
-              0.45
+              0.47,
+              1.06
             ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           },
           {
             "goal": [
-              3.2,
-              -2.0
+              2.5,
+              0.5
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              3.09,
-              -2.08
+              2.45,
+              0.48
             ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       }
@@ -942,222 +967,194 @@
       "records": [
         {
           "truth_id": "table",
-          "entry_id": "obj-0035",
-          "ok": true,
-          "reason": "ok",
-          "plan_ms": 0.29,
-          "path_length_m": 1.684,
-          "ratio": 1.038,
-          "min_map_clearance_m": 0.5,
-          "smoothed": false,
-          "min_truth_clearance_m": 0.508,
-          "closest_truth": "part:person",
-          "truth_violation": false,
-          "truth_collision": false,
-          "standoff_map": [
-            0.215,
-            1.533
-          ],
-          "standoff_truth": [
-            0.191,
-            1.496
-          ],
-          "standoff_to_truth_object_center_m": 1.666,
-          "standoff_radius_stats": {
-            "standoff_radius_m": 1.074,
-            "object_circumscribed_radius_m": 0.524,
-            "standoff_distance_to_center_m": 1.074,
-            "candidates_tried": 1
-          },
-          "map_clearance_violation": false
+          "entry_id": null,
+          "ok": false,
+          "reason": "object_not_in_map",
+          "plan_ms": 0.0
         },
         {
           "truth_id": "box",
-          "entry_id": "obj-0012",
-          "ok": true,
-          "reason": "ok",
-          "plan_ms": 0.31,
-          "path_length_m": 2.573,
-          "ratio": 1.083,
-          "min_map_clearance_m": 0.5,
-          "smoothed": false,
-          "min_truth_clearance_m": 0.608,
-          "closest_truth": "wall:wall",
-          "truth_violation": false,
-          "truth_collision": false,
-          "standoff_map": [
-            0.731,
-            -0.432
-          ],
-          "standoff_truth": [
-            0.782,
-            -0.447
-          ],
-          "standoff_to_truth_object_center_m": 1.785,
-          "standoff_radius_stats": {
-            "standoff_radius_m": 1.699,
-            "object_circumscribed_radius_m": 0.349,
-            "standoff_distance_to_center_m": 1.699,
-            "candidates_tried": 35
-          },
-          "map_clearance_violation": false
+          "entry_id": null,
+          "ok": false,
+          "reason": "object_not_in_map",
+          "plan_ms": 0.0
         },
         {
           "truth_id": "trash",
-          "entry_id": "obj-0011",
+          "entry_id": "obj-0004",
           "ok": true,
           "reason": "ok",
-          "plan_ms": 0.07,
-          "path_length_m": 0.127,
-          "ratio": 1.0,
-          "min_map_clearance_m": 0.6000000000000001,
+          "plan_ms": 1.72,
+          "path_length_m": 6.277,
+          "ratio": 1.002,
+          "min_map_clearance_m": 0.5385164807134504,
           "smoothed": true,
-          "min_truth_clearance_m": 0.827,
-          "closest_truth": "part:trash",
-          "truth_violation": false,
+          "min_truth_clearance_m": 0.165,
+          "closest_truth": "wall:wall",
+          "truth_violation": true,
           "truth_collision": false,
           "standoff_map": [
-            1.957,
-            1.652
+            2.242,
+            1.257
           ],
           "standoff_truth": [
-            1.926,
-            1.683
+            2.261,
+            1.264
           ],
-          "standoff_to_truth_object_center_m": 1.012,
+          "standoff_to_truth_object_center_m": 0.912,
           "standoff_radius_stats": {
-            "standoff_radius_m": 0.967,
-            "object_circumscribed_radius_m": 0.417,
-            "standoff_distance_to_center_m": 0.967,
+            "standoff_radius_m": 0.873,
+            "object_circumscribed_radius_m": 0.323,
+            "standoff_distance_to_center_m": 0.873,
             "candidates_tried": 1
           },
           "map_clearance_violation": false
         },
         {
           "truth_id": "plant",
-          "entry_id": "obj-0005",
-          "ok": true,
-          "reason": "ok",
-          "plan_ms": 1.56,
-          "path_length_m": 5.939,
-          "ratio": 1.0,
-          "min_map_clearance_m": 0.5830951894845301,
-          "smoothed": true,
-          "min_truth_clearance_m": 0.522,
-          "closest_truth": "part:table",
-          "truth_violation": false,
-          "truth_collision": false,
-          "standoff_map": [
-            -3.312,
-            -1.295
-          ],
-          "standoff_truth": [
-            -3.224,
-            -1.468
-          ],
-          "standoff_to_truth_object_center_m": 0.986,
-          "standoff_radius_stats": {
-            "standoff_radius_m": 0.9,
-            "object_circumscribed_radius_m": 0.35,
-            "standoff_distance_to_center_m": 0.9,
-            "candidates_tried": 1
-          },
-          "map_clearance_violation": false
+          "entry_id": null,
+          "ok": false,
+          "reason": "object_not_in_map",
+          "plan_ms": 0.0
         },
         {
           "truth_id": "cabinet",
-          "entry_id": "obj-0001",
+          "entry_id": "obj-0002",
           "ok": true,
           "reason": "ok",
-          "plan_ms": 0.07,
-          "path_length_m": 0.32,
-          "ratio": 1.027,
-          "min_map_clearance_m": 0.5099019513592785,
-          "smoothed": false,
-          "min_truth_clearance_m": 0.659,
-          "closest_truth": "part:trash",
-          "truth_violation": false,
-          "truth_collision": false,
+          "plan_ms": 1.88,
+          "path_length_m": 6.791,
+          "ratio": 1.014,
+          "min_map_clearance_m": 0.5,
+          "smoothed": true,
+          "min_truth_clearance_m": 0.0,
+          "closest_truth": "wall:wall",
+          "truth_violation": true,
+          "truth_collision": true,
           "standoff_map": [
-            2.127,
-            1.775
+            2.887,
+            0.677
           ],
           "standoff_truth": [
-            2.091,
-            1.813
+            2.926,
+            0.708
           ],
-          "standoff_to_truth_object_center_m": 2.456,
+          "standoff_to_truth_object_center_m": 1.214,
           "standoff_radius_stats": {
-            "standoff_radius_m": 2.346,
-            "object_circumscribed_radius_m": 0.596,
-            "standoff_distance_to_center_m": 2.346,
-            "candidates_tried": 33
+            "standoff_radius_m": 1.076,
+            "object_circumscribed_radius_m": 0.526,
+            "standoff_distance_to_center_m": 1.076,
+            "candidates_tried": 1
           },
           "map_clearance_violation": false
         }
       ],
       "summary": {
         "n": 5,
-        "success": 5,
-        "success_rate": 1.0,
+        "success": 2,
+        "success_rate": 0.4,
         "ratio": {
-          "n": 5,
-          "min": 1.0,
-          "median": 1.027,
-          "max": 1.083,
-          "p90": 1.065
+          "n": 2,
+          "min": 1.002,
+          "median": 1.008,
+          "max": 1.014,
+          "p90": 1.013
         },
         "plan_ms": {
           "n": 5,
-          "min": 0.07,
-          "median": 0.29,
-          "max": 1.56,
-          "p90": 1.06
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.88,
+          "p90": 1.816
         },
         "min_map_clearance_m": {
-          "n": 5,
+          "n": 2,
           "min": 0.5,
-          "median": 0.51,
-          "max": 0.6,
-          "p90": 0.593
+          "median": 0.519,
+          "max": 0.539,
+          "p90": 0.535
         },
         "min_truth_clearance_m": {
-          "n": 5,
-          "min": 0.508,
-          "median": 0.608,
-          "max": 0.827,
-          "p90": 0.76
+          "n": 2,
+          "min": 0.0,
+          "median": 0.083,
+          "max": 0.165,
+          "p90": 0.149
         },
-        "truth_violations": 0,
-        "truth_collisions": 0,
-        "truth_violation_details": [],
+        "truth_violations": 2,
+        "truth_collisions": 1,
+        "truth_violation_details": [
+          {
+            "goal": "trash",
+            "min_truth_clearance_m": 0.165,
+            "closest": "wall:wall"
+          },
+          {
+            "goal": "cabinet",
+            "min_truth_clearance_m": 0.0,
+            "closest": "wall:wall"
+          }
+        ],
         "map_clearance_violations": 0,
-        "failures": []
+        "failures": [
+          {
+            "goal": "table",
+            "reason": "object_not_in_map",
+            "goal_map": null,
+            "goal_state": null
+          },
+          {
+            "goal": "box",
+            "reason": "object_not_in_map",
+            "goal_map": null,
+            "goal_state": null
+          },
+          {
+            "goal": "plant",
+            "reason": "object_not_in_map",
+            "goal_map": null,
+            "goal_state": null
+          }
+        ]
       }
     },
     "kind_goal_demo": [
       {
         "kind": "table",
-        "ok": false,
-        "reason": "object_not_found",
-        "target": null
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0064",
+          "kind": "table",
+          "center": [
+            -2.62,
+            -3.15
+          ]
+        }
       },
       {
         "kind": "box",
-        "ok": false,
-        "reason": "object_not_found",
-        "target": null
+        "ok": true,
+        "reason": "ok",
+        "target": {
+          "id": "obj-0069",
+          "kind": "cube",
+          "center": [
+            0.74,
+            1.42
+          ]
+        }
       },
       {
         "kind": "trash",
         "ok": true,
         "reason": "ok",
         "target": {
-          "id": "obj-0011",
-          "kind": "other",
+          "id": "obj-0025",
+          "kind": "chair",
           "center": [
-            2.92,
-            1.65
+            -2.22,
+            0.91
           ]
         }
       },
@@ -1166,11 +1163,11 @@
         "ok": true,
         "reason": "ok",
         "target": {
-          "id": "obj-0003",
+          "id": "obj-0070",
           "kind": "other",
           "center": [
-            0.25,
-            2.28
+            -2.08,
+            2.85
           ]
         }
       },
@@ -1179,11 +1176,11 @@
         "ok": true,
         "reason": "ok",
         "target": {
-          "id": "obj-0001",
+          "id": "obj-0009",
           "kind": "other",
           "center": [
-            3.92,
-            0.27
+            -4.43,
+            -2.78
           ]
         }
       }
@@ -1195,33 +1192,33 @@
         "n": 5,
         "success_rate": 0.6,
         "ratio_median": 1.0,
-        "ratio_max": 1.064,
-        "min_map_clearance_m": 0.5,
-        "truth_violations": 0,
+        "ratio_max": 1.0,
+        "min_map_clearance_m": 0.721,
+        "truth_violations": 1,
         "failures": [
+          {
+            "goal": [
+              0.5,
+              1.0
+            ],
+            "reason": "goal_blocked",
+            "goal_map": [
+              0.47,
+              1.06
+            ],
+            "goal_state": "inflated"
+          },
           {
             "goal": [
               2.5,
               0.5
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              2.48,
-              0.45
+              2.45,
+              0.48
             ],
-            "goal_state": "free"
-          },
-          {
-            "goal": [
-              3.2,
-              -2.0
-            ],
-            "reason": "no_path",
-            "goal_map": [
-              3.09,
-              -2.08
-            ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       },
@@ -1230,34 +1227,34 @@
         "success": 3,
         "n": 5,
         "success_rate": 0.6,
-        "ratio_median": 1.06,
-        "ratio_max": 1.086,
-        "min_map_clearance_m": 0.539,
+        "ratio_median": 1.0,
+        "ratio_max": 1.0,
+        "min_map_clearance_m": 0.721,
         "truth_violations": 1,
         "failures": [
+          {
+            "goal": [
+              0.5,
+              1.0
+            ],
+            "reason": "goal_blocked",
+            "goal_map": [
+              0.47,
+              1.06
+            ],
+            "goal_state": "inflated"
+          },
           {
             "goal": [
               2.5,
               0.5
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              2.48,
-              0.45
+              2.45,
+              0.48
             ],
-            "goal_state": "free"
-          },
-          {
-            "goal": [
-              3.2,
-              -2.0
-            ],
-            "reason": "no_path",
-            "goal_map": [
-              3.09,
-              -2.08
-            ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       },
@@ -1266,34 +1263,34 @@
         "success": 3,
         "n": 5,
         "success_rate": 0.6,
-        "ratio_median": 1.06,
-        "ratio_max": 1.086,
-        "min_map_clearance_m": 0.539,
+        "ratio_median": 1.0,
+        "ratio_max": 1.0,
+        "min_map_clearance_m": 0.721,
         "truth_violations": 1,
         "failures": [
+          {
+            "goal": [
+              0.5,
+              1.0
+            ],
+            "reason": "goal_blocked",
+            "goal_map": [
+              0.47,
+              1.06
+            ],
+            "goal_state": "inflated"
+          },
           {
             "goal": [
               2.5,
               0.5
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              2.48,
-              0.45
+              2.45,
+              0.48
             ],
-            "goal_state": "free"
-          },
-          {
-            "goal": [
-              3.2,
-              -2.0
-            ],
-            "reason": "no_path",
-            "goal_map": [
-              3.09,
-              -2.08
-            ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       },
@@ -1302,34 +1299,34 @@
         "success": 3,
         "n": 5,
         "success_rate": 0.6,
-        "ratio_median": 1.002,
-        "ratio_max": 1.049,
-        "min_map_clearance_m": 0.632,
+        "ratio_median": 1.0,
+        "ratio_max": 1.053,
+        "min_map_clearance_m": 0.721,
         "truth_violations": 1,
         "failures": [
+          {
+            "goal": [
+              0.5,
+              1.0
+            ],
+            "reason": "goal_blocked",
+            "goal_map": [
+              0.47,
+              1.06
+            ],
+            "goal_state": "inflated"
+          },
           {
             "goal": [
               2.5,
               0.5
             ],
-            "reason": "no_path",
+            "reason": "goal_blocked",
             "goal_map": [
-              2.48,
-              0.45
+              2.45,
+              0.48
             ],
-            "goal_state": "free"
-          },
-          {
-            "goal": [
-              3.2,
-              -2.0
-            ],
-            "reason": "no_path",
-            "goal_map": [
-              3.09,
-              -2.08
-            ],
-            "goal_state": "free"
+            "goal_state": "inflated"
           }
         ]
       }
@@ -1340,10 +1337,10 @@
           0.5,
           1.0
         ],
-        "ok_0p05": true,
-        "reason": "ok",
-        "ratio": 1.0,
-        "path_length_m": 1.476
+        "ok_0p05": false,
+        "reason": "goal_blocked",
+        "ratio": null,
+        "path_length_m": null
       },
       {
         "goal_truth": [
@@ -1351,7 +1348,7 @@
           0.5
         ],
         "ok_0p05": false,
-        "reason": "no_path",
+        "reason": "goal_blocked",
         "ratio": null,
         "path_length_m": null
       },
@@ -1360,10 +1357,10 @@
           3.2,
           -2.0
         ],
-        "ok_0p05": false,
-        "reason": "no_path",
-        "ratio": null,
-        "path_length_m": null
+        "ok_0p05": true,
+        "reason": "ok",
+        "ratio": 1.0,
+        "path_length_m": 6.742
       },
       {
         "goal_truth": [
@@ -1372,8 +1369,8 @@
         ],
         "ok_0p05": true,
         "reason": "ok",
-        "ratio": 1.078,
-        "path_length_m": 3.231
+        "ratio": 1.0,
+        "path_length_m": 4.0
       },
       {
         "goal_truth": [
@@ -1382,51 +1379,35 @@
         ],
         "ok_0p05": true,
         "reason": "ok",
-        "ratio": 1.08,
-        "path_length_m": 5.948
+        "ratio": 1.0,
+        "path_length_m": 0.536
       }
     ],
     "ghost_filter_sensitivity": {
-      "removed_entries": 4,
+      "removed_entries": 13,
       "removed_ids": [
-        "obj-0015",
+        "obj-0008",
+        "obj-0009",
+        "obj-0016",
+        "obj-0024",
         "obj-0027",
-        "obj-0033",
-        "obj-0034"
+        "obj-0029",
+        "obj-0037",
+        "obj-0038",
+        "obj-0049",
+        "obj-0050",
+        "obj-0058",
+        "obj-0064",
+        "obj-0069"
       ],
       "n": 5,
-      "success": 3,
-      "success_rate": 0.6,
-      "ratio_median": 1.06,
-      "truth_violations": 1,
-      "failures": [
-        {
-          "goal": [
-            2.5,
-            0.5
-          ],
-          "reason": "no_path",
-          "goal_map": [
-            2.48,
-            0.45
-          ],
-          "goal_state": "free"
-        },
-        {
-          "goal": [
-            3.2,
-            -2.0
-          ],
-          "reason": "no_path",
-          "goal_map": [
-            3.09,
-            -2.08
-          ],
-          "goal_state": "free"
-        }
-      ]
+      "success": 5,
+      "success_rate": 1.0,
+      "ratio_median": 1.0,
+      "truth_violations": 3,
+      "failures": []
     },
-    "elapsed_s": 0.7
+    "elapsed_s": 0.3
   },
   "truth_grid_sensitivity": {
     "success": 5,
@@ -1468,11 +1449,11 @@
     }
   ],
   "smoothing_revalidation": {
-    "paths_smoothed": 12,
+    "paths_smoothed": 13,
     "map_clearance_violations_after_smoothing": 0,
     "ok": true
   },
   "meta": {
-    "total_s": 2.0
+    "total_s": 1.1
   }
 }

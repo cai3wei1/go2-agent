@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 15:54:27",
+  "generated_at": "2026-12-13 16:55:17",
   "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench.py --drift-sweep",
   "input_capture": "capture_clean.npz",
   "note": "MODELING-INJECTED drift (D23), not natural accumulation: each per-pose clean cloud is stored with a constant odometry yaw error eps by the simulator rule p_world = t + R(-eps)(p_true - t) (apps/sim/lidar.py:203). Same mechanism and magnitude as the live dirty map, deterministic and sweepable.",
@@ -13,170 +13,180 @@
   "rows": [
     {
       "injected_yaw_error_deg": 0.5,
-      "map_points": 17420,
-      "fitted_rotation_deg": 0.351,
-      "wall_residual_p50_m": 0.024,
+      "map_points": 16689,
+      "fitted_rotation_deg": 0.308,
+      "wall_residual_p50_m": 0.025,
       "n_wall_lines": 6,
-      "matched": 10,
-      "missed_ids": [],
-      "false_alarms": 1,
+      "matched": 8,
+      "missed_ids": [
+        "cabinet",
+        "fridge"
+      ],
+      "false_alarms": 3,
       "center_error_m": {
-        "n": 10,
-        "mean": 0.199,
-        "median": 0.122,
-        "p90": 0.424,
-        "max": 0.565
+        "n": 8,
+        "mean": 0.278,
+        "median": 0.181,
+        "p90": 0.593,
+        "max": 0.661
       },
       "size_abs_error_l_m": {
-        "n": 10,
-        "mean": 0.093,
-        "median": 0.068,
-        "p90": 0.145,
-        "max": 0.394
+        "n": 8,
+        "mean": 0.309,
+        "median": 0.143,
+        "p90": 0.699,
+        "max": 1.496
       },
       "size_abs_error_w_m": {
-        "n": 10,
-        "mean": 0.182,
-        "median": 0.105,
-        "p90": 0.403,
-        "max": 0.669
+        "n": 8,
+        "mean": 0.229,
+        "median": 0.187,
+        "p90": 0.46,
+        "max": 0.66
       },
-      "class_correct": 10,
-      "class_total": 10
+      "class_correct": 7,
+      "class_total": 8
     },
     {
       "injected_yaw_error_deg": 2.0,
-      "map_points": 18509,
-      "fitted_rotation_deg": 0.708,
-      "wall_residual_p50_m": 0.041,
-      "n_wall_lines": 16,
-      "matched": 9,
+      "map_points": 17249,
+      "fitted_rotation_deg": 0.555,
+      "wall_residual_p50_m": 0.054,
+      "n_wall_lines": 6,
+      "matched": 7,
       "missed_ids": [
-        "cabinet"
+        "cabinet",
+        "fridge",
+        "plant"
       ],
-      "false_alarms": 0,
+      "false_alarms": 7,
       "center_error_m": {
-        "n": 9,
-        "mean": 0.224,
-        "median": 0.152,
-        "p90": 0.471,
-        "max": 0.565
+        "n": 7,
+        "mean": 0.209,
+        "median": 0.177,
+        "p90": 0.342,
+        "max": 0.576
       },
       "size_abs_error_l_m": {
-        "n": 9,
-        "mean": 0.137,
-        "median": 0.099,
-        "p90": 0.288,
-        "max": 0.391
+        "n": 7,
+        "mean": 0.15,
+        "median": 0.096,
+        "p90": 0.28,
+        "max": 0.329
       },
       "size_abs_error_w_m": {
-        "n": 9,
-        "mean": 0.216,
-        "median": 0.128,
-        "p90": 0.425,
-        "max": 0.667
+        "n": 7,
+        "mean": 0.203,
+        "median": 0.1,
+        "p90": 0.508,
+        "max": 0.664
       },
-      "class_correct": 8,
-      "class_total": 9
+      "class_correct": 6,
+      "class_total": 7
     },
     {
       "injected_yaw_error_deg": 5.0,
-      "map_points": 19574,
-      "fitted_rotation_deg": 1.284,
-      "wall_residual_p50_m": 0.08,
-      "n_wall_lines": 20,
-      "matched": 10,
-      "missed_ids": [],
-      "false_alarms": 2,
+      "map_points": 17680,
+      "fitted_rotation_deg": 2.321,
+      "wall_residual_p50_m": 0.086,
+      "n_wall_lines": 9,
+      "matched": 8,
+      "missed_ids": [
+        "chair-1",
+        "plant"
+      ],
+      "false_alarms": 6,
       "center_error_m": {
-        "n": 10,
-        "mean": 0.275,
-        "median": 0.203,
-        "p90": 0.533,
-        "max": 0.602
+        "n": 8,
+        "mean": 0.345,
+        "median": 0.224,
+        "p90": 0.616,
+        "max": 0.68
       },
       "size_abs_error_l_m": {
-        "n": 10,
-        "mean": 0.154,
-        "median": 0.11,
-        "p90": 0.349,
-        "max": 0.519
+        "n": 8,
+        "mean": 0.258,
+        "median": 0.105,
+        "p90": 0.575,
+        "max": 1.145
       },
       "size_abs_error_w_m": {
-        "n": 10,
-        "mean": 0.29,
-        "median": 0.219,
-        "p90": 0.672,
+        "n": 8,
+        "mean": 0.22,
+        "median": 0.084,
+        "p90": 0.69,
         "max": 0.75
       },
-      "class_correct": 8,
-      "class_total": 10
+      "class_correct": 5,
+      "class_total": 8
     },
     {
       "injected_yaw_error_deg": 10.0,
-      "map_points": 20398,
-      "fitted_rotation_deg": 3.258,
-      "wall_residual_p50_m": 0.157,
-      "n_wall_lines": 25,
-      "matched": 9,
-      "missed_ids": [],
-      "false_alarms": 2,
+      "map_points": 18011,
+      "fitted_rotation_deg": 3.767,
+      "wall_residual_p50_m": 0.207,
+      "n_wall_lines": 7,
+      "matched": 8,
+      "missed_ids": [
+        "plant"
+      ],
+      "false_alarms": 17,
       "center_error_m": {
-        "n": 9,
-        "mean": 0.36,
-        "median": 0.352,
-        "p90": 0.58,
-        "max": 0.6
+        "n": 8,
+        "mean": 0.4,
+        "median": 0.373,
+        "p90": 0.6,
+        "max": 0.61
       },
       "size_abs_error_l_m": {
-        "n": 9,
-        "mean": 0.315,
-        "median": 0.251,
-        "p90": 0.701,
-        "max": 0.87
+        "n": 8,
+        "mean": 0.367,
+        "median": 0.263,
+        "p90": 0.717,
+        "max": 1.203
       },
       "size_abs_error_w_m": {
-        "n": 9,
-        "mean": 0.275,
-        "median": 0.232,
-        "p90": 0.487,
-        "max": 0.557
+        "n": 8,
+        "mean": 0.16,
+        "median": 0.062,
+        "p90": 0.363,
+        "max": 0.632
       },
-      "class_correct": 7,
-      "class_total": 9
+      "class_correct": 6,
+      "class_total": 8
     },
     {
       "injected_yaw_error_deg": 15.0,
-      "map_points": 20606,
-      "fitted_rotation_deg": 2.873,
-      "wall_residual_p50_m": 0.231,
-      "n_wall_lines": 29,
-      "matched": 9,
+      "map_points": 17972,
+      "fitted_rotation_deg": 11.059,
+      "wall_residual_p50_m": 0.219,
+      "n_wall_lines": 6,
+      "matched": 7,
       "missed_ids": [],
-      "false_alarms": 4,
+      "false_alarms": 19,
       "center_error_m": {
-        "n": 9,
-        "mean": 0.414,
-        "median": 0.42,
-        "p90": 0.537,
-        "max": 0.562
+        "n": 7,
+        "mean": 0.378,
+        "median": 0.315,
+        "p90": 0.603,
+        "max": 0.616
       },
       "size_abs_error_l_m": {
-        "n": 9,
-        "mean": 0.401,
-        "median": 0.296,
-        "p90": 0.848,
-        "max": 1.337
+        "n": 7,
+        "mean": 0.391,
+        "median": 0.286,
+        "p90": 0.83,
+        "max": 1.518
       },
       "size_abs_error_w_m": {
-        "n": 9,
-        "mean": 0.296,
-        "median": 0.252,
-        "p90": 0.502,
-        "max": 0.606
+        "n": 7,
+        "mean": 0.191,
+        "median": 0.109,
+        "p90": 0.391,
+        "max": 0.64
       },
-      "class_correct": 6,
-      "class_total": 9
+      "class_correct": 3,
+      "class_total": 7
     }
   ]
 }

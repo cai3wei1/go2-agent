@@ -1,0 +1,3469 @@
+{
+  "manifest": {
+    "generated_at": "2026-12-13 16:03:11",
+    "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench.py --dataset all",
+    "sim_only": true,
+    "seed": 20260101,
+    "settle_s": 10.0,
+    "max_poses": 10,
+    "poses": [
+      {
+        "x": 1.8,
+        "y": 1.7,
+        "yaw_deg": -136.63657704161673
+      },
+      {
+        "x": -3.6,
+        "y": -1.0,
+        "yaw_deg": 15.524110996754258
+      },
+      {
+        "x": 3.3,
+        "y": -0.4,
+        "yaw_deg": 173.08877288097534
+      },
+      {
+        "x": -3.0,
+        "y": 0.2,
+        "yaw_deg": -3.8140748342903543
+      },
+      {
+        "x": 0.6,
+        "y": 1.4,
+        "yaw_deg": -113.1985905136482
+      },
+      {
+        "x": 3.0,
+        "y": 0.5,
+        "yaw_deg": -170.53767779197437
+      },
+      {
+        "x": 2.7,
+        "y": -0.1,
+        "yaw_deg": 177.87890360333856
+      },
+      {
+        "x": -3.3,
+        "y": 0.2,
+        "yaw_deg": -3.4682292589171477
+      },
+      {
+        "x": 0.9,
+        "y": 1.4,
+        "yaw_deg": -122.7352262721076
+      },
+      {
+        "x": 2.7,
+        "y": 0.2,
+        "yaw_deg": -175.76360520094119
+      }
+    ],
+    "pose_selection": [
+      {
+        "xy": [
+          1.8,
+          1.7
+        ],
+        "visible": [
+          "box",
+          "cabinet",
+          "chair-1",
+          "fridge",
+          "person",
+          "plant",
+          "table",
+          "trash"
+        ]
+      },
+      {
+        "xy": [
+          -3.6,
+          -1.0
+        ],
+        "visible": [
+          "chair-2",
+          "plant",
+          "sofa",
+          "table",
+          "trash"
+        ]
+      },
+      {
+        "xy": [
+          3.3,
+          -0.4
+        ],
+        "visible": [
+          "box",
+          "cabinet",
+          "fridge",
+          "trash"
+        ]
+      },
+      {
+        "xy": [
+          -3.0,
+          0.2
+        ],
+        "visible": [
+          "chair-2",
+          "plant",
+          "sofa",
+          "table"
+        ]
+      },
+      {
+        "xy": [
+          0.6,
+          1.4
+        ],
+        "visible": [
+          "cabinet",
+          "chair-1",
+          "person",
+          "plant",
+          "table",
+          "trash"
+        ]
+      },
+      {
+        "xy": [
+          3.0,
+          0.5
+        ],
+        "visible": [
+          "box",
+          "cabinet",
+          "chair-1",
+          "fridge",
+          "person",
+          "trash"
+        ]
+      },
+      {
+        "xy": [
+          2.7,
+          -0.1
+        ],
+        "visible": [
+          "box",
+          "cabinet",
+          "fridge",
+          "trash"
+        ]
+      },
+      {
+        "xy": [
+          -3.3,
+          0.2
+        ],
+        "visible": [
+          "chair-2",
+          "plant",
+          "sofa",
+          "table"
+        ]
+      },
+      {
+        "xy": [
+          0.9,
+          1.4
+        ],
+        "visible": [
+          "cabinet",
+          "chair-1",
+          "person",
+          "plant",
+          "table",
+          "trash"
+        ]
+      },
+      {
+        "xy": [
+          2.7,
+          0.2
+        ],
+        "visible": [
+          "box",
+          "cabinet",
+          "fridge",
+          "person",
+          "trash"
+        ]
+      }
+    ],
+    "truth_objects": [
+      {
+        "id": "sofa",
+        "kind": "sofa",
+        "cls": "other",
+        "center": [
+          -3.2,
+          2.3
+        ],
+        "size_lwh": [
+          1.9,
+          0.85,
+          0.82
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "id": "table",
+        "kind": "table",
+        "cls": "table",
+        "center": [
+          -1.4,
+          1.0
+        ],
+        "size_lwh": [
+          1.21,
+          0.81,
+          0.76
+        ],
+        "yaw_deg": 11.46
+      },
+      {
+        "id": "chair-1",
+        "kind": "chair",
+        "cls": "chair",
+        "center": [
+          -1.4,
+          2.0
+        ],
+        "size_lwh": [
+          0.46,
+          0.46,
+          0.9
+        ],
+        "yaw_deg": 179.91
+      },
+      {
+        "id": "chair-2",
+        "kind": "chair",
+        "cls": "chair",
+        "center": [
+          -2.3,
+          0.9
+        ],
+        "size_lwh": [
+          0.46,
+          0.46,
+          0.9
+        ],
+        "yaw_deg": 90.05
+      },
+      {
+        "id": "cabinet",
+        "kind": "cabinet",
+        "cls": "other",
+        "center": [
+          4.1,
+          0.4
+        ],
+        "size_lwh": [
+          0.92,
+          0.47,
+          1.84
+        ],
+        "yaw_deg": 90.05
+      },
+      {
+        "id": "fridge",
+        "kind": "fridge",
+        "cls": "other",
+        "center": [
+          4.075,
+          -1.6
+        ],
+        "size_lwh": [
+          0.75,
+          0.7,
+          1.85
+        ],
+        "yaw_deg": 90.05
+      },
+      {
+        "id": "box",
+        "kind": "box",
+        "cls": "cube",
+        "center": [
+          2.4,
+          -1.2
+        ],
+        "size_lwh": [
+          0.43,
+          0.42,
+          0.35
+        ],
+        "yaw_deg": 28.65
+      },
+      {
+        "id": "plant",
+        "kind": "plant",
+        "cls": "other",
+        "center": [
+          -4.1,
+          -1.92
+        ],
+        "size_lwh": [
+          0.6,
+          0.56,
+          1.3
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "id": "trash",
+        "kind": "trash",
+        "cls": "other",
+        "center": [
+          2.915,
+          1.9
+        ],
+        "size_lwh": [
+          0.35,
+          0.32,
+          0.56
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "id": "person",
+        "kind": "person",
+        "cls": "other",
+        "center": [
+          0.1,
+          2.2
+        ],
+        "size_lwh": [
+          0.56,
+          0.24,
+          1.72
+        ],
+        "yaw_deg": 179.91
+      }
+    ],
+    "excluded_from_truth": {
+      "door-north": "closed door has no geometry in this build: world.SimObject.boxes() returns [] because catalog.get('door') is None. Excluded from geometric truth -- not a perception miss (D15)."
+    },
+    "capture": {
+      "clean": {
+        "poses": 10,
+        "per_pose_points": [
+          1834,
+          2126,
+          2457,
+          2253,
+          1897,
+          2383,
+          2446,
+          2260,
+          1836,
+          2394
+        ],
+        "eps_deg": [
+          -0.172,
+          -0.171,
+          -0.167,
+          -0.165,
+          -0.17,
+          -0.169,
+          -0.168,
+          -0.17,
+          -0.172,
+          -0.165
+        ],
+        "fetch_s": [
+          10.01,
+          10.49,
+          10.02,
+          10.01,
+          10.01,
+          10.5,
+          10.06,
+          10.04,
+          10.48,
+          10.04
+        ],
+        "cached_file": "capture_clean.npz"
+      },
+      "drift": {
+        "poses": 10,
+        "per_pose_points": [
+          1923,
+          2231,
+          2495,
+          2270,
+          1932,
+          2389,
+          2468,
+          2261,
+          1926,
+          2415
+        ],
+        "eps_deg": [
+          0.53,
+          2.142,
+          3.757,
+          5.37,
+          6.978,
+          8.587,
+          10.201,
+          11.811,
+          13.418,
+          15.037
+        ],
+        "fetch_s": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "cached_file": "capture_drift.npz"
+      }
+    },
+    "perception_cfg": {
+      "z_min": 0.05,
+      "z_max": 2.45,
+      "wall_removal": true,
+      "wall_band": [
+        0.8,
+        2.4
+      ],
+      "wall_res": 0.05,
+      "hough_threshold": 25,
+      "hough_min_line_m": 1.0,
+      "hough_max_gap_m": 0.12,
+      "merge_angle_deg": 5.0,
+      "merge_perp_m": 0.1,
+      "wall_thresh_m": 0.12,
+      "eps": 0.12,
+      "min_samples": 5,
+      "min_cluster_points": 15,
+      "size_trim_pct": [
+        2.0,
+        98.0
+      ],
+      "height_trim_pct": [
+        2.0,
+        98.0
+      ],
+      "min_height_m": 0.1,
+      "min_width_m": 0.15,
+      "max_length_m": 2.6,
+      "max_height_m": 2.1
+    },
+    "drift_experiment": {
+      "bias_ramp_deg": [
+        0.5,
+        15.0
+      ],
+      "mechanism": "same reset poses; sim motion.yaw_bias_deg ramped so the driver stores each pose map rotated by its odometry heading error (apps/sim/lidar.py:203); no correction applied. This is the measured mechanism of the dirty live session map, reproduced deterministically.",
+      "note": "the drift map is not a rigid image of the truth (each point was rotated about a different robot pose), so scoring uses the best-fit rigid room alignment and reports its residual"
+    }
+  },
+  "alignment_check_clean": {
+    "theta_deg": 0.063,
+    "theta_rad": 0.0011068672839506172,
+    "dx": 0.0,
+    "dy": -0.017,
+    "residual_p50_m": 0.025,
+    "residual_p90_m": 0.393,
+    "wall_inlier_frac": 0.896,
+    "wall_points": 10927
+  },
+  "alignment_drift": {
+    "theta_deg": 2.236,
+    "theta_rad": 0.03902975638341627,
+    "dx": 0.035,
+    "dy": -0.044,
+    "residual_p50_m": 0.122,
+    "residual_p90_m": 0.52,
+    "wall_inlier_frac": 0.796,
+    "wall_points": 12805
+  },
+  "clean": {
+    "map_points": 17088,
+    "coverage": {
+      "observed_ids": [
+        "sofa",
+        "table",
+        "chair-1",
+        "chair-2",
+        "cabinet",
+        "fridge",
+        "box",
+        "plant",
+        "trash",
+        "person"
+      ],
+      "not_observed_ids": [],
+      "per_object": {
+        "sofa": 335,
+        "table": 215,
+        "chair-1": 48,
+        "chair-2": 166,
+        "cabinet": 1119,
+        "fridge": 637,
+        "box": 68,
+        "plant": 363,
+        "trash": 95,
+        "person": 283
+      },
+      "coverage": 1.0
+    },
+    "diagnostics": {
+      "map_points": 17088,
+      "after_height_crop": 16214,
+      "wall_points_removed": 13346,
+      "clustering_points": 2868,
+      "n_wall_lines": 8,
+      "n_clusters_raw": 19,
+      "n_clusters_kept": 13,
+      "n_clusters_filtered": 2,
+      "timings_ms": {
+        "to_world": 0.0,
+        "height_crop": 0.16,
+        "wall_removal": 2.55,
+        "dbscan": 39.22,
+        "obb_classify": 2.79,
+        "total": 44.72
+      },
+      "wall_lines": [
+        {
+          "a": [
+            -4.453,
+            2.948
+          ],
+          "b": [
+            -4.453,
+            -2.952
+          ],
+          "angle_deg": -90.0,
+          "length_m": 5.9
+        },
+        {
+          "a": [
+            -4.503,
+            -2.952
+          ],
+          "b": [
+            4.247,
+            -3.002
+          ],
+          "angle_deg": 0.0,
+          "length_m": 8.75
+        },
+        {
+          "a": [
+            -4.403,
+            2.898
+          ],
+          "b": [
+            4.447,
+            2.848
+          ],
+          "angle_deg": 0.0,
+          "length_m": 8.85
+        },
+        {
+          "a": [
+            4.397,
+            2.948
+          ],
+          "b": [
+            4.397,
+            -1.802
+          ],
+          "angle_deg": -90.0,
+          "length_m": 4.75
+        },
+        {
+          "a": [
+            1.697,
+            -2.502
+          ],
+          "b": [
+            1.897,
+            0.798
+          ],
+          "angle_deg": 86.53,
+          "length_m": 3.31
+        },
+        {
+          "a": [
+            1.847,
+            -2.352
+          ],
+          "b": [
+            1.797,
+            0.848
+          ],
+          "angle_deg": 90.0,
+          "length_m": 3.2
+        },
+        {
+          "a": [
+            1.697,
+            0.748
+          ],
+          "b": [
+            1.747,
+            -0.752
+          ],
+          "angle_deg": -88.09,
+          "length_m": 1.5
+        },
+        {
+          "a": [
+            1.647,
+            -1.902
+          ],
+          "b": [
+            1.697,
+            -0.802
+          ],
+          "angle_deg": 87.4,
+          "length_m": 1.1
+        }
+      ]
+    },
+    "timing_ms": {
+      "repeats": 5,
+      "total_ms_median": 12.11,
+      "total_ms_min": 11.99,
+      "stages_ms_median": {
+        "to_world": 0.0,
+        "height_crop": 0.17,
+        "wall_removal": 2.18,
+        "dbscan": 7.13,
+        "obb_classify": 2.71,
+        "total": 12.1
+      }
+    },
+    "metrics": {
+      "n_detections": 11,
+      "n_matched_one_to_one": 10,
+      "matched_ids": [
+        "box",
+        "cabinet",
+        "chair-1",
+        "chair-2",
+        "fridge",
+        "person",
+        "plant",
+        "sofa",
+        "table",
+        "trash"
+      ],
+      "missed_ids": [],
+      "over_segmented_ids": [
+        "table",
+        "chair-2"
+      ],
+      "under_segmented_detections": [
+        {
+          "det_center": [
+            -2.3,
+            0.87
+          ],
+          "claims": [
+            "table",
+            "chair-2"
+          ],
+          "n_points": 122
+        },
+        {
+          "det_center": [
+            -1.97,
+            0.89
+          ],
+          "claims": [
+            "table",
+            "chair-2"
+          ],
+          "n_points": 86
+        }
+      ],
+      "false_alarms": [
+        {
+          "center": [
+            -1.97,
+            0.89
+          ],
+          "kind": "other",
+          "subkind": "trash",
+          "n_points": 86,
+          "size_lwh_m": [
+            0.81,
+            0.2,
+            0.65
+          ]
+        }
+      ],
+      "center_error_m": {
+        "n": 10,
+        "mean": 0.195,
+        "median": 0.119,
+        "p90": 0.409,
+        "max": 0.574
+      },
+      "size_error_l_m": {
+        "n": 10,
+        "mean": -0.017,
+        "median": 0.033,
+        "p90": 0.079,
+        "max": 0.122
+      },
+      "size_error_w_m": {
+        "n": 10,
+        "mean": -0.185,
+        "median": -0.124,
+        "p90": -0.007,
+        "max": 0.01
+      },
+      "size_error_h_m": {
+        "n": 10,
+        "mean": -0.139,
+        "median": -0.125,
+        "p90": -0.084,
+        "max": -0.06
+      },
+      "size_abs_error_l_m": {
+        "n": 10,
+        "mean": 0.097,
+        "median": 0.069,
+        "p90": 0.149,
+        "max": 0.396
+      },
+      "size_abs_error_w_m": {
+        "n": 10,
+        "mean": 0.187,
+        "median": 0.124,
+        "p90": 0.394,
+        "max": 0.669
+      },
+      "size_abs_error_h_m": {
+        "n": 10,
+        "mean": 0.139,
+        "median": 0.125,
+        "p90": 0.22,
+        "max": 0.22
+      },
+      "yaw_error_deg_all": {
+        "n": 10,
+        "mean": 15.373,
+        "median": 1.608,
+        "p90": 43.999,
+        "max": 44.588
+      },
+      "yaw_error_reliable_deg": {
+        "n": 4,
+        "mean": 6.734,
+        "median": 1.608,
+        "p90": 16.651,
+        "max": 23.0
+      },
+      "yaw_error_ambiguous_deg": {
+        "n": 6,
+        "mean": 21.131,
+        "median": 19.023,
+        "p90": 44.261,
+        "max": 44.588
+      },
+      "n_yaw_reliable": 4,
+      "class_correct": 10,
+      "class_total": 10,
+      "class_accuracy": 1.0,
+      "confusion_matrix": {
+        "cube": {
+          "cube": 1,
+          "chair": 0,
+          "table": 0,
+          "other": 0
+        },
+        "chair": {
+          "cube": 0,
+          "chair": 2,
+          "table": 0,
+          "other": 0
+        },
+        "table": {
+          "cube": 0,
+          "chair": 0,
+          "table": 1,
+          "other": 0
+        },
+        "other": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 6
+        }
+      },
+      "per_object": [
+        {
+          "truth_id": "chair-2",
+          "truth_kind": "chair",
+          "truth_class": "chair",
+          "pred_class": "chair",
+          "pred_subkind": null,
+          "n_points": 122,
+          "confidence": 0.84,
+          "center_error_m": 0.028,
+          "size_error_lwh_m": [
+            0.039,
+            -0.009,
+            -0.1
+          ],
+          "yaw_error_deg": -0.27,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            -2.3,
+            0.9
+          ],
+          "pred_center": [
+            -2.3,
+            0.87
+          ],
+          "truth_size_lwh_m": [
+            0.46,
+            0.46,
+            0.9
+          ],
+          "pred_size_lwh_m": [
+            0.5,
+            0.45,
+            0.8
+          ],
+          "pred_yaw_deg": 179.8,
+          "truth_yaw_deg": 90.0
+        },
+        {
+          "truth_id": "person",
+          "truth_kind": "person",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "plant",
+          "n_points": 300,
+          "confidence": 0.685,
+          "center_error_m": 0.055,
+          "size_error_lwh_m": [
+            -0.057,
+            0.01,
+            -0.22
+          ],
+          "yaw_error_deg": -1.84,
+          "yaw_reliable": true,
+          "yaw_note": "",
+          "truth_center": [
+            0.1,
+            2.2
+          ],
+          "pred_center": [
+            0.13,
+            2.15
+          ],
+          "truth_size_lwh_m": [
+            0.56,
+            0.24,
+            1.72
+          ],
+          "pred_size_lwh_m": [
+            0.5,
+            0.25,
+            1.5
+          ],
+          "pred_yaw_deg": 88.1,
+          "truth_yaw_deg": 179.9
+        },
+        {
+          "truth_id": "cabinet",
+          "truth_kind": "cabinet",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "cabinet",
+          "n_points": 961,
+          "confidence": 0.779,
+          "center_error_m": 0.081,
+          "size_error_lwh_m": [
+            -0.016,
+            -0.118,
+            -0.19
+          ],
+          "yaw_error_deg": 0.72,
+          "yaw_reliable": true,
+          "yaw_note": "",
+          "truth_center": [
+            4.1,
+            0.4
+          ],
+          "pred_center": [
+            4.02,
+            0.4
+          ],
+          "truth_size_lwh_m": [
+            0.92,
+            0.47,
+            1.84
+          ],
+          "pred_size_lwh_m": [
+            0.9,
+            0.35,
+            1.65
+          ],
+          "pred_yaw_deg": 90.8,
+          "truth_yaw_deg": 90.0
+        },
+        {
+          "truth_id": "plant",
+          "truth_kind": "plant",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "plant",
+          "n_points": 175,
+          "confidence": 0.775,
+          "center_error_m": 0.108,
+          "size_error_lwh_m": [
+            -0.1,
+            -0.11,
+            -0.1
+          ],
+          "yaw_error_deg": -0.14,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            -4.1,
+            -1.92
+          ],
+          "pred_center": [
+            -4.05,
+            -1.82
+          ],
+          "truth_size_lwh_m": [
+            0.6,
+            0.56,
+            1.3
+          ],
+          "pred_size_lwh_m": [
+            0.5,
+            0.45,
+            1.2
+          ],
+          "pred_yaw_deg": 179.9,
+          "truth_yaw_deg": 0.0
+        },
+        {
+          "truth_id": "trash",
+          "truth_kind": "trash",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "n_points": 93,
+          "confidence": 0.751,
+          "center_error_m": 0.116,
+          "size_error_lwh_m": [
+            0.074,
+            -0.039,
+            -0.16
+          ],
+          "yaw_error_deg": -43.93,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            2.92,
+            1.9
+          ],
+          "pred_center": [
+            2.83,
+            1.82
+          ],
+          "truth_size_lwh_m": [
+            0.35,
+            0.32,
+            0.56
+          ],
+          "pred_size_lwh_m": [
+            0.42,
+            0.28,
+            0.4
+          ],
+          "pred_yaw_deg": 136.1,
+          "truth_yaw_deg": 0.0
+        },
+        {
+          "truth_id": "box",
+          "truth_kind": "box",
+          "truth_class": "cube",
+          "pred_class": "cube",
+          "pred_subkind": null,
+          "n_points": 68,
+          "confidence": 0.73,
+          "center_error_m": 0.122,
+          "size_error_lwh_m": [
+            0.122,
+            -0.129,
+            -0.1
+          ],
+          "yaw_error_deg": 44.59,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            2.4,
+            -1.2
+          ],
+          "pred_center": [
+            2.44,
+            -1.09
+          ],
+          "truth_size_lwh_m": [
+            0.43,
+            0.42,
+            0.35
+          ],
+          "pred_size_lwh_m": [
+            0.55,
+            0.29,
+            0.25
+          ],
+          "pred_yaw_deg": 163.2,
+          "truth_yaw_deg": 28.6
+        },
+        {
+          "truth_id": "chair-1",
+          "truth_kind": "chair",
+          "truth_class": "chair",
+          "pred_class": "chair",
+          "pred_subkind": null,
+          "n_points": 38,
+          "confidence": 0.471,
+          "center_error_m": 0.197,
+          "size_error_lwh_m": [
+            0.028,
+            -0.363,
+            -0.087
+          ],
+          "yaw_error_deg": -0.08,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            -1.4,
+            2.0
+          ],
+          "pred_center": [
+            -1.6,
+            2.0
+          ],
+          "truth_size_lwh_m": [
+            0.46,
+            0.46,
+            0.9
+          ],
+          "pred_size_lwh_m": [
+            0.49,
+            0.1,
+            0.81
+          ],
+          "pred_yaw_deg": 89.8,
+          "truth_yaw_deg": 179.9
+        },
+        {
+          "truth_id": "fridge",
+          "truth_kind": "fridge",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "cabinet",
+          "n_points": 505,
+          "confidence": 0.788,
+          "center_error_m": 0.281,
+          "size_error_lwh_m": [
+            0.068,
+            -0.294,
+            -0.15
+          ],
+          "yaw_error_deg": -37.78,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            4.08,
+            -1.6
+          ],
+          "pred_center": [
+            3.84,
+            -1.45
+          ],
+          "truth_size_lwh_m": [
+            0.75,
+            0.7,
+            1.85
+          ],
+          "pred_size_lwh_m": [
+            0.82,
+            0.41,
+            1.7
+          ],
+          "pred_yaw_deg": 52.3,
+          "truth_yaw_deg": 90.0
+        },
+        {
+          "truth_id": "sofa",
+          "truth_kind": "sofa",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "sofa",
+          "n_points": 335,
+          "confidence": 0.677,
+          "center_error_m": 0.391,
+          "size_error_lwh_m": [
+            0.071,
+            -0.13,
+            -0.22
+          ],
+          "yaw_error_deg": 23.0,
+          "yaw_reliable": true,
+          "yaw_note": "",
+          "truth_center": [
+            -3.2,
+            2.3
+          ],
+          "pred_center": [
+            -3.07,
+            1.93
+          ],
+          "truth_size_lwh_m": [
+            1.9,
+            0.85,
+            0.82
+          ],
+          "pred_size_lwh_m": [
+            1.97,
+            0.72,
+            0.6
+          ],
+          "pred_yaw_deg": 23.0,
+          "truth_yaw_deg": 0.0
+        },
+        {
+          "truth_id": "table",
+          "truth_kind": "table",
+          "truth_class": "table",
+          "pred_class": "table",
+          "pred_subkind": null,
+          "n_points": 90,
+          "confidence": 0.466,
+          "center_error_m": 0.574,
+          "size_error_lwh_m": [
+            -0.396,
+            -0.669,
+            -0.06
+          ],
+          "yaw_error_deg": -1.38,
+          "yaw_reliable": true,
+          "yaw_note": "",
+          "truth_center": [
+            -1.4,
+            1.0
+          ],
+          "pred_center": [
+            -0.84,
+            1.1
+          ],
+          "truth_size_lwh_m": [
+            1.21,
+            0.81,
+            0.76
+          ],
+          "pred_size_lwh_m": [
+            0.81,
+            0.14,
+            0.7
+          ],
+          "pred_yaw_deg": 100.1,
+          "truth_yaw_deg": 11.5
+        }
+      ]
+    },
+    "detections": [
+      {
+        "kind": "other",
+        "subkind": "cabinet",
+        "confidence": 0.779,
+        "n_points": 961,
+        "center": [
+          4.019,
+          0.397,
+          0.95
+        ],
+        "size": [
+          0.904,
+          0.352,
+          1.65
+        ],
+        "yaw_deg": -89.2,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype cabinet 0.92x0.47x1.84",
+          "confidence: proto=0.73 points=1.00 height=1.00 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "cabinet",
+        "confidence": 0.788,
+        "n_points": 505,
+        "center": [
+          3.836,
+          -1.453,
+          0.975
+        ],
+        "size": [
+          0.818,
+          0.406,
+          1.7
+        ],
+        "yaw_deg": 52.3,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype cabinet 0.92x0.47x1.84",
+          "confidence: proto=0.76 points=1.00 height=0.97 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "sofa",
+        "confidence": 0.677,
+        "n_points": 335,
+        "center": [
+          -3.067,
+          1.933,
+          0.475
+        ],
+        "size": [
+          1.971,
+          0.72,
+          0.6
+        ],
+        "yaw_deg": 23.0,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
+          "confidence: proto=0.69 points=1.00 height=0.58 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "plant",
+        "confidence": 0.685,
+        "n_points": 300,
+        "center": [
+          0.129,
+          2.153,
+          0.925
+        ],
+        "size": [
+          0.503,
+          0.25,
+          1.5
+        ],
+        "yaw_deg": 88.1,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype plant 0.60x0.56x1.30",
+          "confidence: proto=0.55 points=1.00 height=0.93 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "plant",
+        "confidence": 0.775,
+        "n_points": 175,
+        "center": [
+          -4.052,
+          -1.823,
+          0.725
+        ],
+        "size": [
+          0.5,
+          0.45,
+          1.2
+        ],
+        "yaw_deg": -0.1,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype plant 0.60x0.56x1.30",
+          "confidence: proto=0.76 points=1.00 height=0.92 views=0.33"
+        ]
+      },
+      {
+        "kind": "chair",
+        "subkind": null,
+        "confidence": 0.84,
+        "n_points": 122,
+        "center": [
+          -2.299,
+          0.872,
+          0.525
+        ],
+        "size": [
+          0.499,
+          0.451,
+          0.8
+        ],
+        "yaw_deg": -0.2,
+        "reasons": [
+          "max footprint 0.50 <= 0.75 and H 0.80 in [0.55,1.15] -> chair",
+          "confidence: proto=0.87 points=1.00 height=1.00 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "trash",
+        "confidence": 0.751,
+        "n_points": 93,
+        "center": [
+          2.83,
+          1.822,
+          0.325
+        ],
+        "size": [
+          0.424,
+          0.281,
+          0.4
+        ],
+        "yaw_deg": -43.9,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype trash 0.35x0.32x0.56",
+          "confidence: proto=0.78 points=1.00 height=0.75 views=0.33"
+        ]
+      },
+      {
+        "kind": "table",
+        "subkind": null,
+        "confidence": 0.466,
+        "n_points": 90,
+        "center": [
+          -0.836,
+          1.103,
+          0.425
+        ],
+        "size": [
+          0.814,
+          0.141,
+          0.7
+        ],
+        "yaw_deg": -79.9,
+        "reasons": [
+          "thin slab (W 0.14) with L 0.81 >= 0.75 and H 0.70 -> partially observed table",
+          "confidence: proto=0.19 points=1.00 height=0.64 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "trash",
+        "confidence": 0.608,
+        "n_points": 86,
+        "center": [
+          -1.972,
+          0.894,
+          0.4
+        ],
+        "size": [
+          0.808,
+          0.202,
+          0.65
+        ],
+        "yaw_deg": -72.1,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype trash 0.35x0.32x0.56",
+          "confidence: proto=0.45 points=1.00 height=0.77 views=0.33"
+        ]
+      },
+      {
+        "kind": "cube",
+        "subkind": null,
+        "confidence": 0.73,
+        "n_points": 68,
+        "center": [
+          2.443,
+          -1.086,
+          0.2
+        ],
+        "size": [
+          0.552,
+          0.291,
+          0.25
+        ],
+        "yaw_deg": -16.8,
+        "reasons": [
+          "max footprint 0.55 <= 0.60 and H 0.25 <= 0.32 -> cube",
+          "confidence: proto=0.71 points=1.00 height=0.80 views=0.33"
+        ]
+      },
+      {
+        "kind": "chair",
+        "subkind": null,
+        "confidence": 0.471,
+        "n_points": 38,
+        "center": [
+          -1.597,
+          2.001,
+          0.481
+        ],
+        "size": [
+          0.488,
+          0.097,
+          0.813
+        ],
+        "yaw_deg": 89.8,
+        "reasons": [
+          "max footprint 0.49 <= 0.75 and H 0.81 in [0.55,1.15] -> chair",
+          "confidence: proto=0.38 points=0.76 height=0.49 views=0.33"
+        ]
+      }
+    ],
+    "ablation_no_wall_removal": {
+      "diagnostics": {
+        "map_points": 17088,
+        "after_height_crop": 16214,
+        "wall_points_removed": 0,
+        "clustering_points": 16214,
+        "n_wall_lines": 0,
+        "n_clusters_raw": 13,
+        "n_clusters_kept": 10,
+        "n_clusters_filtered": 2,
+        "timings_ms": {
+          "to_world": 0.0,
+          "height_crop": 0.17,
+          "wall_removal": 0.0,
+          "dbscan": 67.63,
+          "obb_classify": 3.3,
+          "total": 71.1
+        },
+        "wall_lines": []
+      },
+      "n_detections": 8,
+      "n_matched": 7,
+      "missed_ids": [
+        "cabinet",
+        "fridge",
+        "plant"
+      ],
+      "false_alarms": [
+        {
+          "center": [
+            -1.97,
+            0.89
+          ],
+          "kind": "other",
+          "subkind": "trash",
+          "n_points": 86,
+          "size_lwh_m": [
+            0.81,
+            0.2,
+            0.65
+          ]
+        }
+      ],
+      "over_seg": [
+        "table",
+        "chair-2"
+      ],
+      "under_seg": [
+        {
+          "det_center": [
+            -2.3,
+            0.87
+          ],
+          "claims": [
+            "table",
+            "chair-2"
+          ],
+          "n_points": 122
+        },
+        {
+          "det_center": [
+            -1.97,
+            0.89
+          ],
+          "claims": [
+            "table",
+            "chair-2"
+          ],
+          "n_points": 86
+        }
+      ],
+      "center_error_m": {
+        "n": 7,
+        "mean": 0.212,
+        "median": 0.122,
+        "p90": 0.464,
+        "max": 0.574
+      },
+      "class_correct": 7,
+      "class_total": 7
+    },
+    "sensitivity": [
+      {
+        "eps": 0.08,
+        "min_samples": 3,
+        "n_wall_lines": 8,
+        "n_clusters": 13,
+        "n_matched": 10,
+        "class_correct": 10,
+        "center_median_m": 0.119,
+        "false_alarms": 1,
+        "over_seg": 2,
+        "under_seg": 2
+      },
+      {
+        "eps": 0.08,
+        "min_samples": 5,
+        "n_wall_lines": 8,
+        "n_clusters": 15,
+        "n_matched": 10,
+        "class_correct": 10,
+        "center_median_m": 0.119,
+        "false_alarms": 3,
+        "over_seg": 3,
+        "under_seg": 3
+      },
+      {
+        "eps": 0.08,
+        "min_samples": 10,
+        "n_wall_lines": 8,
+        "n_clusters": 16,
+        "n_matched": 10,
+        "class_correct": 8,
+        "center_median_m": 0.191,
+        "false_alarms": 4,
+        "over_seg": 3,
+        "under_seg": 4
+      },
+      {
+        "eps": 0.1,
+        "min_samples": 3,
+        "n_wall_lines": 8,
+        "n_clusters": 13,
+        "n_matched": 10,
+        "class_correct": 10,
+        "center_median_m": 0.119,
+        "false_alarms": 1,
+        "over_seg": 2,
+        "under_seg": 2
+      },
+      {
+        "eps": 0.1,
+        "min_samples": 5,
+        "n_wall_lines": 8,
+        "n_clusters": 15,
+        "n_matched": 10,
+        "class_correct": 10,
+        "center_median_m": 0.119,
+        "false_alarms": 3,
+        "over_seg": 3,
+        "under_seg": 3
+      },
+      {
+        "eps": 0.1,
+        "min_samples": 10,
+        "n_wall_lines": 8,
+        "n_clusters": 16,
+        "n_matched": 10,
+        "class_correct": 8,
+        "center_median_m": 0.155,
+        "false_alarms": 4,
+        "over_seg": 3,
+        "under_seg": 3
+      },
+      {
+        "eps": 0.12,
+        "min_samples": 3,
+        "n_wall_lines": 8,
+        "n_clusters": 13,
+        "n_matched": 10,
+        "class_correct": 10,
+        "center_median_m": 0.119,
+        "false_alarms": 1,
+        "over_seg": 2,
+        "under_seg": 2
+      },
+      {
+        "eps": 0.12,
+        "min_samples": 5,
+        "n_wall_lines": 8,
+        "n_clusters": 13,
+        "n_matched": 10,
+        "class_correct": 10,
+        "center_median_m": 0.119,
+        "false_alarms": 1,
+        "over_seg": 2,
+        "under_seg": 2
+      },
+      {
+        "eps": 0.12,
+        "min_samples": 10,
+        "n_wall_lines": 8,
+        "n_clusters": 15,
+        "n_matched": 10,
+        "class_correct": 10,
+        "center_median_m": 0.119,
+        "false_alarms": 3,
+        "over_seg": 3,
+        "under_seg": 3
+      },
+      {
+        "eps": 0.15,
+        "min_samples": 3,
+        "n_wall_lines": 8,
+        "n_clusters": 12,
+        "n_matched": 10,
+        "class_correct": 8,
+        "center_median_m": 0.119,
+        "false_alarms": 0,
+        "over_seg": 1,
+        "under_seg": 1
+      },
+      {
+        "eps": 0.15,
+        "min_samples": 5,
+        "n_wall_lines": 8,
+        "n_clusters": 12,
+        "n_matched": 10,
+        "class_correct": 8,
+        "center_median_m": 0.119,
+        "false_alarms": 0,
+        "over_seg": 1,
+        "under_seg": 1
+      },
+      {
+        "eps": 0.15,
+        "min_samples": 10,
+        "n_wall_lines": 8,
+        "n_clusters": 13,
+        "n_matched": 10,
+        "class_correct": 8,
+        "center_median_m": 0.133,
+        "false_alarms": 1,
+        "over_seg": 2,
+        "under_seg": 2
+      },
+      {
+        "eps": 0.2,
+        "min_samples": 3,
+        "n_wall_lines": 8,
+        "n_clusters": 12,
+        "n_matched": 10,
+        "class_correct": 8,
+        "center_median_m": 0.159,
+        "false_alarms": 0,
+        "over_seg": 1,
+        "under_seg": 1
+      },
+      {
+        "eps": 0.2,
+        "min_samples": 5,
+        "n_wall_lines": 8,
+        "n_clusters": 12,
+        "n_matched": 10,
+        "class_correct": 8,
+        "center_median_m": 0.159,
+        "false_alarms": 0,
+        "over_seg": 1,
+        "under_seg": 1
+      },
+      {
+        "eps": 0.2,
+        "min_samples": 10,
+        "n_wall_lines": 8,
+        "n_clusters": 12,
+        "n_matched": 10,
+        "class_correct": 8,
+        "center_median_m": 0.115,
+        "false_alarms": 0,
+        "over_seg": 1,
+        "under_seg": 1
+      }
+    ],
+    "obb_methods": {
+      "rows": [
+        {
+          "truth_id": "chair-2",
+          "rect_yaw_err_deg": 0.27,
+          "pca_yaw_err_deg": 21.18,
+          "rect_size_err_lw_m": [
+            0.039,
+            -0.009
+          ],
+          "pca_size_err_lw_m": [
+            0.137,
+            -0.022
+          ]
+        },
+        {
+          "truth_id": "person",
+          "rect_yaw_err_deg": 1.84,
+          "pca_yaw_err_deg": 14.01,
+          "rect_size_err_lw_m": [
+            -0.057,
+            0.01
+          ],
+          "pca_size_err_lw_m": [
+            -0.051,
+            0.003
+          ]
+        },
+        {
+          "truth_id": "cabinet",
+          "rect_yaw_err_deg": 0.72,
+          "pca_yaw_err_deg": 3.76,
+          "rect_size_err_lw_m": [
+            -0.016,
+            -0.118
+          ],
+          "pca_size_err_lw_m": [
+            -0.001,
+            -0.12
+          ]
+        },
+        {
+          "truth_id": "plant",
+          "rect_yaw_err_deg": 0.14,
+          "pca_yaw_err_deg": 23.8,
+          "rect_size_err_lw_m": [
+            -0.1,
+            -0.11
+          ],
+          "pca_size_err_lw_m": [
+            0.005,
+            -0.125
+          ]
+        },
+        {
+          "truth_id": "trash",
+          "rect_yaw_err_deg": 43.93,
+          "pca_yaw_err_deg": 44.85,
+          "rect_size_err_lw_m": [
+            0.074,
+            -0.039
+          ],
+          "pca_size_err_lw_m": [
+            0.074,
+            -0.042
+          ]
+        },
+        {
+          "truth_id": "box",
+          "rect_yaw_err_deg": 44.59,
+          "pca_yaw_err_deg": 44.88,
+          "rect_size_err_lw_m": [
+            0.122,
+            -0.129
+          ],
+          "pca_size_err_lw_m": [
+            0.122,
+            -0.131
+          ]
+        },
+        {
+          "truth_id": "chair-1",
+          "rect_yaw_err_deg": 0.08,
+          "pca_yaw_err_deg": 1.16,
+          "rect_size_err_lw_m": [
+            0.028,
+            -0.363
+          ],
+          "pca_size_err_lw_m": [
+            0.029,
+            -0.355
+          ]
+        },
+        {
+          "truth_id": "fridge",
+          "rect_yaw_err_deg": 37.78,
+          "pca_yaw_err_deg": 32.71,
+          "rect_size_err_lw_m": [
+            0.068,
+            -0.294
+          ],
+          "pca_size_err_lw_m": [
+            0.064,
+            -0.263
+          ]
+        },
+        {
+          "truth_id": "sofa",
+          "rect_yaw_err_deg": 23.0,
+          "pca_yaw_err_deg": 6.17,
+          "rect_size_err_lw_m": [
+            0.071,
+            -0.13
+          ],
+          "pca_size_err_lw_m": [
+            0.026,
+            -0.152
+          ]
+        },
+        {
+          "truth_id": "table",
+          "rect_yaw_err_deg": 1.38,
+          "pca_yaw_err_deg": 0.68,
+          "rect_size_err_lw_m": [
+            -0.396,
+            -0.669
+          ],
+          "pca_size_err_lw_m": [
+            -0.396,
+            -0.672
+          ]
+        }
+      ],
+      "minAreaRect_yaw_abs": {
+        "n": 10,
+        "mean": 15.373,
+        "median": 1.608,
+        "p90": 43.999,
+        "max": 44.588
+      },
+      "pca_yaw_abs": {
+        "n": 10,
+        "mean": 19.321,
+        "median": 17.595,
+        "p90": 44.85,
+        "max": 44.879
+      },
+      "minAreaRect_size_abs_l": {
+        "n": 10,
+        "mean": 0.097,
+        "median": 0.069,
+        "p90": 0.149,
+        "max": 0.396
+      },
+      "pca_size_abs_l": {
+        "n": 10,
+        "mean": 0.09,
+        "median": 0.058,
+        "p90": 0.163,
+        "max": 0.396
+      },
+      "minAreaRect_size_abs_w": {
+        "n": 10,
+        "mean": 0.187,
+        "median": 0.124,
+        "p90": 0.394,
+        "max": 0.669
+      },
+      "pca_size_abs_w": {
+        "n": 10,
+        "mean": 0.189,
+        "median": 0.128,
+        "p90": 0.387,
+        "max": 0.672
+      }
+    },
+    "alignment": null
+  },
+  "drift": {
+    "map_points": 21126,
+    "coverage": {
+      "observed_ids": [
+        "sofa",
+        "table",
+        "chair-1",
+        "chair-2",
+        "cabinet",
+        "fridge",
+        "box",
+        "plant",
+        "trash",
+        "person"
+      ],
+      "not_observed_ids": [],
+      "per_object": {
+        "sofa": 201,
+        "table": 174,
+        "chair-1": 36,
+        "chair-2": 53,
+        "cabinet": 1210,
+        "fridge": 858,
+        "box": 51,
+        "plant": 398,
+        "trash": 94,
+        "person": 316
+      },
+      "coverage": 1.0
+    },
+    "diagnostics": {
+      "map_points": 21126,
+      "after_height_crop": 20104,
+      "wall_points_removed": 16835,
+      "clustering_points": 3269,
+      "n_wall_lines": 32,
+      "n_clusters_raw": 46,
+      "n_clusters_kept": 29,
+      "n_clusters_filtered": 17,
+      "timings_ms": {
+        "to_world": 0.0,
+        "height_crop": 0.23,
+        "wall_removal": 7.51,
+        "dbscan": 5.9,
+        "obb_classify": 5.73,
+        "total": 19.37
+      },
+      "wall_lines": [
+        {
+          "a": [
+            -3.7,
+            2.9
+          ],
+          "b": [
+            4.6,
+            2.8
+          ],
+          "angle_deg": 0.0,
+          "length_m": 8.3
+        },
+        {
+          "a": [
+            1.35,
+            -2.75
+          ],
+          "b": [
+            2.0,
+            1.0
+          ],
+          "angle_deg": 81.54,
+          "length_m": 3.81
+        },
+        {
+          "a": [
+            1.9,
+            3.15
+          ],
+          "b": [
+            5.05,
+            2.4
+          ],
+          "angle_deg": -13.39,
+          "length_m": 3.24
+        },
+        {
+          "a": [
+            -4.5,
+            -2.95
+          ],
+          "b": [
+            4.15,
+            -3.0
+          ],
+          "angle_deg": 0.0,
+          "length_m": 8.65
+        },
+        {
+          "a": [
+            4.4,
+            0.6
+          ],
+          "b": [
+            4.45,
+            2.9
+          ],
+          "angle_deg": 88.75,
+          "length_m": 2.3
+        },
+        {
+          "a": [
+            -4.6,
+            -1.2
+          ],
+          "b": [
+            -4.25,
+            3.1
+          ],
+          "angle_deg": 84.9,
+          "length_m": 4.31
+        },
+        {
+          "a": [
+            -4.55,
+            -2.55
+          ],
+          "b": [
+            -4.25,
+            1.5
+          ],
+          "angle_deg": 86.82,
+          "length_m": 4.06
+        },
+        {
+          "a": [
+            4.6,
+            0.65
+          ],
+          "b": [
+            4.9,
+            2.4
+          ],
+          "angle_deg": 80.27,
+          "length_m": 1.78
+        },
+        {
+          "a": [
+            -4.75,
+            -2.8
+          ],
+          "b": [
+            -1.2,
+            -3.1
+          ],
+          "angle_deg": -5.62,
+          "length_m": 3.56
+        },
+        {
+          "a": [
+            1.2,
+            -2.7
+          ],
+          "b": [
+            1.55,
+            -0.1
+          ],
+          "angle_deg": 82.15,
+          "length_m": 2.62
+        },
+        {
+          "a": [
+            -4.25,
+            3.0
+          ],
+          "b": [
+            -2.5,
+            2.95
+          ],
+          "angle_deg": -1.64,
+          "length_m": 1.75
+        },
+        {
+          "a": [
+            -4.7,
+            -1.1
+          ],
+          "b": [
+            -4.55,
+            0.25
+          ],
+          "angle_deg": 83.66,
+          "length_m": 1.36
+        },
+        {
+          "a": [
+            4.0,
+            -0.85
+          ],
+          "b": [
+            4.8,
+            2.65
+          ],
+          "angle_deg": 78.37,
+          "length_m": 3.59
+        },
+        {
+          "a": [
+            1.15,
+            -2.8
+          ],
+          "b": [
+            2.75,
+            -2.9
+          ],
+          "angle_deg": -3.58,
+          "length_m": 1.6
+        },
+        {
+          "a": [
+            1.5,
+            2.8
+          ],
+          "b": [
+            4.6,
+            2.05
+          ],
+          "angle_deg": -13.6,
+          "length_m": 3.19
+        },
+        {
+          "a": [
+            -5.0,
+            -2.25
+          ],
+          "b": [
+            -4.65,
+            -0.15
+          ],
+          "angle_deg": 80.54,
+          "length_m": 2.13
+        },
+        {
+          "a": [
+            -5.05,
+            -0.4
+          ],
+          "b": [
+            -4.75,
+            0.75
+          ],
+          "angle_deg": 75.38,
+          "length_m": 1.19
+        },
+        {
+          "a": [
+            2.4,
+            -3.05
+          ],
+          "b": [
+            3.7,
+            -3.15
+          ],
+          "angle_deg": -4.4,
+          "length_m": 1.3
+        },
+        {
+          "a": [
+            -1.95,
+            -2.4
+          ],
+          "b": [
+            0.05,
+            -2.9
+          ],
+          "angle_deg": -14.04,
+          "length_m": 2.06
+        },
+        {
+          "a": [
+            4.1,
+            -1.55
+          ],
+          "b": [
+            4.95,
+            2.05
+          ],
+          "angle_deg": 77.01,
+          "length_m": 3.7
+        },
+        {
+          "a": [
+            4.4,
+            -1.15
+          ],
+          "b": [
+            4.5,
+            -0.15
+          ],
+          "angle_deg": 84.29,
+          "length_m": 1.0
+        },
+        {
+          "a": [
+            1.6,
+            -2.9
+          ],
+          "b": [
+            1.9,
+            -0.35
+          ],
+          "angle_deg": 83.29,
+          "length_m": 2.57
+        },
+        {
+          "a": [
+            1.9,
+            2.75
+          ],
+          "b": [
+            3.1,
+            2.6
+          ],
+          "angle_deg": -7.13,
+          "length_m": 1.21
+        },
+        {
+          "a": [
+            3.85,
+            0.8
+          ],
+          "b": [
+            3.85,
+            -0.3
+          ],
+          "angle_deg": -90.0,
+          "length_m": 1.1
+        },
+        {
+          "a": [
+            1.05,
+            -1.6
+          ],
+          "b": [
+            1.55,
+            0.6
+          ],
+          "angle_deg": 77.2,
+          "length_m": 2.26
+        },
+        {
+          "a": [
+            1.15,
+            2.95
+          ],
+          "b": [
+            2.55,
+            2.95
+          ],
+          "angle_deg": 0.0,
+          "length_m": 1.4
+        },
+        {
+          "a": [
+            4.0,
+            -1.6
+          ],
+          "b": [
+            4.3,
+            -0.6
+          ],
+          "angle_deg": 73.3,
+          "length_m": 1.04
+        },
+        {
+          "a": [
+            3.2,
+            3.0
+          ],
+          "b": [
+            4.5,
+            2.85
+          ],
+          "angle_deg": -6.58,
+          "length_m": 1.31
+        },
+        {
+          "a": [
+            1.7,
+            -1.15
+          ],
+          "b": [
+            1.9,
+            0.0
+          ],
+          "angle_deg": 80.13,
+          "length_m": 1.17
+        },
+        {
+          "a": [
+            3.2,
+            -1.6
+          ],
+          "b": [
+            4.35,
+            -1.6
+          ],
+          "angle_deg": 0.0,
+          "length_m": 1.15
+        },
+        {
+          "a": [
+            -2.25,
+            2.75
+          ],
+          "b": [
+            -0.55,
+            2.4
+          ],
+          "angle_deg": -11.63,
+          "length_m": 1.74
+        },
+        {
+          "a": [
+            -4.25,
+            0.95
+          ],
+          "b": [
+            -4.1,
+            2.05
+          ],
+          "angle_deg": 82.23,
+          "length_m": 1.11
+        }
+      ]
+    },
+    "timing_ms": {
+      "repeats": 5,
+      "total_ms_median": 18.33,
+      "total_ms_min": 18.09,
+      "stages_ms_median": {
+        "to_world": 0.0,
+        "height_crop": 0.22,
+        "wall_removal": 7.49,
+        "dbscan": 5.56,
+        "obb_classify": 4.72,
+        "total": 18.32
+      }
+    },
+    "metrics": {
+      "n_detections": 12,
+      "n_matched_one_to_one": 8,
+      "matched_ids": [
+        "box",
+        "chair-1",
+        "chair-2",
+        "fridge",
+        "person",
+        "sofa",
+        "table",
+        "trash"
+      ],
+      "missed_ids": [
+        "plant"
+      ],
+      "over_segmented_ids": [
+        "table"
+      ],
+      "under_segmented_detections": [
+        {
+          "det_center": [
+            -2.16,
+            0.7
+          ],
+          "claims": [
+            "table",
+            "chair-2"
+          ],
+          "n_points": 216
+        }
+      ],
+      "false_alarms": [
+        {
+          "center": [
+            3.62,
+            -0.29
+          ],
+          "kind": "other",
+          "subkind": "plant",
+          "n_points": 96,
+          "size_lwh_m": [
+            0.87,
+            0.21,
+            1.15
+          ]
+        },
+        {
+          "center": [
+            -0.09,
+            -3.17
+          ],
+          "kind": "other",
+          "subkind": "cabinet",
+          "n_points": 50,
+          "size_lwh_m": [
+            1.11,
+            0.18,
+            1.6
+          ]
+        },
+        {
+          "center": [
+            1.03,
+            -3.6
+          ],
+          "kind": "other",
+          "subkind": "cabinet",
+          "n_points": 39,
+          "size_lwh_m": [
+            0.66,
+            0.16,
+            1.86
+          ]
+        },
+        {
+          "center": [
+            -4.04,
+            3.73
+          ],
+          "kind": "table",
+          "subkind": null,
+          "n_points": 27,
+          "size_lwh_m": [
+            0.77,
+            0.08,
+            0.95
+          ]
+        }
+      ],
+      "center_error_m": {
+        "n": 8,
+        "mean": 0.379,
+        "median": 0.339,
+        "p90": 0.635,
+        "max": 0.649
+      },
+      "size_error_l_m": {
+        "n": 8,
+        "mean": 0.072,
+        "median": 0.075,
+        "p90": 0.415,
+        "max": 0.499
+      },
+      "size_error_w_m": {
+        "n": 8,
+        "mean": -0.189,
+        "median": -0.234,
+        "p90": 0.24,
+        "max": 0.261
+      },
+      "size_error_h_m": {
+        "n": 8,
+        "mean": -0.14,
+        "median": -0.13,
+        "p90": -0.057,
+        "max": -0.05
+      },
+      "size_abs_error_l_m": {
+        "n": 8,
+        "mean": 0.236,
+        "median": 0.204,
+        "p90": 0.415,
+        "max": 0.499
+      },
+      "size_abs_error_w_m": {
+        "n": 8,
+        "mean": 0.329,
+        "median": 0.33,
+        "p90": 0.544,
+        "max": 0.567
+      },
+      "size_abs_error_h_m": {
+        "n": 8,
+        "mean": 0.14,
+        "median": 0.13,
+        "p90": 0.235,
+        "max": 0.27
+      },
+      "yaw_error_deg_all": {
+        "n": 8,
+        "mean": 16.601,
+        "median": 15.233,
+        "p90": 30.61,
+        "max": 34.481
+      },
+      "yaw_error_reliable_deg": {
+        "n": 3,
+        "mean": 10.384,
+        "median": 12.188,
+        "p90": 17.06,
+        "max": 18.277
+      },
+      "yaw_error_ambiguous_deg": {
+        "n": 5,
+        "mean": 20.331,
+        "median": 28.069,
+        "p90": 32.269,
+        "max": 34.481
+      },
+      "n_yaw_reliable": 3,
+      "class_correct": 5,
+      "class_total": 8,
+      "class_accuracy": 0.625,
+      "confusion_matrix": {
+        "cube": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 1
+        },
+        "chair": {
+          "cube": 0,
+          "chair": 1,
+          "table": 1,
+          "other": 0
+        },
+        "table": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 1
+        },
+        "other": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 4
+        }
+      },
+      "per_object": [
+        {
+          "truth_id": "person",
+          "truth_kind": "person",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "plant",
+          "n_points": 353,
+          "confidence": 0.727,
+          "center_error_m": 0.119,
+          "size_error_lwh_m": [
+            0.136,
+            0.068,
+            -0.27
+          ],
+          "yaw_error_deg": -18.28,
+          "yaw_reliable": true,
+          "yaw_note": "",
+          "truth_center": [
+            0.1,
+            2.2
+          ],
+          "pred_center": [
+            0.21,
+            2.24
+          ],
+          "truth_size_lwh_m": [
+            0.56,
+            0.24,
+            1.72
+          ],
+          "pred_size_lwh_m": [
+            0.7,
+            0.31,
+            1.45
+          ],
+          "pred_yaw_deg": 71.6,
+          "truth_yaw_deg": 179.9
+        },
+        {
+          "truth_id": "box",
+          "truth_kind": "box",
+          "truth_class": "cube",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "n_points": 75,
+          "confidence": 0.652,
+          "center_error_m": 0.221,
+          "size_error_lwh_m": [
+            0.207,
+            -0.069,
+            -0.1
+          ],
+          "yaw_error_deg": -34.48,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            2.4,
+            -1.2
+          ],
+          "pred_center": [
+            2.37,
+            -0.98
+          ],
+          "truth_size_lwh_m": [
+            0.43,
+            0.42,
+            0.35
+          ],
+          "pred_size_lwh_m": [
+            0.64,
+            0.35,
+            0.25
+          ],
+          "pred_yaw_deg": 174.2,
+          "truth_yaw_deg": 28.6
+        },
+        {
+          "truth_id": "trash",
+          "truth_kind": "trash",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "n_points": 126,
+          "confidence": 0.63,
+          "center_error_m": 0.234,
+          "size_error_lwh_m": [
+            0.379,
+            0.261,
+            -0.16
+          ],
+          "yaw_error_deg": -28.07,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            2.92,
+            1.9
+          ],
+          "pred_center": [
+            2.91,
+            1.67
+          ],
+          "truth_size_lwh_m": [
+            0.35,
+            0.32,
+            0.56
+          ],
+          "pred_size_lwh_m": [
+            0.73,
+            0.58,
+            0.4
+          ],
+          "pred_yaw_deg": 151.9,
+          "truth_yaw_deg": 0.0
+        },
+        {
+          "truth_id": "chair-1",
+          "truth_kind": "chair",
+          "truth_class": "chair",
+          "pred_class": "chair",
+          "pred_subkind": null,
+          "n_points": 15,
+          "confidence": 0.306,
+          "center_error_m": 0.315,
+          "size_error_lwh_m": [
+            -0.326,
+            -0.399,
+            -0.1
+          ],
+          "yaw_error_deg": 28.95,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            -1.4,
+            2.0
+          ],
+          "pred_center": [
+            -1.51,
+            2.29
+          ],
+          "truth_size_lwh_m": [
+            0.46,
+            0.46,
+            0.9
+          ],
+          "pred_size_lwh_m": [
+            0.13,
+            0.06,
+            0.8
+          ],
+          "pred_yaw_deg": 118.9,
+          "truth_yaw_deg": 179.9
+        },
+        {
+          "truth_id": "chair-2",
+          "truth_kind": "chair",
+          "truth_class": "chair",
+          "pred_class": "table",
+          "pred_subkind": null,
+          "n_points": 216,
+          "confidence": 0.719,
+          "center_error_m": 0.363,
+          "size_error_lwh_m": [
+            0.499,
+            0.231,
+            -0.05
+          ],
+          "yaw_error_deg": 7.92,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            -2.3,
+            0.9
+          ],
+          "pred_center": [
+            -2.15,
+            0.57
+          ],
+          "truth_size_lwh_m": [
+            0.46,
+            0.46,
+            0.9
+          ],
+          "pred_size_lwh_m": [
+            0.96,
+            0.69,
+            0.85
+          ],
+          "pred_yaw_deg": 98.0,
+          "truth_yaw_deg": 90.0
+        },
+        {
+          "truth_id": "fridge",
+          "truth_kind": "fridge",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "person",
+          "n_points": 262,
+          "confidence": 0.639,
+          "center_error_m": 0.505,
+          "size_error_lwh_m": [
+            -0.2,
+            -0.499,
+            -0.161
+          ],
+          "yaw_error_deg": 2.23,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            4.08,
+            -1.6
+          ],
+          "pred_center": [
+            3.71,
+            -1.25
+          ],
+          "truth_size_lwh_m": [
+            0.75,
+            0.7,
+            1.85
+          ],
+          "pred_size_lwh_m": [
+            0.55,
+            0.2,
+            1.69
+          ],
+          "pred_yaw_deg": 2.3,
+          "truth_yaw_deg": 90.0
+        },
+        {
+          "truth_id": "table",
+          "truth_kind": "table",
+          "truth_class": "table",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "n_points": 84,
+          "confidence": 0.511,
+          "center_error_m": 0.629,
+          "size_error_lwh_m": [
+            -0.131,
+            -0.567,
+            -0.06
+          ],
+          "yaw_error_deg": -0.69,
+          "yaw_reliable": true,
+          "yaw_note": "",
+          "truth_center": [
+            -1.4,
+            1.0
+          ],
+          "pred_center": [
+            -0.86,
+            1.32
+          ],
+          "truth_size_lwh_m": [
+            1.21,
+            0.81,
+            0.76
+          ],
+          "pred_size_lwh_m": [
+            1.08,
+            0.24,
+            0.7
+          ],
+          "pred_yaw_deg": 100.8,
+          "truth_yaw_deg": 11.5
+        },
+        {
+          "truth_id": "sofa",
+          "truth_kind": "sofa",
+          "truth_class": "other",
+          "pred_class": "other",
+          "pred_subkind": "sofa",
+          "n_points": 352,
+          "confidence": 0.545,
+          "center_error_m": 0.649,
+          "size_error_lwh_m": [
+            0.015,
+            -0.535,
+            -0.22
+          ],
+          "yaw_error_deg": -12.19,
+          "yaw_reliable": true,
+          "yaw_note": "",
+          "truth_center": [
+            -3.2,
+            2.3
+          ],
+          "pred_center": [
+            -2.97,
+            1.69
+          ],
+          "truth_size_lwh_m": [
+            1.9,
+            0.85,
+            0.82
+          ],
+          "pred_size_lwh_m": [
+            1.92,
+            0.32,
+            0.6
+          ],
+          "pred_yaw_deg": 167.8,
+          "truth_yaw_deg": 0.0
+        }
+      ]
+    },
+    "detections": [
+      {
+        "kind": "other",
+        "subkind": "plant",
+        "confidence": 0.727,
+        "n_points": 353,
+        "center": [
+          0.265,
+          2.278,
+          0.9
+        ],
+        "size": [
+          0.696,
+          0.308,
+          1.45
+        ],
+        "yaw_deg": 69.4,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype plant 0.60x0.56x1.30",
+          "confidence: proto=0.62 points=1.00 height=1.00 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "sofa",
+        "confidence": 0.545,
+        "n_points": 352,
+        "center": [
+          -2.937,
+          1.852,
+          0.475
+        ],
+        "size": [
+          1.915,
+          0.315,
+          0.6
+        ],
+        "yaw_deg": -14.4,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
+          "confidence: proto=0.40 points=1.00 height=0.58 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "person",
+        "confidence": 0.639,
+        "n_points": 262,
+        "center": [
+          3.625,
+          -1.35,
+          0.98
+        ],
+        "size": [
+          0.55,
+          0.201,
+          1.689
+        ],
+        "yaw_deg": 0.0,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype person 0.24x0.56x1.72",
+          "confidence: proto=0.46 points=1.00 height=0.92 views=0.33"
+        ]
+      },
+      {
+        "kind": "table",
+        "subkind": null,
+        "confidence": 0.719,
+        "n_points": 216,
+        "center": [
+          -2.162,
+          0.697,
+          0.5
+        ],
+        "size": [
+          0.959,
+          0.691,
+          0.85
+        ],
+        "yaw_deg": -84.3,
+        "reasons": [
+          "L 0.96 >= 0.95, W 0.69 >= 0.55, H 0.85 in [0.55,0.95], L/W 1.39 <= 1.9 -> table",
+          "confidence: proto=0.62 points=1.00 height=0.94 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "trash",
+        "confidence": 0.63,
+        "n_points": 126,
+        "center": [
+          2.936,
+          1.596,
+          0.325
+        ],
+        "size": [
+          0.729,
+          0.581,
+          0.4
+        ],
+        "yaw_deg": -30.3,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype trash 0.35x0.32x0.56",
+          "confidence: proto=0.46 points=1.00 height=0.88 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "plant",
+        "confidence": 0.538,
+        "n_points": 96,
+        "center": [
+          3.621,
+          -0.292,
+          1.05
+        ],
+        "size": [
+          0.873,
+          0.206,
+          1.15
+        ],
+        "yaw_deg": 76.0,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype plant 0.60x0.56x1.30",
+          "confidence: proto=0.47 points=1.00 height=0.39 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "trash",
+        "confidence": 0.511,
+        "n_points": 84,
+        "center": [
+          -0.84,
+          1.398,
+          0.425
+        ],
+        "size": [
+          1.079,
+          0.243,
+          0.7
+        ],
+        "yaw_deg": -81.5,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype trash 0.35x0.32x0.56",
+          "confidence: proto=0.29 points=1.00 height=0.64 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "trash",
+        "confidence": 0.652,
+        "n_points": 75,
+        "center": [
+          2.3,
+          -1.027,
+          0.2
+        ],
+        "size": [
+          0.637,
+          0.351,
+          0.25
+        ],
+        "yaw_deg": -8.1,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype trash 0.35x0.32x0.56",
+          "confidence: proto=0.54 points=1.00 height=0.80 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "cabinet",
+        "confidence": 0.554,
+        "n_points": 50,
+        "center": [
+          -0.094,
+          -3.175,
+          1.275
+        ],
+        "size": [
+          1.11,
+          0.181,
+          1.6
+        ],
+        "yaw_deg": -6.7,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype cabinet 0.92x0.47x1.84",
+          "confidence: proto=0.52 points=1.00 height=0.34 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "cabinet",
+        "confidence": 0.483,
+        "n_points": 39,
+        "center": [
+          1.035,
+          -3.6,
+          1.456
+        ],
+        "size": [
+          0.657,
+          0.157,
+          1.862
+        ],
+        "yaw_deg": 68.2,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype cabinet 0.92x0.47x1.84",
+          "confidence: proto=0.51 points=0.78 height=0.24 views=0.33"
+        ]
+      },
+      {
+        "kind": "table",
+        "subkind": null,
+        "confidence": 0.286,
+        "n_points": 27,
+        "center": [
+          -4.044,
+          3.729,
+          1.8
+        ],
+        "size": [
+          0.765,
+          0.078,
+          0.95
+        ],
+        "yaw_deg": 78.7,
+        "reasons": [
+          "thin slab (W 0.08) with L 0.77 >= 0.75 and H 0.95 -> partially observed table",
+          "confidence: proto=0.17 points=0.54 height=0.26 views=0.33"
+        ]
+      },
+      {
+        "kind": "chair",
+        "subkind": null,
+        "confidence": 0.306,
+        "n_points": 15,
+        "center": [
+          -1.457,
+          2.396,
+          0.475
+        ],
+        "size": [
+          0.134,
+          0.061,
+          0.8
+        ],
+        "yaw_deg": -63.4,
+        "reasons": [
+          "max footprint 0.13 <= 0.75 and H 0.80 in [0.55,1.15] -> chair",
+          "confidence: proto=0.30 points=0.30 height=0.31 views=0.33"
+        ]
+      }
+    ],
+    "ablation_no_wall_removal": {
+      "diagnostics": {
+        "map_points": 21126,
+        "after_height_crop": 20104,
+        "wall_points_removed": 0,
+        "clustering_points": 20104,
+        "n_wall_lines": 0,
+        "n_clusters_raw": 22,
+        "n_clusters_kept": 9,
+        "n_clusters_filtered": 5,
+        "timings_ms": {
+          "to_world": 0.0,
+          "height_crop": 0.2,
+          "wall_removal": 0.0,
+          "dbscan": 54.3,
+          "obb_classify": 3.36,
+          "total": 57.87
+        },
+        "wall_lines": []
+      },
+      "n_detections": 4,
+      "n_matched": 4,
+      "missed_ids": [
+        "sofa",
+        "chair-1",
+        "cabinet",
+        "fridge",
+        "box",
+        "plant"
+      ],
+      "false_alarms": [],
+      "over_seg": [
+        "table"
+      ],
+      "under_seg": [
+        {
+          "det_center": [
+            -2.16,
+            0.7
+          ],
+          "claims": [
+            "table",
+            "chair-2"
+          ],
+          "n_points": 216
+        }
+      ],
+      "center_error_m": {
+        "n": 4,
+        "mean": 0.379,
+        "median": 0.326,
+        "p90": 0.549,
+        "max": 0.629
+      },
+      "class_correct": 2,
+      "class_total": 4
+    },
+    "sensitivity": [
+      {
+        "eps": 0.08,
+        "min_samples": 3,
+        "n_wall_lines": 32,
+        "n_clusters": 33,
+        "n_matched": 8,
+        "class_correct": 5,
+        "center_median_m": 0.347,
+        "false_alarms": 3,
+        "over_seg": 2,
+        "under_seg": 3
+      },
+      {
+        "eps": 0.08,
+        "min_samples": 5,
+        "n_wall_lines": 32,
+        "n_clusters": 31,
+        "n_matched": 8,
+        "class_correct": 5,
+        "center_median_m": 0.346,
+        "false_alarms": 3,
+        "over_seg": 2,
+        "under_seg": 3
+      },
+      {
+        "eps": 0.08,
+        "min_samples": 10,
+        "n_wall_lines": 32,
+        "n_clusters": 29,
+        "n_matched": 9,
+        "class_correct": 6,
+        "center_median_m": 0.425,
+        "false_alarms": 7,
+        "over_seg": 5,
+        "under_seg": 5
+      },
+      {
+        "eps": 0.1,
+        "min_samples": 3,
+        "n_wall_lines": 32,
+        "n_clusters": 34,
+        "n_matched": 8,
+        "class_correct": 7,
+        "center_median_m": 0.365,
+        "false_alarms": 3,
+        "over_seg": 2,
+        "under_seg": 2
+      },
+      {
+        "eps": 0.1,
+        "min_samples": 5,
+        "n_wall_lines": 32,
+        "n_clusters": 35,
+        "n_matched": 8,
+        "class_correct": 6,
+        "center_median_m": 0.365,
+        "false_alarms": 3,
+        "over_seg": 2,
+        "under_seg": 2
+      },
+      {
+        "eps": 0.1,
+        "min_samples": 10,
+        "n_wall_lines": 32,
+        "n_clusters": 28,
+        "n_matched": 8,
+        "class_correct": 7,
+        "center_median_m": 0.365,
+        "false_alarms": 4,
+        "over_seg": 3,
+        "under_seg": 4
+      },
+      {
+        "eps": 0.12,
+        "min_samples": 3,
+        "n_wall_lines": 32,
+        "n_clusters": 28,
+        "n_matched": 7,
+        "class_correct": 4,
+        "center_median_m": 0.315,
+        "false_alarms": 5,
+        "over_seg": 1,
+        "under_seg": 1
+      },
+      {
+        "eps": 0.12,
+        "min_samples": 5,
+        "n_wall_lines": 32,
+        "n_clusters": 29,
+        "n_matched": 8,
+        "class_correct": 5,
+        "center_median_m": 0.339,
+        "false_alarms": 4,
+        "over_seg": 1,
+        "under_seg": 1
+      },
+      {
+        "eps": 0.12,
+        "min_samples": 10,
+        "n_wall_lines": 32,
+        "n_clusters": 28,
+        "n_matched": 8,
+        "class_correct": 6,
+        "center_median_m": 0.34,
+        "false_alarms": 2,
+        "over_seg": 2,
+        "under_seg": 2
+      },
+      {
+        "eps": 0.15,
+        "min_samples": 3,
+        "n_wall_lines": 32,
+        "n_clusters": 25,
+        "n_matched": 8,
+        "class_correct": 5,
+        "center_median_m": 0.281,
+        "false_alarms": 6,
+        "over_seg": 3,
+        "under_seg": 1
+      },
+      {
+        "eps": 0.15,
+        "min_samples": 5,
+        "n_wall_lines": 32,
+        "n_clusters": 26,
+        "n_matched": 9,
+        "class_correct": 6,
+        "center_median_m": 0.315,
+        "false_alarms": 5,
+        "over_seg": 3,
+        "under_seg": 1
+      },
+      {
+        "eps": 0.15,
+        "min_samples": 10,
+        "n_wall_lines": 32,
+        "n_clusters": 25,
+        "n_matched": 9,
+        "class_correct": 6,
+        "center_median_m": 0.315,
+        "false_alarms": 5,
+        "over_seg": 3,
+        "under_seg": 1
+      },
+      {
+        "eps": 0.2,
+        "min_samples": 3,
+        "n_wall_lines": 32,
+        "n_clusters": 20,
+        "n_matched": 8,
+        "class_correct": 5,
+        "center_median_m": 0.28,
+        "false_alarms": 4,
+        "over_seg": 2,
+        "under_seg": 0
+      },
+      {
+        "eps": 0.2,
+        "min_samples": 5,
+        "n_wall_lines": 32,
+        "n_clusters": 20,
+        "n_matched": 8,
+        "class_correct": 5,
+        "center_median_m": 0.28,
+        "false_alarms": 4,
+        "over_seg": 2,
+        "under_seg": 0
+      },
+      {
+        "eps": 0.2,
+        "min_samples": 10,
+        "n_wall_lines": 32,
+        "n_clusters": 21,
+        "n_matched": 8,
+        "class_correct": 5,
+        "center_median_m": 0.28,
+        "false_alarms": 5,
+        "over_seg": 2,
+        "under_seg": 0
+      }
+    ],
+    "obb_methods": {
+      "rows": [
+        {
+          "truth_id": "person",
+          "rect_yaw_err_deg": 18.28,
+          "pca_yaw_err_deg": 25.96,
+          "rect_size_err_lw_m": [
+            0.136,
+            0.068
+          ],
+          "pca_size_err_lw_m": [
+            0.135,
+            0.044
+          ]
+        },
+        {
+          "truth_id": "box",
+          "rect_yaw_err_deg": 34.48,
+          "pca_yaw_err_deg": 39.25,
+          "rect_size_err_lw_m": [
+            0.207,
+            -0.069
+          ],
+          "pca_size_err_lw_m": [
+            0.233,
+            -0.095
+          ]
+        },
+        {
+          "truth_id": "trash",
+          "rect_yaw_err_deg": 28.07,
+          "pca_yaw_err_deg": 4.38,
+          "rect_size_err_lw_m": [
+            0.379,
+            0.261
+          ],
+          "pca_size_err_lw_m": [
+            0.314,
+            0.307
+          ]
+        },
+        {
+          "truth_id": "chair-1",
+          "rect_yaw_err_deg": 28.95,
+          "pca_yaw_err_deg": 36.96,
+          "rect_size_err_lw_m": [
+            -0.326,
+            -0.399
+          ],
+          "pca_size_err_lw_m": [
+            -0.321,
+            -0.394
+          ]
+        },
+        {
+          "truth_id": "chair-2",
+          "rect_yaw_err_deg": 7.92,
+          "pca_yaw_err_deg": 24.71,
+          "rect_size_err_lw_m": [
+            0.499,
+            0.231
+          ],
+          "pca_size_err_lw_m": [
+            0.423,
+            0.368
+          ]
+        },
+        {
+          "truth_id": "fridge",
+          "rect_yaw_err_deg": 2.23,
+          "pca_yaw_err_deg": 9.6,
+          "rect_size_err_lw_m": [
+            -0.2,
+            -0.499
+          ],
+          "pca_size_err_lw_m": [
+            -0.2,
+            -0.482
+          ]
+        },
+        {
+          "truth_id": "table",
+          "rect_yaw_err_deg": 0.69,
+          "pca_yaw_err_deg": 7.72,
+          "rect_size_err_lw_m": [
+            -0.131,
+            -0.567
+          ],
+          "pca_size_err_lw_m": [
+            -0.125,
+            -0.65
+          ]
+        },
+        {
+          "truth_id": "sofa",
+          "rect_yaw_err_deg": 12.19,
+          "pca_yaw_err_deg": 6.54,
+          "rect_size_err_lw_m": [
+            0.015,
+            -0.535
+          ],
+          "pca_size_err_lw_m": [
+            0.024,
+            -0.648
+          ]
+        }
+      ],
+      "minAreaRect_yaw_abs": {
+        "n": 8,
+        "mean": 16.601,
+        "median": 15.233,
+        "p90": 30.61,
+        "max": 34.481
+      },
+      "pca_yaw_abs": {
+        "n": 8,
+        "mean": 19.391,
+        "median": 17.156,
+        "p90": 37.65,
+        "max": 39.249
+      },
+      "minAreaRect_size_abs_l": {
+        "n": 8,
+        "mean": 0.236,
+        "median": 0.204,
+        "p90": 0.415,
+        "max": 0.499
+      },
+      "pca_size_abs_l": {
+        "n": 8,
+        "mean": 0.222,
+        "median": 0.217,
+        "p90": 0.351,
+        "max": 0.423
+      },
+      "minAreaRect_size_abs_w": {
+        "n": 8,
+        "mean": 0.329,
+        "median": 0.33,
+        "p90": 0.544,
+        "max": 0.567
+      },
+      "pca_size_abs_w": {
+        "n": 8,
+        "mean": 0.374,
+        "median": 0.381,
+        "p90": 0.649,
+        "max": 0.65
+      }
+    },
+    "alignment": {
+      "theta_deg": 2.236,
+      "theta_rad": 0.03902975638341627,
+      "dx": 0.035,
+      "dy": -0.044,
+      "residual_p50_m": 0.122,
+      "residual_p90_m": 0.52,
+      "wall_inlier_frac": 0.796,
+      "wall_points": 12805
+    }
+  },
+  "meta": {
+    "total_s": 1.9
+  }
+}

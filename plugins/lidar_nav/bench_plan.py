@@ -254,7 +254,7 @@ def record_object_plan(planner: Planner, start_map, entry_id: str, truth_id: str
 
 def _stats(values: list[float]) -> dict[str, Any]:
     if not values:
-        return {"n": 0, "median": None, "max": None, "p90": None}
+        return {"n": 0, "min": None, "median": None, "max": None, "p90": None}
     a = np.asarray(values, dtype=float)
     return {"n": int(len(a)), "min": round(float(a.min()), 3),
             "median": round(float(np.median(a)), 3),
@@ -465,6 +465,33 @@ def failure_mode_tests() -> list[dict[str, Any]]:
 # main
 # ---------------------------------------------------------------------------
 
+def choose_start(planner: Planner, world, truth, max_poses: int,
+                 primary: tuple[float, float]) -> dict[str, Any]:
+    """Use the stage-2/3 start pose if it is free in this map; otherwise fall back.
+
+    v4's wall extraction leaves remnants that can cover a reset pose on the drift map
+    (measured: the primary start (1.8, 1.7) reads "occupied").  Refusing to plan from
+    an invalid start is correct, but then there is nothing to measure; this helper
+    records that fact and picks the first reset pose that is free in this map so the
+    planning metrics still exist.  The fallback is reported, never silent.
+    """
+    state = planner.grid.state_at(*primary)
+    if state == "free":
+        return {"used": [round(primary[0], 3), round(primary[1], 3)],
+                "fallback": False, "primary_state": state}
+    pose_list, _ = B.select_poses(world, truth, max_poses=max_poses)
+    for (x, y, _yaw) in pose_list:
+        # reset poses are physical positions; in the map (odom) frame the robot's
+        # position at reset equals those coordinates directly.
+        if planner.grid.state_at(x, y) == "free":
+            return {"used": [round(x, 3), round(y, 3)], "fallback": True,
+                    "primary": [round(primary[0], 3), round(primary[1], 3)],
+                    "primary_state": state}
+    return {"used": [round(primary[0], 3), round(primary[1], 3)],
+            "fallback": False, "primary_state": state,
+            "note": "no free reset pose found either"}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dataset", choices=["clean", "drift", "all"], default="all")
@@ -507,6 +534,9 @@ def main() -> None:
         truth_to_entry = {o["truth_id"]: o["entry_id"] for o in ev["per_object"]}
         planner = Planner(smap, PlannerConfig(inflation_m=DEFAULT_INFLATION))
         grid = planner.build_grid()
+        start_info = choose_start(planner, world, truth, args.max_poses,
+                                  start_map)
+        start_map = tuple(start_info["used"])
         planner.set_start(*start_map)
         print(f"[{name}] grid {grid.width}x{grid.height} free="
               f"{int((~grid.blocked & grid.known).sum())} unknown="
@@ -563,6 +593,7 @@ def main() -> None:
             "grid": planner.describe(),
             "start_map": [round(v, 3) for v in start_map],
             "start_map_state": grid.state_at(*start_map),
+            "start_info": start_info,
             "point_goals": {"records": point_recs,
                             "summary": summarise(point_recs)},
             "object_goals": {"records": object_recs,
@@ -636,7 +667,10 @@ def write_markdown(results: dict) -> None:
               f"{r['grid']['cells_occupied']}, free {r['grid']['cells_free']}",
               f"- inflation {r['grid']['inflation_m']} m; wall bbox "
               f"{r['grid']['wall_bbox']}",
-              f"- start_map {r['start_map']} state {r['start_map_state']}", ""]
+              f"- start_map {r['start_map']} state {r['start_map_state']}"
+              + (f"  (FALLBACK: primary {r['start_info'].get('primary')} was "
+                 f"{r['start_info'].get('primary_state')})"
+                 if r["start_info"].get("fallback") else ""), ""]
         for key, label in (("point_goals", "coordinate goals"),
                            ("object_goals", "object goals")):
             s = r[key]["summary"]

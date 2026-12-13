@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-12-13 16:39:59",
+  "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench.py --drift-sweep",
+  "input_capture": "capture_clean.npz",
+  "note": "MODELING-INJECTED drift (D23), not natural accumulation: each per-pose clean cloud is stored with a constant odometry yaw error eps by the simulator rule p_world = t + R(-eps)(p_true - t) (apps/sim/lidar.py:203). Same mechanism and magnitude as the live dirty map, deterministic and sweepable.",
+  "levels_deg": [
+    0.5,
+    2.0,
+    5.0,
+    10.0,
+    15.0
+  ],
+  "rows": [
+    {
+      "injected_yaw_error_deg": 0.5,
+      "map_points": 27824,
+      "fitted_rotation_deg": 0.344,
+      "wall_residual_p50_m": 0.023,
+      "n_wall_lines": 7,
+      "matched": 9,
+      "missed_ids": [],
+      "false_alarms": 2,
+      "center_error_m": {
+        "n": 9,
+        "mean": 0.184,
+        "median": 0.112,
+        "p90": 0.342,
+        "max": 0.549
+      },
+      "size_abs_error_l_m": {
+        "n": 9,
+        "mean": 0.131,
+        "median": 0.095,
+        "p90": 0.347,
+        "max": 0.39
+      },
+      "size_abs_error_w_m": {
+        "n": 9,
+        "mean": 0.214,
+        "median": 0.151,
+        "p90": 0.416,
+        "max": 0.634
+      },
+      "class_correct": 8,
+      "class_total": 9
+    },
+    {
+      "injected_yaw_error_deg": 2.0,
+      "map_points": 31375,
+      "fitted_rotation_deg": 0.685,
+      "wall_residual_p50_m": 0.042,
+      "n_wall_lines": 13,
+      "matched": 9,
+      "missed_ids": [
+        "cabinet"
+      ],
+      "false_alarms": 2,
+      "center_error_m": {
+        "n": 9,
+        "mean": 0.15,
+        "median": 0.11,
+        "p90": 0.275,
+        "max": 0.309
+      },
+      "size_abs_error_l_m": {
+        "n": 9,
+        "mean": 0.169,
+        "median": 0.093,
+        "p90": 0.465,
+        "max": 0.585
+      },
+      "size_abs_error_w_m": {
+        "n": 9,
+        "mean": 0.198,
+        "median": 0.102,
+        "p90": 0.422,
+        "max": 0.663
+      },
+      "class_correct": 7,
+      "class_total": 9
+    },
+    {
+      "injected_yaw_error_deg": 5.0,
+      "map_points": 34338,
+      "fitted_rotation_deg": 1.419,
+      "wall_residual_p50_m": 0.085,
+      "n_wall_lines": 16,
+      "matched": 10,
+      "missed_ids": [],
+      "false_alarms": 2,
+      "center_error_m": {
+        "n": 10,
+        "mean": 0.262,
+        "median": 0.168,
+        "p90": 0.571,
+        "max": 0.582
+      },
+      "size_abs_error_l_m": {
+        "n": 10,
+        "mean": 0.182,
+        "median": 0.098,
+        "p90": 0.411,
+        "max": 0.676
+      },
+      "size_abs_error_w_m": {
+        "n": 10,
+        "mean": 0.287,
+        "median": 0.205,
+        "p90": 0.629,
+        "max": 0.75
+      },
+      "class_correct": 7,
+      "class_total": 10
+    },
+    {
+      "injected_yaw_error_deg": 10.0,
+      "map_points": 36668,
+      "fitted_rotation_deg": 3.27,
+      "wall_residual_p50_m": 0.166,
+      "n_wall_lines": 26,
+      "matched": 9,
+      "missed_ids": [],
+      "false_alarms": 5,
+      "center_error_m": {
+        "n": 9,
+        "mean": 0.284,
+        "median": 0.24,
+        "p90": 0.416,
+        "max": 0.554
+      },
+      "size_abs_error_l_m": {
+        "n": 9,
+        "mean": 0.546,
+        "median": 0.325,
+        "p90": 1.037,
+        "max": 2.106
+      },
+      "size_abs_error_w_m": {
+        "n": 9,
+        "mean": 0.328,
+        "median": 0.214,
+        "p90": 0.693,
+        "max": 0.741
+      },
+      "class_correct": 6,
+      "class_total": 9
+    },
+    {
+      "injected_yaw_error_deg": 15.0,
+      "map_points": 37309,
+      "fitted_rotation_deg": 5.072,
+      "wall_residual_p50_m": 0.248,
+      "n_wall_lines": 28,
+      "matched": 7,
+      "missed_ids": [
+        "box"
+      ],
+      "false_alarms": 11,
+      "center_error_m": {
+        "n": 7,
+        "mean": 0.361,
+        "median": 0.354,
+        "p90": 0.58,
+        "max": 0.594
+      },
+      "size_abs_error_l_m": {
+        "n": 7,
+        "mean": 0.358,
+        "median": 0.257,
+        "p90": 0.767,
+        "max": 0.92
+      },
+      "size_abs_error_w_m": {
+        "n": 7,
+        "mean": 0.308,
+        "median": 0.289,
+        "p90": 0.569,
+        "max": 0.718
+      },
+      "class_correct": 4,
+      "class_total": 7
+    }
+  ]
+}

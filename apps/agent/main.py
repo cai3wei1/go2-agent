@@ -111,6 +111,10 @@ AUTH: Optional[AuthStore] = None
 WORKSPACES: Optional[WorkspaceManager] = None
 
 
+# Turns currently running, per session. Used by /chat/steer to interrupt one.
+_ACTIVE_TURNS: dict[str, asyncio.Task] = {}
+
+
 def agent() -> RobotAgent:
     if AGENT is None:
         raise HTTPException(status_code=503, detail="agent not started")
@@ -202,6 +206,9 @@ async def chat(req: ChatRequest, request: Request) -> ChatResponse:
     log.info("chat[%s] <- %r (user=%s, confirm_dangerous=%s)",
              req.session_id, req.message[:120], ident.username or "anonymous",
              req.confirm_dangerous)
+    task = asyncio.current_task()
+    if task is not None:
+        _ACTIVE_TURNS[req.session_id] = task
     try:
         result = await a.chat(req.message, session_id=req.session_id,
                               confirm_dangerous=req.confirm_dangerous,
@@ -214,6 +221,9 @@ async def chat(req: ChatRequest, request: Request) -> ChatResponse:
             status_code=500,
             detail=f"{type(exc).__name__}: {str(exc)[:400]}",
         ) from exc
+
+    finally:
+        _ACTIVE_TURNS.pop(req.session_id, None)
 
     steps = result.get("steps") or []
     # Surface a pending dangerous-action confirmation as a flag, so a UI does not
@@ -290,6 +300,7 @@ async def chat_stream(req: ChatRequest, request: Request) -> StreamingResponse:
         yield _sse("start", {"session_id": req.session_id,
                              "at": time.strftime("%H:%M:%S")})
         task = asyncio.create_task(run_turn())
+        _ACTIVE_TURNS[req.session_id] = task
         try:
             while True:
                 try:
@@ -340,6 +351,7 @@ async def chat_stream(req: ChatRequest, request: Request) -> StreamingResponse:
         finally:
             if not task.done():
                 task.cancel()
+            _ACTIVE_TURNS.pop(req.session_id, None)
             with contextlib.suppress(Exception):
                 await task
 
@@ -359,6 +371,84 @@ async def chat_stream(req: ChatRequest, request: Request) -> StreamingResponse:
 # --------------------------------------------------------------------------
 # accounts
 # --------------------------------------------------------------------------
+
+@app.post("/chat/steer")
+async def chat_steer(req: ChatRequest, request: Request) -> ChatResponse:
+    """Interrupt the turn running for this session and continue with a new request.
+
+    A task in progress -- a long walk, a survey -- used to own the session until it
+    finished; the only way to change the plan was to wait it out. This stops the
+    robot, cancels the running turn and starts a fresh one carrying the new
+    instruction, so "go to the door" can be replaced mid-walk by "stop, come back".
+
+    Stopping is part of interrupting on purpose: cancelling the agent turn does not
+    cancel a motion the driver is already executing, so without this the robot would
+    keep walking after the user had changed their mind.
+    """
+    a = agent()
+    ident = identity_of(request)
+    started = time.monotonic()
+    running = _ACTIVE_TURNS.get(req.session_id)
+    interrupted = running is not None and not running.done()
+
+    if interrupted:
+        log.info("chat/steer[%s] interrupting a running turn", req.session_id)
+        try:
+            await a.client.stop()
+        except Exception as exc:  # noqa: BLE001
+            # The turn still gets cancelled; a failed stop is reported in the reply
+            # rather than aborting the steer, which would leave the old turn running.
+            log.warning("chat/steer[%s] stop failed: %s", req.session_id, exc)
+        running.cancel()
+        try:
+            await asyncio.wait_for(asyncio.shield(running), timeout=15.0)
+        except (asyncio.CancelledError, asyncio.TimeoutError):
+            pass
+        except Exception as exc:  # noqa: BLE001
+            log.warning("chat/steer[%s] interrupted turn ended with %s",
+                        req.session_id, exc)
+        _ACTIVE_TURNS.pop(req.session_id, None)
+
+    message = req.message
+    if interrupted:
+        message = ("（用户在你执行上一条任务的过程中打断，并提出了新的要求。"
+                   "上一条任务已被中止；请就新要求重新判断，不要继续原来的步骤。）\n"
+                   + req.message)
+
+    task = asyncio.current_task()
+    if task is not None:
+        _ACTIVE_TURNS[req.session_id] = task
+    try:
+        result = await a.chat(message, session_id=req.session_id,
+                              confirm_dangerous=req.confirm_dangerous,
+                              workspace=workspace_of(ident))
+    except Exception as exc:  # noqa: BLE001
+        log.exception("chat/steer[%s] failed", req.session_id)
+        raise HTTPException(
+            status_code=500,
+            detail=f"{type(exc).__name__}: {str(exc)[:400]}",
+        ) from exc
+    finally:
+        _ACTIVE_TURNS.pop(req.session_id, None)
+
+    steps = result.get("steps") or []
+    needs_confirmation = any(
+        s.get("kind") == "tool_result" and "needs_confirmation" in str(s.get("result"))
+        for s in steps
+    )
+    reply = result.get("reply") or "(模型没有返回文本)"
+    if interrupted:
+        reply = "已中断上一条任务。\n\n" + reply
+    log.info("chat/steer[%s] -> interrupted=%s, %d chars, %.1fs",
+             req.session_id, interrupted, len(reply), time.monotonic() - started)
+    return ChatResponse(
+        reply=reply,
+        steps=steps,
+        session_id=req.session_id,
+        elapsed_s=round(time.monotonic() - started, 2),
+        needs_confirmation=needs_confirmation,
+    )
+
 
 @app.post("/auth/login")
 async def login(req: LoginRequest) -> dict[str, Any]:

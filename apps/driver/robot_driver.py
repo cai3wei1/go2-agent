@@ -44,6 +44,7 @@ import base64
 import contextlib
 import json
 import logging
+import math
 import signal
 import sys
 import time
@@ -310,6 +311,110 @@ class RobotSession:
     SECTORS = ("front", "front_right", "right", "back_right",
                "back", "back_left", "left", "front_left")
 
+    # Body-band heights used for the obstacle scan: anything lower than the feet is a
+    # floor covering, anything higher than the back is walked under.
+    BAND_Z = (0.05, 1.00)
+
+    def _pose_now(self):
+        """Current (x, y, yaw) if it can be read cheaply, else None."""
+        try:
+            if self.sim and self.ctl is not None:
+                p = self.ctl.true_pose
+                return (float(p.x), float(p.y), float(p.yaw))
+            snap = self.status()
+            tel = snap.get("telemetry") or {}
+            pos = tel.get("position") or [None, None, None]
+            rpy = tel.get("rpy") or [0.0, 0.0, 0.0]
+            if pos[0] is None:
+                return None
+            return (float(pos[0]), float(pos[1]), float(rpy[2]))
+        except Exception:  # noqa: BLE001
+            return None
+
+    def surroundings(self, max_range: float = 6.0) -> dict[str, Any]:
+        """Nearest obstruction distance per 45-degree sector, body frame (front=+x).
+
+        The agent needs this to decide whether a direction is usable at all; without it
+        it can only try a move and learn nothing when the move is refused.
+        """
+        z_lo, z_hi = self.BAND_Z
+        sectors: dict[str, Any] = {k: None for k in self.SECTORS}
+        source = None
+        reason = None
+        try:
+            if self.sim and self.sim_world is not None and self.ctl is not None:
+                p = self.ctl.true_pose
+                sectors = dict(self.sim_world.sector_distances(
+                    float(p.x), float(p.y), z_lo, z_hi, float(max_range)))
+                source = "sim_geometry"
+            elif self.lidar is not None:
+                report, why = self.lidar.report()
+                if report is None:
+                    reason = why
+                else:
+                    sectors = {k: report.sector_distances.get(k)
+                               for k in self.SECTORS}
+                    source = "lidar"
+            else:
+                reason = "no lidar"
+        except Exception as exc:  # noqa: BLE001
+            reason = f"{type(exc).__name__}: {exc}"
+
+        measured = {k: v for k, v in sectors.items() if isinstance(v, (int, float))}
+        closest = min(measured.values()) if measured else None
+        threshold = float(cal.BODY_DIAGONAL_M) + 0.15
+        close = sorted([k for k, v in measured.items() if v < threshold],
+                       key=lambda k: measured[k])
+
+        # Ray distances alone miss obstacle corners: one pose read front=0.45 m while a
+        # turn would sweep into a beanbag corner 0.38 m away. In the simulator the real
+        # geometry is available, so test the actual moves instead of guessing from rays.
+        step_ok: dict[str, bool] = {}
+        can_turn = None
+        STEP_M = 0.20
+        if self.sim and self.sim_world is not None and self.ctl is not None:
+            import math as _m
+            try:
+                p = self.ctl.true_pose
+                angles = {"front": 0.0, "front_left": 45.0, "left": 90.0,
+                          "back_left": 135.0, "back": 180.0, "back_right": 225.0,
+                          "right": 270.0, "front_right": 315.0}
+                for name, deg in angles.items():
+                    a = p.yaw + _m.radians(deg)
+                    nx = p.x + STEP_M * _m.cos(a)
+                    ny = p.y + STEP_M * _m.sin(a)
+                    step_ok[name] = self.sim_world.collides(
+                        type(p)(nx, ny, p.yaw)) is None
+                can_turn = self.sim_world.rotation_collides(p) is None
+            except Exception as exc:  # noqa: BLE001
+                reason = f"step probe failed: {exc}"
+
+        if step_ok:
+            stuck = (not any(step_ok.values())) and (can_turn is False)
+        else:
+            # No geometry probe available: fall back to the ray-based rule.
+            stuck = len(close) >= 6
+
+        return {
+            "frame": "body (front=+x, left=+y)",
+            "sectors_m": {k: (round(v, 2) if isinstance(v, (int, float)) else None)
+                          for k, v in sectors.items()},
+            "closest_m": (round(closest, 2) if closest is not None else None),
+            "closest_dir": (min(measured, key=measured.get) if measured else None),
+            "openest_dir": (max(measured, key=measured.get) if measured else None),
+            "openest_m": (round(max(measured.values()), 2) if measured else None),
+            "touching_m": round(threshold, 2),
+            "blocked_dirs": close,
+            # feasibility of an actual 0.2 m step in each direction, and of turning
+            "step_ok": step_ok or None,
+            "can_turn": can_turn,
+            "free_step_dirs": ([k for k, v in step_ok.items() if v] if step_ok
+                               else None),
+            "stuck": bool(stuck),
+            "source": source,
+            "unavailable_reason": reason,
+        }
+
     def turn_clearance(self, name: str, params: dict[str, Any],
                        margin: float) -> Optional[dict[str, Any]]:
         """Check the sectors a turn would sweep. None means "go ahead".
@@ -429,6 +534,7 @@ class RobotSession:
         async def _confirm(_spec: Any, _params: dict) -> bool:
             return confirm
 
+        pose_before = self._pose_now()
         try:
             async with self.lock:
                 result = await run_action(self.ctl, name, params, confirm=_confirm)
@@ -438,14 +544,54 @@ class RobotSession:
         except Exception as exc:  # noqa: BLE001
             return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
-        return {
-            "ok": result.ok,
+        pose_after = self._pose_now()
+        measured = dict(result.measured or {})
+        actual_moved = None
+        actual_turn = None
+        if pose_before is not None and pose_after is not None:
+            actual_moved = math.hypot(pose_after[0] - pose_before[0],
+                                      pose_after[1] - pose_before[1])
+            dyaw = (pose_after[2] - pose_before[2] + math.pi) % (2 * math.pi) - math.pi
+            actual_turn = math.degrees(dyaw)
+            measured["actual_distance_m"] = round(actual_moved, 3)
+            measured["actual_turn_deg"] = round(actual_turn, 2)
+
+        # Honesty: an action that was requested but did not happen must not come back
+        # as success. The simulator used to answer ok=true with distance_moved=0.0,
+        # which reads as "done" to every caller and hides the fact that the robot is
+        # wedged against something.
+        stalled = False
+        stall_detail = None
+        if name in ("walk_forward", "walk_backward", "strafe"):
+            req = measured.get("requested_distance")
+            if isinstance(req, (int, float)) and req > 0.05 and actual_moved is not None:
+                if actual_moved < 0.35 * float(req):
+                    stalled = True
+                    stall_detail = (f"要求 {float(req):.2f} m，实际只走了 "
+                                    f"{actual_moved:.2f} m")
+        elif name in ("turn", "turn_left", "turn_right"):
+            req_d = abs(float(params.get("degrees") or 0.0))
+            if req_d >= 30.0 and actual_turn is not None:
+                if abs(actual_turn) < 0.35 * req_d:
+                    stalled = True
+                    stall_detail = (f"要求转 {req_d:.0f}°，实际只转了 "
+                                    f"{abs(actual_turn):.1f}°")
+
+        out = {
+            "ok": bool(result.ok) and not stalled,
             "action": result.action,
             "message": result.message,
             "error": result.error,
-            "measured": result.measured,
+            "measured": measured,
             "elapsed": result.elapsed,
+            "surroundings": self.surroundings(),
         }
+        if stalled:
+            out["stalled"] = True
+            out["error"] = f"动作没有执行完：{stall_detail}（被挡住）"
+            out["advice"] = ("先看 surroundings：朝 openest_dir 方向后退或侧移一点再试，"
+                             "或者改小步长")
+        return out
 
     async def stop_move(self) -> dict[str, Any]:
         try:
@@ -527,6 +673,12 @@ async def actions() -> dict[str, Any]:
             "params": spec.signature(),
         }
     return {"count": len(out), "actions": out}
+
+
+@app.get("/surroundings")
+async def surroundings() -> dict[str, Any]:
+    """Eight body-frame sector distances plus a stuck verdict."""
+    return session().surroundings()
 
 
 @app.post("/action")

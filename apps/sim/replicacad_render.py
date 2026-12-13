@@ -49,9 +49,14 @@ def camera_pose(x: float, y: float, z: float, yaw_deg: float,
     """Camera-to-world matrix: looks along -z of its own frame."""
     yaw = math.radians(yaw_deg)
     pitch = math.radians(pitch_deg)
+    # Positive pitch looks UP. The simulator's own 2D renderer (camera.py:
+    # u2 = -fwd*sin + up*cos) already defines +pitch that way, and the posture
+    # parameters follow it (sitting_pitch_deg = +60, meaning "sit to see taller
+    # things"). This backend had the sign inverted, so sitting looked 60 degrees
+    # DOWN at the floor -- the exact opposite of the mechanism it exists to model.
     fwd = np.array([math.cos(yaw) * math.cos(pitch),
                     math.sin(yaw) * math.cos(pitch),
-                    -math.sin(pitch)])
+                    math.sin(pitch)])
     up = np.array([0.0, 0.0, 1.0])
     right = np.cross(fwd, up)
     if np.linalg.norm(right) < 1e-9:

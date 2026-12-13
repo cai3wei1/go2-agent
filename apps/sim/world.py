@@ -483,8 +483,11 @@ class World:
         Used to feed the same safety logic the real driver runs, so a cramped room
         refuses turns in the simulator too.
         """
-        names = ["front", "front_right", "right", "back_right",
-                 "back", "back_left", "left", "front_left"]
+        # Counter-clockwise from +x, matching go2_agent/lidar/obstacles.py:
+        # +45 deg is FRONT-LEFT and +90 deg is LEFT. The old order put
+        # front_right at +45, so left/right were mirrored for every consumer.
+        names = ["front", "front_left", "left", "back_left",
+                 "back", "back_right", "right", "front_right"]
         out: dict[str, Optional[float]] = {n: None for n in names}
         for i, name in enumerate(names):
             best = None

@@ -51,6 +51,13 @@ class LidarSim:
         self._last_pose: Optional[Pose] = None
         self.frames = 0
         self.last_points = 0
+        # Every pose the lidar has swept from, deduped by 5 cm. The planning grid's
+        # known area is derived from these: the wall lines alone are too sparse to
+        # describe a real flat, and a bbox of the points clips the far end of the
+        # sweep. Memory is bounded, and clear() drops it with the map.
+        self._pose_history: list[tuple[float, float]] = []
+        self._pose_history_max = 4000
+        self._pose_min_spacing = 0.05
 
     # -- 辅助函数 ----------------------------------------------------------
 
@@ -63,6 +70,7 @@ class LidarSim:
         """忘记整张地图。用于重置和刷新。"""
         self._voxels.clear()
         self._last_pose = None
+        self._pose_history.clear()
 
     # -- 单帧 --------------------------------------------------------
 
@@ -75,6 +83,7 @@ class LidarSim:
 
         返回新增的体素数。
         """
+        self._note_pose(odom_pose)
         # ------------------------------------------------------------------
         # 1) 读取参数并缓存每帧都要用的常量
         # ------------------------------------------------------------------
@@ -433,8 +442,11 @@ class LidarSim:
         有意从点云而不是从世界推导：真实机器人上的安全层看到的是点云，包括
         盲区。
         """
-        names = ["front", "front_right", "right", "back_right",
-                 "back", "back_left", "left", "front_left"]
+        # Counter-clockwise from +x, matching go2_agent/lidar/obstacles.py:
+        # +45 deg is FRONT-LEFT and +90 deg is LEFT. The old order put
+        # front_right at +45, so left/right were mirrored for every consumer.
+        names = ["front", "front_left", "left", "back_left",
+                 "back", "back_right", "right", "front_right"]
         points = self.points_body(odom_pose)
         out: dict[str, Optional[float]] = {name: None for name in names}
         if not len(points):
@@ -459,10 +471,37 @@ class LidarSim:
                 out[name] = float(radius[inside].min())
         return out
 
+    def _note_pose(self, pose: Pose) -> None:
+        """Remember where the sweep happened (map frame = odom pose)."""
+        if self._pose_history:
+            lx, ly = self._pose_history[-1]
+            if math.hypot(pose.x - lx, pose.y - ly) < self._pose_min_spacing:
+                return
+        self._pose_history.append((float(pose.x), float(pose.y)))
+        if len(self._pose_history) > self._pose_history_max:
+            del self._pose_history[: len(self._pose_history) // 4]
+
+    def coverage_bbox(self) -> Optional[tuple[float, float, float, float]]:
+        """World bbox of everything the lidar could have seen.
+
+        A disc of `max_range_m` around every pose, as one bbox: the planning grid's
+        known area uses this so a swept-but-sparse patch is not called "unknown".
+        """
+        if not self._pose_history:
+            return None
+        r = float(getattr(self.params, "max_range_m", 6.0))
+        xs = [p[0] for p in self._pose_history]
+        ys = [p[1] for p in self._pose_history]
+        return (min(xs) - r, max(xs) + r, min(ys) - r, max(ys) + r)
+
     def status(self) -> dict[str, Any]:
+        bbox = self.coverage_bbox()
         return {"voxels": len(self._voxels), "frames": self.frames,
                 "voxel_m": self._voxel, "decay_s": self.params.decay_s,
-                "last_points": self.last_points}
+                "last_points": self.last_points,
+                "max_range_m": float(getattr(self.params, "max_range_m", 6.0)),
+                "poses": len(self._pose_history),
+                "scan_bbox": ([round(v, 2) for v in bbox] if bbox else None)}
 
 
 def _to_world(body: tuple[float, float, float], pose: Pose

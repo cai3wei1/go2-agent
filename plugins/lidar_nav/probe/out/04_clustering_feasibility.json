@@ -1,0 +1,1710 @@
+{
+  "probe": "04_clustering_feasibility",
+  "truth_objects": [
+    {
+      "id": "sofa",
+      "kind": "sofa",
+      "center": [
+        -3.2,
+        2.3
+      ],
+      "size": [
+        1.9,
+        0.85
+      ],
+      "yaw_deg": 0.0,
+      "height": 0.82
+    },
+    {
+      "id": "table",
+      "kind": "table",
+      "center": [
+        -1.4,
+        1.0
+      ],
+      "size": [
+        1.21,
+        0.81
+      ],
+      "yaw_deg": 11.459155902616466,
+      "height": 0.76
+    },
+    {
+      "id": "chair-1",
+      "kind": "chair",
+      "center": [
+        -1.4,
+        2.0
+      ],
+      "size": [
+        0.46,
+        0.46
+      ],
+      "yaw_deg": 179.9087476710785,
+      "height": 0.9
+    },
+    {
+      "id": "chair-2",
+      "kind": "chair",
+      "center": [
+        -2.3,
+        0.9
+      ],
+      "size": [
+        0.46,
+        0.46
+      ],
+      "yaw_deg": -89.95437383553924,
+      "height": 0.9
+    },
+    {
+      "id": "cabinet",
+      "kind": "cabinet",
+      "center": [
+        4.1,
+        0.4
+      ],
+      "size": [
+        0.92,
+        0.47000000000000003
+      ],
+      "yaw_deg": -89.95437383553924,
+      "height": 1.84
+    },
+    {
+      "id": "fridge",
+      "kind": "fridge",
+      "center": [
+        4.075000007926704,
+        -1.6000199081677684
+      ],
+      "size": [
+        0.7,
+        0.75
+      ],
+      "yaw_deg": -89.95437383553924,
+      "height": 1.85
+    },
+    {
+      "id": "box",
+      "kind": "box",
+      "center": [
+        2.4,
+        -1.2
+      ],
+      "size": [
+        0.42000000000000004,
+        0.43000000000000005
+      ],
+      "yaw_deg": 28.64788975654116,
+      "height": 0.35
+    },
+    {
+      "id": "plant",
+      "kind": "plant",
+      "center": [
+        -4.1,
+        -1.92
+      ],
+      "size": [
+        0.6,
+        0.56
+      ],
+      "yaw_deg": 0.0,
+      "height": 1.3
+    },
+    {
+      "id": "trash",
+      "kind": "trash",
+      "center": [
+        2.915,
+        1.9
+      ],
+      "size": [
+        0.35,
+        0.32
+      ],
+      "yaw_deg": 0.0,
+      "height": 0.56
+    },
+    {
+      "id": "person",
+      "kind": "person",
+      "center": [
+        0.1,
+        2.2
+      ],
+      "size": [
+        0.24,
+        0.56
+      ],
+      "yaw_deg": 179.9087476710785,
+      "height": 1.72
+    }
+  ],
+  "truth_box_counts": {
+    "door-north": 0,
+    "sofa": 24,
+    "table": 11,
+    "chair-1": 16,
+    "chair-2": 16,
+    "cabinet": 7,
+    "fridge": 4,
+    "box": 4,
+    "plant": 10,
+    "trash": 3,
+    "person": 12
+  },
+  "truth_objects_with_zero_boxes": [
+    "door-north"
+  ],
+  "wall_gaps": [
+    {
+      "id": "sofa",
+      "kind": "sofa",
+      "wall_gap_m": 0.215
+    },
+    {
+      "id": "table",
+      "kind": "table",
+      "wall_gap_m": 1.423
+    },
+    {
+      "id": "chair-1",
+      "kind": "chair",
+      "wall_gap_m": 0.71
+    },
+    {
+      "id": "chair-2",
+      "kind": "chair",
+      "wall_gap_m": 1.81
+    },
+    {
+      "id": "cabinet",
+      "kind": "cabinet",
+      "wall_gap_m": 0.105
+    },
+    {
+      "id": "fridge",
+      "kind": "fridge",
+      "wall_gap_m": -0.01
+    },
+    {
+      "id": "box",
+      "kind": "box",
+      "wall_gap_m": 1.451
+    },
+    {
+      "id": "plant",
+      "kind": "plant",
+      "wall_gap_m": 0.04
+    },
+    {
+      "id": "trash",
+      "kind": "trash",
+      "wall_gap_m": 0.88
+    },
+    {
+      "id": "person",
+      "kind": "person",
+      "wall_gap_m": 0.46
+    }
+  ],
+  "preprocess": {
+    "map_points": 42170,
+    "points_used": 39074
+  },
+  "dbscan_sweep": [
+    {
+      "eps": 0.08,
+      "min_samples": 3,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1239,
+          "centre": [
+            -1.42,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.08,
+      "min_samples": 5,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1239,
+          "centre": [
+            -1.42,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.08,
+      "min_samples": 10,
+      "clusters_ge15": 10,
+      "noise_frac": 0.006,
+      "objects_found": [
+        "chair-1",
+        "chair-2",
+        "person",
+        "sofa",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 6,
+      "clusters_merged_multiple_objects": 1,
+      "largest_cluster": 28552,
+      "clusters": [
+        {
+          "n": 28552,
+          "centre": [
+            -1.18,
+            -0.36
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7518,
+          "centre": [
+            3.17,
+            2.11
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 1000,
+          "centre": [
+            -1.25,
+            1.01
+          ],
+          "z": [
+            0.15,
+            0.85
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 303,
+          "centre": [
+            -1.52,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        },
+        {
+          "n": 201,
+          "centre": [
+            -2.06,
+            1.37
+          ],
+          "z": [
+            0.1,
+            0.7
+          ],
+          "matched": [
+            "table",
+            "chair-2"
+          ]
+        },
+        {
+          "n": 73,
+          "centre": [
+            -1.1,
+            2.23
+          ],
+          "z": [
+            0.1,
+            0.45
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        },
+        {
+          "n": 52,
+          "centre": [
+            -1.16,
+            1.88
+          ],
+          "z": [
+            0.15,
+            0.45
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        },
+        {
+          "n": 30,
+          "centre": [
+            -2.49,
+            0.82
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-2"
+          ]
+        },
+        {
+          "n": 26,
+          "centre": [
+            -3.75,
+            2.02
+          ],
+          "z": [
+            0.5,
+            0.55
+          ],
+          "matched": [
+            "sofa"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.1,
+      "min_samples": 3,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1239,
+          "centre": [
+            -1.42,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.1,
+      "min_samples": 5,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1239,
+          "centre": [
+            -1.42,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.1,
+      "min_samples": 10,
+      "clusters_ge15": 9,
+      "noise_frac": 0.002,
+      "objects_found": [
+        "chair-1",
+        "chair-2",
+        "person",
+        "sofa",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 6,
+      "clusters_merged_multiple_objects": 1,
+      "largest_cluster": 28604,
+      "clusters": [
+        {
+          "n": 28604,
+          "centre": [
+            -1.18,
+            -0.36
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7537,
+          "centre": [
+            3.17,
+            2.1
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 1008,
+          "centre": [
+            -1.26,
+            1.01
+          ],
+          "z": [
+            0.15,
+            0.85
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        },
+        {
+          "n": 202,
+          "centre": [
+            -2.06,
+            1.37
+          ],
+          "z": [
+            0.1,
+            0.7
+          ],
+          "matched": [
+            "table",
+            "chair-2"
+          ]
+        },
+        {
+          "n": 30,
+          "centre": [
+            -3.77,
+            1.99
+          ],
+          "z": [
+            0.5,
+            0.55
+          ],
+          "matched": [
+            "sofa"
+          ]
+        },
+        {
+          "n": 28,
+          "centre": [
+            -2.5,
+            0.82
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-2"
+          ]
+        },
+        {
+          "n": 15,
+          "centre": [
+            2.75,
+            1.35
+          ],
+          "z": [
+            0.5,
+            0.5
+          ],
+          "matched": []
+        }
+      ]
+    },
+    {
+      "eps": 0.12,
+      "min_samples": 3,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1253,
+          "centre": [
+            -1.43,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.12,
+      "min_samples": 5,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1253,
+          "centre": [
+            -1.43,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.12,
+      "min_samples": 10,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1240,
+          "centre": [
+            -1.42,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.15,
+      "min_samples": 3,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1253,
+          "centre": [
+            -1.43,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.15,
+      "min_samples": 5,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1253,
+          "centre": [
+            -1.43,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.15,
+      "min_samples": 10,
+      "clusters_ge15": 5,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "chair-1",
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 4,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1253,
+          "centre": [
+            -1.43,
+            1.07
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        },
+        {
+          "n": 429,
+          "centre": [
+            -1.41,
+            2.08
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "chair-1"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.2,
+      "min_samples": 3,
+      "clusters_ge15": 4,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 3,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1682,
+          "centre": [
+            -1.42,
+            1.33
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.2,
+      "min_samples": 5,
+      "clusters_ge15": 4,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 3,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1682,
+          "centre": [
+            -1.42,
+            1.33
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        }
+      ]
+    },
+    {
+      "eps": 0.2,
+      "min_samples": 10,
+      "clusters_ge15": 4,
+      "noise_frac": 0.0,
+      "objects_found": [
+        "person",
+        "table",
+        "trash"
+      ],
+      "objects_found_count": 3,
+      "clusters_merged_multiple_objects": 0,
+      "largest_cluster": 28696,
+      "clusters": [
+        {
+          "n": 28696,
+          "centre": [
+            -1.19,
+            -0.35
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": []
+        },
+        {
+          "n": 7613,
+          "centre": [
+            3.16,
+            2.09
+          ],
+          "z": [
+            0.1,
+            2.45
+          ],
+          "matched": [
+            "trash"
+          ]
+        },
+        {
+          "n": 1682,
+          "centre": [
+            -1.42,
+            1.33
+          ],
+          "z": [
+            0.1,
+            0.9
+          ],
+          "matched": [
+            "table"
+          ]
+        },
+        {
+          "n": 1083,
+          "centre": [
+            0.12,
+            2.07
+          ],
+          "z": [
+            0.15,
+            1.75
+          ],
+          "matched": [
+            "person"
+          ]
+        }
+      ]
+    }
+  ],
+  "obb_comparison": [
+    {
+      "id": "sofa",
+      "method": "PCA",
+      "points": 1144,
+      "yaw_err_deg": -6.27,
+      "length_err_m": 0.331,
+      "width_err_m": 0.13
+    },
+    {
+      "id": "sofa",
+      "method": "minRect",
+      "points": 1144,
+      "yaw_err_deg": 0.0,
+      "length_err_m": 0.35,
+      "width_err_m": 0.35
+    },
+    {
+      "id": "table",
+      "method": "PCA",
+      "points": 1149,
+      "yaw_err_deg": -2.32,
+      "length_err_m": 0.137,
+      "width_err_m": 0.052
+    },
+    {
+      "id": "table",
+      "method": "minRect",
+      "points": 1149,
+      "yaw_err_deg": -0.67,
+      "length_err_m": 0.299,
+      "width_err_m": 0.219
+    },
+    {
+      "id": "chair-1",
+      "method": "PCA",
+      "points": 430,
+      "yaw_err_deg": 42.28,
+      "length_err_m": 0.213,
+      "width_err_m": 0.146
+    },
+    {
+      "id": "chair-1",
+      "method": "minRect",
+      "points": 430,
+      "yaw_err_deg": 0.09,
+      "length_err_m": 0.34,
+      "width_err_m": 0.19
+    },
+    {
+      "id": "chair-2",
+      "method": "PCA",
+      "points": 288,
+      "yaw_err_deg": 14.61,
+      "length_err_m": 0.261,
+      "width_err_m": 0.173
+    },
+    {
+      "id": "chair-2",
+      "method": "minRect",
+      "points": 288,
+      "yaw_err_deg": -0.05,
+      "length_err_m": 0.34,
+      "width_err_m": 0.19
+    },
+    {
+      "id": "cabinet",
+      "method": "PCA",
+      "points": 993,
+      "yaw_err_deg": -26.54,
+      "length_err_m": 0.319,
+      "width_err_m": 0.245
+    },
+    {
+      "id": "cabinet",
+      "method": "minRect",
+      "points": 993,
+      "yaw_err_deg": -5.24,
+      "length_err_m": 0.447,
+      "width_err_m": 0.268
+    },
+    {
+      "id": "plant",
+      "method": "PCA",
+      "points": 878,
+      "yaw_err_deg": 35.9,
+      "length_err_m": 0.501,
+      "width_err_m": 0.198
+    },
+    {
+      "id": "plant",
+      "method": "minRect",
+      "points": 878,
+      "yaw_err_deg": 0.0,
+      "length_err_m": 0.4,
+      "width_err_m": 0.39
+    },
+    {
+      "id": "trash",
+      "method": "PCA",
+      "points": 327,
+      "yaw_err_deg": 32.42,
+      "length_err_m": 0.289,
+      "width_err_m": 0.267
+    },
+    {
+      "id": "trash",
+      "method": "minRect",
+      "points": 327,
+      "yaw_err_deg": 0.0,
+      "length_err_m": 0.35,
+      "width_err_m": 0.38
+    },
+    {
+      "id": "person",
+      "method": "PCA",
+      "points": 1072,
+      "yaw_err_deg": 12.77,
+      "length_err_m": 0.281,
+      "width_err_m": -0.305
+    },
+    {
+      "id": "person",
+      "method": "minRect",
+      "points": 1072,
+      "yaw_err_deg": 0.09,
+      "length_err_m": 0.46,
+      "width_err_m": -0.21
+    }
+  ],
+  "note": "association for the OBB comparison uses ground truth, so these are optimistic; the DBSCAN sweep uses no truth for clustering"
+}

@@ -1,0 +1,46 @@
+== 1. Is one /lidar/points response one scan, or the whole accumulated map? ==
+  lidar frames scanned so far : 38104
+  voxels in the accumulated map: 43720 (voxel_m=0.05, decay_s=0.0)
+  /lidar/points total         : 43720  frame field = 'body'
+  /sim/god cloud_total (world): 43719  frame = 'world'
+  A single scan produces ~2-4k voxels (measured in probe 02); the response carries the whole map, so the two totals should be far apart.
+
+== 2. Do the body cloud and the world map describe the same points? ==
+  body-frame sample: 43720 pts, extents {'x': {'min': -5.14, 'max': 2.255, 'p1': -4.895, 'p99': 1.986}, 'y': {'min': -5.368, 'max': 4.228, 'p1': -5.176, 'p99': 3.876}, 'z': {'min': -0.3, 'max': 2.35, 'p1': -0.3, 'p99': 2.3}}
+  -> world (t=(-0.704, 1.596), yaw=439.6 deg): {'x': {'min': -5.601, 'max': 4.65, 'p1': -5.15, 'p99': 4.5}, 'y': {'min': -3.45, 'max': 3.95, 'p1': -3.2, 'p99': 3.451}, 'z': {'min': 0.0, 'max': 2.65, 'p1': 0.0, 'p99': 2.6}}
+  /sim/god world cloud      : 43719 pts, extents {'x': {'min': -5.6, 'max': 4.65, 'p1': -5.15, 'p99': 4.5}, 'y': {'min': -3.45, 'max': 3.95, 'p1': -3.2, 'p99': 3.45}, 'z': {'min': 0.0, 'max': 2.65, 'p1': 0.0, 'p99': 2.6}}
+  0.2 m cell Jaccard between the two = 0.791 (1.0 would mean identical point sets)
+
+== 3. Why do body-frame extents look bigger than the room? ==
+  room inner rectangle (world): x[-4.44,4.44] y[-2.94,2.94]
+  robot believed pose: x=-0.704 y=1.596 yaw=439.6 deg
+  predicted body extents of the room rectangle from this pose: {'x': (-5.137, 2.253), 'y': (-5.88, 3.918)}
+  observed body extents                                    : {'x': (-5.14, 2.255), 'y': (-5.368, 4.228)}
+  If these match, 'outside the room' is an artefact of expressing the map in the robot's current frame, not a coordinate bug.
+
+== 4. Points beyond the room's inner faces (world coords) ==
+  total reconstructed points: 43720
+  inside inner rectangle    : 27484 (62.9%)
+  outside inner faces       : 16236 (these are the wall surfaces + noise, up to one wall half-thickness)
+  outside the OUTER wall box: 6297 (14.403%)
+    their extent: {'x': {'min': -5.601, 'max': 4.65, 'p1': -5.45, 'p99': 4.6}, 'y': {'min': -3.45, 'max': 3.95, 'p1': -3.399, 'p99': 3.701}, 'z': {'min': 0.05, 'max': 2.65, 'p1': 0.15, 'p99': 2.55}}
+    furthest specimens (x, y, z):
+      [-5.601, -1.700, 0.550]
+      [-5.601, -1.700, 2.350]
+      [-5.600, -1.649, 2.350]
+      [-5.600, -1.649, 0.550]
+      [-5.551, -1.550, 0.550]
+      [-5.551, -1.550, 2.300]
+      [-5.551, -1.500, 0.550]
+      [-5.551, -1.500, 2.300]
+
+== 5. Body-frame range and height distribution ==
+  2-D range from robot: {'min_2d': 0.107, 'p1': 0.648, 'median': 3.748, 'p99': 5.724, 'max_2d': 5.917, 'within_0.3m': 150, 'within_0.5m': 306, 'within_1m': 1772, 'within_6m': 43720, 'beyond_6m': 0}
+  z (body): {'min': -0.3, 'max': 2.35, 'median': 1.1, 'below_-0.28': 530, 'floor_band_-0.28..-0.02': 2405, 'obstacle_band_-0.02..0.60': 9212, 'above_0.60': 31573}; unique z values = 54
+  voxels within the safety band -0.02..0.60 m: 9212
+
+== 6. Repeated sampling 4 s apart (is the map the same object?) ==
+  map totals: 43720 -> 43739; voxel count 43720 -> 43739
+  identical point sets (prefix 43720) = False
+
+written at 2026-12-13 14:52:07

@@ -1,0 +1,457 @@
+{
+  "probe": "03_live_map_vs_truth",
+  "status_telemetry_keys": [
+    "body_height",
+    "gait_type",
+    "imu_temperature",
+    "mode",
+    "position",
+    "rpy",
+    "temperature",
+    "velocity"
+  ],
+  "status_telemetry_subset": {
+    "position": [
+      -0.704,
+      1.596,
+      0.3
+    ],
+    "rpy": [
+      0.0,
+      0.0,
+      7.696806674430941
+    ],
+    "body_height": 0.325,
+    "mode": 0,
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "god_pose": {
+    "true": {
+      "x": -0.704,
+      "y": 1.596,
+      "yaw_deg": 456.38
+    },
+    "odom": {
+      "x": -0.704,
+      "y": 1.596,
+      "yaw_deg": 440.99
+    },
+    "yaw_error_deg": 15.38
+  },
+  "god_stats": {
+    "commands": 13,
+    "dropped": 0,
+    "collisions": 4,
+    "distance_m": 2.41314690646077,
+    "turned_deg": 456.37943173231224
+  },
+  "lidar_status": {
+    "voxels": 42032,
+    "frames": 34946,
+    "voxel_m": 0.05,
+    "decay_s": 0.0,
+    "last_points": 42032
+  },
+  "map": {
+    "world_points": 42032,
+    "body_points": 42033,
+    "body_total": 42033,
+    "body_frame": "body"
+  },
+  "map_fidelity": {
+    "boxes": 113,
+    "points_total": 42032,
+    "points_scored_above_floor": 40769,
+    "floor_points_excluded": 1263,
+    "frac_within_0.05m": 0.4743,
+    "frac_within_0.10m": 0.6363,
+    "frac_within_0.20m": 0.7986,
+    "frac_within_0.50m": 0.9406,
+    "frac_beyond_0.50m": 0.0594,
+    "p50_m": 0.09,
+    "p90_m": 0.39,
+    "p99_m": 0.79,
+    "max_m": 1.04
+  },
+  "truth_box_counts": {
+    "door-north": 0,
+    "sofa": 24,
+    "table": 11,
+    "chair-1": 16,
+    "chair-2": 16,
+    "cabinet": 7,
+    "fridge": 4,
+    "box": 4,
+    "plant": 10,
+    "trash": 3,
+    "person": 12
+  },
+  "truth_objects_with_zero_boxes": [
+    "door-north"
+  ],
+  "objects": [
+    {
+      "id": "sofa",
+      "kind": "sofa",
+      "truth_boxes": 24,
+      "truth_xy": [
+        -3.2,
+        2.3
+      ],
+      "truth_yaw_deg": 0.0,
+      "truth_size_m": [
+        1.9,
+        0.85
+      ],
+      "truth_height_m": 0.82,
+      "points": 661,
+      "nn_median_m": 0.05,
+      "z_observed": [
+        0.0,
+        0.8
+      ],
+      "pca": {
+        "length_p95_p05": 1.627820696397836,
+        "width_p95_p05": 0.6939637979510892,
+        "length_max": 1.9930103520963451,
+        "width_max": 1.1137419908495652,
+        "yaw_deg": -175.20844094618616,
+        "eig_ratio": 6.23599302444078
+      },
+      "center": [
+        -2.744,
+        2.154
+      ],
+      "center_error_m": 0.479,
+      "yaw_error_deg_mod90": 4.79,
+      "size_p95_error_m": [
+        -0.272,
+        -0.156
+      ]
+    },
+    {
+      "id": "table",
+      "kind": "table",
+      "truth_boxes": 11,
+      "truth_xy": [
+        -1.4,
+        1.0
+      ],
+      "truth_yaw_deg": 11.459155902616466,
+      "truth_size_m": [
+        1.21,
+        0.81
+      ],
+      "truth_height_m": 0.76,
+      "points": 902,
+      "nn_median_m": 0.05,
+      "z_observed": [
+        0.1,
+        0.8
+      ],
+      "pca": {
+        "length_p95_p05": 1.2412850015361578,
+        "width_p95_p05": 0.8249331928971217,
+        "length_max": 1.361474218169338,
+        "width_max": 0.9498979009446035,
+        "yaw_deg": -167.43399747060698,
+        "eig_ratio": 2.213021997824831
+      },
+      "center": [
+        -1.243,
+        1.051
+      ],
+      "center_error_m": 0.165,
+      "yaw_error_deg_mod90": 1.11,
+      "size_p95_error_m": [
+        0.031,
+        0.015
+      ]
+    },
+    {
+      "id": "chair-1",
+      "kind": "chair",
+      "truth_boxes": 16,
+      "truth_xy": [
+        -1.4,
+        2.0
+      ],
+      "truth_yaw_deg": 179.9087476710785,
+      "truth_size_m": [
+        0.46,
+        0.46
+      ],
+      "truth_height_m": 0.9,
+      "points": 281,
+      "nn_median_m": 0.05,
+      "z_observed": [
+        0.1,
+        0.9
+      ],
+      "pca": {
+        "length_p95_p05": 0.5779943921618361,
+        "width_p95_p05": 0.5239894712274266,
+        "length_max": 0.6399934193892439,
+        "width_max": 0.6199902722740798,
+        "yaw_deg": -163.74143453610222,
+        "eig_ratio": 1.3257503406834046
+      },
+      "center": [
+        -1.422,
+        2.026
+      ],
+      "center_error_m": 0.034,
+      "yaw_error_deg_mod90": 16.35,
+      "size_p95_error_m": [
+        0.118,
+        0.064
+      ]
+    },
+    {
+      "id": "chair-2",
+      "kind": "chair",
+      "truth_boxes": 16,
+      "truth_xy": [
+        -2.3,
+        0.9
+      ],
+      "truth_yaw_deg": -89.95437383553924,
+      "truth_size_m": [
+        0.46,
+        0.46
+      ],
+      "truth_height_m": 0.9,
+      "points": 91,
+      "nn_median_m": 0.05,
+      "z_observed": [
+        0.1,
+        0.8
+      ],
+      "pca": {
+        "length_p95_p05": 0.6622679250693411,
+        "width_p95_p05": 0.5719376246040467,
+        "length_max": 0.7855392213371672,
+        "width_max": 0.6722531990067673,
+        "yaw_deg": 117.3299785112538,
+        "eig_ratio": 1.9781908162312847
+      },
+      "center": [
+        -2.146,
+        0.896
+      ],
+      "center_error_m": 0.154,
+      "yaw_error_deg_mod90": 27.28,
+      "size_p95_error_m": [
+        0.202,
+        0.112
+      ]
+    },
+    {
+      "id": "cabinet",
+      "kind": "cabinet",
+      "truth_boxes": 7,
+      "truth_xy": [
+        4.1,
+        0.4
+      ],
+      "truth_yaw_deg": -89.95437383553924,
+      "truth_size_m": [
+        0.92,
+        0.47
+      ],
+      "truth_height_m": 1.84,
+      "points": 518,
+      "nn_median_m": 0.05,
+      "z_observed": [
+        0.5,
+        1.9
+      ],
+      "pca": {
+        "length_p95_p05": 0.9548463335440023,
+        "width_p95_p05": 0.6365642223626681,
+        "length_max": 1.1657941710423325,
+        "width_max": 0.7822096338082587,
+        "yaw_deg": 57.54266934802782,
+        "eig_ratio": 1.9510830353896598
+      },
+      "center": [
+        4.034,
+        0.371
+      ],
+      "center_error_m": 0.072,
+      "yaw_error_deg_mod90": -32.5,
+      "size_p95_error_m": [
+        0.035,
+        0.167
+      ]
+    },
+    {
+      "id": "fridge",
+      "kind": "fridge",
+      "truth_boxes": 4,
+      "truth_xy": [
+        4.1,
+        -1.6
+      ],
+      "truth_yaw_deg": -89.95437383553924,
+      "truth_size_m": [
+        0.7,
+        0.75
+      ],
+      "truth_height_m": 1.85,
+      "points": 0
+    },
+    {
+      "id": "box",
+      "kind": "box",
+      "truth_boxes": 4,
+      "truth_xy": [
+        2.4,
+        -1.2
+      ],
+      "truth_yaw_deg": 28.64788975654116,
+      "truth_size_m": [
+        0.42,
+        0.43
+      ],
+      "truth_height_m": 0.35,
+      "points": 0
+    },
+    {
+      "id": "plant",
+      "kind": "plant",
+      "truth_boxes": 10,
+      "truth_xy": [
+        -4.1,
+        -1.9
+      ],
+      "truth_yaw_deg": 0.0,
+      "truth_size_m": [
+        0.6,
+        0.56
+      ],
+      "truth_height_m": 1.3,
+      "points": 117,
+      "nn_median_m": 0.05,
+      "z_observed": [
+        0.55,
+        1.3
+      ],
+      "pca": {
+        "length_p95_p05": 0.569428381017394,
+        "width_p95_p05": 0.5421015286544464,
+        "length_max": 0.7073113153968689,
+        "width_max": 0.7485751198121022,
+        "yaw_deg": 65.62933930823691,
+        "eig_ratio": 1.2376530177478464
+      },
+      "center": [
+        -4.168,
+        -1.856
+      ],
+      "center_error_m": 0.094,
+      "yaw_error_deg_mod90": -24.37,
+      "size_p95_error_m": [
+        -0.031,
+        -0.018
+      ]
+    },
+    {
+      "id": "trash",
+      "kind": "trash",
+      "truth_boxes": 3,
+      "truth_xy": [
+        2.9,
+        1.9
+      ],
+      "truth_yaw_deg": 0.0,
+      "truth_size_m": [
+        0.35,
+        0.32
+      ],
+      "truth_height_m": 0.56,
+      "points": 101,
+      "nn_median_m": 0.05,
+      "z_observed": [
+        0.0,
+        0.5
+      ],
+      "pca": {
+        "length_p95_p05": 0.37998507976861606,
+        "width_p95_p05": 0.33711480750635814,
+        "length_max": 0.47644319235869603,
+        "width_max": 0.433572920096438,
+        "yaw_deg": 77.62252410901989,
+        "eig_ratio": 1.4858747554543736
+      },
+      "center": [
+        2.836,
+        1.844
+      ],
+      "center_error_m": 0.097,
+      "yaw_error_deg_mod90": -12.38,
+      "size_p95_error_m": [
+        0.03,
+        0.017
+      ]
+    },
+    {
+      "id": "person",
+      "kind": "person",
+      "truth_boxes": 12,
+      "truth_xy": [
+        0.1,
+        2.2
+      ],
+      "truth_yaw_deg": 179.9087476710785,
+      "truth_size_m": [
+        0.24,
+        0.56
+      ],
+      "truth_height_m": 1.72,
+      "points": 883,
+      "nn_median_m": 0.05,
+      "z_observed": [
+        0.15,
+        1.75
+      ],
+      "pca": {
+        "length_p95_p05": 0.45937532462770714,
+        "width_p95_p05": 0.2477159670711122,
+        "length_max": 0.6080049048703745,
+        "width_max": 0.3444622041343022,
+        "yaw_deg": 97.75086208214596,
+        "eig_ratio": 3.2054710010445255
+      },
+      "center": [
+        0.102,
+        2.109
+      ],
+      "center_error_m": 0.091,
+      "yaw_error_deg_mod90": 7.84,
+      "size_p95_error_m": [
+        0.219,
+        -0.312
+      ]
+    }
+  ],
+  "object_counts": {
+    "truth_objects": 10,
+    "with_any_points": 8,
+    "with_ge_30_points": 8,
+    "with_ge_100_points": 7
+  },
+  "_unique_xy_cells": 5659,
+  "spacing": {
+    "band_points": 10171,
+    "unique_xy_cells": 5659,
+    "nn_p10": 0.05,
+    "nn_median": 0.05,
+    "nn_p90": 0.05
+  },
+  "note": "live map is the accumulated, odometry-smeared map measured in probe 01; association uses ground truth, so these are an upper bound on what unguided clustering can achieve"
+}

@@ -1,0 +1,27 @@
+05_reference_behavior -- the external reference on 6 of the 20 photos
+reference: /mnt/c/Users/Lenovo/Desktop/pytest/图像处理/视觉robot/detect_vanishing_point.py
+
+image 1.png        1024x683  long_segs= 60  vps=3  t_feat= 102.4 ms  t_vp=  23.5 ms
+    VP1 (    -6.7,    346.0)  inliers= 7  conf=0.801
+    VP2 (   951.5,    349.1)  inliers=12  conf=0.749
+    VP3 (   699.4,    657.9)  inliers= 3  conf=0.137
+image 4.png         860x573  long_segs= 60  vps=3  t_feat= 182.7 ms  t_vp=  19.0 ms
+    VP1 (   701.2,    290.1)  inliers=10  conf=0.746
+    VP2 (  -962.2,     26.5)  inliers= 3  conf=0.267
+    VP3 (   883.6,    328.1)  inliers= 5  conf=0.700
+image(1).png       1024x727  long_segs= 40  vps=3  t_feat=  48.8 ms  t_vp=   9.4 ms
+    VP1 (   843.0,    159.8)  inliers= 3  conf=0.264
+    VP2 (   654.5,    494.4)  inliers= 4  conf=0.421
+    VP3 (   728.1,   -739.2)  inliers= 5  conf=0.509
+image(2).png       1024x636  long_segs= 60  vps=3  t_feat=  60.6 ms  t_vp=  15.0 ms
+    VP1 (  -994.0,    319.8)  inliers= 5  conf=0.739
+    VP2 (    55.1,    821.9)  inliers= 4  conf=0.343
+    VP3 (   243.0,   -529.9)  inliers= 3  conf=0.135
+image(5).png       1024x683  long_segs= 60  vps=3  t_feat= 104.5 ms  t_vp=  14.8 ms
+    VP1 (   921.1,    341.9)  inliers=10  conf=0.713
+    VP2 (  1015.6,    137.8)  inliers= 3  conf=0.166
+    VP3 (   461.5,   1026.1)  inliers= 4  conf=0.203
+test_pic.jpg       1200x900  long_segs= 60  vps=3  t_feat=  75.1 ms  t_vp=  16.4 ms
+    VP1 ( -3054.3,    301.7)  inliers= 3  conf=0.261
+    VP2 (  1518.0,    256.8)  inliers= 3  conf=0.224
+    VP3 (  1165.0,    446.5)  inliers= 4  conf=0.327

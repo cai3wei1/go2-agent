@@ -1,0 +1,32 @@
+{
+  "map_total": 4755,
+  "true": {
+    "x": 0.0,
+    "y": 0.0,
+    "yaw_deg": 0.0
+  },
+  "odom": {
+    "x": 0.0,
+    "y": 0.0,
+    "yaw_deg": -0.62
+  },
+  "yaw_error_deg": 0.62,
+  "stats": {
+    "commands": 0,
+    "dropped": 0,
+    "collisions": 0,
+    "distance_m": 0,
+    "turned_deg": 0
+  },
+  "frame_total": 4755,
+  "telemetry_position": [
+    0.0,
+    0.0,
+    0.3
+  ],
+  "telemetry_rpy": [
+    0.0,
+    0.0,
+    -0.01087254296691024
+  ]
+}

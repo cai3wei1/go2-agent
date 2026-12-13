@@ -1,0 +1,420 @@
+{
+  "probe": "01_live_probe",
+  "base": "http://127.0.0.1:8800",
+  "room_inner": [
+    -4.44,
+    4.44,
+    -2.94,
+    2.94
+  ],
+  "room_outer": [
+    -4.56,
+    4.56,
+    -3.06,
+    3.06
+  ],
+  "taken_at": "2026-12-13 14:52:07",
+  "params_lidar": {
+    "elev_min_deg": -7.0,
+    "elev_max_deg": 52.0,
+    "elev_steps": 8,
+    "azimuth_step_deg": 1.0,
+    "max_range_m": 20.0,
+    "voxel_m": 0.05,
+    "decay_s": 0.0,
+    "dedupe": true,
+    "noise_m": 0.015,
+    "dropout": 0.06,
+    "min_width_m": 0.0,
+    "thin_loss": 0.0
+  },
+  "world_object_count": 11,
+  "world_wall_count": 6,
+  "world_objects": [
+    {
+      "kind": "door",
+      "x": 0.15,
+      "y": 3.0,
+      "yaw": 0.0,
+      "state": "closed",
+      "id": "door-north"
+    },
+    {
+      "kind": "sofa",
+      "x": -3.2,
+      "y": 2.3,
+      "yaw": 0.0,
+      "id": "sofa"
+    },
+    {
+      "kind": "table",
+      "x": -1.4,
+      "y": 1.0,
+      "yaw": 0.2,
+      "id": "table"
+    },
+    {
+      "kind": "chair",
+      "x": -1.4,
+      "y": 2.0,
+      "yaw": 3.14,
+      "id": "chair-1"
+    },
+    {
+      "kind": "chair",
+      "x": -2.3,
+      "y": 0.9,
+      "yaw": -1.57,
+      "id": "chair-2"
+    },
+    {
+      "kind": "cabinet",
+      "x": 4.1,
+      "y": 0.4,
+      "yaw": -1.57,
+      "id": "cabinet"
+    },
+    {
+      "kind": "fridge",
+      "x": 4.1,
+      "y": -1.6,
+      "yaw": -1.57,
+      "id": "fridge"
+    },
+    {
+      "kind": "box",
+      "x": 2.4,
+      "y": -1.2,
+      "yaw": 0.5,
+      "id": "box"
+    },
+    {
+      "kind": "plant",
+      "x": -4.1,
+      "y": -1.9,
+      "yaw": 0.0,
+      "id": "plant"
+    },
+    {
+      "kind": "trash",
+      "x": 2.9,
+      "y": 1.9,
+      "yaw": 0.0,
+      "id": "trash"
+    },
+    {
+      "kind": "person",
+      "x": 0.1,
+      "y": 2.2,
+      "yaw": 3.14,
+      "id": "person"
+    }
+  ],
+  "sample1_meta": {
+    "status": {
+      "available": true,
+      "running": true,
+      "sim": true,
+      "voxels": 43720,
+      "frames": 38104,
+      "voxel_m": 0.05,
+      "decay_s": 0.0,
+      "last_points": 43720
+    },
+    "body": {
+      "ok": true,
+      "total": 43720,
+      "in_band": 43720,
+      "returned": 43720,
+      "frame": "body"
+    },
+    "god": {
+      "ok": true,
+      "true": {
+        "x": -0.704,
+        "y": 1.596,
+        "yaw_deg": 456.38
+      },
+      "odom": {
+        "x": -0.704,
+        "y": 1.596,
+        "yaw_deg": 439.57
+      },
+      "yaw_error_deg": 16.81,
+      "posture": "standing",
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "commands": 13,
+        "dropped": 0,
+        "collisions": 4,
+        "distance_m": 2.41314690646077,
+        "turned_deg": 456.37943173231224
+      },
+      "lidar": {
+        "voxels": 43719,
+        "frames": 38103,
+        "voxel_m": 0.05,
+        "decay_s": 0.0,
+        "last_points": 43719
+      },
+      "battery": 94.0,
+      "cloud_total": 43719,
+      "cloud_frame": "world",
+      "camera_height_m": 0.385
+    }
+  },
+  "sample2_meta": {
+    "status": {
+      "available": true,
+      "running": true,
+      "sim": true,
+      "voxels": 43739,
+      "frames": 38136,
+      "voxel_m": 0.05,
+      "decay_s": 0.0,
+      "last_points": 43739
+    },
+    "body": {
+      "ok": true,
+      "total": 43739,
+      "in_band": 43739,
+      "returned": 43739,
+      "frame": "body"
+    },
+    "god": {
+      "ok": true,
+      "true": {
+        "x": -0.704,
+        "y": 1.596,
+        "yaw_deg": 456.38
+      },
+      "odom": {
+        "x": -0.704,
+        "y": 1.596,
+        "yaw_deg": 439.56
+      },
+      "yaw_error_deg": 16.82,
+      "posture": "standing",
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "commands": 13,
+        "dropped": 0,
+        "collisions": 4,
+        "distance_m": 2.41314690646077,
+        "turned_deg": 456.37943173231224
+      },
+      "lidar": {
+        "voxels": 43739,
+        "frames": 38135,
+        "voxel_m": 0.05,
+        "decay_s": 0.0,
+        "last_points": 43739
+      },
+      "battery": 94.0,
+      "cloud_total": 43739,
+      "cloud_frame": "world",
+      "camera_height_m": 0.385
+    }
+  },
+  "pose": {
+    "true": {
+      "x": -0.704,
+      "y": 1.596,
+      "yaw_deg": 456.38
+    },
+    "odom": {
+      "x": -0.704,
+      "y": 1.596,
+      "yaw_deg": 439.57
+    },
+    "yaw_error_deg": 16.81,
+    "posture": "standing"
+  },
+  "stats": {
+    "commands": 13,
+    "dropped": 0,
+    "collisions": 4,
+    "distance_m": 2.41314690646077,
+    "turned_deg": 456.37943173231224
+  },
+  "lidar_status": {
+    "voxels": 43719,
+    "frames": 38103,
+    "voxel_m": 0.05,
+    "decay_s": 0.0,
+    "last_points": 43719
+  },
+  "frames_observed": {
+    "s1": 38104,
+    "s2": 38136
+  },
+  "voxels_observed": {
+    "s1": 43720,
+    "s2": 43739
+  },
+  "map_in_body": {
+    "total": 43720,
+    "in_band": 43720,
+    "returned": 43720,
+    "frame": "body"
+  },
+  "god_cloud": {
+    "cloud_total": 43719,
+    "cloud_frame": "world",
+    "cloud_len": 43719
+  },
+  "transform_check": {
+    "body_points": 43720,
+    "god_points": 43719,
+    "world_from_body_cells": 3283,
+    "god_cells": 3336,
+    "cells_intersection": 2924,
+    "jaccard": 0.7913,
+    "body_extent": {
+      "x": {
+        "min": -5.14,
+        "max": 2.255,
+        "p1": -4.895,
+        "p99": 1.986
+      },
+      "y": {
+        "min": -5.368,
+        "max": 4.228,
+        "p1": -5.176,
+        "p99": 3.876
+      },
+      "z": {
+        "min": -0.3,
+        "max": 2.35,
+        "p1": -0.3,
+        "p99": 2.3
+      }
+    },
+    "body_from_world_extent": {
+      "x": {
+        "min": -5.601,
+        "max": 4.65,
+        "p1": -5.15,
+        "p99": 4.5
+      },
+      "y": {
+        "min": -3.45,
+        "max": 3.95,
+        "p1": -3.2,
+        "p99": 3.451
+      },
+      "z": {
+        "min": 0.0,
+        "max": 2.65,
+        "p1": 0.0,
+        "p99": 2.6
+      }
+    },
+    "god_world_extent": {
+      "x": {
+        "min": -5.6,
+        "max": 4.65,
+        "p1": -5.15,
+        "p99": 4.5
+      },
+      "y": {
+        "min": -3.45,
+        "max": 3.95,
+        "p1": -3.2,
+        "p99": 3.45
+      },
+      "z": {
+        "min": 0.0,
+        "max": 2.65,
+        "p1": 0.0,
+        "p99": 2.6
+      }
+    }
+  },
+  "predicted_body_extent_of_room": {
+    "x": [
+      -5.137,
+      2.253
+    ],
+    "y": [
+      -5.88,
+      3.918
+    ]
+  },
+  "observed_body_extent": {
+    "x": [
+      -5.14,
+      2.255
+    ],
+    "y": [
+      -5.368,
+      4.228
+    ]
+  },
+  "outside_room": {
+    "total": 43720,
+    "inside_inner_rect": 27484,
+    "outside_inner_rect": 16236,
+    "outside_outer_wall": 6297,
+    "outside_extent": {
+      "x": {
+        "min": -5.601,
+        "max": 4.65,
+        "p1": -5.45,
+        "p99": 4.6
+      },
+      "y": {
+        "min": -3.45,
+        "max": 3.95,
+        "p1": -3.399,
+        "p99": 3.701
+      },
+      "z": {
+        "min": 0.05,
+        "max": 2.65,
+        "p1": 0.15,
+        "p99": 2.55
+      }
+    }
+  },
+  "range_stats": {
+    "min_2d": 0.107,
+    "p1": 0.648,
+    "median": 3.748,
+    "p99": 5.724,
+    "max_2d": 5.917,
+    "within_0.3m": 150,
+    "within_0.5m": 306,
+    "within_1m": 1772,
+    "within_6m": 43720,
+    "beyond_6m": 0
+  },
+  "z_stats": {
+    "min": -0.3,
+    "max": 2.35,
+    "median": 1.1,
+    "below_-0.28": 530,
+    "floor_band_-0.28..-0.02": 2405,
+    "obstacle_band_-0.02..0.60": 9212,
+    "above_0.60": 31573
+  },
+  "unique_z_layers": 54,
+  "stability": {
+    "total_s1": 43720,
+    "total_s2": 43739,
+    "frames_s1": 38104,
+    "frames_s2": 38136,
+    "voxels_s1": 43720,
+    "voxels_s2": 43739,
+    "robot_moved": false,
+    "identical_prefix": false
+  }
+}

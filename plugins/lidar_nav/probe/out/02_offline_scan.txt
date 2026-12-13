@@ -1,0 +1,43 @@
+== E1. One scan vs the accumulated map ==
+  spawn(0,0,0): first scan added 1409 voxels; map total 1409
+    world {'x': [-4.5, 4.45], 'y': [-3.0, 3.0], 'z': [0.0, 2.6]}
+    body  {'x': [-4.5, 4.45], 'y': [-3.0, 3.0], 'z': [-0.3, 2.3]}
+  live_true(-0.704,1.596,96.38deg): first scan added 1186 voxels; map total 1186
+    world {'x': [-4.5, 4.45], 'y': [-3.0, 3.0], 'z': [0.0, 2.6]}
+    body  {'x': [-4.791, 1.762], 'y': [-5.267, 4.228], 'z': [-0.3, 2.3]}
+
+== E2. Repeated scans from the same (idle) pose ==
+  after scan   1: voxels=  1409 (added 1409)
+  after scan   2: voxels=  1417 (added 8)
+  after scan   3: voxels=  1431 (added 14)
+  after scan   6: voxels=  1465 (added 16)
+  after scan  11: voxels=  1527 (added 14)
+  after scan  21: voxels=  1621 (added 9)
+  after scan  51: voxels=  1857 (added 6)
+  after scan 101: voxels=  2129 (added 2)
+  after scan 120: voxels=  2221 (added 4)
+  Interpretation: scan 1 covers what this pose can see; later idle scans add almost nothing because the map is a deduplicated voxel set.
+
+== E3. Causal test: how far outside the room does a yaw error push points? ==
+  eps= 0.00 deg: 0/1194 (0.0%) outside the wall box, max excursion -0.06 m (predicted at 6 m: 0.0 m)
+  eps= 0.50 deg: 0/1208 (0.0%) outside the wall box, max excursion -0.06 m (predicted at 6 m: 0.052 m)
+  eps= 2.00 deg: 6/1213 (0.5%) outside the wall box, max excursion 0.04 m (predicted at 6 m: 0.209 m)
+  eps= 5.00 deg: 101/1243 (8.1%) outside the wall box, max excursion 0.29 m (predicted at 6 m: 0.523 m)
+  eps=10.00 deg: 223/1196 (18.6%) outside the wall box, max excursion 0.64 m (predicted at 6 m: 1.042 m)
+  eps=14.79 deg: 284/1215 (23.4%) outside the wall box, max excursion 0.94 m (predicted at 6 m: 1.532 m)
+  This isolates the mechanism: the map is built with the BELIEVED pose (apps/sim/lidar.py:203 `_to_world(body, odom_pose)`), so a heading error rotates every stored point about the robot, and old points keep that error forever (decay_s=0).
+
+== E4. Clean tour (no odom error): per-object coverage ==
+  40 scans from 8 poses -> 14581 voxels; outside wall box 0.01%
+  object     kind      pts  zspan  zlay          xy extent (m)
+  door-north door        0   MISSED
+  sofa       sofa      314   0.80  10/16  x[-4.1, -2.2] y[1.85, 2.75]
+  table      table     482   0.80  17/15  x[-2.05, -0.7] y[0.45, 1.5]
+  chair-1    chair      89   0.80  13/18  x[-1.65, -1.15] y[1.75, 2.25]
+  chair-2    chair     125   0.90  16/18  x[-2.55, -2.0] y[0.65, 1.2]
+  cabinet    cabinet    18   1.20   3/37  x[3.85, 3.9] y[0.7, 0.85]
+  fridge     fridge      0   MISSED
+  box        box         0   MISSED
+  plant      plant     116   1.25  12/26  x[-4.45, -3.8] y[-2.2, -1.6]
+  trash      trash      66   0.50   5/11  x[2.7, 3.1] y[1.7, 2.05]
+  person     person    334   1.70  30/34  x[-0.05, 0.25] y[1.9, 2.35]

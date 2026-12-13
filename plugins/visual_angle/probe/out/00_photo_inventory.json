@@ -1,0 +1,206 @@
+{
+ "src": "/mnt/c/Users/Lenovo/Desktop/pytest/图像处理/视觉robot",
+ "n_files": 20,
+ "images": [
+  {
+   "name": "image 1.png",
+   "bytes": 1324605,
+   "w": 1024,
+   "h": 683,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 157.71,
+   "gray_std": 67.18
+  },
+  {
+   "name": "image 2.png",
+   "bytes": 1456598,
+   "w": 844,
+   "h": 1024,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 118.52,
+   "gray_std": 66.52
+  },
+  {
+   "name": "image 3.png",
+   "bytes": 1255158,
+   "w": 1024,
+   "h": 688,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 145.72,
+   "gray_std": 51.39
+  },
+  {
+   "name": "image 4.png",
+   "bytes": 918431,
+   "w": 860,
+   "h": 573,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 91.9,
+   "gray_std": 58.51
+  },
+  {
+   "name": "image 5.png",
+   "bytes": 1016081,
+   "w": 683,
+   "h": 1024,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 148.32,
+   "gray_std": 58.82
+  },
+  {
+   "name": "image 6.png",
+   "bytes": 711390,
+   "w": 860,
+   "h": 573,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 120.19,
+   "gray_std": 77.16
+  },
+  {
+   "name": "image copy 2.png",
+   "bytes": 2027886,
+   "w": 1200,
+   "h": 809,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 133.62,
+   "gray_std": 56.02
+  },
+  {
+   "name": "image copy.png",
+   "bytes": 232111,
+   "w": 474,
+   "h": 315,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 138.46,
+   "gray_std": 58.16
+  },
+  {
+   "name": "image(1).png",
+   "bytes": 1051245,
+   "w": 1024,
+   "h": 727,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 136.76,
+   "gray_std": 52.86
+  },
+  {
+   "name": "image(10).png",
+   "bytes": 371444,
+   "w": 600,
+   "h": 450,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 168.11,
+   "gray_std": 47.01
+  },
+  {
+   "name": "image(2).png",
+   "bytes": 963454,
+   "w": 1024,
+   "h": 636,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 61.11,
+   "gray_std": 50.02
+  },
+  {
+   "name": "image(3).png",
+   "bytes": 857078,
+   "w": 1100,
+   "h": 690,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 159.88,
+   "gray_std": 51.06
+  },
+  {
+   "name": "image(4).png",
+   "bytes": 1018309,
+   "w": 1024,
+   "h": 683,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 116.65,
+   "gray_std": 59.4
+  },
+  {
+   "name": "image(5).png",
+   "bytes": 889006,
+   "w": 1024,
+   "h": 683,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 122.61,
+   "gray_std": 42.66
+  },
+  {
+   "name": "image(6).png",
+   "bytes": 811776,
+   "w": 1024,
+   "h": 683,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 131.25,
+   "gray_std": 43.93
+  },
+  {
+   "name": "image(7).png",
+   "bytes": 379388,
+   "w": 600,
+   "h": 450,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 145.39,
+   "gray_std": 60.43
+  },
+  {
+   "name": "image(8).png",
+   "bytes": 303412,
+   "w": 600,
+   "h": 450,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 198.57,
+   "gray_std": 38.73
+  },
+  {
+   "name": "image(9).png",
+   "bytes": 343338,
+   "w": 600,
+   "h": 450,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 172.72,
+   "gray_std": 64.85
+  },
+  {
+   "name": "image.png",
+   "bytes": 326403,
+   "w": 800,
+   "h": 533,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 211.76,
+   "gray_std": 36.87
+  },
+  {
+   "name": "test_pic.jpg",
+   "bytes": 184020,
+   "w": 1706,
+   "h": 1279,
+   "exif_entries": 0,
+   "exif_FocalLength": null,
+   "gray_mean": 105.63,
+   "gray_std": 62.06
+  }
+ ]
+}

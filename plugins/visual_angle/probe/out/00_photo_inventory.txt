@@ -1,0 +1,22 @@
+n_files=20
+files_with_exif=0 / 20
+image 1.png            1024x683  exif=0 focal=None
+image 2.png             844x1024 exif=0 focal=None
+image 3.png            1024x688  exif=0 focal=None
+image 4.png             860x573  exif=0 focal=None
+image 5.png             683x1024 exif=0 focal=None
+image 6.png             860x573  exif=0 focal=None
+image copy 2.png       1200x809  exif=0 focal=None
+image copy.png          474x315  exif=0 focal=None
+image(1).png           1024x727  exif=0 focal=None
+image(10).png           600x450  exif=0 focal=None
+image(2).png           1024x636  exif=0 focal=None
+image(3).png           1100x690  exif=0 focal=None
+image(4).png           1024x683  exif=0 focal=None
+image(5).png           1024x683  exif=0 focal=None
+image(6).png           1024x683  exif=0 focal=None
+image(7).png            600x450  exif=0 focal=None
+image(8).png            600x450  exif=0 focal=None
+image(9).png            600x450  exif=0 focal=None
+image.png               800x533  exif=0 focal=None
+test_pic.jpg           1706x1279 exif=0 focal=None

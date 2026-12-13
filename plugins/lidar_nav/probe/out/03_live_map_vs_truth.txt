@@ -1,0 +1,29 @@
+== Live map and pose sources ==
+  /sim/god cloud (world frame): 42032 points
+  /lidar/points (body frame)  : 42033 points, frame='body'
+  pose via GET /status -> telemetry keys: ['body_height', 'gait_type', 'imu_temperature', 'mode', 'position', 'rpy', 'temperature', 'velocity']
+  position/rpy = [-0.704, 1.596, 0.3] / [0.0, 0.0, 7.696806674430941]
+  true={'x': -0.704, 'y': 1.596, 'yaw_deg': 456.38} odom={'x': -0.704, 'y': 1.596, 'yaw_deg': 440.99} yaw_error=15.38 deg
+
+== Map fidelity: distance from every map point to the nearest true box ==
+  {"boxes": 113, "points_total": 42032, "points_scored_above_floor": 40769, "floor_points_excluded": 1263, "frac_within_0.05m": 0.4743, "frac_within_0.10m": 0.6363, "frac_within_0.20m": 0.7986, "frac_within_0.50m": 0.9406, "frac_beyond_0.50m": 0.0594, "p50_m": 0.09, "p90_m": 0.39, "p99_m": 0.79, "max_m": 1.04}
+
+== Per-object coverage in the LIVE map (truth-associated, +-0.08 m) ==
+  id         kind      pts  nn_med  zspan    truth_size    pca_size(p95)  ctr_err  yaw_err
+  sofa       sofa      661   0.050   0.80 1.90x0.85   1.63x0.69           0.48      4.8
+  table      table     902   0.050   0.70 1.21x0.81   1.24x0.82           0.17      1.1
+  chair-1    chair     281   0.050   0.80 0.46x0.46   0.58x0.52           0.03     16.3
+  chair-2    chair      91   0.050   0.70 0.46x0.46   0.66x0.57           0.15     27.3
+  cabinet    cabinet   518   0.050   1.40 0.92x0.47   0.95x0.64           0.07    -32.5
+  fridge     fridge      0   <-- too few points to fit a box
+  box        box         0   <-- too few points to fit a box
+  plant      plant     117   0.050   0.75 0.60x0.56   0.57x0.54           0.09    -24.4
+  trash      trash     101   0.050   0.50 0.35x0.32   0.38x0.34           0.10    -12.4
+  person     person    883   0.050   1.60 0.24x0.56   0.46x0.25           0.09      7.8
+
+== Discovery potential: {'truth_objects': 10, 'with_any_points': 8, 'with_ge_30_points': 8, 'with_ge_100_points': 7} ==
+
+== Point spacing (chooses DBSCAN eps) ==
+  obstacle-band points world z in [0.20,0.95]: 10171
+  2-D nearest-neighbour distance: p10=0.05 median=0.05 p90=0.05 m
+

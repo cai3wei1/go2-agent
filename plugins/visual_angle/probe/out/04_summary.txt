@@ -1,0 +1,116 @@
+A. focal-length sensitivity: angle error if f is off by a factor k
+   psi = atan((u-cx)/f_eff), f_eff = sqrt(f^2+Delta^2); dpsi/df = -du/(f_eff^2+du^2)
+   f x 0.90 : |dpsi| median  2.959 deg, max  3.017 deg, mean signed  +0.022 deg
+   f x 0.95 : |dpsi| median  1.433 deg, max  1.469 deg, mean signed  +0.009 deg
+   f x 1.05 : |dpsi| median  1.347 deg, max  1.398 deg, mean signed  -0.004 deg
+   f x 1.10 : |dpsi| median  2.640 deg, max  2.729 deg, mean signed  -0.004 deg
+   analytic |dpsi| for +-10% f error: median 2.597 deg, max 2.861 deg
+
+B. principal-point sensitivity (VP coordinates held fixed, f re-solved from
+   orthogonality with the shifted centre; psi re-evaluated with the new f)
+   shift_1% cx+1%     dpsi median  0.653 deg, max  0.820 deg,  df/f median -0.0012
+   shift_1% cx-1%     dpsi median  0.648 deg, max  0.824 deg,  df/f median +0.0005
+   shift_1% cy+1%     dpsi median  0.001 deg, max  0.005 deg,  df/f median -0.0001
+   shift_1% cy-1%     dpsi median  0.001 deg, max  0.005 deg,  df/f median -0.0000
+   shift_2% cx+2%     dpsi median  1.305 deg, max  1.668 deg,  df/f median -0.0030
+   shift_2% cx-2%     dpsi median  1.286 deg, max  1.652 deg,  df/f median +0.0005
+   shift_2% cy+2%     dpsi median  0.001 deg, max  0.005 deg,  df/f median -0.0004
+   shift_2% cy-2%     dpsi median  0.001 deg, max  0.005 deg,  df/f median -0.0002
+   shift_5% cx+5%     dpsi median  3.258 deg, max  4.693 deg,  df/f median -0.0122
+   shift_5% cx-5%     dpsi median  3.146 deg, max  4.165 deg,  df/f median -0.0023
+   shift_5% cy+5%     dpsi median  0.001 deg, max  0.005 deg,  df/f median -0.0021
+   shift_5% cy-5%     dpsi median  0.001 deg, max  0.005 deg,  df/f median -0.0017
+   note: both effects are combined here -- a centre shift changes f AND the angle
+
+C. mode-A (f known) angle uncertainty from the VP covariance only
+   sigma_psi = sigma_u * f_eff / (f_eff^2 + du^2)   [no sigma(f) term]
+   n=19  median 0.007 deg, min 0.003 deg, max 0.014 deg (per frame)
+   segment-fit residual sigma_px (inliers, weighted): median 1.8127 px, min 1.0555, max 3.0343 (n=19)
+   for comparison, mode-B sigma_psi (including sigma_f from VP-pair spread): median 1.459 deg, max 9.245 deg (n=19)
+
+D. synthetic-yaw GT: distribution of |angle error| (no absolute GT; labels are
+   exact only relative to the estimator's own camera model K(f_hat))
+   [segment_domain]
+     theta_-30  n= 15  median 21.025  p90  42.869  max  43.947  <=2deg  20.0%  <=5deg  33.3%  >15deg  60.0%
+     theta_-20  n= 19  median  0.744  p90  22.116  max  41.287  <=2deg  57.9%  <=5deg  78.9%  >15deg  15.8%
+     theta_-10  n= 19  median  0.526  p90  19.317  max  33.657  <=2deg  78.9%  <=5deg  84.2%  >15deg  15.8%
+     theta_+0   n= 19  median  0.001  p90   0.002  max   0.005  <=2deg 100.0%  <=5deg 100.0%  >15deg   0.0%
+     theta_+10  n= 17  median  1.050  p90  27.663  max  32.528  <=2deg  58.8%  <=5deg  70.6%  >15deg  23.5%
+     theta_+20  n= 18  median  4.102  p90  31.666  max  39.288  <=2deg  44.4%  <=5deg  50.0%  >15deg  44.4%
+     theta_+30  n= 15  median 25.250  p90  40.983  max  44.275  <=2deg  26.7%  <=5deg  26.7%  >15deg  73.3%
+     pooled     n=122  median  1.053  p90  32.453  max  44.275  <=2deg  57.4%  <=5deg  65.6%  >15deg  31.1%
+     pooled_excluding_identity n=103  median  2.004  p90  33.464  max  44.275  <=2deg  49.5%  <=5deg  59.2%  >15deg  36.9%
+   [image_domain]
+     theta_-30  n= 16  median 13.862  p90  33.593  max  42.070  <=2deg  18.8%  <=5deg  37.5%  >15deg  50.0%
+     theta_-20  n= 17  median  2.169  p90  37.079  max  38.699  <=2deg  47.1%  <=5deg  52.9%  >15deg  35.3%
+     theta_-10  n= 16  median  1.430  p90  31.875  max  39.873  <=2deg  56.2%  <=5deg  62.5%  >15deg  31.2%
+     theta_+0   n= 19  median  0.001  p90   0.002  max   0.005  <=2deg 100.0%  <=5deg 100.0%  >15deg   0.0%
+     theta_+10  n= 19  median  1.904  p90  32.457  max  40.024  <=2deg  52.6%  <=5deg  57.9%  >15deg  31.6%
+     theta_+20  n= 17  median  4.210  p90  23.841  max  35.138  <=2deg  29.4%  <=5deg  58.8%  >15deg  35.3%
+     theta_+30  n= 17  median 21.548  p90  40.023  max  40.603  <=2deg  17.6%  <=5deg  35.3%  >15deg  64.7%
+     pooled     n=121  median  2.693  p90  34.115  max  42.070  <=2deg  47.1%  <=5deg  58.7%  >15deg  34.7%
+     pooled_excluding_identity n=102  median  4.716  p90  35.063  max  42.070  <=2deg  37.3%  <=5deg  51.0%  >15deg  41.2%
+
+E. does the score margin (best VP pair / best disjoint pair) predict a large
+   synthetic-GT error?  max |segment-domain err| over the synthetic thetas
+   image               margin  GT_median     GT_max
+   image(6).png         1.006      2.977     21.025
+   image(2).png         1.050      2.738     31.620
+   image 4.png          1.053      0.580     39.072
+   image(4).png         1.060      0.182     31.773
+   image 6.png          1.069      0.580     28.050
+   image(8).png         1.099      0.226     43.947
+   image 2.png          1.149      0.300     43.726
+   image(1).png         1.154     23.066     42.256
+   image(10).png        1.241      1.130     28.508
+   image(3).png         1.294      6.793     27.015
+   image(9).png         1.341      1.634     22.377
+   image copy.png       1.375      0.526     27.825
+   image 3.png          1.394      0.467      4.278
+   image 5.png          1.499     24.611     41.583
+   image 1.png          1.675      0.729     19.588
+   image(7).png         1.684      0.020     39.288
+   image(5).png         1.767      0.013     44.275
+   test_pic.jpg         1.800     21.638     41.287
+   split at the median margin 1.268: low-margin group GT max median 31.77 deg, high-margin group 27.82 deg
+
+F. per-image summary (probe estimator; see DESIGN.md for caveats)
+image               nseg  >=5%  >=8% 2dir    f_px    f/W     psi   pitch    cov margin  sig_sc   sig_A psi_sd usable
+image 1.png         1884   181    86  yes   473.7  0.463   42.86    0.72   0.58   1.68    1.10    0.01   0.13   True
+image 2.png         1817   149    82  yes   606.0  0.718  -34.95    5.42   0.65   1.15    1.36    0.01   0.34   True
+image 3.png         1395   139    75  yes   495.9  0.484  -44.16    2.21   0.26   1.39    1.46    0.01   0.24   True
+image 4.png         1511   131    52  yes   946.1  1.100  -44.20   -6.19   0.18   1.05    9.24    0.01   1.69  False
+image 5.png         1022   169   121  yes   219.6  0.322  -42.87   24.60   0.18   1.50    1.41    0.01   1.56  False
+image 6.png         1177   177    91  yes   603.1  0.701   30.47   -2.26   0.20   1.07    1.70    0.01   5.41  False
+image copy 2.png    2665   258    65  yes   499.4  0.416  -24.97   34.70   0.14    n/a    0.01    0.01  20.76  False
+image copy.png       541   109    45  yes   304.4  0.642  -28.60   -1.35   0.34   1.38    1.07    0.01   0.46   True
+image(1).png        1366    89    38  yes   321.2  0.314  -41.23   25.89   0.17   1.15    2.57    0.01   1.98  False
+image(10).png        449    65    37  yes   223.4  0.372   42.78  -14.68   0.44   1.24    6.62    0.01   0.62  False
+image(2).png        1311   158    68  yes   372.1  0.363   13.81   -1.73   0.18   1.05    7.27    0.00  11.29  False
+image(3).png        1276   133    80  yes   345.3  0.314  -43.94   32.89   0.16   1.29    0.01    0.01   1.77  False
+image(4).png        1355    78    48  yes   722.4  0.706   19.13   -1.74   0.23   1.06    2.72    0.01   3.04  False
+image(5).png        1404   142    69  yes   555.9  0.543   35.91   -0.22   0.45   1.77    5.35    0.01   5.32  False
+image(6).png         627    86    34  yes   447.7  0.437   26.33    2.44   0.26   1.01    1.61    0.01   1.09   True
+image(7).png         535    75    29  yes   239.1  0.399   37.91  -17.66   0.45   1.68    2.99    0.01   0.22  False
+image(8).png         369    70    31  yes   242.5  0.404   44.00   11.09   0.23   1.10    0.69    0.01   0.05  False
+image(9).png         497    93    44  yes   218.5  0.364   36.31  -10.87   0.36   1.34    1.32    0.01   0.90   True
+test_pic.jpg        1667   171   101  yes   467.9  0.390  -42.53  -27.25   0.26   1.80    0.00    0.00  10.45  False
+
+images without a two-direction solution: image.png
+
+HEADLINE NUMBERS
+  line support   : LSD segments/image median 1294 (min 369, max 2665); >=5% of diagonal median 132 (min 65), >=8% median 58 (min 29)
+  usability      : two orthogonal directions 19/20 (95%); strict usable 6/20 (30%)
+  focal length   : self-calibrated f/W median 0.416 (min 0.314, max 1.100) -- Go2's known f/W is 0.456 at 95.33 deg horizontal FOV
+  stability      : psi_rel sd over 9 perturbations median 1.56 deg (n=19)
+  synthetic GT   : segment-domain |err| median 2.00 deg; with the identity theta=0: <=2deg 57.4%, >15deg 31.1% (n=122);
+                   excluding identity theta=0 (D20): <=2deg 49.5%, >15deg 36.9% (n=103)
+
+G. does a single photo keep a two-direction solution across the 9 perturbations?
+   baseline two-direction solution: 19/20 images
+   perturbation runs solved: 146/160 (91.2%)
+   images solved in the baseline AND in all 8 perturbations AND psi_rel circular sd <= 3 deg: 12/20
+   synthetic-GT per-image MEDIAN |err| (segment domain): 63% of images <= 2 deg, 74% <= 5 deg, median of medians 0.73 deg
+
+NOTE: absolute angle accuracy on these photos is NOT verified (no ground truth, focal length is self-calibrated).  The synthetic GT is exact only relative to
+the estimator's own camera model.  See DESIGN.md.

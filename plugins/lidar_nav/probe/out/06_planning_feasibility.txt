@@ -1,0 +1,71 @@
+== Endpoint latency and payload (3 samples each) ==
+  /lidar/points?limit=400              median    11.0 ms    0.01 MB
+  /lidar/points?limit=300000           median    25.0 ms    0.83 MB
+  /lidar/status                        median     1.0 ms    0.00 MB
+  /status                              median     1.0 ms    0.00 MB
+  /sim/god?limit=300000                median    79.0 ms    0.70 MB
+
+== Planning inputs ==
+  map 42605 points; collision band z in (0.05, 0.55) -> 8566 points; start (-0.704, 1.596)
+
+  grid 0.05 m: 218x150 cells, free 88.6%
+    inflation 0.28 m: 5/5 goals reached
+      goal [0.5, 1.0]: path 1.34 m (straight 1.34 m, ratio 1.00), goal snapped 0.04 m
+      goal [2.5, 0.5]: path 3.58 m (straight 3.39 m, ratio 1.06), goal snapped 0.04 m
+      goal [3.2, -2.0]: path 6.37 m (straight 5.31 m, ratio 1.20), goal snapped 0.04 m
+      goal [0.5, -1.0]: path 3.13 m (straight 2.86 m, ratio 1.10), goal snapped 0.04 m
+      goal [-3.0, -1.0]: path 4.47 m (straight 3.47 m, ratio 1.29), goal snapped 0.04 m
+    inflation 0.40 m: 3/5 goals reached
+      goal [0.5, 1.0]: path 1.28 m (straight 1.34 m, ratio 0.95), goal snapped 0.04 m
+      goal [2.5, 0.5]: FAILED (no path)
+      goal [3.2, -2.0]: FAILED (no path)
+      goal [0.5, -1.0]: path 3.19 m (straight 2.86 m, ratio 1.12), goal snapped 0.04 m
+      goal [-3.0, -1.0]: path 4.77 m (straight 3.47 m, ratio 1.38), goal snapped 0.04 m
+    inflation 0.50 m: 3/5 goals reached
+      goal [0.5, 1.0]: path 0.95 m (straight 1.34 m, ratio 0.71), goal snapped 0.04 m
+      goal [2.5, 0.5]: FAILED (no path)
+      goal [3.2, -2.0]: FAILED (no path)
+      goal [0.5, -1.0]: path 2.60 m (straight 2.86 m, ratio 0.91), goal snapped 0.04 m
+      goal [-3.0, -1.0]: path 4.35 m (straight 3.47 m, ratio 1.25), goal snapped 0.04 m
+
+  grid 0.10 m: 110x76 cells, free 79.4%
+    inflation 0.28 m: 5/5 goals reached
+      goal [0.5, 1.0]: path 1.39 m (straight 1.34 m, ratio 1.03), goal snapped 0.00 m
+      goal [2.5, 0.5]: path 3.60 m (straight 3.39 m, ratio 1.06), goal snapped 0.00 m
+      goal [3.2, -2.0]: path 6.39 m (straight 5.31 m, ratio 1.20), goal snapped 0.00 m
+      goal [0.5, -1.0]: path 3.16 m (straight 2.86 m, ratio 1.10), goal snapped 0.00 m
+      goal [-3.0, -1.0]: path 4.45 m (straight 3.47 m, ratio 1.28), goal snapped 0.00 m
+    inflation 0.40 m: 3/5 goals reached
+      goal [0.5, 1.0]: path 1.33 m (straight 1.34 m, ratio 0.99), goal snapped 0.00 m
+      goal [2.5, 0.5]: FAILED (no path)
+      goal [3.2, -2.0]: FAILED (no path)
+      goal [0.5, -1.0]: path 3.21 m (straight 2.86 m, ratio 1.12), goal snapped 0.00 m
+      goal [-3.0, -1.0]: path 4.79 m (straight 3.47 m, ratio 1.38), goal snapped 0.00 m
+    inflation 0.50 m: 3/5 goals reached
+      goal [0.5, 1.0]: path 0.97 m (straight 1.34 m, ratio 0.72), goal snapped 0.00 m
+      goal [2.5, 0.5]: FAILED (no path)
+      goal [3.2, -2.0]: FAILED (no path)
+      goal [0.5, -1.0]: path 2.69 m (straight 2.86 m, ratio 0.94), goal snapped 0.10 m
+      goal [-3.0, -1.0]: path 4.50 m (straight 3.47 m, ratio 1.30), goal snapped 0.00 m
+
+  grid 0.20 m: 56x39 cells, free 73.8%
+    inflation 0.28 m: 5/5 goals reached
+      goal [0.5, 1.0]: path 1.25 m (straight 1.34 m, ratio 0.93), goal snapped 0.07 m
+      goal [2.5, 0.5]: path 3.50 m (straight 3.39 m, ratio 1.03), goal snapped 0.07 m
+      goal [3.2, -2.0]: path 6.15 m (straight 5.31 m, ratio 1.16), goal snapped 0.07 m
+      goal [0.5, -1.0]: path 3.01 m (straight 2.86 m, ratio 1.05), goal snapped 0.07 m
+      goal [-3.0, -1.0]: path 4.55 m (straight 3.47 m, ratio 1.31), goal snapped 0.07 m
+    inflation 0.40 m: 3/5 goals reached
+      goal [0.5, 1.0]: path 1.08 m (straight 1.34 m, ratio 0.81), goal snapped 0.07 m
+      goal [2.5, 0.5]: FAILED (no path)
+      goal [3.2, -2.0]: FAILED (no path)
+      goal [0.5, -1.0]: path 2.53 m (straight 2.86 m, ratio 0.89), goal snapped 0.16 m
+      goal [-3.0, -1.0]: path 4.43 m (straight 3.47 m, ratio 1.28), goal snapped 0.07 m
+    inflation 0.50 m: 3/5 goals reached
+      goal [0.5, 1.0]: path 0.88 m (straight 1.34 m, ratio 0.66), goal snapped 0.07 m
+      goal [2.5, 0.5]: FAILED (no path)
+      goal [3.2, -2.0]: FAILED (no path)
+      goal [0.5, -1.0]: path 2.45 m (straight 2.86 m, ratio 0.86), goal snapped 0.16 m
+      goal [-3.0, -1.0]: path 4.46 m (straight 3.47 m, ratio 1.29), goal snapped 0.07 m
+
+== Why some goals/none? (diagnostic: goals near stale smeared points) ==

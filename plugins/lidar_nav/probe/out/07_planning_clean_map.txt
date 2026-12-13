@@ -1,0 +1,42 @@
+== Clean map: 160 scans from 16 poses -> 32072 voxels ==
+  collision band (0.05, 0.55): 7258 points
+  start (-0.704, 1.596)
+
+  grid 0.05 m: 193x136, free 94.7%
+    inflation 0.28 m: 5/5 goals
+      goal [0.5, 1.0]: path 1.39 m ratio 1.03 snap 0.04
+      goal [2.5, 0.5]: path 3.68 m ratio 1.09 snap 0.04
+      goal [3.2, -2.0]: path 6.45 m ratio 1.21 snap 0.04
+      goal [0.5, -1.0]: path 3.11 m ratio 1.08 snap 0.04
+      goal [-3.0, -1.0]: path 4.42 m ratio 1.28 snap 0.04
+    inflation 0.41 m: 5/5 goals
+      goal [0.5, 1.0]: path 1.33 m ratio 0.99 snap 0.04
+      goal [2.5, 0.5]: path 3.74 m ratio 1.10 snap 0.04
+      goal [3.2, -2.0]: path 6.50 m ratio 1.23 snap 0.04
+      goal [0.5, -1.0]: path 3.16 m ratio 1.11 snap 0.04
+      goal [-3.0, -1.0]: path 4.72 m ratio 1.36 snap 0.04
+    inflation 0.50 m: 0/5 goals
+      goal [0.5, 1.0]: FAILED (no path)
+      goal [2.5, 0.5]: FAILED (no path)
+      goal [3.2, -2.0]: FAILED (no path)
+      goal [0.5, -1.0]: FAILED (no path)
+      goal [-3.0, -1.0]: FAILED (no path)
+  grid 0.10 m: 97x69, free 90.8%
+    inflation 0.28 m: 5/5 goals
+      goal [0.5, 1.0]: path 1.39 m ratio 1.03 snap 0.07
+      goal [2.5, 0.5]: path 3.71 m ratio 1.10 snap 0.07
+      goal [3.2, -2.0]: path 6.45 m ratio 1.21 snap 0.07
+      goal [0.5, -1.0]: path 3.06 m ratio 1.07 snap 0.07
+      goal [-3.0, -1.0]: path 4.40 m ratio 1.27 snap 0.07
+    inflation 0.41 m: 5/5 goals
+      goal [0.5, 1.0]: path 1.33 m ratio 0.99 snap 0.07
+      goal [2.5, 0.5]: path 3.77 m ratio 1.11 snap 0.07
+      goal [3.2, -2.0]: path 6.50 m ratio 1.23 snap 0.07
+      goal [0.5, -1.0]: path 3.11 m ratio 1.09 snap 0.07
+      goal [-3.0, -1.0]: path 4.75 m ratio 1.37 snap 0.07
+    inflation 0.50 m: 4/5 goals
+      goal [0.5, 1.0]: path 0.97 m ratio 0.72 snap 0.07
+      goal [2.5, 0.5]: path 3.65 m ratio 1.08 snap 0.07
+      goal [3.2, -2.0]: FAILED (no path)
+      goal [0.5, -1.0]: path 2.63 m ratio 0.92 snap 0.07
+      goal [-3.0, -1.0]: path 4.46 m ratio 1.29 snap 0.07

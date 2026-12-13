@@ -1,0 +1,98 @@
+{
+  "note": "geometry-only check; the simulator is used as an exact pinhole projector, not as an evaluation dataset",
+  "frame_px": [
+    640,
+    360
+  ],
+  "fov_h_deg": 95.33,
+  "focal_px": 291.535121,
+  "principal_point_px": [
+    320.0,
+    180.0
+  ],
+  "f_formula": "f = (W/2)/tan(fov_h/2) = 320.000 / 1.097638",
+  "lines": {
+    "x_family(theta=0deg)": [
+      [
+        -4.44,
+        -2.94,
+        0.0
+      ],
+      [
+        4.44,
+        -2.94,
+        0.0
+      ]
+    ],
+    "y_family(theta=90deg)": [
+      [
+        4.44,
+        -2.94,
+        0.0
+      ],
+      [
+        4.44,
+        2.94,
+        0.0
+      ]
+    ],
+    "vertical": [
+      [
+        0.15,
+        0.15,
+        0.0
+      ],
+      [
+        0.15,
+        0.15,
+        2.05
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "yaw_deg": -80.0,
+      "line": "y_family(theta=90deg)",
+      "u_projected": 371.405508,
+      "u_formula": 371.405508,
+      "diff_px": 0.0
+    },
+    {
+      "yaw_deg": -35.0,
+      "line": "x_family(theta=0deg)",
+      "u_projected": 115.86491,
+      "u_formula": 115.86491,
+      "diff_px": 0.0
+    },
+    {
+      "yaw_deg": 0.0,
+      "line": "x_family(theta=0deg)",
+      "u_projected": 320.0,
+      "u_formula": 320.0,
+      "diff_px": 0.0
+    },
+    {
+      "yaw_deg": 20.0,
+      "line": "x_family(theta=0deg)",
+      "u_projected": 426.110106,
+      "u_formula": 426.110106,
+      "diff_px": -0.0
+    },
+    {
+      "yaw_deg": 45.0,
+      "line": "x_family(theta=0deg)",
+      "u_projected": 611.535121,
+      "u_formula": 611.535121,
+      "diff_px": -0.0
+    },
+    {
+      "yaw_deg": 80.0,
+      "line": "y_family(theta=90deg)",
+      "u_projected": 268.594492,
+      "u_formula": 268.594492,
+      "diff_px": 0.0
+    }
+  ],
+  "max_abs_diff_px": 0.0,
+  "n_checked": 6
+}

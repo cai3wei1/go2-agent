@@ -1,0 +1,36 @@
+03_homography_gt -- known synthetic yaw on real photos
+H = K R_y(phi) K^-1, K from the photo's own self-calibrated f
+GT psi' = folded bearing of H*vp under the same model
+
+segment-domain (mapped segments, no resampling): end-to-end psi error
+theta      n     err_mean       err_sd      err_max      validpx
+-30       15       -5.895       25.604       43.947        0.615
+-20       19       -3.006       12.242       41.287        0.701
+-10       19        0.985       11.671       33.657        0.822
+0         19       -0.001        0.002        0.005          1.0
+10        17         7.63       12.088       32.528        0.823
+20        18        4.721       18.633       39.287        0.702
+30        15       11.946       24.214       44.275        0.616
+
+image-domain (warp + full re-detection, BORDER_REFLECT_101):
+theta      n     err_mean       err_sd      err_max
+-30       16       -9.314       20.965        42.07
+-20       17       -5.024       19.515       38.698
+-10       16       -3.043       16.551       39.873
+0         19       -0.001        0.002        0.005
+10        19       11.148       14.447       40.024
+20        17        7.312       13.618       35.138
+30        17         8.08       24.365       40.603
+
+sign check (folded offset should shift by +theta; segment domain):
+  theta= -30.0  mean=-30.0130 deg  max_abs=30.1010 deg
+  theta= -20.0  mean=+39.9960 deg  max_abs=40.0390 deg
+  theta= -10.0  mean=+19.9990 deg  max_abs=20.0120 deg
+  theta=  +0.0  mean= +0.0010 deg  max_abs= 0.0050 deg
+  theta= +10.0  mean=-19.9990 deg  max_abs=20.0100 deg
+  theta= +20.0  mean=-39.9990 deg  max_abs=40.0270 deg
+  theta= +30.0  mean=+29.9940 deg  max_abs=30.0620 deg
+
+images with a usable baseline result: 19 / 20
+NOTE: synthetic GT is exact only relative to the estimated K(f_hat); absolute accuracy vs the real room is NOT verified.
+elapsed 9.5 s

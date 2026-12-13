@@ -1,0 +1,23 @@
+== Clean map: 32072 voxels, collision band 7258 points ==
+  grid 0.05 m, start (-0.704, 1.596)
+    inflation 0.40: 5/5 goals
+    inflation 0.42: 5/5 goals
+    inflation 0.44: 5/5 goals
+    inflation 0.45: 5/5 goals
+    inflation 0.46: 5/5 goals
+    inflation 0.48: 5/5 goals
+    inflation 0.50: 0/5 goals  failures: {'no path'}
+  grid 0.10 m, start (-0.704, 1.596)
+    inflation 0.40: 5/5 goals
+    inflation 0.42: 5/5 goals
+    inflation 0.44: 5/5 goals
+    inflation 0.45: 5/5 goals
+    inflation 0.46: 5/5 goals
+    inflation 0.48: 5/5 goals
+    inflation 0.50: 4/5 goals  failures: {'no path'}
+
+== One clean scan vs truth (the noise floor before accumulation) ==
+  1394 voxels; distance to nearest true box: p50=0.0 p90=0.04 max=0.0414 m
+  within 0.05 m: 100.0%; within 0.10 m: 100.0%; within 0.15 m: 100.0%
+  (a single scan is a 0.05 m voxel quantisation of the exact boxes: range noise 0.015 m cannot move a point by more than one voxel)
+  unique z values in one scan: 50

@@ -1,0 +1,253 @@
+{
+  "probe": "05_reference_behavior",
+  "reference_path": "/mnt/c/Users/Lenovo/Desktop/pytest/图像处理/视觉robot/detect_vanishing_point.py",
+  "note": "external reference, imported read-only; it outputs vanishing points, not an angle, so this is behavioural context only",
+  "images": [
+    {
+      "name": "image 1.png",
+      "proc_size": [
+        1024,
+        683
+      ],
+      "n_long_segments": 60,
+      "t_feature_ms": 102.4,
+      "t_vp_ms": 23.5,
+      "n_vps": 3,
+      "vps": [
+        {
+          "vp": [
+            -6.7,
+            346.0
+          ],
+          "n_inliers": 7,
+          "confidence": 0.8006
+        },
+        {
+          "vp": [
+            951.5,
+            349.1
+          ],
+          "n_inliers": 12,
+          "confidence": 0.7492
+        },
+        {
+          "vp": [
+            699.4,
+            657.9
+          ],
+          "n_inliers": 3,
+          "confidence": 0.1373
+        }
+      ],
+      "segment_len_px": {
+        "median": 157.5,
+        "max": 605.0
+      }
+    },
+    {
+      "name": "image 4.png",
+      "proc_size": [
+        860,
+        573
+      ],
+      "n_long_segments": 60,
+      "t_feature_ms": 182.7,
+      "t_vp_ms": 19.0,
+      "n_vps": 3,
+      "vps": [
+        {
+          "vp": [
+            701.2,
+            290.1
+          ],
+          "n_inliers": 10,
+          "confidence": 0.7458
+        },
+        {
+          "vp": [
+            -962.2,
+            26.5
+          ],
+          "n_inliers": 3,
+          "confidence": 0.2672
+        },
+        {
+          "vp": [
+            883.6,
+            328.1
+          ],
+          "n_inliers": 5,
+          "confidence": 0.7
+        }
+      ],
+      "segment_len_px": {
+        "median": 241.5,
+        "max": 500.0
+      }
+    },
+    {
+      "name": "image(1).png",
+      "proc_size": [
+        1024,
+        727
+      ],
+      "n_long_segments": 40,
+      "t_feature_ms": 48.8,
+      "t_vp_ms": 9.4,
+      "n_vps": 3,
+      "vps": [
+        {
+          "vp": [
+            843.0,
+            159.8
+          ],
+          "n_inliers": 3,
+          "confidence": 0.2638
+        },
+        {
+          "vp": [
+            654.5,
+            494.4
+          ],
+          "n_inliers": 4,
+          "confidence": 0.4205
+        },
+        {
+          "vp": [
+            728.1,
+            -739.2
+          ],
+          "n_inliers": 5,
+          "confidence": 0.509
+        }
+      ],
+      "segment_len_px": {
+        "median": 160.5,
+        "max": 435.0
+      }
+    },
+    {
+      "name": "image(2).png",
+      "proc_size": [
+        1024,
+        636
+      ],
+      "n_long_segments": 60,
+      "t_feature_ms": 60.6,
+      "t_vp_ms": 15.0,
+      "n_vps": 3,
+      "vps": [
+        {
+          "vp": [
+            -994.0,
+            319.8
+          ],
+          "n_inliers": 5,
+          "confidence": 0.7386
+        },
+        {
+          "vp": [
+            55.1,
+            821.9
+          ],
+          "n_inliers": 4,
+          "confidence": 0.3426
+        },
+        {
+          "vp": [
+            243.0,
+            -529.9
+          ],
+          "n_inliers": 3,
+          "confidence": 0.1353
+        }
+      ],
+      "segment_len_px": {
+        "median": 126.0,
+        "max": 467.0
+      }
+    },
+    {
+      "name": "image(5).png",
+      "proc_size": [
+        1024,
+        683
+      ],
+      "n_long_segments": 60,
+      "t_feature_ms": 104.5,
+      "t_vp_ms": 14.8,
+      "n_vps": 3,
+      "vps": [
+        {
+          "vp": [
+            921.1,
+            341.9
+          ],
+          "n_inliers": 10,
+          "confidence": 0.713
+        },
+        {
+          "vp": [
+            1015.6,
+            137.8
+          ],
+          "n_inliers": 3,
+          "confidence": 0.1657
+        },
+        {
+          "vp": [
+            461.5,
+            1026.1
+          ],
+          "n_inliers": 4,
+          "confidence": 0.2028
+        }
+      ],
+      "segment_len_px": {
+        "median": 192.4,
+        "max": 515.6
+      }
+    },
+    {
+      "name": "test_pic.jpg",
+      "proc_size": [
+        1200,
+        900
+      ],
+      "n_long_segments": 60,
+      "t_feature_ms": 75.1,
+      "t_vp_ms": 16.4,
+      "n_vps": 3,
+      "vps": [
+        {
+          "vp": [
+            -3054.3,
+            301.7
+          ],
+          "n_inliers": 3,
+          "confidence": 0.2611
+        },
+        {
+          "vp": [
+            1518.0,
+            256.8
+          ],
+          "n_inliers": 3,
+          "confidence": 0.2243
+        },
+        {
+          "vp": [
+            1165.0,
+            446.5
+          ],
+          "n_inliers": 4,
+          "confidence": 0.3271
+        }
+      ],
+      "segment_len_px": {
+        "median": 148.2,
+        "max": 1199.2
+      }
+    }
+  ]
+}

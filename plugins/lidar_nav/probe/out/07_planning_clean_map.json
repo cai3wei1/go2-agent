@@ -1,0 +1,582 @@
+{
+  "probe": "07_planning_clean_map",
+  "clean_map": {
+    "poses": 16,
+    "scans": 160,
+    "voxels": 32072
+  },
+  "obstacle_band_points": 7258,
+  "planning": [
+    {
+      "res": 0.05,
+      "inflation": 0.28,
+      "free_frac": 0.947,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.39,
+          "straight_m": 1.34,
+          "ratio": 1.035,
+          "expansions": 1063,
+          "start_used": [
+            -0.62,
+            1.68
+          ],
+          "goal_used": [
+            0.48,
+            0.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.68,
+          "straight_m": 3.39,
+          "ratio": 1.088,
+          "expansions": 6021,
+          "start_used": [
+            -0.62,
+            1.68
+          ],
+          "goal_used": [
+            2.48,
+            0.48
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 6.45,
+          "straight_m": 5.31,
+          "ratio": 1.214,
+          "expansions": 12415,
+          "start_used": [
+            -0.62,
+            1.68
+          ],
+          "goal_used": [
+            3.23,
+            -1.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.11,
+          "straight_m": 2.86,
+          "ratio": 1.085,
+          "expansions": 6188,
+          "start_used": [
+            -0.62,
+            1.68
+          ],
+          "goal_used": [
+            0.48,
+            -0.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.42,
+          "straight_m": 3.47,
+          "ratio": 1.277,
+          "expansions": 3219,
+          "start_used": [
+            -0.62,
+            1.68
+          ],
+          "goal_used": [
+            -3.02,
+            -0.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.405,
+      "free_frac": 0.947,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.33,
+          "straight_m": 1.34,
+          "ratio": 0.991,
+          "expansions": 617,
+          "start_used": [
+            -0.52,
+            1.78
+          ],
+          "goal_used": [
+            0.48,
+            0.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.74,
+          "straight_m": 3.39,
+          "ratio": 1.105,
+          "expansions": 4482,
+          "start_used": [
+            -0.52,
+            1.78
+          ],
+          "goal_used": [
+            2.48,
+            0.48
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 6.5,
+          "straight_m": 5.31,
+          "ratio": 1.225,
+          "expansions": 9722,
+          "start_used": [
+            -0.52,
+            1.78
+          ],
+          "goal_used": [
+            3.23,
+            -1.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.16,
+          "straight_m": 2.86,
+          "ratio": 1.106,
+          "expansions": 4926,
+          "start_used": [
+            -0.52,
+            1.78
+          ],
+          "goal_used": [
+            0.48,
+            -0.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.72,
+          "straight_m": 3.47,
+          "ratio": 1.363,
+          "expansions": 3190,
+          "start_used": [
+            -0.52,
+            1.78
+          ],
+          "goal_used": [
+            -3.02,
+            -0.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.5,
+      "free_frac": 0.947,
+      "rows": [
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.28,
+      "free_frac": 0.908,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.39,
+          "straight_m": 1.34,
+          "ratio": 1.035,
+          "expansions": 281,
+          "start_used": [
+            -0.65,
+            1.65
+          ],
+          "goal_used": [
+            0.45,
+            0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.71,
+          "straight_m": 3.39,
+          "ratio": 1.097,
+          "expansions": 1636,
+          "start_used": [
+            -0.65,
+            1.65
+          ],
+          "goal_used": [
+            2.45,
+            0.45
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 6.45,
+          "straight_m": 5.31,
+          "ratio": 1.214,
+          "expansions": 3302,
+          "start_used": [
+            -0.65,
+            1.65
+          ],
+          "goal_used": [
+            3.25,
+            -1.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.06,
+          "straight_m": 2.86,
+          "ratio": 1.068,
+          "expansions": 1583,
+          "start_used": [
+            -0.65,
+            1.65
+          ],
+          "goal_used": [
+            0.45,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.4,
+          "straight_m": 3.47,
+          "ratio": 1.271,
+          "expansions": 862,
+          "start_used": [
+            -0.65,
+            1.65
+          ],
+          "goal_used": [
+            -3.05,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.405,
+      "free_frac": 0.908,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.33,
+          "straight_m": 1.34,
+          "ratio": 0.991,
+          "expansions": 155,
+          "start_used": [
+            -0.55,
+            1.75
+          ],
+          "goal_used": [
+            0.45,
+            0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.77,
+          "straight_m": 3.39,
+          "ratio": 1.114,
+          "expansions": 1175,
+          "start_used": [
+            -0.55,
+            1.75
+          ],
+          "goal_used": [
+            2.45,
+            0.45
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 6.5,
+          "straight_m": 5.31,
+          "ratio": 1.225,
+          "expansions": 2472,
+          "start_used": [
+            -0.55,
+            1.75
+          ],
+          "goal_used": [
+            3.25,
+            -1.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.11,
+          "straight_m": 2.86,
+          "ratio": 1.088,
+          "expansions": 1205,
+          "start_used": [
+            -0.55,
+            1.75
+          ],
+          "goal_used": [
+            0.45,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.75,
+          "straight_m": 3.47,
+          "ratio": 1.369,
+          "expansions": 853,
+          "start_used": [
+            -0.55,
+            1.75
+          ],
+          "goal_used": [
+            -3.05,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.5,
+      "free_frac": 0.908,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 0.97,
+          "straight_m": 1.34,
+          "ratio": 0.719,
+          "expansions": 75,
+          "start_used": [
+            -0.35,
+            1.35
+          ],
+          "goal_used": [
+            0.45,
+            0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.65,
+          "straight_m": 3.39,
+          "ratio": 1.077,
+          "expansions": 1051,
+          "start_used": [
+            -0.35,
+            1.35
+          ],
+          "goal_used": [
+            2.55,
+            0.45
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 2.63,
+          "straight_m": 2.86,
+          "ratio": 0.92,
+          "expansions": 960,
+          "start_used": [
+            -0.35,
+            1.35
+          ],
+          "goal_used": [
+            0.45,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.46,
+          "straight_m": 3.47,
+          "ratio": 1.288,
+          "expansions": 828,
+          "start_used": [
+            -0.35,
+            1.35
+          ],
+          "goal_used": [
+            -3.05,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "clean map has no odometry smear; compare with probe 06 for the live-map result on the same goals/inflations"
+}

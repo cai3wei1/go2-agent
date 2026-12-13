@@ -1,0 +1,105 @@
+selfcheck.py -- stage-2 geometry verification (D17 convention)
+run: python plugins/visual_angle/selfcheck.py   seed=20260101
+D17: psi = atan2(n x h, n . h), n toward robot, folded to (-90,+90];
+     0 deg = dog faces the wall; +-90 deg = parallel to the wall; CCW positive
+Go2 f from 95.33 deg horizontal FOV and 1280 px: 583.070243 px
+
+T1. round trip psi -> VP -> psi (D17), tolerance 1.0e-06 deg
+   cases: 4600 (psi in [-89,89] step 1, pitch 0/10/-10/20/-20, f 300/450/583/800/1200), near-zero brackets: 150
+   max |error| = 2.842e-14 deg   (worst case: {'pitch': 0.0, 'f_px': 300.0, 'psi': 52.0, 'u': -234.38568795201502, 'psi_est': 52.00000000000002})
+   exact psi=0 -> VP at infinity -> unavailable('vp_at_infinity'): PASS
+
+T2. sign convention: VP on the right -> dog is right of the wall normal -> psi < 0
+   psi_in          u_offset_px VP side             psi_out
+   -20.000             1601.97 right               -20.000
+   -10.000             3306.76 right               -10.000
+   -5.000              6664.52 right                -5.000
+   5.000              -6664.52 left                  5.000
+   10.000             -3306.76 left                 10.000
+   20.000             -1601.97 left                 20.000
+   90.000                    0 center(parallel)     90.000
+   -89.000             10.1775 right               -89.000
+   图示（俯视，墙在上方，法线 n 指向狗）：
+        ========================  墙面（迹线沿水平）
+                 n（法线，指向狗 = 向下）
+                 |
+     h(+10°)  \   |   /  h(-10°)
+                 \  |  /
+                  \ | /
+                   \|/   狗
+     psi=+10 -> VP 在画面左；psi=-10 -> VP 在画面右；psi=0 -> VP 在无穷远
+     psi=+90/-90 -> 狗与墙平行，VP 在画面中心主点列（本节 u=0）
+   D17 formula cross-check (concrete wall + robot geometry):
+   h= +30.0 side=right  psi_ref= -75.000 -> fold= -75.000  u=     156.233  psi_from_vp= -75.000  err=2.8e-14
+   h= +30.0 side=left   psi_ref=+105.000 -> fold= -75.000  u=     156.233  psi_from_vp= -75.000  err=1.4e-14
+   h= -40.0 side=right  psi_ref=-145.000 -> fold= +35.000  u=    -832.711  psi_from_vp= +35.000  err=1.4e-14
+   h= -40.0 side=left   psi_ref= +35.000 -> fold= +35.000  u=    -832.711  psi_from_vp= +35.000  err=1.4e-14
+   assertion 'psi<0 <=> VP right' and D17 cross-check: PASS
+
+T3. mode-B focal self-calibration vs VP noise (Monte-Carlo, 2000 trials/config, seed 20260101)
+     f_true  pitch sig_vp   fail%   median_rel      p95_rel      max_rel   std_emp_px   std_ana_px
+      400.0    0.0  0.50   0.000    1.182e-03    3.411e-03    5.992e-03       0.7011       0.6929
+      400.0    0.0  1.00   0.000    2.325e-03    6.763e-03    1.374e-02       1.3831       1.3857
+      400.0    0.0  2.00   0.000    4.701e-03    1.355e-02    2.300e-02       2.7675       2.7715
+      400.0    0.0  5.00   0.000    1.166e-02    3.522e-02    7.005e-02       7.0847       6.9287
+      400.0   10.0  0.50   0.000    1.203e-03    3.548e-03    6.129e-03       0.7173       0.7063
+      400.0   10.0  1.00   0.000    2.396e-03    6.999e-03    1.105e-02       1.4128       1.4126
+      400.0   10.0  2.00   0.000    4.876e-03    1.380e-02    2.368e-02       2.8697       2.8253
+      400.0   10.0  5.00   0.000    1.150e-02    3.479e-02    6.127e-02       7.0067       7.0632
+      583.1    0.0  0.50   0.000    7.950e-04    2.395e-03    4.237e-03       0.6988       0.6929
+      583.1    0.0  1.00   0.000    1.620e-03    4.672e-03    7.834e-03       1.3822       1.3857
+      583.1    0.0  2.00   0.000    3.307e-03    9.149e-03    1.556e-02       2.7514       2.7715
+      583.1    0.0  5.00   0.000    8.087e-03    2.311e-02    4.633e-02       6.9672       6.9287
+      583.1   10.0  0.50   0.000    7.940e-04    2.342e-03    3.774e-03       0.6871       0.7063
+      583.1   10.0  1.00   0.000    1.632e-03    4.938e-03    8.399e-03       1.4229       1.4126
+      583.1   10.0  2.00   0.000    3.082e-03    9.528e-03    1.902e-02       2.7673       2.8253
+      583.1   10.0  5.00   0.000    8.545e-03    2.431e-02    4.724e-02       7.2036       7.0632
+      800.0    0.0  0.50   0.000    5.790e-04    1.659e-03    3.518e-03       0.6871       0.6929
+      800.0    0.0  1.00   0.000    1.197e-03    3.412e-03    6.680e-03       1.4083       1.3857
+      800.0    0.0  2.00   0.000    2.437e-03    6.707e-03    1.334e-02       2.7871       2.7715
+      800.0    0.0  5.00   0.000    5.763e-03    1.698e-02    2.882e-02       6.9308       6.9287
+      800.0   10.0  0.50   0.000    5.730e-04    1.683e-03    2.908e-03       0.6847       0.7063
+      800.0   10.0  1.00   0.000    1.260e-03    3.488e-03    6.870e-03       1.4305       1.4126
+      800.0   10.0  2.00   0.000    2.290e-03    6.844e-03    1.199e-02       2.8038       2.8253
+      800.0   10.0  5.00   0.000    6.117e-03    1.692e-02    3.012e-02       7.0407       7.0632
+   analytic/empirical sigma ratio range: 0.978 .. 1.032 (must stay in [0.5,2])
+
+T4. structured unavailability -- psi_deg must be None, reason must be set
+   vp_non_finite        psi_from_vp(inf)                 expected=vp_at_infinity       got=vp_at_infinity       value_none=True  PASS
+   vp_nan               psi_from_vp(nan)                 expected=vp_at_infinity       got=vp_at_infinity       value_none=True  PASS
+   vp_too_far           psi_from_vp(1e12)                expected=vp_at_infinity       got=vp_at_infinity       value_none=True  PASS
+   one_family_only      self_calibrate_f(vp1, None)      expected=one_family_only      got=one_family_only      value_none=True  PASS
+   non_orthogonal       self_calibrate_f(same side VPs)  expected=vps_not_orthogonal   got=vps_not_orthogonal   value_none=True  PASS
+   posture_sitting      posture=sitting                  expected=posture_not_standing got=posture_not_standing value_none=True  PASS
+   posture_stand_down   posture=stand_down               expected=posture_not_standing got=posture_not_standing value_none=True  PASS
+   posture_prostrate    posture=prostrate                expected=posture_not_standing got=posture_not_standing value_none=True  PASS
+   roll_too_large       roll=10deg                       expected=roll_too_large       got=roll_too_large       value_none=True  PASS
+   f_invalid            f=0                              expected=f_invalid            got=f_invalid            value_none=True  PASS
+   pitch_strict         require_pitch=True, pitch=None   expected=pitch_unavailable    got=pitch_unavailable    value_none=True  PASS
+   pitch_fallback       D21: pitch=None -> 0 + flag      -> available=True pitch_assumed_zero=True  PASS
+
+T5. synthetic_yaw_homography: VP transforms under H -> recovered psi shifts by
+    exactly +theta (theta>0 = CCW camera yaw, D17 逆时针为正)
+   rows with a recovered psi: 78 / 78
+   max |psi_shift - theta| = 5.684e-14 deg (tolerance 1e-6)
+   valid pixel fraction at theta=0: 1.000; at |theta|=30: 0.605..0.610
+   measured valid fraction vs theta (1280x720, Go2 K):
+     theta=-30.0  valid=0.609
+     theta=-20.0  valid=0.703
+     theta=-10.0  valid=0.824
+     theta= +0.0  valid=1.000
+     theta=+10.0  valid=0.824
+     theta=+20.0  valid=0.702
+     theta=+30.0  valid=0.608
+
+T6. estimate_angle 编排：模式 A 单族可用 / 模式 B 需两族 / 姿态与 roll 门限
+   mode A, one family                 available=True  reason=ok                   psi=20.000000  PASS
+   mode B, one family -> unavailable  available=False reason=one_family_only      psi=None       PASS
+   mode B, two families               available=True  reason=ok                   psi=20.000000  PASS
+   mode A, two families               available=True  reason=ok                   psi=20.000000  PASS
+   mode A, sitting -> unavailable     available=False reason=posture_not_standing psi=None       PASS
+   mode A, roll=10 -> unavailable     available=False reason=roll_too_large       psi=None       PASS
+   auto with f given == mode A        available=True  reason=ok                   psi=20.000000  PASS
+   auto without f == mode B           available=False reason=one_family_only      psi=None       PASS
+
+RESULT: PASS  (T1 roundtrip=True T2 sign=True T3 selfcal=True T4 unavailable=True T5 homography=True T6 estimate_angle=True)

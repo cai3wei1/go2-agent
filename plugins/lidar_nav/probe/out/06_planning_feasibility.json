@@ -1,0 +1,910 @@
+{
+  "probe": "06_planning_feasibility",
+  "obs_z_world": [
+    0.05,
+    0.55
+  ],
+  "calibration": {
+    "BODY_DIAGONAL_M": 0.4047838929601819,
+    "TURN_CLEARANCE_M": 0.5,
+    "WALK_CLEARANCE_M": 0.28
+  },
+  "latency": [
+    {
+      "path": "/lidar/points?limit=400",
+      "median_s": 0.011,
+      "min_s": 0.009,
+      "payload_bytes": 7884
+    },
+    {
+      "path": "/lidar/points?limit=300000",
+      "median_s": 0.025,
+      "min_s": 0.021,
+      "payload_bytes": 831745
+    },
+    {
+      "path": "/lidar/status",
+      "median_s": 0.001,
+      "min_s": 0.001,
+      "payload_bytes": 123
+    },
+    {
+      "path": "/status",
+      "median_s": 0.001,
+      "min_s": 0.001,
+      "payload_bytes": 1040
+    },
+    {
+      "path": "/sim/god?limit=300000",
+      "median_s": 0.079,
+      "min_s": 0.069,
+      "payload_bytes": 701286
+    }
+  ],
+  "map": {
+    "points": 42605,
+    "obstacle_band_points": 8566,
+    "start": [
+      -0.7,
+      1.6
+    ]
+  },
+  "planning": [
+    {
+      "res": 0.05,
+      "inflation": 0.28,
+      "grid": [
+        218,
+        150
+      ],
+      "free_frac": 0.886,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.34,
+          "straight_m": 1.34,
+          "ratio": 0.997,
+          "expansions": 998,
+          "start_used": [
+            -0.57,
+            1.68
+          ],
+          "goal_used": [
+            0.48,
+            0.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.58,
+          "straight_m": 3.39,
+          "ratio": 1.056,
+          "expansions": 5703,
+          "start_used": [
+            -0.57,
+            1.68
+          ],
+          "goal_used": [
+            2.48,
+            0.48
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 6.37,
+          "straight_m": 5.31,
+          "ratio": 1.199,
+          "expansions": 10507,
+          "start_used": [
+            -0.57,
+            1.68
+          ],
+          "goal_used": [
+            3.18,
+            -2.02
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.13,
+          "straight_m": 2.86,
+          "ratio": 1.096,
+          "expansions": 6265,
+          "start_used": [
+            -0.57,
+            1.68
+          ],
+          "goal_used": [
+            0.48,
+            -1.02
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.47,
+          "straight_m": 3.47,
+          "ratio": 1.289,
+          "expansions": 1328,
+          "start_used": [
+            -0.57,
+            1.68
+          ],
+          "goal_used": [
+            -3.02,
+            -1.02
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.4047838929601819,
+      "grid": [
+        218,
+        150
+      ],
+      "free_frac": 0.886,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.28,
+          "straight_m": 1.34,
+          "ratio": 0.954,
+          "expansions": 328,
+          "start_used": [
+            -0.47,
+            1.78
+          ],
+          "goal_used": [
+            0.48,
+            0.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.19,
+          "straight_m": 2.86,
+          "ratio": 1.116,
+          "expansions": 4980,
+          "start_used": [
+            -0.47,
+            1.78
+          ],
+          "goal_used": [
+            0.48,
+            -1.02
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.77,
+          "straight_m": 3.47,
+          "ratio": 1.375,
+          "expansions": 1263,
+          "start_used": [
+            -0.47,
+            1.78
+          ],
+          "goal_used": [
+            -3.02,
+            -1.02
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.5,
+      "grid": [
+        218,
+        150
+      ],
+      "free_frac": 0.886,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 0.95,
+          "straight_m": 1.34,
+          "ratio": 0.71,
+          "expansions": 219,
+          "start_used": [
+            -0.37,
+            1.23
+          ],
+          "goal_used": [
+            0.48,
+            0.98
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 2.6,
+          "straight_m": 2.86,
+          "ratio": 0.909,
+          "expansions": 4155,
+          "start_used": [
+            -0.37,
+            1.23
+          ],
+          "goal_used": [
+            0.48,
+            -1.02
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.35,
+          "straight_m": 3.47,
+          "ratio": 1.254,
+          "expansions": 1176,
+          "start_used": [
+            -0.37,
+            1.23
+          ],
+          "goal_used": [
+            -3.02,
+            -1.02
+          ],
+          "snap_goal_m": 0.04,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.28,
+      "grid": [
+        110,
+        76
+      ],
+      "free_frac": 0.794,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.39,
+          "straight_m": 1.34,
+          "ratio": 1.035,
+          "expansions": 309,
+          "start_used": [
+            -0.6,
+            1.7
+          ],
+          "goal_used": [
+            0.5,
+            1.0
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.6,
+          "straight_m": 3.39,
+          "ratio": 1.062,
+          "expansions": 1531,
+          "start_used": [
+            -0.6,
+            1.7
+          ],
+          "goal_used": [
+            2.5,
+            0.5
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 6.39,
+          "straight_m": 5.31,
+          "ratio": 1.203,
+          "expansions": 2805,
+          "start_used": [
+            -0.6,
+            1.7
+          ],
+          "goal_used": [
+            3.2,
+            -2.0
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.16,
+          "straight_m": 2.86,
+          "ratio": 1.103,
+          "expansions": 1661,
+          "start_used": [
+            -0.6,
+            1.7
+          ],
+          "goal_used": [
+            0.5,
+            -1.0
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.45,
+          "straight_m": 3.47,
+          "ratio": 1.283,
+          "expansions": 353,
+          "start_used": [
+            -0.6,
+            1.7
+          ],
+          "goal_used": [
+            -3.0,
+            -1.0
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.4047838929601819,
+      "grid": [
+        110,
+        76
+      ],
+      "free_frac": 0.794,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.33,
+          "straight_m": 1.34,
+          "ratio": 0.991,
+          "expansions": 162,
+          "start_used": [
+            -0.5,
+            1.8
+          ],
+          "goal_used": [
+            0.5,
+            1.0
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.21,
+          "straight_m": 2.86,
+          "ratio": 1.123,
+          "expansions": 1266,
+          "start_used": [
+            -0.5,
+            1.8
+          ],
+          "goal_used": [
+            0.5,
+            -1.0
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.79,
+          "straight_m": 3.47,
+          "ratio": 1.381,
+          "expansions": 315,
+          "start_used": [
+            -0.5,
+            1.8
+          ],
+          "goal_used": [
+            -3.0,
+            -1.0
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.5,
+      "grid": [
+        110,
+        76
+      ],
+      "free_frac": 0.794,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 0.97,
+          "straight_m": 1.34,
+          "ratio": 0.719,
+          "expansions": 53,
+          "start_used": [
+            -0.3,
+            1.4
+          ],
+          "goal_used": [
+            0.5,
+            1.0
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 2.69,
+          "straight_m": 2.86,
+          "ratio": 0.94,
+          "expansions": 979,
+          "start_used": [
+            -0.3,
+            1.4
+          ],
+          "goal_used": [
+            0.4,
+            -1.0
+          ],
+          "snap_goal_m": 0.1,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.5,
+          "straight_m": 3.47,
+          "ratio": 1.3,
+          "expansions": 293,
+          "start_used": [
+            -0.3,
+            1.4
+          ],
+          "goal_used": [
+            -3.0,
+            -1.0
+          ],
+          "snap_goal_m": 0.0,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.2,
+      "inflation": 0.28,
+      "grid": [
+        56,
+        39
+      ],
+      "free_frac": 0.738,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.25,
+          "straight_m": 1.34,
+          "ratio": 0.929,
+          "expansions": 73,
+          "start_used": [
+            -0.45,
+            1.65
+          ],
+          "goal_used": [
+            0.55,
+            1.05
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.5,
+          "straight_m": 3.39,
+          "ratio": 1.033,
+          "expansions": 374,
+          "start_used": [
+            -0.45,
+            1.65
+          ],
+          "goal_used": [
+            2.55,
+            0.45
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 6.15,
+          "straight_m": 5.31,
+          "ratio": 1.158,
+          "expansions": 693,
+          "start_used": [
+            -0.45,
+            1.65
+          ],
+          "goal_used": [
+            3.15,
+            -1.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 3.01,
+          "straight_m": 2.86,
+          "ratio": 1.053,
+          "expansions": 397,
+          "start_used": [
+            -0.45,
+            1.65
+          ],
+          "goal_used": [
+            0.55,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.55,
+          "straight_m": 3.47,
+          "ratio": 1.312,
+          "expansions": 73,
+          "start_used": [
+            -0.45,
+            1.65
+          ],
+          "goal_used": [
+            -3.05,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.2,
+      "inflation": 0.4047838929601819,
+      "grid": [
+        56,
+        39
+      ],
+      "free_frac": 0.738,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 1.08,
+          "straight_m": 1.34,
+          "ratio": 0.806,
+          "expansions": 18,
+          "start_used": [
+            -0.45,
+            1.25
+          ],
+          "goal_used": [
+            0.55,
+            1.05
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 2.53,
+          "straight_m": 2.86,
+          "ratio": 0.885,
+          "expansions": 265,
+          "start_used": [
+            -0.45,
+            1.25
+          ],
+          "goal_used": [
+            0.35,
+            -0.95
+          ],
+          "snap_goal_m": 0.16,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.43,
+          "straight_m": 3.47,
+          "ratio": 1.278,
+          "expansions": 63,
+          "start_used": [
+            -0.45,
+            1.25
+          ],
+          "goal_used": [
+            -3.05,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "res": 0.2,
+      "inflation": 0.5,
+      "grid": [
+        56,
+        39
+      ],
+      "free_frac": 0.738,
+      "rows": [
+        {
+          "ok": true,
+          "path_m": 0.88,
+          "straight_m": 1.34,
+          "ratio": 0.657,
+          "expansions": 14,
+          "start_used": [
+            -0.25,
+            1.25
+          ],
+          "goal_used": [
+            0.55,
+            1.05
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "no path",
+          "goal": [
+            3.2,
+            -2.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 2.45,
+          "straight_m": 2.86,
+          "ratio": 0.856,
+          "expansions": 227,
+          "start_used": [
+            -0.25,
+            1.25
+          ],
+          "goal_used": [
+            0.35,
+            -0.95
+          ],
+          "snap_goal_m": 0.16,
+          "goal": [
+            0.5,
+            -1.0
+          ]
+        },
+        {
+          "ok": true,
+          "path_m": 4.46,
+          "straight_m": 3.47,
+          "ratio": 1.288,
+          "expansions": 67,
+          "start_used": [
+            -0.25,
+            1.25
+          ],
+          "goal_used": [
+            -3.05,
+            -0.95
+          ],
+          "snap_goal_m": 0.07,
+          "goal": [
+            -3.0,
+            -1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "live map is odometry-smeared (probe 01/05); a stale ghost can block a cell that is free in truth, so this is a lower bound on planning success for a map of this quality"
+}

@@ -1,0 +1,11 @@
+01_geometry_check -- formula vs the simulator's exact pinhole projection
+frame 640x360, fov_h=95.33 deg, f=291.535121 px, c=(320.0, 180.0)
+
+  yaw= -80.0  y_family(theta=90deg)  u_proj=    371.405508  u_formula=    371.405508  diff=0.000e+00 px
+  yaw= -35.0  x_family(theta=0deg)   u_proj=    115.864910  u_formula=    115.864910  diff=0.000e+00 px
+  yaw=  +0.0  x_family(theta=0deg)   u_proj=    320.000000  u_formula=    320.000000  diff=0.000e+00 px
+  yaw= +20.0  x_family(theta=0deg)   u_proj=    426.110106  u_formula=    426.110106  diff=-0.000e+00 px
+  yaw= +45.0  x_family(theta=0deg)   u_proj=    611.535121  u_formula=    611.535121  diff=-0.000e+00 px
+  yaw= +80.0  y_family(theta=90deg)  u_proj=    268.594492  u_formula=    268.594492  diff=0.000e+00 px
+
+max |diff| over 6 checks: 0.000e+00 px

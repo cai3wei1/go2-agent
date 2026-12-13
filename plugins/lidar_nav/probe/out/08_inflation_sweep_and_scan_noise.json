@@ -1,0 +1,109 @@
+{
+  "probe": "08_inflation_sweep_and_scan_noise",
+  "inflation_sweep": [
+    {
+      "res": 0.05,
+      "inflation": 0.4,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.42,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.44,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.45,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.46,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.48,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.05,
+      "inflation": 0.5,
+      "ok": 0,
+      "fails": [
+        "no path",
+        "no path",
+        "no path",
+        "no path",
+        "no path"
+      ]
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.4,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.42,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.44,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.45,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.46,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.48,
+      "ok": 5,
+      "fails": []
+    },
+    {
+      "res": 0.1,
+      "inflation": 0.5,
+      "ok": 4,
+      "fails": [
+        "no path"
+      ]
+    }
+  ],
+  "single_scan_noise": {
+    "voxels": 1394,
+    "points_z_above_0.10": 1304,
+    "dist_p50_m": 0.0,
+    "dist_p90_m": 0.04,
+    "dist_p99_m": 0.04,
+    "dist_max_m": 0.0414,
+    "frac_within_0.05m": 1.0,
+    "frac_within_0.10m": 1.0,
+    "frac_within_0.15m": 1.0,
+    "unique_z_values": 50
+  }
+}

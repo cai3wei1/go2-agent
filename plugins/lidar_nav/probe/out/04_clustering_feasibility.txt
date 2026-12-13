@@ -1,0 +1,64 @@
+== Ground truth bookkeeping ==
+  seed objects: 11; objects with collidable boxes: 10; no boxes: ['door-north'] (the closed door is one: catalog.get('door') is None, and world.SimObject.boxes() returns [] before reaching its door branch)
+    sofa       sofa    centre=(-3.20,2.30) size=1.90x0.85 yaw=0.0 height=0.82
+    table      table   centre=(-1.40,1.00) size=1.21x0.81 yaw=11.5 height=0.76
+    chair-1    chair   centre=(-1.40,2.00) size=0.46x0.46 yaw=179.9 height=0.90
+    chair-2    chair   centre=(-2.30,0.90) size=0.46x0.46 yaw=-90.0 height=0.90
+    cabinet    cabinet centre=(4.10,0.40) size=0.92x0.47 yaw=-90.0 height=1.84
+    fridge     fridge  centre=(4.08,-1.60) size=0.70x0.75 yaw=-90.0 height=1.85
+    box        box     centre=(2.40,-1.20) size=0.42x0.43 yaw=28.6 height=0.35
+    plant      plant   centre=(-4.10,-1.92) size=0.60x0.56 yaw=0.0 height=1.30
+    trash      trash   centre=(2.92,1.90) size=0.35x0.32 yaw=0.0 height=0.56
+    person     person  centre=(0.10,2.20) size=0.24x0.56 yaw=179.9 height=1.72
+
+== Object-to-wall gap (why wall removal must come before clustering) ==
+  fridge     gap=-0.010 m  <-- within one 0.05 voxel + tolerance, DBSCAN will merge with wall
+  plant      gap=0.040 m  <-- within one 0.05 voxel + tolerance, DBSCAN will merge with wall
+  cabinet    gap=0.105 m  <-- within one 0.05 voxel + tolerance, DBSCAN will merge with wall
+  sofa       gap=0.215 m
+  person     gap=0.460 m
+  chair-1    gap=0.710 m
+  trash      gap=0.880 m
+  table      gap=1.423 m
+  box        gap=1.451 m
+  chair-2    gap=1.810 m
+
+== Clustering input: world z in [0.10, 2.45] -> 39074 points (floor and ceiling removed) ==
+   eps min_s clusters noise% objs found merged  largest
+  0.08     3        5   0.0%          4      0    28696
+  0.08     5        5   0.0%          4      0    28696
+  0.08    10       10   0.6%          6      1    28552
+  0.10     3        5   0.0%          4      0    28696
+  0.10     5        5   0.0%          4      0    28696
+  0.10    10        9   0.2%          6      1    28604
+  0.12     3        5   0.0%          4      0    28696
+  0.12     5        5   0.0%          4      0    28696
+  0.12    10        5   0.0%          4      0    28696
+  0.15     3        5   0.0%          4      0    28696
+  0.15     5        5   0.0%          4      0    28696
+  0.15    10        5   0.0%          4      0    28696
+  0.20     3        4   0.0%          3      0    28696
+  0.20     5        4   0.0%          3      0    28696
+  0.20    10        4   0.0%          3      0    28696
+
+== OBB method comparison on eps=0.12, min_samples=5 ==
+  object      pts method   yaw_err   L_err   W_err
+  sofa       1144 PCA         -6.3    0.33    0.13
+  sofa       1144 minRect      0.0    0.35    0.35
+  table      1149 PCA         -2.3    0.14    0.05
+  table      1149 minRect     -0.7    0.30    0.22
+  chair-1     430 PCA         42.3    0.21    0.15
+  chair-1     430 minRect      0.1    0.34    0.19
+  chair-2     288 PCA         14.6    0.26    0.17
+  chair-2     288 minRect     -0.0    0.34    0.19
+  cabinet     993 PCA        -26.5    0.32    0.25
+  cabinet     993 minRect     -5.2    0.45    0.27
+  fridge       12  -- too few points
+  box           0  -- too few points
+  plant       878 PCA         35.9    0.50    0.20
+  plant       878 minRect      0.0    0.40    0.39
+  trash       327 PCA         32.4    0.29    0.27
+  trash       327 minRect      0.0    0.35    0.38
+  person     1072 PCA         12.8    0.28   -0.31
+  person     1072 minRect      0.1    0.46   -0.21
+

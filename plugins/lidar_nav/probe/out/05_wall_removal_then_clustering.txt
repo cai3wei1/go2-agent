@@ -1,0 +1,58 @@
+== Input: live map 42309 points; above floor -> 39200 ==
+  tall band z in (0.8, 2.4): 29202 points -> 158x215 image at 0.05 m; HoughLinesP segments: 44
+  merged into 21 lines (length >= 1.2 m):
+    angle=   0.0 deg length= 9.00 m from ( -4.50,  2.95) to (  4.50,  2.85)
+    angle=  -2.4 deg length= 6.36 m from ( -4.75, -2.75) to (  1.60, -3.05)
+    angle=  -8.7 deg length= 6.34 m from ( -5.25, -2.20) to (  1.00, -3.25)
+    angle=  -9.1 deg length= 6.03 m from ( -5.05, -2.40) to (  0.90, -3.35)
+    angle=  88.3 deg length= 5.90 m from ( -4.55, -2.90) to ( -4.45,  3.00)
+    angle=  -1.5 deg length= 3.90 m from ( -4.45,  3.10) to ( -0.55,  3.00)
+    angle= -90.0 deg length= 3.80 m from (  1.60,  0.70) to (  1.45, -3.10)
+    angle= -90.0 deg length= 3.80 m from (  1.70,  0.80) to (  1.70, -3.00)
+    angle= -90.0 deg length= 3.40 m from (  1.35,  0.20) to (  1.20, -3.20)
+    angle=  90.0 deg length= 3.35 m from (  4.30, -0.60) to (  4.35,  2.75)
+    angle=  -1.0 deg length= 2.95 m from (  1.60,  2.75) to (  4.55,  2.70)
+    angle= -15.0 deg length= 2.90 m from ( -5.55, -1.80) to ( -2.75, -2.55)
+    angle= -90.0 deg length= 2.60 m from (  1.10, -0.70) to (  1.00, -3.30)
+    angle=  88.9 deg length= 2.60 m from ( -4.55,  0.25) to ( -4.50,  2.85)
+    angle=  -2.2 deg length= 2.55 m from ( -4.30,  3.35) to ( -1.75,  3.25)
+    angle=   0.0 deg length= 2.35 m from ( -4.50, -2.90) to ( -2.15, -2.95)
+    angle=  88.1 deg length= 1.50 m from (  4.20, -0.75) to (  4.25,  0.75)
+    angle=  -9.8 deg length= 1.47 m from ( -4.50, -2.25) to ( -3.05, -2.50)
+    angle=  85.9 deg length= 1.40 m from (  4.45,  1.35) to (  4.55,  2.75)
+    angle=  85.8 deg length= 1.35 m from ( -4.80, -2.65) to ( -4.70, -1.30)
+    angle=  -6.6 deg length= 1.31 m from ( -4.20,  3.60) to ( -2.90,  3.45)
+
+== Wall removal at 0.12 m: removed 31474 (80.3%), kept 7726 ==
+  per-object surviving points (truth association +-0.10 m):
+    sofa         655 ->   655
+    table       1042 ->  1042
+    chair-1      367 ->   367
+    chair-2      169 ->   169
+    cabinet      747 ->   328
+    fridge         5 ->     5
+    box            0 ->     0
+    plant        384 ->   126
+    trash        211 ->   211
+    person      1031 ->  1031
+
+== DBSCAN after wall removal ==
+   eps clusters>=20 noise% objs found  largest
+  0.08           21   0.3%          7     1241
+  0.10           21   0.2%          7     1241
+  0.12           18   0.2%          7     1347
+  0.15           17   0.2%          7     1456
+  0.20           15   0.1%          6     1688
+
+== OBB (cv2.minAreaRect) on wall-removed clusters, eps=0.12 ==
+  truth id   cluster pts ctr err yaw err  L err  W err  H err
+  sofa               735    0.18     0.0   0.25   0.10  -0.02
+  table             1255    0.21   -11.5   0.69   0.34   0.14
+  chair-1            433    0.09   -12.4   0.27   0.17   0.00
+  chair-2             --   not recovered
+  cabinet            673    0.72   -14.1   1.00   0.31  -0.04
+  fridge              --   not recovered
+  box                 --   not recovered
+  plant              146    0.32     0.0   0.30  -0.06   0.25
+  trash             1347    0.33     0.0   1.50   1.53   1.89
+  person            1089    0.13     0.1   0.51  -0.21  -0.02

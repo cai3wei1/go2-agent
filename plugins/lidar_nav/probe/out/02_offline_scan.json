@@ -1,0 +1,509 @@
+{
+  "probe": "02_offline_scan",
+  "room_inner": [
+    -4.44,
+    4.44,
+    -2.94,
+    2.94
+  ],
+  "room_outer": [
+    -4.56,
+    4.56,
+    -3.06,
+    3.06
+  ],
+  "live_yaw_error_deg": 14.79,
+  "E1": {
+    "spawn(0,0,0)": {
+      "voxels_added_first_scan": 1409,
+      "map_voxels_total": 1409,
+      "world_extent": {
+        "x": [
+          -4.5,
+          4.45
+        ],
+        "y": [
+          -3.0,
+          3.0
+        ],
+        "z": [
+          0.0,
+          2.6
+        ]
+      },
+      "body_extent": {
+        "x": [
+          -4.5,
+          4.45
+        ],
+        "y": [
+          -3.0,
+          3.0
+        ],
+        "z": [
+          -0.3,
+          2.3
+        ]
+      },
+      "z_hist": {
+        "0.0": 31,
+        "0.05": 61,
+        "0.1": 10,
+        "0.15": 19,
+        "0.2": 54,
+        "0.3": 3,
+        "0.45": 57,
+        "0.5": 156
+      }
+    },
+    "live_true(-0.704,1.596,96.38deg)": {
+      "voxels_added_first_scan": 1186,
+      "map_voxels_total": 1186,
+      "world_extent": {
+        "x": [
+          -4.5,
+          4.45
+        ],
+        "y": [
+          -3.0,
+          3.0
+        ],
+        "z": [
+          0.0,
+          2.6
+        ]
+      },
+      "body_extent": {
+        "x": [
+          -4.791,
+          1.762
+        ],
+        "y": [
+          -5.267,
+          4.228
+        ],
+        "z": [
+          -0.3,
+          2.3
+        ]
+      },
+      "z_hist": {
+        "0.0": 6,
+        "0.05": 14,
+        "0.1": 11,
+        "0.15": 7,
+        "0.2": 23,
+        "0.25": 20,
+        "0.3": 17,
+        "0.35": 4
+      }
+    }
+  },
+  "E2": [
+    {
+      "scan": 1,
+      "voxels": 1409,
+      "added": 1409
+    },
+    {
+      "scan": 2,
+      "voxels": 1417,
+      "added": 8
+    },
+    {
+      "scan": 3,
+      "voxels": 1431,
+      "added": 14
+    },
+    {
+      "scan": 6,
+      "voxels": 1465,
+      "added": 16
+    },
+    {
+      "scan": 11,
+      "voxels": 1527,
+      "added": 14
+    },
+    {
+      "scan": 21,
+      "voxels": 1621,
+      "added": 9
+    },
+    {
+      "scan": 51,
+      "voxels": 1857,
+      "added": 6
+    },
+    {
+      "scan": 101,
+      "voxels": 2129,
+      "added": 2
+    },
+    {
+      "scan": 120,
+      "voxels": 2221,
+      "added": 4
+    }
+  ],
+  "E3": [
+    {
+      "points": 1194,
+      "outside_outer_box": 0,
+      "outside_frac": 0.0,
+      "max_excursion_m": -0.06,
+      "p99_excursion_m": -0.11,
+      "yaw_error_deg": 0.0,
+      "predicted_displacement_at_6m_m": 0.0
+    },
+    {
+      "points": 1208,
+      "outside_outer_box": 0,
+      "outside_frac": 0.0,
+      "max_excursion_m": -0.06,
+      "p99_excursion_m": -0.06,
+      "yaw_error_deg": 0.5,
+      "predicted_displacement_at_6m_m": 0.052
+    },
+    {
+      "points": 1213,
+      "outside_outer_box": 6,
+      "outside_frac": 0.0049,
+      "max_excursion_m": 0.04,
+      "p99_excursion_m": -0.01,
+      "yaw_error_deg": 2.0,
+      "predicted_displacement_at_6m_m": 0.209
+    },
+    {
+      "points": 1243,
+      "outside_outer_box": 101,
+      "outside_frac": 0.0813,
+      "max_excursion_m": 0.29,
+      "p99_excursion_m": 0.19,
+      "yaw_error_deg": 5.0,
+      "predicted_displacement_at_6m_m": 0.523
+    },
+    {
+      "points": 1196,
+      "outside_outer_box": 223,
+      "outside_frac": 0.1865,
+      "max_excursion_m": 0.64,
+      "p99_excursion_m": 0.49,
+      "yaw_error_deg": 10.0,
+      "predicted_displacement_at_6m_m": 1.042
+    },
+    {
+      "points": 1215,
+      "outside_outer_box": 284,
+      "outside_frac": 0.2337,
+      "max_excursion_m": 0.94,
+      "p99_excursion_m": 0.733,
+      "yaw_error_deg": 14.79,
+      "predicted_displacement_at_6m_m": 1.532
+    }
+  ],
+  "E4": {
+    "poses": 8,
+    "scans": 40,
+    "map_voxels": 14581,
+    "outside": {
+      "points": 14581,
+      "outside_outer_box": 1,
+      "outside_frac": 0.0001,
+      "max_excursion_m": 0.04,
+      "p99_excursion_m": -0.06
+    },
+    "objects": [
+      {
+        "id": "door-north",
+        "kind": "door",
+        "points": 0,
+        "note": "no boxes (open door)"
+      },
+      {
+        "id": "sofa",
+        "kind": "sofa",
+        "truth_xy": [
+          -3.2,
+          2.3
+        ],
+        "truth_footprint_m": [
+          1.9,
+          0.85
+        ],
+        "truth_height_m": 0.82,
+        "points": 314,
+        "z_observed": [
+          0.0,
+          0.8
+        ],
+        "z_span": 0.8,
+        "xy_observed": {
+          "x": [
+            -4.1,
+            -2.2
+          ],
+          "y": [
+            1.85,
+            2.75
+          ]
+        },
+        "unique_voxels": 314,
+        "z_layers_occupied": 10,
+        "z_layers_expected": 16
+      },
+      {
+        "id": "table",
+        "kind": "table",
+        "truth_xy": [
+          -1.4,
+          1.0
+        ],
+        "truth_footprint_m": [
+          1.21,
+          0.81
+        ],
+        "truth_height_m": 0.76,
+        "points": 482,
+        "z_observed": [
+          0.0,
+          0.8
+        ],
+        "z_span": 0.8,
+        "xy_observed": {
+          "x": [
+            -2.05,
+            -0.7
+          ],
+          "y": [
+            0.45,
+            1.5
+          ]
+        },
+        "unique_voxels": 482,
+        "z_layers_occupied": 17,
+        "z_layers_expected": 15
+      },
+      {
+        "id": "chair-1",
+        "kind": "chair",
+        "truth_xy": [
+          -1.4,
+          2.0
+        ],
+        "truth_footprint_m": [
+          0.46,
+          0.46
+        ],
+        "truth_height_m": 0.9,
+        "points": 89,
+        "z_observed": [
+          0.0,
+          0.8
+        ],
+        "z_span": 0.8,
+        "xy_observed": {
+          "x": [
+            -1.65,
+            -1.15
+          ],
+          "y": [
+            1.75,
+            2.25
+          ]
+        },
+        "unique_voxels": 89,
+        "z_layers_occupied": 13,
+        "z_layers_expected": 18
+      },
+      {
+        "id": "chair-2",
+        "kind": "chair",
+        "truth_xy": [
+          -2.3,
+          0.9
+        ],
+        "truth_footprint_m": [
+          0.46,
+          0.46
+        ],
+        "truth_height_m": 0.9,
+        "points": 125,
+        "z_observed": [
+          0.0,
+          0.9
+        ],
+        "z_span": 0.9,
+        "xy_observed": {
+          "x": [
+            -2.55,
+            -2.0
+          ],
+          "y": [
+            0.65,
+            1.2
+          ]
+        },
+        "unique_voxels": 125,
+        "z_layers_occupied": 16,
+        "z_layers_expected": 18
+      },
+      {
+        "id": "cabinet",
+        "kind": "cabinet",
+        "truth_xy": [
+          4.1,
+          0.4
+        ],
+        "truth_footprint_m": [
+          0.92,
+          0.47
+        ],
+        "truth_height_m": 1.84,
+        "points": 18,
+        "z_observed": [
+          0.5,
+          1.7
+        ],
+        "z_span": 1.2,
+        "xy_observed": {
+          "x": [
+            3.85,
+            3.9
+          ],
+          "y": [
+            0.7,
+            0.85
+          ]
+        },
+        "unique_voxels": 18,
+        "z_layers_occupied": 3,
+        "z_layers_expected": 37
+      },
+      {
+        "id": "fridge",
+        "kind": "fridge",
+        "truth_xy": [
+          4.1,
+          -1.6
+        ],
+        "truth_footprint_m": [
+          0.7,
+          0.75
+        ],
+        "truth_height_m": 1.85,
+        "points": 0
+      },
+      {
+        "id": "box",
+        "kind": "box",
+        "truth_xy": [
+          2.4,
+          -1.2
+        ],
+        "truth_footprint_m": [
+          0.42,
+          0.43
+        ],
+        "truth_height_m": 0.35,
+        "points": 0
+      },
+      {
+        "id": "plant",
+        "kind": "plant",
+        "truth_xy": [
+          -4.1,
+          -1.9
+        ],
+        "truth_footprint_m": [
+          0.6,
+          0.56
+        ],
+        "truth_height_m": 1.3,
+        "points": 116,
+        "z_observed": [
+          0.0,
+          1.25
+        ],
+        "z_span": 1.25,
+        "xy_observed": {
+          "x": [
+            -4.45,
+            -3.8
+          ],
+          "y": [
+            -2.2,
+            -1.6
+          ]
+        },
+        "unique_voxels": 116,
+        "z_layers_occupied": 12,
+        "z_layers_expected": 26
+      },
+      {
+        "id": "trash",
+        "kind": "trash",
+        "truth_xy": [
+          2.9,
+          1.9
+        ],
+        "truth_footprint_m": [
+          0.35,
+          0.32
+        ],
+        "truth_height_m": 0.56,
+        "points": 66,
+        "z_observed": [
+          0.05,
+          0.55
+        ],
+        "z_span": 0.5,
+        "xy_observed": {
+          "x": [
+            2.7,
+            3.1
+          ],
+          "y": [
+            1.7,
+            2.05
+          ]
+        },
+        "unique_voxels": 66,
+        "z_layers_occupied": 5,
+        "z_layers_expected": 11
+      },
+      {
+        "id": "person",
+        "kind": "person",
+        "truth_xy": [
+          0.1,
+          2.2
+        ],
+        "truth_footprint_m": [
+          0.24,
+          0.56
+        ],
+        "truth_height_m": 1.72,
+        "points": 334,
+        "z_observed": [
+          0.05,
+          1.75
+        ],
+        "z_span": 1.7,
+        "xy_observed": {
+          "x": [
+            -0.05,
+            0.25
+          ],
+          "y": [
+            1.9,
+            2.35
+          ]
+        },
+        "unique_voxels": 334,
+        "z_layers_occupied": 30,
+        "z_layers_expected": 34
+      }
+    ]
+  }
+}

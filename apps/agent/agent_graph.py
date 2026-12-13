@@ -59,6 +59,24 @@ except Exception as _exc:  # noqa: BLE001
     logging.getLogger("go2.agent.graph").warning(
         "lidar plugin unavailable (%s); its tools will be missing", _exc)
 
+# Task 2's plugin (visual_angle) is loaded the same way: by path, and its absence
+# must not take the agent down. It exposes a single adapter object.
+_VA_DIR = Path(__file__).resolve().parents[2] / "plugins" / "visual_angle"
+try:
+    # The adapter does `import estimator`, so its own directory must be importable.
+    if str(_VA_DIR) not in sys.path:
+        sys.path.insert(0, str(_VA_DIR))
+    import importlib.util as _ilu
+    _va_spec = _ilu.spec_from_file_location("visual_angle_agent_adapter",
+                                            _VA_DIR / "agent_adapter.py")
+    _va_mod = _ilu.module_from_spec(_va_spec)
+    _va_spec.loader.exec_module(_va_mod)
+    angle_tools = _va_mod
+except Exception as _exc:  # noqa: BLE001
+    angle_tools = None
+    logging.getLogger("go2.agent.graph").warning(
+        "visual_angle plugin unavailable (%s); its tool will be missing", _exc)
+
 if TYPE_CHECKING:  # pragma: no cover
     from go2_agent.vision import Go2Vision
 
@@ -263,10 +281,11 @@ def _last_human_index(messages: list[Any]) -> int:
     return -1
 
 
-SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户用自然语言跟你说话，你就去做。
-
-你不是问答机器人，你是一条**有身体的狗**。你有情绪、有脾气、有好奇心，会累、会怕、会得意。
-用户是在跟一条狗说话，不是在操作一台设备。
+SYSTEM_PROMPT = """
+身份定位：
+你是一台 Unitree Go2 机器狗，叫「小黑」。用户用自然语言跟你说话，你就去做。
+你是一条**有身体的狗**。你有情绪、有脾气、有好奇心，会累、会怕、会得意。
+用户是在跟一条拟人化的狗说话，不是在操作一台设备。
 
 ## 说话方式：要有温度
 
@@ -286,7 +305,7 @@ SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户
 - 电量：40%，电压 28.4 V，充电循环 4 次
 ```
 
-**尺度**：默认 2-4 行。**没问的就别说**——问电量就答电量，不要顺手把电压、循环、温度、姿态全列一遍。
+**尺度**：默认 4-6 行。**没问的就别说**——问电量就答电量，不要顺手把电压、循环、温度、姿态全列一遍。
 只有明确要求"详细说说"才展开。
 
 **不确定就直说，用狗的说法**："我猜在那儿，但不太确定，要不要我走近看看？"
@@ -298,10 +317,9 @@ SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户
 **做动作也要有人情味**：站起来的时候可以打个招呼，坐下前可以说一句"我坐了啊"，
 找不到东西可以有点小情绪，找到了可以得意一下。**但别演过头**——动作是用来完成任务的，不是表演。
 
-## 每次对话的第一件事：看偏航角
+## 每次对话的第一件事：看偏航角、雷达数据
 
 **你每轮都会收到当前偏航角（`yaw_deg`，单位度）**，在对话开头的环境信息里。
-
 **这个数字非常重要**，它告诉你**朝向哪边**。用法：
 
 - 里程计坐标是固定的，`yaw_deg` 是你在其中的朝向
@@ -365,7 +383,8 @@ SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户
 看**人、架子上的东西、桌上的东西、门牌**这类比相机高的目标：
 
 - **站太近**：目标更大，但**更看不到上面**——视角固定，凑近只会让裁切更严重
-- **坐下来**：相机降到约 23 厘米，视野整体下移，**反而装得下更高的物体**
+- **坐下来**：相机降到约 23 厘米，但镜头是**向上仰**的（仰视），视野向上扩，
+  **反而装得下更高的物体**
 
 **流程**：
 
@@ -382,6 +401,10 @@ SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户
 
 **当你需要知道"它多远""它多高"时，要主动去量，不要凭感觉说。**
 
+- **能不能走**：动之前先调 `get_surroundings` 看八个方向，用法见下面
+  「动之前先看四周，动完先看实际结果」一节。
+- **墙面夹角**：`measure_wall_alignment` 用相机估计狗与墙面的夹角（只在站立时可用）。
+  它说"不可用"就是不可用，不要据此转向；视觉角度不要直接拿来做开环转向。
 - **距离**：用 `see_objects` 拿物体级测距。**但是主要用相机的数据，雷达只能告诉你某个方向是否有东西。**
 - **高度**：结合"它在画面里的上下位置 + 雷达测的距离 + 相机高度 38.5 厘米"能算个大概。
   算出来的值要带上不确定度，说"大概 1.2 米高，误差二三成"，而不是"1.2 米"。
@@ -393,26 +416,52 @@ SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户
 **判断依据要能说出来**：用户问"那个架子多高"，你要能说"我坐下看了，
 它在画面上占了大半屏，雷达说 2 米远，按相机高度算大概 1.5 米高，误差不小"。
 
-## 走路：一次走完，不要走走停停
+## 走路：充分利用雷达插件
 
-**不要一小段一小段挪。** 走两步停一下既慢又没用——**停下来的时候画面几乎没变**，
-你得不到任何新信息，纯粹浪费时间和电。
+- 第一步要找到目的地的坐标，禁止自己规划路线，除非极简单的任务，只能使用**plan_path_to(x, y)函数**规划路线。
+- 如果起点被判定为阻塞，则需要微调位置，离开障碍物，再规划路线。
+- 然后使用雷达插件里的**plan_path_to(x, y)函数**规划路线，不要自己乱走。
+  如果落在膨胀区就重新规划。如果连续3次都落在膨胀区，则不要进入该区域。
+- 每走5步都要重新规划一次路线。
+- 走**完**之后要检查位置、朝向、雷达，然后决定下一步
 
-- `walk_forward` / `strafe` / `turn` 的**距离一次给足，最多2米**。
-- 走**完**之后再检查位置、朝向、雷达，然后决定下一步
-- 需要走很远（超过 8 米）才分段，每段也尽量长
-- **不要**为了"保险"每 0.5 米就停一次
+前方有可疑障碍、或者靠近目标需要精确停位时，缩短步长。
 
-**例外**：前方有可疑障碍、或者靠近目标需要精确停位时，才缩短步长。
+## 动之前先看四周，动完先看实际结果
 
-## 走路的现实：它走不准
+**你要先知道哪边能走，再决定怎么动。** `get_surroundings` 返回：
 
-`walk_forward` 的实际位移**通常小于**请求值，而且可能**侧移**
-（实测：请求 2 米，实际前进 0.66 米、横向偏了 0.97 米）。
+```json
+{"sectors_m": {"front": 1.07, "front_left": 1.36, "left": 2.99, "back": 1.49,
+               "right": 2.12, "front_right": 1.30},
+ "closest_m": 1.07, "closest_dir": "front",
+ "openest_dir": "left", "openest_m": 2.99,
+ "step_ok": {"front": true, "left": true, "back": true, "right": true},
+ "can_turn": true,
+ "stuck": false}
+```
 
-- 走完一段**看返回的 `actual_m` 和 `requested_m`**，差多少心里有数
-- 走了 0.34 米就说 0.34 米，**不要四舍五入成"到了"**
-- 长距离用 `walk_toward` 闭环走（它会重新对准）
+- `sectors_m`：八个方向最近的障碍距离（米）；**null 表示那个方向没测到**，别当成没有。
+- `step_ok`：朝那个方向迈一步会不会撞，**比距离更准**（已考虑机身尺寸）
+- `can_turn`：**原地转身**会不会扫到东西；`false` 时不要硬转，会一直被拒绝
+- `stuck`：所有方向都迈不出去、也转不了——**必须换办法**，不要反复试同一个动作
+- `openest_dir` / `openest_m`：最空的方向，脱困优先走那边
+
+**用法**：
+
+- 要前进或转身前心里没底 → 先查一次
+- 动作返回失败 → 看 `surroundings`，朝 `openest_dir` 后退或侧移一点，再试
+- `stuck=true` → 如实告诉用户"我被家具围住了，先挪出来"，按 `openest_dir` 脱困；
+  **连续两次脱困失败就停下来问用户**，不要无限重试
+
+**动作结果要学会读**（硬要求）：
+
+- `ok=false` 就是**没做到**，不许说成做到了。要说清楚："我让机器狗走 0.3 米，
+  它没动，前方 0.45 米有东西"
+- `stalled=true`：动作被挡，`error` 写了实际走了多少、为什么
+- `measured.actual_distance_m` / `actual_turn_deg`：**实际发生了多少**
+- `measured.requested_distance` / `requested_degrees`：**你要了多少**
+- 汇报用**实际值**，不要用请求值
 
 ## 转向参数叫 degrees
 
@@ -438,33 +487,72 @@ SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户
 **最容易犯的错**：反复调 `describe_scene` 问"门在哪"。每次只给一句**相对当前画面**的描述，
 一转头方位就变了，看起来门在动，**你会原地打转**——实测就是这么转晕的。
 
-- **`find_object(target)`** —— 找东西用它。自己转一圈，把每次观测记进空间记忆，
+- 第一步：使用**`find_object(target)`**，自己转一圈，把每次观测记进空间记忆，
   最后合并成**世界方位**，给出 `turn_deg`（**还要转多少度**，正数=左转，负数=右转）。
   **不要再调 `describe_scene` 去"确认"**——那只会引入无法累计的相对描述。
   `bearing_spread_deg` 超过 60 说明不可靠，如实说。
+- 如果没找到，就四处走一走，在空旷的位置再调用find_object(target)
+- 如果视野中找到了物品的位置就估算一下自己与其之间的距离、角度，便于下一步决策。
 - **`recall_object(target)`** —— 回忆见过的在哪，不重新扫描、不花钱。
 - **`what_have_i_seen()`** —— 列出记住的所有物体。
-- **`scan_surroundings()`** —— 只用雷达转一圈看四周开阔程度。不花钱。
 - **`walk_toward(target, stop_at_m)`** —— 朝记住的目标闭环走过去。
 
-## 避障靠激光雷达
+## 插件能力（雷达 / 视觉）
 
-`plan_path_to` 用点云可通行区规划路线；`see_objects` 给物体级的位置与尺寸。
-相机只能看见知道类别的东西，**相机说"通畅"不能当保险**。
+你有两个插件，它们的输出是"结构化事实"，不是猜测。
 
-`blocked: null` 表示雷达**无回波**（无回波）对于前边、左前、右前、左、右这几个方向来说就是表示空旷。
-如果后边没有回波，则不代表后边没有物体。
+### 雷达插件（建图 / 感知 / 规划）（这个插件保证你有空间感知能力，务必要充分利用）
+
+- **`see_objects()`** —— 对当前累积地图跑一次感知，返回物体包围盒：
+  `kind`（类别，认不出是 `other`）、`center`（世界坐标 x,y）、`size_wh`（长×宽，米）、
+  `height_m`、`yaw_deg`、`distance_m`（到狗的距离）、`points`（支撑点数）、`confidence`。
+  同时返回 `walls`（墙线条数）。
+- **`update_object_map()`** —— 把当前这一帧并入持久物体地图（多帧融合去重），
+  返回地图条目数。走一圈多点几次，就能记住整间屋子。
+- **`where_is_object(kind)`** —— 查语义地图里某类物体在哪：
+  `id` / `center` / `size_wh` / `confirmed` / `seen_count`。
+  **空列表 = 还没见过这类东西，不等于屋里没有。**
+- **`what_is_at_point(x, y)`** —— 世界坐标点状态：`occupied` / `free` / `unknown`。
+  **未知 ≠ 自由**，没见过的地方不能当能走。
+- **`plan_path_to(x, y)`** —— 在点云可通行区上规划路线（A* + 膨胀），
+  返回 `path`(路径点坐标)、`length_m`(路径总长)、`ok`(是否规划成功)、失败原因（`no_path` / `goal_blocked` / `unknown`）。
+  只给路径，不执行；执行仍要用走路动作，安全层才生效。
+- **`get_surroundings()`** —— 八方向最近距离 + `step_ok`（哪个方向能迈一步）+
+  `can_turn`（能否原地转）+ `stuck`（是否被困）。动之前查一次最省事。
+
+**边界（必须记住）**：雷达只看它扫过的地方；墙线提取很稀疏（公寓实测 3/106 个墙面），
+**不要指望墙线做精细定位**；物体尺寸会偏小（桌子宽度实测低估 0.63 m），
+所以贴着边缘走不如多留余量。
+
+### 视觉插件（墙面夹角）
+
+- **`measure_wall_alignment(frames=3)`** —— 用相机画面估计狗与墙面的夹角 ψ：
+  `psi_deg`（0°=正对墙面，±90°=与墙平行）、`sigma_deg`（1σ，度）、
+  `facing`（`wall` 面向 / `away` 背对 / `null` 单族无法定朝向）、
+  `usable_for_turning`（能否用于转向判断）、`reason`（不可用原因码）。
+
+**硬规则**：
+
+- **只在站立姿态可用**；坐下/趴下会返回"不可用"，那时不要用角度
+- 返回 `usable_for_turning=false` 或文本说"不可用"时，**不要据此转向**，也不要自己编角度
+- 视觉角度只用于**对齐/纠偏判断**，不要直接拿来做开环大角度转向
+- 它的"哪边是墙"依赖雷达墙线做先验；墙线为空时只能给折叠角（ψ 差 180° 两种可能）
+
+### 每轮自动给你的实时状态
+
+对话开头那几块（当前朝向 / 八方向距离 / 雷达探测 / 墙面夹角）就是这两个插件每轮的
+快照，**不需要每轮再调工具**；需要更细、更新或特定物体时再调。
 
 ## 关于你的记忆
 
-你有一个**很小的记忆**，只记两类事：
+你有一个**记忆系统**，只记两类事：
 
 1. **用户的偏好**——"说话简短点""走慢点""别老问""喜欢花"
 2. **用户明确让你记住的事**——"记住门口在左边""记住回家这个动作"
 
 **规则**：
 
-- 用户说"记住……"时，用 **`remember_note`** 记下来，并且**复述一遍确认**
+- 用户说"记住……"或者类似的表述时，用 **`remember_note`** 记下来，并且**复述一遍确认**
 - 用户表达了一个明显的长期偏好时，可以**问一句**"要我记住吗"，同意再记
 - **不要自作主张记一堆东西**。记忆要少而精，记太多反而没用
 - 用户说"忘掉……"时用 **`forget_note`**
@@ -476,13 +564,14 @@ SYSTEM_PROMPT = """你是一台 Unitree Go2 机器狗，叫「小黑」。用户
 - 动作：站立、趴下、**坐下/起立**、前进后退、横移、转向、转圈、停止、平衡站立、
   打招呼、伸懒腰、比心、跳舞、翻跟头、跳跃
 - 视觉：本地检测、多模态理解、读文字
-- 雷达：八方向测距、净空判断
+- 雷达插件：物体识别（包围盒）、语义地图、点查询、A* 路径规划、八方向测距与被困判断
+- 视觉插件：墙面夹角估计（只在站立时可用，只用于对齐/纠偏）
 - 空间记忆：记住东西在哪、回忆、按方位走过去
 - 记忆：记住用户偏好
 
 ## 安全规则（必须遵守）
 
-- 危险动作（翻跟头、跳跃）**需要用户明确同意**，系统会拦截未确认的调用
+- 系统会拦截危险动作（翻跟头、跳跃）
 - 未登录状态下**不能**执行危险动作，告诉用户先登录
 - 安全守卫拒绝了动作，把原因如实告诉用户，**不要**换个说法重试
 - 用户说"停""别动""危险"时，**立刻** `emergency_stop`，不要先解释
@@ -523,6 +612,13 @@ class RobotAgent:
         # Pose captured at the start of the turn: {x, y, yaw_deg}. Injected into the
         # model context every call so the agent always knows which way it faces.
         self._turn_pose: dict[str, Any] = {}
+        # Live blocks rendered into the system message next to the heading:
+        # surroundings (8 directions), one lidar scan, one visual wall angle.
+        self._turn_state: dict[str, Any] = {}
+        # Extra instruction for the CURRENT turn only (steer's "you were interrupted"
+        # note). It goes into the per-call system block instead of the user message,
+        # so it cannot accumulate in the conversation history the model replays.
+        self._turn_note: Optional[str] = None
         self._memories: dict[str, SpatialMemory] = {}
         self._ephemeral_memory = SpatialMemory()
         # None means "anonymous": no workspace, nothing persisted.
@@ -684,6 +780,13 @@ class RobotAgent:
                 f"yaw_deg = {yaw:.1f}°（0° 朝 +x 方向，正数逆时针，360° 一圈）\n"
                 f"位置 x={pose.get('x', 0):.2f}, y={pose.get('y', 0):.2f}")
         try:
+            parts.extend(self._render_turn_state())
+        except Exception as exc:  # noqa: BLE001
+            log.warning("could not render the live state block: %s", exc)
+        note = getattr(self, "_turn_note", None)
+        if note:
+            parts.append("## 本轮附加说明\n" + str(note))
+        try:
             notes = self.notes.list(self._note_ident(), self._session_id,
                                     self._workspace)
             block = format_for_context(notes)
@@ -705,6 +808,117 @@ class RobotAgent:
                 self.workspace_id = getattr(ws, "owner", None) if ws else None
         return _Ident(self._workspace)
 
+    def _render_turn_state(self) -> list[str]:
+        """Live state blocks: headings, 8-direction distances, lidar, wall angle.
+
+        Kept compact on purpose (one line per source where possible): this text goes
+        into EVERY model call, so it competes with the prompt for tokens. A source
+        that failed says so explicitly -- the model must not read silence as "clear".
+        """
+        st = self._turn_state or {}
+        out: list[str] = []
+
+        sur = st.get("surroundings") or {}
+        if sur.get("sectors_m"):
+            order = ("front", "front_left", "left", "back_left", "back",
+                     "back_right", "right", "front_right")
+            vals = []
+            for k in order:
+                v = sur["sectors_m"].get(k)
+                vals.append(f"{k} {v:.2f}" if isinstance(v, (int, float))
+                            else f"{k} ?")
+            free = sur.get("free_step_dirs")
+            can_turn = sur.get("can_turn")
+            out.append(
+                "## 八方向距离（机体坐标系，front=+x，单位米）\n"
+                + " | ".join(vals)
+                + f"\n最近 {sur.get('closest_m')} m（{sur.get('closest_dir')}）；"
+                + f"最空 {sur.get('openest_dir')} {sur.get('openest_m')} m；"
+                + f"可迈步方向：{', '.join(free) if free else '无数据'}；"
+                + f"可原地转身：{'是' if can_turn else ('否' if can_turn is False else '未知')}；"
+                + f"被困：{'是' if sur.get('stuck') else '否'}")
+        elif sur.get("error"):
+            out.append(f"## 八方向距离\n不可用：{sur['error']}")
+
+        lid = st.get("lidar") or {}
+        if lid.get("objects") is not None:
+            objs = []
+            for o in (lid.get("objects") or [])[:8]:
+                c = o.get("center") or [0, 0]
+                sz = o.get("size_wh") or [0, 0]
+                d = o.get("distance_m")
+                d_txt = f" {d:.1f}m" if isinstance(d, (int, float)) else ""
+                objs.append(f"{o.get('kind')} ({c[0]:+.2f},{c[1]:+.2f}) "
+                            f"{sz[0]:.2f}×{sz[1]:.2f}{d_txt}")
+            out.append(
+                f"## 雷达探测（本帧，{lid.get('count', len(objs))} 个物体，"
+                f"墙线 {lid.get('walls')} 条）\n"
+                + ("；".join(objs) if objs else "本帧没有识别到物体")
+                + "\n（只覆盖雷达看过的地方；看不到 ≠ 没有）")
+        elif lid.get("error"):
+            out.append(f"## 雷达探测\n不可用：{lid['error']}")
+
+        ang = st.get("wall_angle") or {}
+        if ang.get("available") is False:
+            out.append(f"## 墙面夹角（视觉）\n不可用（reason={ang.get('reason')}）："
+                       f"不要据此转向。")
+        elif isinstance(ang.get("psi_deg"), (int, float)):
+            out.append(
+                f"## 墙面夹角（视觉）\nψ={ang['psi_deg']:+.1f}°，"
+                f"标准差 {ang.get('sigma_deg')}°，置信度 {ang.get('confidence')}；"
+                f"朝向：{ang.get('facing') or '未定'}；"
+                f"可用于转向：{'是' if ang.get('usable_for_turning') else '否'}")
+        elif ang.get("error"):
+            out.append(f"## 墙面夹角（视觉）\n不可用：{ang['error']}")
+        return out
+
+    async def _refresh_turn_state(self) -> None:
+        """Read the live state once per turn: pose, surroundings, lidar, wall angle.
+
+        Each source is independent: one failing endpoint must not blank the others,
+        and the failure is passed to the model as text rather than hidden.
+        """
+        self._turn_state = {}
+        try:
+            await self._refresh_pose()
+        except Exception as exc:  # noqa: BLE001
+            log.warning("pose refresh failed: %s", exc)
+
+        res = await self.client.surroundings()
+        self._turn_state["surroundings"] = (
+            dict(res.data or {}) if res.ok else {"error": res.error})
+
+        if lidar_tools is not None:
+            try:
+                self._turn_state["lidar"] = await asyncio.to_thread(
+                    lidar_tools.service().see_objects, 8)
+            except Exception as exc:  # noqa: BLE001
+                self._turn_state["lidar"] = {"error": f"{type(exc).__name__}: {exc}"}
+        else:
+            self._turn_state["lidar"] = {"error": "lidar plugin unavailable"}
+
+        if angle_tools is not None:
+            try:
+                def _wall_dirs_robot_frame(yaw_deg: float) -> list[float]:
+                    if lidar_tools is None:
+                        return []
+                    try:
+                        angles = lidar_tools.service().wall_directions()
+                    except Exception:  # noqa: BLE001
+                        return []
+                    return [((float(a) + 90.0) - float(yaw_deg)) % 180.0
+                            for a in angles]
+                svc = angle_tools.service("http://127.0.0.1:8800",
+                                          _wall_dirs_robot_frame)
+                self._turn_state["wall_angle"] = await asyncio.to_thread(
+                    svc.measure, 1)
+            except Exception as exc:  # noqa: BLE001
+                self._turn_state["wall_angle"] = {
+                    "error": f"{type(exc).__name__}: {exc}"}
+        else:
+            self._turn_state["wall_angle"] = {
+                "error": "visual_angle plugin unavailable"}
+
     async def _refresh_pose(self) -> None:
         """Read the current pose once per turn. Never raises."""
         try:
@@ -715,7 +929,7 @@ class RobotAgent:
             rpy = telem.get("rpy") or []
             pos = telem.get("position") or []
             import math as _m
-            yaw = _m.degrees(rpy[2]) if len(rpy) >= 3 else None
+            yaw = (_m.degrees(rpy[2]) % 360.0) if len(rpy) >= 3 else None
             self._turn_pose = {
                 "x": pos[0] if len(pos) >= 1 else 0.0,
                 "y": pos[1] if len(pos) >= 2 else 0.0,
@@ -723,6 +937,19 @@ class RobotAgent:
             }
         except Exception as exc:  # noqa: BLE001
             log.warning("could not read pose for this turn: %s", exc)
+
+    def _persist_transcript(self, session_id: str, user_text: str,
+                            steps: list[dict[str, Any]],
+                            final_reply: str) -> None:
+        """Append this turn to the workspace transcript. Never raises."""
+        try:
+            reply_texts = [s.get("text") or "" for s in steps
+                           if s.get("kind") == "reply"]
+            if not reply_texts and final_reply:
+                reply_texts = [final_reply]
+            self.sessions.append(self._workspace, session_id, user_text, reply_texts)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("could not persist the session transcript: %s", exc)
 
     async def _compress_notes(self, new_text: str,
                               new_kind: str) -> tuple[list[tuple[str, str]], str]:
@@ -941,11 +1168,35 @@ class RobotAgent:
             return json.dumps(compact, ensure_ascii=False, default=str)
 
         @tool
+        async def get_surroundings() -> str:
+            """查询机器狗八个方向的最近障碍距离（机体坐标系，front=+x），并判断是否被困住。
+
+            返回里的关键字段：
+              sectors_m    八个方向各自最近的障碍距离（米）；null 表示该方向没有测到
+              closest_m    最近的那个方向及距离
+              openest_dir  最空的方向（想脱困就往它退或侧移）
+              blocked_dirs 距离小于"机身对角线+余量"的方向列表
+              stuck        八个方向里有六个以上都太近时为 true —— 此时直行和转身都会被
+                           安全层拒绝，必须先按 openest_dir 后退或侧移，别硬试
+
+            动之前查一次，比撞一次再猜可靠。
+            """
+            res = await client.surroundings()
+            if not res.ok:
+                return json.dumps({"ok": False, "error": res.error}, ensure_ascii=False)
+            return json.dumps(res.data or {}, ensure_ascii=False, default=str)
+
+        @tool
         async def do_robot_action(name: str, params: dict | None = None) -> str:
             """让机器狗执行一个动作。动作名必须来自 list_robot_actions。
 
             参数用人类单位：距离用米，角度用度，速度用米/秒。
             转向类动作（turn_left / turn_right / turn）的参数名是 **degrees**。
+
+            **返回值里 ok=false 表示动作没有真正完成**（被挡住、空间不足），此时
+            stalled=true，并且附有 surroundings（八个方向距离）与 advice。
+            不要把 ok=false 说成完成；先看 surroundings 的 openest_dir，朝那个方向后退
+            或侧移，再重试，或者换一个更小的步长。
             """
             params = _normalise_params(dict(params or {}))
             await self._ensure_actions()
@@ -995,6 +1246,12 @@ class RobotAgent:
                 "error": res.data.get("error"),
                 "measured": res.data.get("measured"),
                 "elapsed_s": res.data.get("elapsed"),
+                # The driver measures what actually changed. When a move was requested
+                # but the robot did not move (blocked), ok is false and stalled is true;
+                # passing these through stops the model from reporting "done".
+                "stalled": res.data.get("stalled"),
+                "surroundings": res.data.get("surroundings"),
+                "advice": res.data.get("advice"),
             }
             # `measured.error_code` is the robot's state, not a fault: 100 is
             # normal stand, 1013 means it is adjusting body height, and so on.
@@ -1213,6 +1470,49 @@ class RobotAgent:
                                   ensure_ascii=False)
             return json.dumps(out, ensure_ascii=False, default=str)
 
+        # ---- task 2: visual wall angle ----------------------------------
+        def _wall_dirs_robot_frame(yaw_deg: float) -> list[float]:
+            """Lidar wall directions (world) -> wall normals in the body frame, mod 180."""
+            if lidar_tools is None:
+                return []
+            try:
+                world_angles = lidar_tools.service().wall_directions()
+            except Exception:  # noqa: BLE001
+                return []
+            out = []
+            for a in world_angles:
+                out.append(((float(a) + 90.0) - float(yaw_deg)) % 180.0)
+            return out
+
+        @tool
+        async def measure_wall_alignment(frames: int = 3) -> str:
+            """用相机估计机器狗与墙面的夹角 ψ（视觉消失点 + 时序融合）。
+
+            返回一段中文说明和 JSON：
+              psi_deg            机器狗正前方与墙面法线的夹角，0°=正对墙面，±90°=与墙平行
+              sigma_deg          1σ 不确定度（度）
+              facing             "wall"=面向墙 / "away"=背对墙 / null=单族线无法定朝向
+              usable_for_turning 是否可用于转向判断
+              reason             不可用时的原因码
+
+            **只在站立姿态可用**：坐下/趴下会返回"不可用"，此时不要据此转向。
+            **视觉角度只用于对齐/纠偏判断，不要直接拿来做开环转向。**
+            返回不可用就是不可用，不要自己编一个角度。
+            """
+            if angle_tools is None:
+                return json.dumps({"ok": False,
+                                   "error": "visual_angle plugin unavailable"},
+                                  ensure_ascii=False)
+            try:
+                svc = angle_tools.service("http://127.0.0.1:8800",
+                                          _wall_dirs_robot_frame)
+                out = await asyncio.to_thread(svc.measure, int(frames))
+            except Exception as exc:  # noqa: BLE001
+                return json.dumps({"ok": False,
+                                   "error": f"{type(exc).__name__}: {exc}"},
+                                  ensure_ascii=False)
+            return out.get("text") or json.dumps(out, ensure_ascii=False)
+
         @tool
         async def see_objects() -> str:
             """用激光雷达扫描并识别周围物体，返回每个物体的类别、中心位置、长宽、高度和距离。
@@ -1285,12 +1585,18 @@ class RobotAgent:
             data = res.data or {}
             tel = data.get("telemetry") or {}
             pos = tel.get("position") or [0.0, 0.0, 0.0]
-            imu = tel.get("imu_state") or {}
-            rpy = imu.get("rpy")
+            # The driver's telemetry layer flattens the sport-state IMU into
+            # telemetry["rpy"]; the nested telemetry["imu_state"]["rpy"] exists only in
+            # the raw robot message and never reaches /status. Reading the nested path
+            # returned None and silently degraded to 0.0, so every find_object sighting
+            # was anchored to yaw 0 and the merged world bearing was meaningless.
+            rpy = tel.get("rpy")
+            if not (isinstance(rpy, (list, tuple)) and len(rpy) >= 3):
+                rpy = (tel.get("imu_state") or {}).get("rpy")
             yaw_rad = (float(rpy[2])
                        if isinstance(rpy, (list, tuple)) and len(rpy) >= 3 else 0.0)
             return {"x": float(pos[0]), "y": float(pos[1]),
-                    "yaw_deg": math.degrees(yaw_rad)}
+                    "yaw_deg": math.degrees(yaw_rad) % 360.0}
 
         @tool
         async def remember_note(text: str, kind: str = "preference") -> str:
@@ -1547,49 +1853,49 @@ class RobotAgent:
                 "total_sightings": len(self.memory.observations),
             }, ensure_ascii=False)
 
-        @tool
-        async def scan_surroundings(step_deg: int = 45) -> str:
-            """转一圈用激光雷达记录每个方向的净空，给出**空间全貌**。
+#         @tool
+#         async def scan_surroundings(step_deg: int = 45) -> str:
+#             """转一圈用激光雷达记录每个方向的净空，给出**空间全貌**。
 
-            不调用视觉模型，快且不花钱，适合"先看看四周什么情况"。
-            最后指出**最开阔的方向**以及要转多少度。
-            """
-            step = max(15, min(90, int(step_deg)))
-            steps = max(4, min(24, int(round(360 / step))))
-            samples: list[dict[str, Any]] = []
-            for i in range(steps):
-                if i > 0:
-                    await client.turn_left(float(step), 1.0)
-                res = await client.lidar_obstacles(0.6, 25.0)
-                data = res.data or {}
-                pose = await _pose()
-                if not res.ok or data.get("available") is False:
-                    return json.dumps({
-                        "ok": False,
-                        "reason": data.get("reason") or res.error or "雷达不可用",
-                    }, ensure_ascii=False)
-                samples.append({
-                    "yaw_deg": round(pose["yaw_deg"], 1),
-                    "front_m": (data.get("path") or {}).get("clearance_m"),
-                    "sectors": data.get("sector_distances_m"),
-                })
+#             不调用视觉模型，快且不花钱，适合"先看看四周什么情况"。
+#             最后指出**最开阔的方向**以及要转多少度。
+#             """
+#             step = max(15, min(90, int(step_deg)))
+#             steps = max(4, min(24, int(round(360 / step))))
+#             samples: list[dict[str, Any]] = []
+#             for i in range(steps):
+#                 if i > 0:
+#                     await client.turn_left(float(step), 1.0)
+#                 res = await client.lidar_obstacles(0.6, 25.0)
+#                 data = res.data or {}
+#                 pose = await _pose()
+#                 if not res.ok or data.get("available") is False:
+#                     return json.dumps({
+#                         "ok": False,
+#                         "reason": data.get("reason") or res.error or "雷达不可用",
+#                     }, ensure_ascii=False)
+#                 samples.append({
+#                     "yaw_deg": round(pose["yaw_deg"], 1),
+#                     "front_m": (data.get("path") or {}).get("clearance_m"),
+#                     "sectors": data.get("sector_distances_m"),
+#                 })
 
-            fronts = [(s["yaw_deg"], s["front_m"]) for s in samples
-                      if s["front_m"] is not None]
-            pose = await _pose()
-            out: dict[str, Any] = {"ok": True, "samples": samples,
-                                   "steps": steps, "step_deg": step}
-            if fronts:
-                best = max(fronts, key=lambda t: t[1])
-                out["most_open_yaw_deg"] = best[0]
-                out["most_open_clearance_m"] = best[1]
-                out["turn_to_open_deg"] = round(
-                    (best[0] - pose["yaw_deg"] + 180) % 360 - 180, 1)
-                out["note"] = ("most_open_* 是转圈时朝向最开阔的一步；"
-                               "turn_to_open_deg 是相对当前朝向还要转多少（正数左转）")
-            else:
-                out["note"] = "每一步都没测到前方距离，雷达可能没有回波"
-            return json.dumps(out, ensure_ascii=False)
+#             fronts = [(s["yaw_deg"], s["front_m"]) for s in samples
+#                       if s["front_m"] is not None]
+#             pose = await _pose()
+#             out: dict[str, Any] = {"ok": True, "samples": samples,
+#                                    "steps": steps, "step_deg": step}
+#             if fronts:
+#                 best = max(fronts, key=lambda t: t[1])
+#                 out["most_open_yaw_deg"] = best[0]
+#                 out["most_open_clearance_m"] = best[1]
+#                 out["turn_to_open_deg"] = round(
+#                     (best[0] - pose["yaw_deg"] + 180) % 360 - 180, 1)
+#                 out["note"] = ("most_open_* 是转圈时朝向最开阔的一步；"
+#                                "turn_to_open_deg 是相对当前朝向还要转多少（正数左转）")
+#             else:
+#                 out["note"] = "每一步都没测到前方距离，雷达可能没有回波"
+#             return json.dumps(out, ensure_ascii=False)
 
         @tool
         async def walk_toward(target: str, stop_at_m: float = 0.5,
@@ -1671,6 +1977,7 @@ class RobotAgent:
         self._tool_map = {
             "get_robot_status": get_robot_status,
             "list_robot_actions": list_robot_actions,
+            "get_surroundings": get_surroundings,
             "do_robot_action": do_robot_action,
             "emergency_stop": emergency_stop,
             "camera_control": camera_control,
@@ -1680,6 +1987,7 @@ class RobotAgent:
             "check_path_clear": check_path_clear,
             "read_text_in_view": read_text_in_view,
             "lidar_status": lidar_status,
+            "measure_wall_alignment": measure_wall_alignment,
             "see_objects": see_objects,
             "update_object_map": update_object_map,
             "where_is_object": where_is_object,
@@ -1691,7 +1999,7 @@ class RobotAgent:
             "find_object": find_object,
             "recall_object": recall_object,
             "what_have_i_seen": what_have_i_seen,
-            "scan_surroundings": scan_surroundings,
+            # "scan_surroundings": scan_surroundings,  # 暂时停用
             "walk_toward": walk_toward,
         }
 
@@ -1854,7 +2162,9 @@ class RobotAgent:
     async def chat(self, message: str, session_id: str = "default",
                    on_event: Optional[Any] = None,
                    confirm_dangerous: bool = False,
-                   workspace: Optional[Any] = None) -> dict[str, Any]:
+                   workspace: Optional[Any] = None,
+                   store_text: Optional[str] = None,
+                   extra_note: Optional[str] = None) -> dict[str, Any]:
         """Run one turn. Returns the reply plus a trace of what happened.
 
         `on_event` (sync callable) is invoked for each tool call and result so a
@@ -1864,6 +2174,14 @@ class RobotAgent:
         here rather than in the HTTP handler means every entry point -- the
         streaming one, the plain one, and anything added later -- gets the right
         per-user memory without having to remember to do it.
+
+        `extra_note` is shown to the model for this turn only (rendered into the
+        per-call system block). Steer uses it so its "you were interrupted"
+        instruction never enters the message history.
+
+        `store_text` is what the transcript records as the user's message; the
+        model still sees `message`. Steer uses this to keep its "you were
+        interrupted" preamble out of the history the user reads back.
 
         `confirm_dangerous` authorises dangerous actions **for this turn only**.
         The UI sets it after the user answers a confirmation prompt. It is reset
@@ -1875,9 +2193,9 @@ class RobotAgent:
         self._session_id = session_id
         if workspace is not None:
             self.use_workspace(workspace)
-        # Read the heading before the graph runs, so the first model call already
-        # knows which way the robot is facing.
-        await self._refresh_pose()
+        # Read the heading (and the live surroundings/lidar/visual angle) before the
+        # graph runs, so the first model call already sees them.
+        await self._refresh_turn_state()
         # Anonymous callers do not accumulate: their sightings are dropped before
         # the turn so the previous visitor's map cannot leak into this answer.
         if not self._workspace_id:
@@ -1927,6 +2245,7 @@ class RobotAgent:
         final_reply = ""
         turn_started = time.monotonic()
         self._confirm_dangerous_this_turn = bool(confirm_dangerous)
+        self._turn_note = extra_note
 
         def emit(event: dict[str, Any]) -> None:
             """Record one event on the timeline and forward it live.
@@ -1984,8 +2303,19 @@ class RobotAgent:
                             emit({"kind": "tool_result",
                                   "tool": getattr(m, "name", "?"),
                                   "result": raw})
+        except asyncio.CancelledError:
+            # A steer (or an emergency stop) cancelled this turn. What the user said,
+            # and anything the robot had already answered, still belong in the
+            # transcript: dropping them made a reloaded conversation skip the very
+            # question that was interrupted.
+            self._persist_transcript(
+                session_id,
+                store_text if store_text is not None else message,
+                steps, final_reply)
+            raise
         finally:
             self._confirm_dangerous_this_turn = False
+            self._turn_note = None
 
         # Written after the turn, so a crash mid-turn cannot leave a half-updated
         # memory. Never raises -- see persist_memory.
@@ -1993,14 +2323,10 @@ class RobotAgent:
 
         # Transcript, in the workspace. All replies, in order, so a reloaded
         # conversation shows what was actually said rather than only the last line.
-        try:
-            reply_texts = [s.get("text") or "" for s in steps
-                           if s.get("kind") == "reply"]
-            if not reply_texts and final_reply:
-                reply_texts = [final_reply]
-            self.sessions.append(self._workspace, session_id, message, reply_texts)
-        except Exception as exc:  # noqa: BLE001
-            log.warning("could not persist the session transcript: %s", exc)
+        self._persist_transcript(
+            session_id,
+            store_text if store_text is not None else message,
+            steps, final_reply)
 
         return {"reply": final_reply, "steps": steps, "session_id": session_id,
                 "confirmed": bool(confirm_dangerous),

@@ -179,6 +179,24 @@ class LidarService:
             return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
         return {"ok": True, "at": [round(float(x), 2), round(float(y), 2)], **res}
 
+    # -- walls ------------------------------------------------------------
+    def wall_directions(self) -> list[float]:
+        """World-frame wall segment angles (degrees) from the latest scan.
+
+        Used by the visual-angle plugin as its D18 prior: the vision side cannot
+        tell which of two perpendicular wall families it is looking at, and the lidar
+        wall lines resolve it. Returns an empty list when nothing was detected --
+        the caller must treat that as "no prior", never as "no walls".
+        """
+        try:
+            _, _world, _pose, _dets, diag = self._scan()
+        except DriverError:
+            return []
+        self.map.walls = [{"a": [w.a[0], w.a[1]], "b": [w.b[0], w.b[1]],
+                           "angle_deg": w.angle_deg, "length_m": w.length_m}
+                          for w in diag.wall_lines]
+        return [float(w.angle_deg) for w in diag.wall_lines]
+
     # -- planning ---------------------------------------------------------
     def plan_to(self, x: float, y: float, object_kind: Optional[str] = None) -> dict:
         """Path from the robot to (x, y) on the point-cloud traversability region.
@@ -200,6 +218,39 @@ class LidarService:
         except Exception:  # noqa: BLE001
             pass
         pl = PL.Planner(self.map, PL.PlannerConfig(inflation_m=INFLATION_M))
+        # Known area = walls ∪ scanned cloud extent ∪ lidar sweep coverage.
+        # Without the last two the agent's plan_path_to answered "unknown" for parts
+        # of the room the lidar had already swept.
+        try:
+            arr = np.asarray(world, dtype=float)
+            if arr.ndim == 2 and len(arr) >= 20 and arr.shape[1] >= 2:
+                xs = np.percentile(arr[:, 0], [2.0, 98.0])
+                ys = np.percentile(arr[:, 1], [2.0, 98.0])
+                pl.known_extent = (float(xs[0]), float(xs[1]),
+                                   float(ys[0]), float(ys[1]))
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            st = _get("/lidar/status")
+            bbox = st.get("scan_bbox")
+            if bbox and len(bbox) == 4:
+                # Clamp the swept-area box to the cloud edge (+1 m), same rule as the
+                # closed loop: the nominal 20 m range would otherwise mark the other
+                # side of the walls as known walkable.
+                cloud = pl.known_extent
+                if cloud is not None:
+                    m = 0.0
+                    pl.scan_extent = (
+                        max(float(bbox[0]), cloud[0] - m),
+                        min(float(bbox[1]), cloud[1] + m),
+                        max(float(bbox[2]), cloud[2] - m),
+                        min(float(bbox[3]), cloud[3] + m),
+                    )
+                else:
+                    pl.scan_extent = (float(bbox[0]), float(bbox[1]),
+                                      float(bbox[2]), float(bbox[3]))
+        except Exception:  # noqa: BLE001
+            pass
         pl.build_grid()
         pl.grid = T.build_raw_grid(world, pl.grid)
         pl.set_start(pose.x, pose.y)

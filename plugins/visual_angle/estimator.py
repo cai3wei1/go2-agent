@@ -223,9 +223,11 @@ def _lsd_segments(gray: np.ndarray, cfg: EstimatorConfig) -> np.ndarray:
     found = lsd.detect(gray)[0]
     if found is None:
         return np.zeros((0, 5), dtype=float)
+    # cv2 versions disagree on the array shape: (N,1,4) in older builds, (N,4) in
+    # newer ones. Normalising here keeps the caller identical on both.
+    found = np.asarray(found, dtype=float).reshape(-1, 4)
     out = np.empty((len(found), 5), dtype=float)
-    for i, ln in enumerate(found):
-        x1, y1, x2, y2 = (float(v) for v in ln[0])
+    for i, (x1, y1, x2, y2) in enumerate(found):
         out[i] = (x1, y1, x2, y2, math.hypot(x2 - x1, y2 - y1))
     return out
 
@@ -240,9 +242,9 @@ def _hough_segments(gray: np.ndarray, cfg: EstimatorConfig,
                           minLineLength=min_len, maxLineGap=max_gap)
     if raw is None:
         return np.zeros((0, 5), dtype=float)
+    raw = np.asarray(raw, dtype=float).reshape(-1, 4)
     out = np.empty((len(raw), 5), dtype=float)
-    for i, ln in enumerate(raw):
-        x1, y1, x2, y2 = (float(v) for v in ln[0])
+    for i, (x1, y1, x2, y2) in enumerate(raw):
         out[i] = (x1, y1, x2, y2, math.hypot(x2 - x1, y2 - y1))
     return out
 

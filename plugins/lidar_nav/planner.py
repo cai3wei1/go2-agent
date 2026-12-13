@@ -196,6 +196,11 @@ class Planner:
         # extracting few wall lines leaves the robot's own start pose outside the
         # rectangle, every plan is refused, and each goal fails in under a second.
         self.known_extent: Optional[tuple[float, float, float, float]] = None
+        # World extent the lidar actually swept: every past pose +/- its max range,
+        # as one bbox. The known area is the union of the walls, the observed cloud
+        # extent and this. Without it the swept-but-sparse far end of the room was
+        # classified "unknown", and unknown is impassable by design.
+        self.scan_extent: Optional[tuple[float, float, float, float]] = None
 
     # -- setup ------------------------------------------------------------
     def set_start(self, x: float, y: float) -> None:
@@ -237,10 +242,11 @@ class Planner:
             wall_bbox = (min(wx), max(wx), min(wy), max(wy))
         known_bbox = wall_bbox if wall_bbox is not None else (min(xs), max(xs),
                                                               min(ys), max(ys))
-        if self.known_extent is not None:
-            kx0, kx1, ky0, ky1 = self.known_extent
-            known_bbox = (min(known_bbox[0], kx0), max(known_bbox[1], kx1),
-                          min(known_bbox[2], ky0), max(known_bbox[3], ky1))
+        for extra in (self.known_extent, self.scan_extent):
+            if extra is not None:
+                ex0, ex1, ey0, ey1 = extra
+                known_bbox = (min(known_bbox[0], ex0), max(known_bbox[1], ex1),
+                              min(known_bbox[2], ey0), max(known_bbox[3], ey1))
         margin = cfg.unknown_margin_m
         x0 = known_bbox[0] - margin
         y0 = known_bbox[2] - margin

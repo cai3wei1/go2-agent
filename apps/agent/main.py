@@ -223,7 +223,8 @@ async def chat(req: ChatRequest, request: Request) -> ChatResponse:
         ) from exc
 
     finally:
-        _ACTIVE_TURNS.pop(req.session_id, None)
+        if _ACTIVE_TURNS.get(req.session_id) is task:
+            _ACTIVE_TURNS.pop(req.session_id, None)
 
     steps = result.get("steps") or []
     # Surface a pending dangerous-action confirmation as a flag, so a UI does not
@@ -256,61 +257,133 @@ async def chat_stream(req: ChatRequest, request: Request) -> StreamingResponse:
 
     Emits, in order:
 
-        event: start   {session_id}
-        event: step    {kind, tool, args|result, seq, t}   -- repeated
-        event: reply   {text, seq, t}
-        event: done    {reply, elapsed_s, needs_confirmation, steps}
-        event: error   {detail}
-
-    Every `step`/`reply` carries `seq` (a counter) and `t` (seconds since the turn
-    began) so the client can show them in order and display how long each took,
-    without having to timestamp them on arrival -- arrival time and occurrence time
-    differ whenever several events are queued behind one slow one.
+        event: start    {session_id, interrupted}
+        event: step     {kind, tool, args|result, seq, t}   -- repeated
+        event: reply    {text, seq, t}
+        event: canceled {reason}       -- the turn was interrupted by /chat/steer/stream
+        event: done     {reply, all_replies, elapsed_s, needs_confirmation, steps, interrupted}
+        event: error    {detail}
     """
+    return await _run_sse_turn(req, request, interrupt=False)
+
+
+@app.post("/chat/steer/stream")
+async def chat_steer_stream(req: ChatRequest, request: Request) -> StreamingResponse:
+    """Interrupt the running turn and run the new instruction, streamed.
+
+    Same event stream as `/chat/stream`. The difference is what happens first:
+    the robot is stopped, the running turn is cancelled, and only then does the new
+    turn begin -- otherwise a walk started by the old instruction would carry on
+    while the model is already thinking about the new one.
+    """
+    return await _run_sse_turn(req, request, interrupt=True)
+
+
+async def _wait_until_stopped(a: Any, timeout_s: float = 10.0) -> bool:
+    """Poll telemetry until the commanded velocity is ~0. True when it settled."""
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + timeout_s
+    while loop.time() < deadline:
+        try:
+            res = await a.client.status()
+            telem = (res.data or {}).get("telemetry") or {}
+            vel = telem.get("velocity")
+            if isinstance(vel, (list, tuple)) and len(vel) >= 2:
+                if (abs(float(vel[0])) + abs(float(vel[1]))) < 0.03:
+                    return True
+            else:
+                return True          # no velocity published: nothing to wait on
+        except Exception:  # noqa: BLE001
+            return True
+        await asyncio.sleep(0.2)
+    return False
+
+
+async def _run_sse_turn(req: ChatRequest, request: Request,
+                        *, interrupt: bool) -> StreamingResponse:
     a = agent()
     ident = identity_of(request)
     started = time.monotonic()
     queue: asyncio.Queue = asyncio.Queue()
-    log.info("chat/stream[%s] <- %r (user=%s, confirm_dangerous=%s)",
-             req.session_id, req.message[:120], ident.username or "anonymous",
+    tag = "chat/steer/stream" if interrupt else "chat/stream"
+    log.info("%s[%s] <- %r (user=%s, confirm_dangerous=%s)",
+             tag, req.session_id, req.message[:120], ident.username or "anonymous",
              req.confirm_dangerous)
+
+    running = _ACTIVE_TURNS.get(req.session_id) if interrupt else None
+    interrupted = running is not None and not running.done()
 
     counter = itertools.count(1)
 
     def on_event(event: dict[str, Any]) -> None:
-        # Runs inside the graph walk. put_nowait cannot block, so the turn is never
-        # delayed by a slow client.
         payload = dict(event)
         payload["seq"] = next(counter)
         payload["t"] = round(time.monotonic() - started, 2)
         queue.put_nowait(payload)
 
-    async def run_turn() -> None:
+    async def run_turn(message: str, extra_note: Optional[str]) -> None:
         try:
-            result = await a.chat(req.message, session_id=req.session_id,
+            result = await a.chat(message, session_id=req.session_id,
                                   on_event=on_event,
                                   confirm_dangerous=req.confirm_dangerous,
-                                  workspace=workspace_of(ident))
+                                  workspace=workspace_of(ident),
+                                  store_text=req.message,
+                                  extra_note=extra_note)
             queue.put_nowait({"__done__": True, "result": result})
+        except asyncio.CancelledError:
+            queue.put_nowait({"__canceled__": True})
+            raise
         except Exception as exc:  # noqa: BLE001
-            log.exception("chat/stream[%s] failed", req.session_id)
+            log.exception("%s[%s] turn failed", tag, req.session_id)
             queue.put_nowait({"__error__": f"{type(exc).__name__}: {str(exc)[:400]}"})
 
     async def generate():
+        # `start` goes out FIRST. The interrupt phase can wait up to ~25 s (stop the
+        # robot, wait for it to settle, cancel the old turn); sending nothing until it
+        # finished left the user staring at a frozen panel.
         yield _sse("start", {"session_id": req.session_id,
+                             "interrupted": interrupted,
                              "at": time.strftime("%H:%M:%S")})
-        task = asyncio.create_task(run_turn())
+        message = req.message
+        extra_note: Optional[str] = None
+        if interrupted and running is not None:
+            yield _sse("steer_status", {"stage": "stop_robot",
+                                        "text": "正在停止机器人…"})
+            try:
+                await a.client.stop()
+            except Exception as exc:  # noqa: BLE001
+                log.warning("%s[%s] stop failed: %s", tag, req.session_id, exc)
+            yield _sse("steer_status", {"stage": "wait_stopped",
+                                        "text": "等待机器人停稳…"})
+            settled = await _wait_until_stopped(a)
+            if not settled:
+                log.warning("%s[%s] robot still moving after 10 s; going on",
+                            tag, req.session_id)
+            yield _sse("steer_status", {"stage": "cancel_turn",
+                                        "text": "正在中止上一条任务…"})
+            running.cancel()
+            with contextlib.suppress(asyncio.CancelledError, asyncio.TimeoutError,
+                                     Exception):
+                await asyncio.wait_for(asyncio.shield(running), timeout=15.0)
+            if _ACTIVE_TURNS.get(req.session_id) is running:
+                _ACTIVE_TURNS.pop(req.session_id, None)
+            extra_note = ("用户在机器狗执行上一条任务的过程中打断，并提出了新的要求。"
+                          "上一条任务已被中止；请就新要求重新判断，不要继续原来的步骤。"
+                          "如果上一条已经产生部分结果，只用一句话说明中止，不要复述。")
+
+        task = asyncio.create_task(run_turn(message, extra_note))
         _ACTIVE_TURNS[req.session_id] = task
         try:
             while True:
                 try:
                     item = await asyncio.wait_for(queue.get(), timeout=15.0)
                 except asyncio.TimeoutError:
-                    # A tool is taking a while. A comment line keeps the connection
-                    # alive through proxies that would otherwise drop an idle one;
-                    # SSE clients ignore lines starting with a colon.
                     yield ": keepalive\n\n"
                     continue
+
+                if item.get("__canceled__"):
+                    yield _sse("canceled", {"reason": "interrupted"})
+                    break
 
                 if item.get("__done__"):
                     result = item["result"]
@@ -321,20 +394,17 @@ async def chat_stream(req: ChatRequest, request: Request) -> StreamingResponse:
                         for s in steps)
                     elapsed = round(time.monotonic() - started, 2)
                     reply = result.get("reply") or "(模型没有返回文本)"
-                    log.info("chat/stream[%s] -> %d chars, %d steps, %.1fs%s",
-                             req.session_id, len(reply), len(steps), elapsed,
+                    log.info("%s[%s] -> %d chars, %d steps, %.1fs%s",
+                             tag, req.session_id, len(reply), len(steps), elapsed,
                              " [needs confirmation]" if needs_confirmation else "")
                     yield _sse("done", {
                         "reply": reply,
-                        # Every reply this turn produced, joined. The brief view
-                        # shows this rather than only the final sentence: on a turn
-                        # with three model calls there were three replies, and the
-                        # earlier two are part of what the robot "said".
                         "all_replies": result.get("all_replies") or reply,
                         "steps": steps,
                         "session_id": req.session_id,
                         "elapsed_s": elapsed,
                         "needs_confirmation": needs_confirmation,
+                        "interrupted": interrupted,
                     })
                     break
 
@@ -342,16 +412,14 @@ async def chat_stream(req: ChatRequest, request: Request) -> StreamingResponse:
                     yield _sse("error", {"detail": item["__error__"]})
                     break
 
-                # Pass the kind through as the SSE event name so the client can
-                # dispatch on it. Anything unrecognised still arrives as "step"
-                # rather than being dropped.
                 kind = item.get("kind") or "step"
                 known = ("tool_call", "tool_result", "reply", "reasoning")
                 yield _sse(kind if kind in known else "step", item)
         finally:
             if not task.done():
                 task.cancel()
-            _ACTIVE_TURNS.pop(req.session_id, None)
+            if _ACTIVE_TURNS.get(req.session_id) is task:
+                _ACTIVE_TURNS.pop(req.session_id, None)
             with contextlib.suppress(Exception):
                 await task
 
@@ -360,17 +428,10 @@ async def chat_stream(req: ChatRequest, request: Request) -> StreamingResponse:
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
-            "Connection": "keep-alive",
-            # Tells nginx-style proxies in front of us not to buffer; without it a
-            # stream arrives in one lump and defeats the purpose.
             "X-Accel-Buffering": "no",
         },
     )
 
-
-# --------------------------------------------------------------------------
-# accounts
-# --------------------------------------------------------------------------
 
 @app.post("/chat/steer")
 async def chat_steer(req: ChatRequest, request: Request) -> ChatResponse:
@@ -410,10 +471,10 @@ async def chat_steer(req: ChatRequest, request: Request) -> ChatResponse:
         _ACTIVE_TURNS.pop(req.session_id, None)
 
     message = req.message
+    extra_note = None
     if interrupted:
-        message = ("（用户在你执行上一条任务的过程中打断，并提出了新的要求。"
-                   "上一条任务已被中止；请就新要求重新判断，不要继续原来的步骤。）\n"
-                   + req.message)
+        extra_note = ("用户在机器狗执行上一条任务的过程中打断，并提出了新的要求。"
+                      "上一条任务已被中止；请就新要求重新判断，不要继续原来的步骤。")
 
     task = asyncio.current_task()
     if task is not None:
@@ -421,7 +482,9 @@ async def chat_steer(req: ChatRequest, request: Request) -> ChatResponse:
     try:
         result = await a.chat(message, session_id=req.session_id,
                               confirm_dangerous=req.confirm_dangerous,
-                              workspace=workspace_of(ident))
+                              workspace=workspace_of(ident),
+                              store_text=req.message,
+                              extra_note=extra_note)
     except Exception as exc:  # noqa: BLE001
         log.exception("chat/steer[%s] failed", req.session_id)
         raise HTTPException(
@@ -429,7 +492,8 @@ async def chat_steer(req: ChatRequest, request: Request) -> ChatResponse:
             detail=f"{type(exc).__name__}: {str(exc)[:400]}",
         ) from exc
     finally:
-        _ACTIVE_TURNS.pop(req.session_id, None)
+        if _ACTIVE_TURNS.get(req.session_id) is task:
+            _ACTIVE_TURNS.pop(req.session_id, None)
 
     steps = result.get("steps") or []
     needs_confirmation = any(
@@ -792,9 +856,27 @@ async def robot_action(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 @app.post("/robot/stop")
-async def robot_stop() -> dict[str, Any]:
+async def robot_stop(session_id: Optional[str] = Query(None)) -> dict[str, Any]:
+    """Emergency stop: stop the motion AND cancel the running turn.
+
+    StopMove alone does not end the agent's turn, so the model kept thinking and
+    could issue the next motion a second later -- an emergency stop that did not
+    really stop anything.
+    """
     res = await agent().client.stop()
-    return {"ok": res.ok, "error": res.error}
+    interrupted = False
+    if session_id:
+        running = _ACTIVE_TURNS.get(session_id)
+        if running is not None and not running.done():
+            interrupted = True
+            log.info("robot/stop[%s] cancelling the running turn", session_id)
+            running.cancel()
+            with contextlib.suppress(asyncio.CancelledError, asyncio.TimeoutError,
+                                     Exception):
+                await asyncio.wait_for(asyncio.shield(running), timeout=10.0)
+            if _ACTIVE_TURNS.get(session_id) is running:
+                _ACTIVE_TURNS.pop(session_id, None)
+    return {"ok": res.ok, "error": res.error, "interrupted": interrupted}
 
 
 @app.get("/robot/frame")

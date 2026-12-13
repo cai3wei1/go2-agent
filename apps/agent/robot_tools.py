@@ -127,6 +127,10 @@ class RobotClient:
     # `unitree_webrtc_connect` (WSL only). These are thin reads of an answer the
     # driver has already computed.
 
+    async def surroundings(self) -> ToolResult:
+        """Eight sector distances (body frame) plus a stuck verdict."""
+        return await self._get("/surroundings", timeout=10.0)
+
     async def lidar_status(self) -> ToolResult:
         return await self._get("/lidar/status", self.status_timeout)
 

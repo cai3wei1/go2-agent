@@ -464,6 +464,44 @@ def _cloud_extent(points: np.ndarray) -> Optional[tuple[float, float, float, flo
     return (float(xs[0]), float(xs[1]), float(ys[0]), float(ys[1]))
 
 
+# How far the swept-area box may reach past the observed cloud edge, in metres. The
+# driver reports "poses +/- nominal max range", and the nominal range (20 m in the
+# simulator) is far larger than the flat: taken literally it marked everything within
+# 20 m -- including the other side of the walls -- as known walkable. Clamping to the
+# cloud edge plus this margin keeps the "swept area" meaning without inventing ground.
+SCAN_EDGE_MARGIN_M = 0.0
+
+
+def _clamp_scan_extent(scan_bbox, points) -> Optional[tuple[float, float, float, float]]:
+    """Clip the swept-area box to the observed cloud edge (+ margin)."""
+    if scan_bbox is None:
+        return None
+    cloud = _cloud_extent(points)
+    if cloud is None:
+        return None
+    m = SCAN_EDGE_MARGIN_M
+    out = (max(float(scan_bbox[0]), cloud[0] - m),
+           min(float(scan_bbox[1]), cloud[1] + m),
+           max(float(scan_bbox[2]), cloud[2] - m),
+           min(float(scan_bbox[3]), cloud[3] + m))
+    if out[0] >= out[1] or out[2] >= out[3]:
+        return None
+    return out
+
+
+def _scan_extent_from_driver(points=None) -> Optional[tuple[float, float, float, float]]:
+    """Swept-area box from the driver, clamped to the cloud edge when points are given."""
+    try:
+        st = get("/lidar/status")
+        bbox = st.get("scan_bbox")
+        if bbox and len(bbox) == 4:
+            raw = (float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3]))
+            return _clamp_scan_extent(raw, points) if points is not None else raw
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
 def make_raw_planner(points: np.ndarray, inflation_m: float = 0.45,
                       walls: Optional[list] = None) -> PL.Planner:
     """Planner whose passable region comes from the RAW cloud (not the fitted boxes)."""
@@ -505,6 +543,7 @@ def make_planner(points: np.ndarray, inflation_m: float = 0.45,
     # The observed extent bounds the known area; on a scanned flat the wall lines
     # alone can leave the robot's own start pose "outside the map".
     pl.known_extent = _cloud_extent(points)
+    pl.scan_extent = _scan_extent_from_driver(points)
     pl.build_grid()
     if walls:
         pl.grid = _apply_walls_to_grid(pl.grid, walls, float(inflation_m))

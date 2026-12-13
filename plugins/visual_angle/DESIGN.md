@@ -4,17 +4,18 @@
 第二阶段（几何与标定）交付 `geometry.py` / `selfcheck.py`（第 8 节）；
 第三阶段（真实照片线段提取与集成）交付 `estimator.py` / `bench_real.py` / `selfcheck_estimator.py`
 （第 9 节）；第四阶段（ReplicaCAD 合成基准绝对精度，D25）交付 `bench_synth.py`（第 12 节）与
-D18 `disambiguate` 的最小实现。本文件已按 `DECISIONS.md` 的 **D17（夹角定义）/D18（跨模态）/
+D18 `disambiguate` 的最小实现；第五阶段（时序融合，D22）交付 `tracker.py` / `bench_tracker.py` /
+`selfcheck_tracker.py`（第 13 节）。本文件已按 `DECISIONS.md` 的 **D17（夹角定义）/D18（跨模态）/
 D20（统计口径）/D21（俯仰来源）/D22（时序融合）/D24（三段式输出）/D25（ReplicaCAD 基准）/
 D27（确定性求解路径）/D28（稳定性重尾单独呈现）** 全部更正。
-**环节 5（真机/集成）尚未开始**；`agent_adapter.py` / `WallAngleTracker` 仍未实现。
+**环节 6（真机/集成）尚未开始**；`agent_adapter.py` 仍未实现（`WallAngleTracker` 已在环节 5 实现）。
 
 **数据来源**：20 张图库室内照片，目录
 `/mnt/c/Users/Lenovo/Desktop/pytest/图像处理/视觉robot/`（20 张，0/20 带 EXIF，
 分辨率 474×315 … 1706×1279，多数带 nipic.com 水印，部分是 3D 室内效果图）。
 本阶段**没有用仿真画面做评测**，也没有真机数据（与 `plugins/DECISIONS.md` 的 D7–D10 一致）。
 
-> **在这些图库照片上，绝对角度精度未被验证：没有真值角度（0/20 EXIF），焦距由正交消失点自标定得到。图库照片只能证明几何正确性、自一致性与稳定性。绝对角度误差改由 ReplicaCAD 合成基准测量（第 12 节，真值 σ=0），两张表分开、不混表；真机绝对精度仍未验证。**
+> **在这些图库照片上，绝对角度精度未被验证：没有真值角度（0/20 EXIF），焦距由正交消失点自标定得到。图库照片只能证明几何正确性、自一致性与稳定性。绝对角度误差改由 ReplicaCAD 合成基准测量（第 12 节，真值 σ=0），两张表分开、不混表；真机绝对精度仍未验证。时序融合（D22）见第 13 节：它改善稳定性重尾与翻族帧、不改善中位绝对精度（如实报告）。**
 
 本文出现的每一个数字都有出处：`probe/` 下对应脚本、`probe/out/` 下对应输出文件。
 没测的项目在文中明确写"未测量"。
@@ -35,6 +36,8 @@ D27（确定性求解路径）/D28（稳定性重尾单独呈现）** 全部更�
 | **合成基准绝对角度误差（环节 4，D25 主结果）** | 模式 A + D18 先验（完美雷达代理，外部 f=291.535、pitch=0）：**中位 0.323° / p90 3.99° / max 8.62°**，翻族 **0/70**；±2° 噪声先验下中位 0.36°；无 D18 先验时中位 71.3°（族选择正确率仅 38%）→ **D18 是必需的** | `bench_synth_apt_0.txt`、`METRICS.md` I 组 |
 | 合成基准上的可用率（环节 4） | GT 有效 239/288 帧；可用 **70/239（29.3%）**、严格 32（13.4%）；不可用主因 `too_few_lines` 71、`no_match`（D18 主动拒绝）48 —— 合成画面线少，不是 VP 求解失败 | 同上 |
 | D27 确定性 | 默认穷举（`solver_degraded=False`，默认配置 0 帧降级）；同一输入 3 次逐位一致；强制 RANSAC 与穷举一致率 **9/16=56.2%**，不一致 7 例中 2 例整族翻转 → RANSAC 不作默认 | `METRICS.md` H.5、`selfcheck_estimator.py` T5/T6 |
+| **时序融合（环节 5，D22）** | 在旋转不变量 `phi=yaw−psi`（mod 180）上做圆上精度加权融合；合成“同墙”序列配对比较：p90 **2.93°→1.74°**、中位 0.225°→0.231°（基本不变）、signed mean **+0.064°**（无系统偏移）；有结果的帧 60→129（总 245）；真实照片翻族帧 **10→0**、稳定性 p90 21.8°→0.58°；消融：关闭 yaw 补偿 → 中位 29.96°、翻族 64.3%，关闭离群拒绝 → 注入离群时 p90 7.7°→33.3° | `bench_tracker_report.txt`、`METRICS.md` J 组 |
+| 融合的边界（必须如实写） | 融合**主要改善尾部/翻族/覆盖，不改善中位绝对精度**；合成表用理想 yaw（基准真值），yaw 噪声未建模；真实照片表无真值，不能声称精度提升 | 同上 |
 | 最大风险 | ①把非曼哈顿的家具/纹理方向当成第二族（翻族；剔除恒等档后 36.9% 的合成试验错 >15°）；②模式 B 的 f 估计与主点假设带来的系统误差；③真实 Go2 镜头畸变（95.33° 中心行 vs 86.64° 下沿）使直线弯曲，模型是理想针孔 | `03`、`04`、`calibration.py` |
 
 **最终夹角定义（D17，2026-12-13 负责人确认，取代第一阶段设计里的 fold90 语义）**：
@@ -758,11 +761,13 @@ D24（结果可用时仍必须输出）:
   可用     = available=True（返回 D24 三段式结果；模式 B 必然是两族、ambiguous=False）
   严格可用 = 可用 且 两族各 >=2 内点 且 coverage >= 0.25 且 σψ <= 2°
              且（模式 B）σf/f <= 0.15
-时序（D22：插件内部 WallAngleTracker，环节 4 实现）:
-  T1. 连续 K 帧 ψ 的圆标准差 <= 3° 且中位与当帧偏差 <= 3°
-  T2. K 帧内折叠边界跳变 / 翻族嫌疑 -> 不可用 unstable
-  T3. D18 雷达墙面方向先验：视觉候选必须与雷达方向一致（容差按雷达不确定度），
-      不一致或无唯一最佳 -> 不可用 ambiguous（绝不猜）
+时序（D22：插件内部 `WallAngleTracker`，环节 5 已实现）:
+  F1. 融合在旋转不变量 phi = fold180(yaw - psi)（mod 180）上做圆统计；
+      输出 psi = fold180(yaw - phi)；covariance 在一致观测下下降、被拒观测下上升
+  F2. 越门限观测 -> 拒绝（不拉进均值）；连续 5 次拒绝 -> 用当前观测重新捕获
+  F3. 不可用帧（线条太少/pitch 越界等）不更新状态、协方差与 D24 支持量，输出上一条状态（hold）
+  F4. D24：仅当两族支持占优才 psi_ambiguous=False/facing="wall"；否则 True/None，
+      usable_for_turning=False
 ```
 
 **置信度（环节 3 实现，启发式、未标定）**：
@@ -773,12 +778,12 @@ D24（结果可用时仍必须输出）:
 
 ---
 
-## 7. 接口设计（环节 2–4 已实现几何/估计器/跨模态；适配层与时序仍为草案）
+## 7. 接口设计（环节 2–5 已实现几何/估计器/跨模态/时序；适配层仍为草案）
 
 所有接口为纯函数（无全局状态、无 I/O、不依赖机器人连接），只依赖 `numpy`/`cv2`，
 可在 WSL 与 Windows 下运行。**已实现：`geometry.py`（7.1）与 `estimator.py`（7.2）；
-仍为草案：时序 `WallAngleTracker`（7.3）、agent 适配层 `agent_adapter.py`（7.5）。
-`disambiguate`（7.4）已在环节 4 实现最小版。**
+仍为草案：agent 适配层 `agent_adapter.py`（7.5）。
+`disambiguate`（7.4）已在环节 4 实现、`WallAngleTracker`（7.3）已在环节 5 实现。**
 
 ### 7.1 低层几何接口（`geometry.py`，已实现）
 
@@ -910,15 +915,29 @@ def estimate_wall_angle(image, *, mode="auto", f_px=None, pitch_deg=None,
   同一输入重复运行 ψ/VPs/solver 逐位一致；只有候选数超过阈值才降级 RANSAC，
   并在 `WallAngleResult.solver_degraded=True` 标记，调用方据此降级使用。
 
-### 7.3 时序接口（D22：插件内部实现）
+### 7.3 时序接口（D22：`tracker.py`，环节 5 已实现）
 
 ```python
-class WallAngleTracker:                 # 环节 3/4 实现，放在插件内，不依赖 agent
-    def __init__(self, window: int = 5, max_jump_deg: float = 5.0): ...
-    def update(self, result: WallAngleResult) -> WallAngleResult:
-        """对最近 window 帧的 ψ 做模 180° 圆统计（D17）；跳变超阈值 -> 不可用 unstable；
-        多帧一致性作为 confidence 的主要项之一。agent 只消费输出，不维护窗口。"""
+class WallAngleTracker:
+    def __init__(self, config: TrackerConfig | None = None): ...
+    def reset(self) -> None: ...
+    def update(self, image, yaw_deg: float, imu_rpy=None,
+               posture="standing", timestamp=None) -> FusedEstimate:
+        """估一帧并融合；image 是 estimate_wall_angle 接受的任何输入。"""
+    def update_with_result(self, result, yaw_deg: float,
+                           timestamp=None) -> FusedEstimate:
+        """融合一个已算好的估计器结果（benchmark 用，不重复解码/提线）。"""
 ```
+
+`FusedEstimate`（冻结 dataclass）字段：`available/reason`、`psi_deg`（折叠）、
+`psi_ambiguous/facing/usable_for_turning`（D24）、`absolute_dir_deg`（融合状态，mod 180）、
+`sigma_deg`（状态 1σ）、`confidence`、`observation`（本次观测的残差/门限/是否接受）、
+`n_observations/n_accepted/n_rejected/n_unavailable/consecutive_rejects/reacquired`、
+`frame_index`、`support_two_family/support_single_family`、`latency_ms`。
+
+融合模型：观测 z = fold180(yaw − ψ)，权重 = confidence，观测 sigma 有下限（解析 σψ 只是
+线拟合下界）；残差 r = fold180(z − φ)，gate = clip(3σ, 8°, 45°)；越门限拒绝并抬高 σ；
+连续拒绝 ≥5 次 → 重新捕获。协方差一致时下降、被拒时上升。自检见 13.4。
 
 ### 7.4 跨模态接口（D18：环节 4 已实现最小版）
 
@@ -1006,9 +1025,10 @@ myenv/bin/python plugins/visual_angle/selfcheck.py      # 退出码 0 = 全部 P
 
 ### 8.3 `METRICS.md`
 
-所有可引用数字的登记表：**每个数字都带脚本名 + 运行命令 + 输入 + 数值**，分 A–I 组
+所有可引用数字的登记表：**每个数字都带脚本名 + 运行命令 + 输入 + 数值**，分 A–J 组
 （A–C 图库照片可测性/合成偏航 GT/敏感度，D 几何自检，E 常数，F 未测量，G 复现命令，
-H 真实照片上的估计器（含 D27/D28），I ReplicaCAD 合成绝对精度（D25））。
+H 真实照片上的估计器（含 D27/D28），I ReplicaCAD 合成绝对精度（D25），
+J 时序融合（D22））。
 后续环节继续往里追加。
 
 ---
@@ -1158,10 +1178,16 @@ plugins/visual_angle/
 ├── selfcheck_estimator.py          ← 环节 3/4：合成线图单测（模式 A/B/D24/RANSAC/确定性 T6）
 ├── bench_synth.py                  ← 环节 4：ReplicaCAD 合成基准（渲染或读已渲染帧）+ 绝对
 │                                     角度误差 + D18 先验/噪声先验/f 敏感度（一条命令）
+├── tracker.py                      ← 环节 5：D22 时序融合 WallAngleTracker（旋转不变量 +
+│                                     圆上精度加权 + 离群拒绝/重捕获 + D24 保持）
+├── bench_tracker.py                ← 环节 5：时序融合评测（合成同墙序列 + 真实照片稳定性 +
+│                                     消融 + 耗时；一条命令）
+├── selfcheck_tracker.py            ← 环节 5：tracker 单测 T1–T7（yaw 补偿/拒离群/不污染/D24）
 ├── out/                            ← selfcheck_report / selfcheck_estimator_report /
-│                                     bench_real_report / bench_synth_apt_0（json+txt）
-│                                     + bench_overlays/ + synth_apt_0/（渲染帧+GT）
-├── (集成阶段待写)                    ← agent_adapter.py / WallAngleTracker（D19/D22）
+│                                     bench_real_report / bench_synth_apt_0 /
+│                                     bench_tracker_report / selfcheck_tracker_report
+│                                     （json+txt）+ bench_overlays/ + synth_apt_0/（渲染帧+GT）
+├── (集成阶段待写)                    ← agent_adapter.py（D19）
 └── probe/                          ← 第一阶段证据脚本（只读输入，只写 out/）
     ├── 00_photo_inventory.py       20 张图清点 + EXIF 检查 + 接触表
     ├── 01_geometry_check.py        公式 vs 精确针孔投影（数学校验，不是性能评测）
@@ -1183,6 +1209,10 @@ myenv/bin/python plugins/visual_angle/bench_synth.py --scene apt_0
 # 环节 3：真实照片 benchmark（一条命令，固定 seed=20260101，约 17 s）
 myenv/bin/python plugins/visual_angle/bench_real.py
 
+# 环节 5：时序融合评测 + 单测（约 20 s / 1 s）
+myenv/bin/python plugins/visual_angle/bench_tracker.py
+myenv/bin/python plugins/visual_angle/selfcheck_tracker.py
+
 # 环节 3/4：估计器合成单测 T1–T6（约 1 s，退出码 0 = PASS）
 myenv/bin/python plugins/visual_angle/selfcheck_estimator.py
 
@@ -1198,8 +1228,9 @@ myenv/bin/python plugins/visual_angle/probe/04_sensitivity_and_summary.py
 myenv/bin/python plugins/visual_angle/probe/05_reference_behavior.py
 ```
 
-一次全跑（环节 1–3）约 40 s；加上环节 4 合成基准约 2 min（WSL/CPU，无 GPU；渲染需要 EGL，
-`bench_synth.py` 自动设置 `PYOPENGL_PLATFORM=egl`，且不写入基准仓库）。
+一次全跑（环节 1–3）约 40 s；加上环节 4 合成基准约 2 min、环节 5 融合评测约 20 s
+（WSL/CPU，无 GPU；渲染需要 EGL，`bench_synth.py` 自动设置 `PYOPENGL_PLATFORM=egl`，
+且不写入基准仓库）。
 
 脚本说明：
 
@@ -1224,11 +1255,13 @@ myenv/bin/python plugins/visual_angle/probe/05_reference_behavior.py
 3. **合成基准的可用率**——ReplicaCAD 画面线少（平墙、无阴影），可用 70/239；这是数据特性，
    但意味着"真实机器人看到更丰富场景"时本表可能偏悲观（也可能偏乐观，未知）。
 4. **翻族检测的最终方案**——D18（雷达先验）已实现最小版并在合成基准验证（有先验 0/70 翻族）；
-   D22（时序）仍未实现；真实雷达噪声下的检出率**未标定**。
+   D22（时序）已在环节 5 实现（见 13 节）；真实雷达噪声下的检出率**未标定**。
 5. **模式 B 的 f 自标定精度**——合成基准上模式 B 中位 0.93°（n=69），但真实照片上仍无真值 f，
    只能给"敏感度 + 自一致性 + 合成噪声测试（T3）"的量级。
 6. **参考实现与本设计的完整精度对比**——未做（参考实现没有角度 GT 接口）。
-7. **时序融合（D22）的效果**——`WallAngleTracker` 只在设计里（7.3），未实现、未评测。
+7. **时序融合（D22）的效果**——已实现并评测（13 节）；但合成序列用**理想 yaw**（基准真值），
+   真实里程计/IMU yaw 的噪声与漂移**未建模**；`max_rejects`/门限等参数只在合成与扰动数据上
+   试过，**未在真机上标定**。
 8. **agent 工具注册（D19）**——集成阶段由 lead 接入，本阶段未动 `apps/agent`。
 
 ### 11.2 需要 lead 决定的问题（D17–D28 已解决的不再列）
@@ -1258,6 +1291,9 @@ agent 工具注册 → D19（lead 集成阶段改）。
 7. **环节 4 主表的"完美雷达代理"**：主表 D18 先验由基准几何算出（σ=0），是**系统上界**，
    不是真机精度。若 lead 需要"含真实雷达误差"的端到端数字，需要任务一的雷达墙面方向输出
    接入后重测；在那之前请在论文里标注"上界"。
+8. **环节 5 的融合口径**：合成序列用理想 yaw；真实照片表无真值。融合的定位是"改善重尾/
+   翻族/覆盖，不改善中位绝对精度"，论文引用时请按此表述，不要写成"融合提高了精度"。
+   若 lead 要求融合在真机 yaw 噪声下也成立，需要真机数据（环节 6）。
 8. **默认参数改动**：为适配 640×360（Go2 实机分辨率）把 `min_structural_lines` 12→6、
    `min_family_inliers` 3→2，并加 CLAHE 与条件 Hough。真实照片可用率 16→18/20，稳定性中位
    0.65→1.04°（重尾单独列，见 D28）。若 lead 认为阶段 3 验收口径必须冻结，可把这三项改回，
@@ -1420,6 +1456,121 @@ facing="away"（未实现）、D22 时序（未实现）、合成基准的低可
 
 ---
 
+## 13. 环节 5 交付：时序融合 `WallAngleTracker`（D22）
+
+### 13.1 为什么不能直接平均 ψ：融合量必须是旋转不变量
+
+机器狗在转，ψ 每帧都变；墙没动。正确的不变量是**墙法线的绝对方向**：
+
+```
+psi = atan2(n × h, n · h) = bearing(h) − bearing(n) = yaw − phi      (D17)
+phi = fold180(yaw − psi)      (mod 180)
+```
+
+机器人转动 Δ 时 yaw 与 ψ 同步 +Δ，phi 不变。融合在 phi 上做，输出时用
+`psi = fold180(yaw − phi)` 换回当前朝向。**直接平均 ψ 会被转动污染**——13.4 的消融给出
+具体数字：关闭 yaw 补偿后中位误差 29.96°、翻族 64.3%。
+
+### 13.2 融合模型：圆上的精度加权 + 离群拒绝 + 重捕获
+
+* 状态 (phi, σ) 定义在 mod 180 的圆上；精度 Λ = 1/σ²。
+* 观测：z = fold180(yaw − ψ)，权重 w = confidence；观测 σ 有下限
+  （解析 σψ 只是线拟合下界，真实单帧误差远大于它），
+  `σ_obs = max(解析 σψ, base_conf_sigma×(1−conf) + min_obs_sigma)`。
+* 残差 r = fold180(z − φ)，门限 `gate = clip(3σ, 8°, 45°)`；模 180 下翻族恰好是 90°，
+  必然越门限。
+* **接受**：圆上精度加权均值 φ ← φ + r·Λ_obs/Λ_new，σ ← 1/√Λ_new（一致观测 → σ 下降）。
+* **拒绝**：不拉进均值；σ 抬高（分歧 → 不确定性上升）；连续拒绝 ≥5 次 → 用当前观测
+  **重新捕获**（机器人走到另一面墙之后的正常行为）。
+* **不可用帧**（线条太少、pitch 越界等）**不改**状态、协方差与 D24 支持量；输出上一条状态
+  （`reason="hold"`）。这保证坏帧不污染历史。
+* **D24**：两族/单族支持量按 `support_decay=0.7` 衰减；只有两族支持占优时
+  `psi_ambiguous=False / facing="wall"`，否则保持 `True/None`、`usable_for_turning=False`。
+
+### 13.3 接口
+
+```python
+tr = WallAngleTracker(TrackerConfig(mode="A", f_px=291.535))
+out = tr.update(frame_bgr, yaw_deg=odometry_yaw, imu_rpy=rpy,
+                posture="standing", timestamp=t)      # -> FusedEstimate
+out = tr.update_with_result(result, yaw_deg)          # benchmark / 已有结果时
+tr.reset()
+```
+
+`FusedEstimate` 保留 D24 三段式：`psi_deg / psi_ambiguous / facing / usable_for_turning`，
+另含融合状态 `absolute_dir_deg`、`sigma_deg`、`confidence`、观测诊断（残差/门限/接受与否）、
+计数（accepted/rejected/unavailable）、`reacquired`、D24 支持量与 `latency_ms`。
+
+### 13.4 评测 A：合成序列表（GT σ=0，理想 yaw）
+
+序列 = **GT 前墙不变**的连续帧（原地转 / 走到另一位置但同墙在前），共 28 条（rot 19 + mixed 9），
+每帧单帧结果带 D18 先验（部署口径）。配对比较是关键——同一批帧上都同时有单帧与融合结果：
+
+| 口径 | 中位 / p90 / max | 翻族率(>15°) | signed mean |
+|---|---|---|---|
+| 单帧 | 0.225° / 2.927° / 7.685°（n=60） | 0% | +0.063° |
+| **融合后** | 0.320° / 2.001° / 7.669°（n=129） | 0% | +0.064° |
+| **配对（n=60）** | 单帧 0.225 / 2.927；**融合 0.231 / 1.740** | 0 / 0 | — |
+
+* 有结果帧数 **60 → 129**（序列总 245 帧；不可用帧由 hold 填补）。
+* **收敛**（序列内第 k 帧误差中位/p90）：k=1: 1.12/2.21；k=2: 1.22/3.55；k=3: 0.40/2.58；
+  k=5: 0.27/2.43；k=10: 0.27/0.76 → **3 帧后中位 ≈0.4°、5 帧后 ≈0.27°**。
+* signed mean +0.064°：**没有系统性偏移**；中位绝对误差基本不变（0.225→0.231°），
+  p90 从 2.93° 降到 1.74°。
+
+**结论（如实）**：融合改善的是**尾部与覆盖**，不是中位绝对精度。lead 特别要求验证"不是靠拉低
+方差换的"——这里用配对比较 + signed bias 回答：没有换数据、没有改置信度口径、偏差≈0，
+p90 的改善来自离群/低质量帧被拒绝以及不可用帧的填补，不是把估计往中间拉。
+
+### 13.5 评测 A3：连续快速转墙（10°/帧）与消融
+
+yaw 每帧 10°，GT 前墙每 ~5 帧换一面，所以这里**不拿"当前前墙"当误差目标**（跟踪器故意保持
+它锁定的那面墙是设计选择），而是测"融合状态是否仍在真实墙上"（最近 GT 墙）：
+
+| 口径 | n | state 误差 中位/p90/max | 拒绝 | 重捕获 |
+|---|---|---|---|---|
+| 默认（拒绝+重捕获） | 190 | **0.432° / 2.748° / 6.986°** | 24 | 0 |
+| 关闭离群拒绝 | 190 | 6.986° / 35.098° / 43.786° | 0 | 0 |
+| 关闭 yaw 补偿 | 190 | 16.499° / 37.809° / 44.460° | 61 | 8 |
+
+* **离群拒绝的必要性**：关闭后状态被 90° 跳变污染（中位 0.43°→6.99°，p90 35°）。
+* **yaw 补偿的必要性**：关闭后状态随转动漂移（中位 16.5°）。
+* 受控注入（每第 5 个观测人为翻 90°，压力测试）：默认 p90 7.67°/翻族 7.0%；
+  关闭拒绝 → p90 33.3°/翻族 21.7%。
+
+### 13.6 评测 B：真实照片稳定性（无真值，静态相机 yaw=0）
+
+| 口径 | ψ 圆标准差 中位/p90/max（D28 三列） | 翻族帧（>15° vs baseline） |
+|---|---|---|
+| 单帧 | 0.944° / 16.042° / 58.398° | 10 |
+| **融合后** | **0.194° / 0.583° / 1.140°** | **0** |
+| 关闭离群拒绝 | 0.224° / 2.332° / 17.923° | 8 |
+
+真实照片上融合把翻族帧 **10→0**、p90 **21.8°→0.58°**。**注意**：无真值、且 9 帧近似重复，
+这里的 sd 同时包含"平滑"效应，不能据此声称绝对精度提升；精度结论看 13.4 的合成配对表。
+
+### 13.7 评测 D：耗时
+
+融合增量 **~1–6 µs/帧**（中位 0.001 ms、p90 0.006 ms），相对估计器（640×360 约 14 ms）
+可忽略；总耗时 ≈ 估计器 + 1 µs。5 Hz 与 D22 多帧均无压力。
+
+### 13.8 自检（`selfcheck_tracker.py`，T1–T7）
+
+T1 yaw 补偿 + 旋转不变性；T2 翻族观测被拒且状态不动、σ 抬高；T3 不可用帧不污染状态
+（含真实 `update(image)` 路径）；T4 D24（单族→ambiguous/不可转向，两族→resolved）；
+T5 reset 与连续拒绝后的重捕获；T6 确定性（同序列逐位一致，D27 精神）；T7 一致观测 σ 下降、
+被拒观测 σ 上升。全部 PASS。
+
+### 13.9 环节 5 的结论边界
+
+* 合成序列用**理想 yaw**（基准真值），真实里程计/IMU yaw 噪声与漂移**未建模**。
+* 融合的定位是：**改善稳定性重尾、翻族帧与可用覆盖，不改善中位绝对精度**；中位绝对误差在
+  配对比较里基本不变（0.225→0.231°）、signed bias +0.064°。
+* 真实照片表无真值，只证明稳定性/翻族；不得与合成绝对精度表混表（D25 纪律）。
+* `max_rejects=5`、门限等参数只在合成与扰动数据上试过，真机需重新标定（见 11.2-8）。
+
+---
+
 ## 附：关键数字索引（便于核对论文）
 
 | 数字 | 值 | 来源文件 |
@@ -1476,3 +1627,14 @@ facing="away"（未实现）、D22 时序（未实现）、合成基准的低可
 | **合成模式 B 对照** | 中位 0.931° / p90 6.10°（n=69） | 同上 |
 | **合成 f 偏 5%** | 中位 1.07–1.36°；偏 10% → 1.97–2.63° | 同上 |
 | **合成单帧耗时** | 中位 ~14 ms / p90 ~28 ms（640×360，无 GPU，多次运行） | 同上 |
+| **融合：合成配对误差（单帧→融合）** | 中位 0.225°→0.231°；p90 **2.927°→1.740°**；max 7.685°→7.669°（n=60） | `bench_tracker_report.txt` J.1 |
+| **融合：signed bias（融合后−真值）** | **+0.064°**（无系统偏移） | 同上 |
+| **融合：有结果帧数** | 60 → 129（序列总 245 帧） | 同上 |
+| **融合：收敛（第 3 / 5 / 10 帧误差中位）** | 0.399° / 0.266° / 0.271° | 同上 |
+| **融合：连续转墙 state 误差（默认）** | 中位 0.432° / p90 2.748° / max 6.986°（n=190） | 同上 J.2 |
+| **消融：关闭 yaw 补偿** | 中位 29.964° / p90 69.850° / 翻族 64.3% | 同上 J.3 |
+| **消融：关闭离群拒绝（注入翻族）** | p90 7.669°→33.329°，翻族 7.0%→21.7% | 同上 J.3 |
+| **真实照片稳定性（单帧→融合）** | 中位 0.944°→0.194°；p90 16.042°→0.583°；max 58.398°→1.140° | 同上 J.4 |
+| **真实照片翻族帧（单帧→融合）** | **10 → 0** | 同上 |
+| **融合增量耗时** | 中位 0.001 ms / p90 0.006 ms | 同上 J.5 |
+| **tracker 自检** | T1–T7 全 PASS | `selfcheck_tracker_report.txt` |

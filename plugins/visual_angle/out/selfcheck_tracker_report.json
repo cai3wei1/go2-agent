@@ -1,0 +1,82 @@
+{
+  "script": "plugins/visual_angle/selfcheck_tracker.py",
+  "run_command": "myenv/bin/python plugins/visual_angle/selfcheck_tracker.py",
+  "tests": [
+    {
+      "name": "T1_yaw_compensation",
+      "pass": true,
+      "detail": "max |state-phi|=0.000 deg (tol 0.5), max |psi psi_gt|=0.000 deg"
+    },
+    {
+      "name": "T1_rotation_invariance",
+      "pass": true,
+      "detail": "state shift 0.0000 deg (tol 0.5)"
+    },
+    {
+      "name": "T2_flip_rejected",
+      "pass": true,
+      "detail": "rejected=True n_rejected=1"
+    },
+    {
+      "name": "T2_state_unchanged",
+      "pass": true,
+      "detail": "state shift 0.0000 deg (tol 0.05)"
+    },
+    {
+      "name": "T2_sigma_inflated",
+      "pass": true,
+      "detail": "sigma 0.438 -> 2.047"
+    },
+    {
+      "name": "T3_state_untouched",
+      "pass": true,
+      "detail": "state fields identical=True n_unavailable=3"
+    },
+    {
+      "name": "T3_hold_output",
+      "pass": true,
+      "detail": "available=True reason=hold"
+    },
+    {
+      "name": "T3_blank_image_no_state",
+      "pass": true,
+      "detail": "available=False reason=no_state"
+    },
+    {
+      "name": "T4_single_family_ambiguous",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T4_two_family_resolved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T5_reset",
+      "pass": true,
+      "detail": "has_state True -> False"
+    },
+    {
+      "name": "T5_reacquire",
+      "pass": true,
+      "detail": "state=-85.00 (target -85.00) reacquired=True"
+    },
+    {
+      "name": "T6_determinism",
+      "pass": true,
+      "detail": "psi/sigma/flags identical=True"
+    },
+    {
+      "name": "T7_sigma_falls",
+      "pass": true,
+      "detail": "strictly falling=True"
+    },
+    {
+      "name": "T7_sigma_rises",
+      "pass": true,
+      "detail": "rejected=False sigma 0.357 -> 2.032"
+    }
+  ],
+  "pass": true
+}

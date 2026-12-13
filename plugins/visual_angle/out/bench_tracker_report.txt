@@ -1,0 +1,57 @@
+bench_tracker.py -- D22 temporal fusion evaluation
+run: myenv/bin/python plugins/visual_angle/bench_tracker.py
+synthetic: /home/student/go2-agent/plugins/visual_angle/out/synth_apt_0 (ReplicaCAD frames from bench_synth.py, GT sigma=0)
+real photos: /mnt/c/Users/Lenovo/Desktop/pytest/图像处理/视觉robot (no GT; static camera, yaw=0)
+
+[synthetic] frames=239, sequences=28 (rot 19 + mixed 9)
+   constant-front-wall sequences (turning/walking); per-frame D18 prior =
+   deployment mode; yaw = exact benchmark yaw (perfect odometry)
+
+== A. per-frame error in sequences: single-frame vs fused
+                       n    median       p90       max   flip>15  signed_mean
+   single-frame       60     0.225     2.927     7.685       0.0%       +0.063
+   fused (tracker)   129     0.320     2.001     7.669       0.0%       +0.064
+   fused covers 245 frames vs single-frame available 60; rejected obs=1, re-acquired=0
+   paired (frames where both exist, n=60): single median=0.225 p90=2.927 | fused median=0.231 p90=1.74
+
+== A2. convergence within a sequence (error after frame k)
+   k         n fused_med fused_p90
+   1         7      1.12     2.213
+   2        11     1.222     3.548
+   3        14     0.399      2.58
+   5        15     0.266     2.432
+   10        8     0.271     0.761
+
+== C1. ablation: no yaw compensation (fuse psi directly)
+   n=129 median=29.964 p90=69.85 max=89.784 flip=64.3%
+== C2a. controlled outlier injection (every 5th obs replaced by +90 deg)
+   default        n=245 median=0.478 p90=7.669 max=89.812 flip=7.0%
+   no rejection   n=245 median=1.324 p90=33.329 max=89.745 flip=21.7%
+== C2b. ablation: no outlier rejection (same clean sequences)
+   n=129 median=0.32 p90=1.567 max=7.669 flip=0.0%
+
+== A3. full 36-frame yaw sweeps (fast turning across wall switches)
+   state error vs the NEAREST GT wall (the fused state must stay a real wall), plus rejection diagnostics:
+   default (reject+reacquire) n=190 state median=0.432 p90=2.748 max=6.986 rej=24 reacq=0
+   no outlier rejection       n=190 state median=6.986 p90=35.098 max=43.786 rej=0 reacq=0
+   no yaw compensation        n=190 state median=16.499 p90=37.809 max=44.46 rej=61 reacq=8
+   error vs the *current* GT front wall is NOT reported as a fusion metric:
+   yaw steps 10 deg/frame so the front wall switches every ~5 frames; a
+   tracker that intentionally holds its wall cannot follow that target.
+
+== A4. diagnostic: visual-only stream (NO D18 prior)
+   single: median=86.993 p90=89.875 flip=66.3% | fused: median=88.555 flip=68.8%
+   -> without the prior both are ~90 deg off for oblique frames: wrong wall FAMILY is not a temporal problem
+
+== B. real photos (static camera, yaw=0, no GT): stability (D28 3 cols)
+                         median       p90       max
+   single-frame           0.944    16.042    58.398
+   fused (tracker)        0.194     0.583      1.14
+   no rejection           0.224     2.332    17.923
+   flip frames (>15 deg vs baseline): single=10 fused=0 noreject=8
+
+== D. latency
+   tracker increment: median=0.0010 ms p90=0.0050 ms max=0.0150 ms
+   estimator single frame (mode A, 640x360): median=13.924 ms
+
+NOTE: synthetic numbers use the exact benchmark yaw as odometry; truth is sigma=0. Do not mix with the real-photo table.

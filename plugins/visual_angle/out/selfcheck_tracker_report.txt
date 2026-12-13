@@ -1,0 +1,42 @@
+selfcheck_tracker.py -- D22 temporal fusion unit tests
+run: myenv/bin/python plugins/visual_angle/selfcheck_tracker.py
+
+T1. yaw compensation: a fixed wall + rotating robot -> stable absolute state
+   input psi changes with yaw (-77.0..83.0 deg); fused absolute err max 0.000 deg
+   fused psi error vs GT: 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000
+   T1_yaw_compensation                PASS  (max |state-phi|=0.000 deg (tol 0.5), max |psi psi_gt|=0.000 deg)
+   T1_rotation_invariance             PASS  (state shift 0.0000 deg (tol 0.5))
+
+T2. outlier rejection: a wrong-family (+90 deg) observation must not drag state
+   state before 10.000 (sigma 0.438); flip observation residual=90.0 deg, accepted=False
+   T2_flip_rejected                   PASS  (rejected=True n_rejected=1)
+   T2_state_unchanged                 PASS  (state shift 0.0000 deg (tol 0.05))
+   T2_sigma_inflated                  PASS  (sigma 0.438 -> 2.047)
+
+T3. unavailable frames do not pollute the state
+   state before {"absolute_dir_deg": 25.0, "sigma_deg": 0.6187184335382291, "n_accepted": 2, "n_rejected": 0, "n_unavailable": 0, "two_family_support": 1.5499999999999998, "single_family_support": 0.0, "frame_index": 2}
+   state after  {"absolute_dir_deg": 25.0, "sigma_deg": 0.6187184335382291, "n_accepted": 2, "n_rejected": 0, "n_unavailable": 3, "two_family_support": 1.5499999999999998, "single_family_support": 0.0, "frame_index": 5}
+   T3_state_untouched                 PASS  (state fields identical=True n_unavailable=3)
+   T3_hold_output                     PASS  (available=True reason=hold)
+   T3_blank_image_no_state            PASS  (available=False reason=no_state)
+
+T4. D24 preserved: single-family support stays ambiguous, two-family resolves
+   after 5 single-family obs: ambiguous=True facing=None turning=False
+   after 3 two-family obs:   ambiguous=False facing=wall turning=True
+   T4_single_family_ambiguous         PASS  ()
+   T4_two_family_resolved             PASS  ()
+
+T5. reset() and re-acquisition after a run of rejected observations
+   T5_reset                           PASS  (has_state True -> False)
+   after 5 flips: reacquired=True state=-85.0 deg (fold180(95)=-85.0) rejects=5
+   T5_reacquire                       PASS  (state=-85.00 (target -85.00) reacquired=True)
+
+T6. determinism: same sequence twice -> identical outputs (D27 spirit)
+   T6_determinism                     PASS  (psi/sigma/flags identical=True)
+
+T7. covariance falls on consistent observations, rises on disagreement
+   sigma after each consistent frame: 0.875, 0.619, 0.505, 0.438, 0.391, 0.357
+   after one 90-deg-off observation: accepted=False sigma 0.357 -> 2.032
+   T7_sigma_falls                     PASS  (strictly falling=True)
+   T7_sigma_rises                     PASS  (rejected=False sigma 0.357 -> 2.032)
+

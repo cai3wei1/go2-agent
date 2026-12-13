@@ -280,6 +280,29 @@ def _ray_hits_wall(wall_boxes, x: float, y: float, dx: float, dy: float,
     return False
 
 
+
+def _ray_free_distance(boxes, x: float, y: float, dx: float, dy: float,
+                       max_range: float = 12.0) -> float:
+    """Distance along (dx, dy) to the nearest box, capped at max_range."""
+    best = max_range
+    for b in boxes:
+        t = b.hit_distance(x, y, dx, dy, max_range)
+        if t is not None and t < best:
+            best = t
+    return best
+
+
+def choose_spawn_yaw(world, x: float, y: float, n: int = 24) -> float:
+    """Heading that looks furthest into the flat, so the camera sees something."""
+    boxes = world.boxes()
+    best = (-1.0, 0.0)
+    for k in range(n):
+        yaw = 2.0 * math.pi * k / n
+        d = _ray_free_distance(boxes, x, y, math.cos(yaw), math.sin(yaw))
+        if d > best[0]:
+            best = (d, yaw)
+    return best[1]
+
 def choose_spawn(world, lo, hi, step: float = 0.25,
                  min_clearance: float = 0.55) -> Pose:
     """Pick a start pose: indoors, and as far from furniture as the flat allows."""
@@ -375,15 +398,21 @@ def load_scene(scene: str = "apt_0", assets: Optional[Path] = None,
     world.walls = walls
     world.objects = objects
     world.invalidate()
-    world.spawn = choose_spawn(world, (float(lo[0]), float(lo[1])),
-                               (float(hi[0]), float(hi[1])))
+    spawn = choose_spawn(world, (float(lo[0]), float(lo[1])),
+                         (float(hi[0]), float(hi[1])))
+    spawn.yaw = choose_spawn_yaw(world, spawn.x, spawn.y)
+    world.spawn = spawn
     world.floor_bounds = ((float(lo[0]), float(lo[1])), (float(hi[0]), float(hi[1])))
+    # Marks the world as backed by real geometry, so the camera renders the actual
+    # meshes and textures instead of the flat-shaded box fallback.
+    world.replicacad = {"assets": str(assets), "scene": scene}
     if verbose:
         print(f"[replicacad] {scene}: {len(objects)} objects "
               f"({missing} templates missing, {skipped_floating} degenerate), "
               f"{len(segments)} wall faces, "
               f"ceiling {ceiling:.2f} m, bounds x[{lo[0]:.2f},{hi[0]:.2f}] "
               f"y[{lo[1]:.2f},{hi[1]:.2f}], "
-              f"spawn ({world.spawn.x:+.2f},{world.spawn.y:+.2f}) "
+              f"spawn ({world.spawn.x:+.2f},{world.spawn.y:+.2f},"
+              f"{math.degrees(world.spawn.yaw):+.0f} deg) "
               f"clearance {_footprint_clearance(world.boxes(), world.spawn.x, world.spawn.y):.2f} m")
     return world

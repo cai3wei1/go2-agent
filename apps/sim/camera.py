@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import io
 import math
+from pathlib import Path
 from typing import Any, Iterable, Optional
 
 import numpy as np
@@ -83,10 +84,44 @@ def _linear_to_srgb(lin: float) -> int:
     return int(max(0, min(255, round(s * 255.0))))
 
 
+_RCAD_RENDERERS: dict = {}
+_RCAD_FAILED: set = set()
+
+
+def _replicacad_backend(world, params: CameraParams):
+    """Cached pyrender backend for a scene built from real geometry, or None."""
+    marker = getattr(world, "replicacad", None)
+    if not marker:
+        return None
+    scale = max(0.15, min(1.0, float(params.render_scale)))
+    w = max(80, int(params.width_px * scale))
+    h = max(60, int(params.height_px * scale))
+    key = (marker.get("assets"), marker.get("scene"), w, h, round(params.fov_deg, 2))
+    if key in _RCAD_RENDERERS:
+        return _RCAD_RENDERERS[key]
+    if key in _RCAD_FAILED:
+        return None
+    try:
+        from .replicacad_render import Renderer
+        backend = Renderer(Path(marker["assets"]), marker["scene"],
+                           width=w, height=h, hfov_deg=float(params.fov_deg))
+        _RCAD_RENDERERS[key] = backend
+        return backend
+    except Exception as exc:  # noqa: BLE001
+        _RCAD_FAILED.add(key)
+        print(f"[camera] ReplicaCAD renderer unavailable ({type(exc).__name__}: {exc}); "
+              f"falling back to the flat-shaded renderer")
+        return None
+
+
 def render(world: World, pose: Pose, camera_height_m: float,
            params: CameraParams,
            pitch_deg: float | None = None) -> Image.Image:
     """Render one frame from `pose` at the given camera height."""
+    backend = _replicacad_backend(world, params)
+    if backend is not None:
+        return backend.render(pose.x, pose.y, math.degrees(pose.yaw),
+                              camera_height_m, 0.0 if pitch_deg is None else pitch_deg)
     scale = max(0.15, min(1.0, float(params.render_scale)))
     w = max(80, int(params.width_px * scale))
     h = max(60, int(params.height_px * scale))
@@ -198,6 +233,11 @@ def render(world: World, pose: Pose, camera_height_m: float,
 def render_jpeg(world: World, pose: Pose, camera_height_m: float,
                 params: CameraParams, quality: int = 80,
                 pitch_deg: float | None = None) -> bytes:
+    backend = _replicacad_backend(world, params)
+    if backend is not None:
+        return backend.render_jpeg(pose.x, pose.y, math.degrees(pose.yaw),
+                                   camera_height_m, quality=quality,
+                                   pitch_deg=0.0 if pitch_deg is None else pitch_deg)
     buf = io.BytesIO()
     render(world, pose, camera_height_m, params, pitch_deg=pitch_deg).save(
         buf, format="JPEG", quality=int(quality))

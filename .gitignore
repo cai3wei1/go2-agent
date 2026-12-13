@@ -131,3 +131,8 @@ plugins/*/data/
 # 插件探针生成的叠加图/拼图：体积大且可一键重跑，不入库
 plugins/*/probe/out/overlays/
 plugins/*/probe/out/*.png
+
+# 插件渲染出的帧：体积大、可一条命令重跑，不入库
+plugins/*/out/*.jpg
+plugins/*/out/*.jpeg
+plugins/*/out/synth_*/

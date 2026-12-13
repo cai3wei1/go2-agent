@@ -3,26 +3,26 @@ run: myenv/bin/python plugins/visual_angle/bench_real.py   seed=20260101
 D24: psi folded (-90,90]; psi_ambiguous / facing reported separately
 absolute accuracy NOT claimed here (no GT, f self-calibrated; stage 4 = ReplicaCAD)
 
-image 1.png        1024x683  avail=True  reason=ok                     nseg=1884 nstr=470 >=5%=181 fam=2 n1=29 n2=26 psi=  42.70 amb=False facing=wall  conf= 1.0 sig= 0.008 cov=0.5719 cons=  0.0 strict=True  stab=0.043  98.76 ms
-image 2.png         844x1024 avail=True  reason=ok                     nseg=1817 nstr=326 >=5%=149 fam=2 n1=32 n2=20 psi= -34.96 amb=False facing=wall  conf= 1.0 sig=0.0146 cov=0.6498 cons=  0.0 strict=True  stab=0.455 103.07 ms
-image 3.png        1024x688  avail=True  reason=ok                     nseg=1395 nstr=313 >=5%=139 fam=2 n1=20 n2=12 psi= -44.19 amb=False facing=wall  conf=0.8799 sig=0.0062 cov=0.2612 cons=0.0001 strict=True  stab=0.244  55.85 ms
-image 4.png         860x573  avail=True  reason=ok                     nseg=1511 nstr=291 >=5%=131 fam=2 n1= 9 n2= 8 psi= -44.19 amb=False facing=wall  conf=0.7885 sig=0.0165 cov=0.1812 cons=  0.0 strict=False stab=20.278  52.98 ms
-image 5.png         683x1024 avail=True  reason=ok                     nseg=1022 nstr=294 >=5%=169 fam=2 n1= 6 n2= 3 psi= -42.93 amb=False facing=wall  conf=0.5671 sig=0.0032 cov=0.1521 cons=0.0015 strict=False stab=42.181  69.57 ms
-image 6.png         860x573  avail=True  reason=ok                     nseg=1177 nstr=385 >=5%=177 fam=2 n1= 7 n2= 8 psi=  30.48 amb=False facing=wall  conf=0.7983 sig=0.0356 cov=0.1888 cons=  0.0 strict=False stab= 0.51  39.01 ms
-image copy 2.png   1200x809  avail=False reason=pitch_out_of_range     nseg=2665 nstr=594 >=5%=258 fam=0 n1= - n2= - psi=   None amb=True  facing=None  conf= 0.0 sig=  None cov=  0.0 cons= None strict=False stab=0.518 107.17 ms
-image copy.png      474x315  avail=True  reason=ok                     nseg= 541 nstr=160 >=5%=109 fam=2 n1= 8 n2=10 psi= -28.63 amb=False facing=wall  conf=0.9075 sig=0.0192 cov=0.2894 cons=0.0003 strict=True  stab=0.468  24.32 ms
-image(1).png       1024x727  avail=True  reason=ok                     nseg=1366 nstr=273 >=5%= 89 fam=2 n1= 5 n2= 4 psi= -34.54 amb=False facing=wall  conf=0.6306 sig=0.0134 cov=0.1477 cons=0.0336 strict=False stab=22.816  63.22 ms
-image(10).png       600x450  avail=True  reason=ok                     nseg= 449 nstr=166 >=5%= 65 fam=2 n1=20 n2= 8 psi=  42.79 amb=False facing=wall  conf= 1.0 sig=0.0119 cov=0.4333 cons=  0.0 strict=True  stab=0.649  29.72 ms
-image(2).png       1024x636  avail=True  reason=ok                     nseg=1311 nstr=368 >=5%=158 fam=2 n1= 8 n2= 7 psi=  13.80 amb=False facing=wall  conf=0.7904 sig=0.0174 cov=0.1826 cons=  0.0 strict=False stab=10.628  67.23 ms
-image(3).png       1100x690  avail=True  reason=ok                     nseg=1276 nstr=282 >=5%=133 fam=2 n1= 8 n2= 3 psi= -41.32 amb=False facing=wall  conf=0.5487 sig=0.0093 cov=0.1363 cons=0.0037 strict=False stab=0.245  49.88 ms
-image(4).png       1024x683  avail=True  reason=ok                     nseg=1355 nstr=153 >=5%= 78 fam=2 n1=10 n2= 8 psi=  19.14 amb=False facing=wall  conf=0.8497 sig=0.0084 cov=0.2324 cons=  0.0 strict=False stab=3.138  61.13 ms
-image(5).png       1024x683  avail=True  reason=ok                     nseg=1404 nstr=358 >=5%=142 fam=2 n1=24 n2= 7 psi=  35.70 amb=False facing=wall  conf=0.9934 sig=0.0153 cov=0.3912 cons=  0.0 strict=True  stab=19.694  55.19 ms
-image(6).png       1024x683  avail=True  reason=ok                     nseg= 627 nstr=164 >=5%= 86 fam=2 n1= 9 n2= 8 psi=  26.04 amb=False facing=wall  conf=0.8367 sig=0.0188 cov=0.2208 cons=0.0011 strict=False stab=1.119  41.64 ms
-image(7).png        600x450  avail=True  reason=ok                     nseg= 535 nstr=161 >=5%= 75 fam=2 n1= 4 n2= 6 psi=  37.73 amb=False facing=wall  conf=0.5253 sig=0.0305 cov=0.0803 cons=0.0487 strict=False stab=0.284  32.89 ms
-image(8).png        600x450  avail=True  reason=ok                     nseg= 369 nstr=137 >=5%= 70 fam=2 n1= 4 n2= 3 psi=  43.95 amb=False facing=wall  conf=0.6108 sig=0.0069 cov=0.1948 cons=0.0011 strict=False stab=11.325  23.55 ms
-image(9).png        600x450  avail=False reason=family_support_low     nseg= 497 nstr=187 >=5%= 93 fam=0 n1= 2 n2= 2 psi=   None amb=True  facing=None  conf= 0.0 sig=  None cov=  0.0 cons= None strict=False stab=0.652  28.79 ms
-image.png           800x533  avail=False reason=no_orthogonal_pair     nseg= 408 nstr=123 >=5%= 72 fam=0 n1= - n2= - psi=   None amb=True  facing=None  conf= 0.0 sig=  None cov=  0.0 cons= None strict=False stab= None  29.63 ms
-test_pic.jpg       1706x1279 avail=False reason=family_support_low     nseg=1667 nstr=330 >=5%=171 fam=0 n1= 4 n2= 2 psi=   None amb=True  facing=None  conf= 0.0 sig=  None cov=  0.0 cons= None strict=False stab=24.474  66.29 ms
+image 1.png        1024x683  avail=True  reason=ok                     nseg=1884 nstr=470 >=5%=181 fam=2 n1=29 n2=26 psi=  42.70 amb=False facing=wall  conf= 1.0 sig= 0.008 cov=0.5719 cons=  0.0 strict=True  stab=0.043  95.75 ms
+image 2.png         844x1024 avail=True  reason=ok                     nseg=1817 nstr=326 >=5%=149 fam=2 n1=32 n2=20 psi= -34.96 amb=False facing=wall  conf= 1.0 sig=0.0146 cov=0.6498 cons=  0.0 strict=True  stab=0.455  94.53 ms
+image 3.png        1024x688  avail=True  reason=ok                     nseg=1395 nstr=313 >=5%=139 fam=2 n1=20 n2=12 psi= -44.19 amb=False facing=wall  conf=0.8799 sig=0.0062 cov=0.2612 cons=0.0001 strict=True  stab=0.244  54.07 ms
+image 4.png         860x573  avail=True  reason=ok                     nseg=1511 nstr=291 >=5%=131 fam=2 n1= 9 n2= 8 psi= -44.19 amb=False facing=wall  conf=0.7885 sig=0.0165 cov=0.1812 cons=  0.0 strict=False stab=20.278  47.21 ms
+image 5.png         683x1024 avail=True  reason=ok                     nseg=1022 nstr=294 >=5%=169 fam=2 n1= 6 n2= 3 psi= -42.93 amb=False facing=wall  conf=0.5671 sig=0.0032 cov=0.1521 cons=0.0015 strict=False stab=42.181  60.92 ms
+image 6.png         860x573  avail=True  reason=ok                     nseg=1177 nstr=385 >=5%=177 fam=2 n1= 7 n2= 8 psi=  30.48 amb=False facing=wall  conf=0.7983 sig=0.0356 cov=0.1888 cons=  0.0 strict=False stab= 0.51  37.05 ms
+image copy 2.png   1200x809  avail=False reason=pitch_out_of_range     nseg=2665 nstr=594 >=5%=258 fam=0 n1= - n2= - psi=   None amb=True  facing=None  conf= 0.0 sig=  None cov=  0.0 cons= None strict=False stab=0.518  89.75 ms
+image copy.png      474x315  avail=True  reason=ok                     nseg= 541 nstr=160 >=5%=109 fam=2 n1= 8 n2=10 psi= -28.63 amb=False facing=wall  conf=0.9075 sig=0.0192 cov=0.2894 cons=0.0003 strict=True  stab=0.468  21.97 ms
+image(1).png       1024x727  avail=True  reason=ok                     nseg=1366 nstr=273 >=5%= 89 fam=2 n1= 5 n2= 4 psi= -34.54 amb=False facing=wall  conf=0.6306 sig=0.0134 cov=0.1477 cons=0.0336 strict=False stab=22.816  57.75 ms
+image(10).png       600x450  avail=True  reason=ok                     nseg= 449 nstr=166 >=5%= 65 fam=2 n1=20 n2= 8 psi=  42.79 amb=False facing=wall  conf= 1.0 sig=0.0119 cov=0.4333 cons=  0.0 strict=True  stab=0.649  28.51 ms
+image(2).png       1024x636  avail=True  reason=ok                     nseg=1311 nstr=368 >=5%=158 fam=2 n1= 8 n2= 7 psi=  13.80 amb=False facing=wall  conf=0.7904 sig=0.0174 cov=0.1826 cons=  0.0 strict=False stab=10.628  59.11 ms
+image(3).png       1100x690  avail=True  reason=ok                     nseg=1276 nstr=282 >=5%=133 fam=2 n1= 8 n2= 3 psi= -41.32 amb=False facing=wall  conf=0.5487 sig=0.0093 cov=0.1363 cons=0.0037 strict=False stab=0.245  53.64 ms
+image(4).png       1024x683  avail=True  reason=ok                     nseg=1355 nstr=153 >=5%= 78 fam=2 n1=10 n2= 8 psi=  19.14 amb=False facing=wall  conf=0.8497 sig=0.0084 cov=0.2324 cons=  0.0 strict=False stab=3.138  50.54 ms
+image(5).png       1024x683  avail=True  reason=ok                     nseg=1404 nstr=358 >=5%=142 fam=2 n1=24 n2= 7 psi=  35.70 amb=False facing=wall  conf=0.9934 sig=0.0153 cov=0.3912 cons=  0.0 strict=True  stab=19.694  55.16 ms
+image(6).png       1024x683  avail=True  reason=ok                     nseg= 627 nstr=164 >=5%= 86 fam=2 n1= 9 n2= 8 psi=  26.04 amb=False facing=wall  conf=0.8367 sig=0.0188 cov=0.2208 cons=0.0011 strict=False stab=1.119  47.69 ms
+image(7).png        600x450  avail=True  reason=ok                     nseg= 535 nstr=161 >=5%= 75 fam=2 n1= 4 n2= 6 psi=  37.73 amb=False facing=wall  conf=0.5253 sig=0.0305 cov=0.0803 cons=0.0487 strict=False stab=0.284  36.43 ms
+image(8).png        600x450  avail=True  reason=ok                     nseg= 369 nstr=137 >=5%= 70 fam=2 n1= 4 n2= 3 psi=  43.95 amb=False facing=wall  conf=0.6108 sig=0.0069 cov=0.1948 cons=0.0011 strict=False stab=11.325  22.16 ms
+image(9).png        600x450  avail=False reason=family_support_low     nseg= 497 nstr=187 >=5%= 93 fam=0 n1= 2 n2= 2 psi=   None amb=True  facing=None  conf= 0.0 sig=  None cov=  0.0 cons= None strict=False stab=0.652  23.87 ms
+image.png           800x533  avail=False reason=no_orthogonal_pair     nseg= 408 nstr=123 >=5%= 72 fam=0 n1= - n2= - psi=   None amb=True  facing=None  conf= 0.0 sig=  None cov=  0.0 cons= None strict=False stab= None  27.58 ms
+test_pic.jpg       1706x1279 avail=False reason=family_support_low     nseg=1667 nstr=330 >=5%=171 fam=0 n1= 4 n2= 2 psi=   None amb=True  facing=None  conf= 0.0 sig=  None cov=  0.0 cons= None strict=False stab=24.474   73.7 ms
 
 == aggregate ==
   n_images                   20
@@ -41,7 +41,7 @@ test_pic.jpg       1706x1279 avail=False reason=family_support_low     nseg=1667
   variant_solve_rate         {'n': 20, 'median': 0.875, 'mean': 0.8, 'min': 0.0, 'max': 1.0, 'p90': 1.0}
   sigma_psi_deg              {'n': 16, 'median': 0.014, 'mean': 0.015, 'min': 0.003, 'max': 0.036, 'p90': 0.025}
   confidence                 {'n': 16, 'median': 0.818, 'mean': 0.795, 'min': 0.525, 'max': 1.0, 'p90': 1.0}
-  latency_ms                 {'n': 20, 'median': 54.085, 'mean': 54.994, 'min': 23.55, 'max': 107.17, 'p90': 99.191}
+  latency_ms                 {'n': 20, 'median': 52.09, 'mean': 51.87, 'min': 21.97, 'max': 95.75, 'p90': 90.228}
   n_lines_total              {'n': 20, 'median': 1293.5, 'mean': 1163.8, 'min': 369.0, 'max': 2665.0, 'p90': 1823.7}
   n_lines_ge5pct             {'n': 20, 'median': 132.0, 'mean': 127.25, 'min': 65.0, 'max': 258.0, 'p90': 177.4}
   probe_delta_psi_deg        {'n': 16, 'median': 0.043, 'mean': 0.652, 'min': 0.001, 'max': 6.687, 'p90': 1.468}
@@ -54,9 +54,9 @@ test_pic.jpg       1706x1279 avail=False reason=family_support_low     nseg=1667
   mode_a_vs_mode_b_delta_psi_deg {'n': 15, 'median': -0.005, 'mean': -0.787, 'min': -6.663, 'max': 0.533, 'p90': 0.154}
   mode_a_f_minus5pct_delta_psi_deg {'n': 15, 'median': -0.838, 'mean': -0.251, 'min': -2.4, 'max': 1.467, 'p90': 1.464}
   mode_a_f_plus5pct_delta_psi_deg {'n': 15, 'median': -1.077, 'mean': -5.806, 'min': -88.806, 'max': 4.404, 'p90': 1.379}
-  elapsed_s                  14.77
+  elapsed_s                  13.63
   reasons                    {'ok': 16, 'pitch_out_of_range': 1, 'family_support_low': 2, 'no_orthogonal_pair': 1}
 
 NOTE: REAL photos, no ground-truth yaw, no EXIF focal length.  This benchmark measures usability / self-consistency / stability / uncertainty only.
       Absolute angle accuracy is measured in stage 4 with the ReplicaCAD bench (D25); two tables must never be mixed.
-elapsed 14.8 s
+elapsed 13.6 s

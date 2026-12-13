@@ -801,7 +801,8 @@ def estimate_angle(vps, *, mode="auto", f_px=None, pitch_deg=None,
                    principal_point=(0.0, 0.0), width_px=None,
                    sigma_vp_px=None, sigma_u_px=None,
                    require_pitch=False,
-                   require_two_families=None) -> AngleEstimate
+                   require_two_families=None,
+                   reference_family=None) -> AngleEstimate
         # 编排：A=单族即可（require_two_families=False）；B=需两族并自标定 f；
         # auto = 给 f_px 则 A 否则 B；两族时检查 ψ 差 ≈ 90°
 
@@ -820,7 +821,10 @@ def disambiguate(candidates, wall_directions) -> DisambiguationResult   # D18，
 | 字段 | 含义 |
 |---|---|
 | `available` / `reason` | 是否可用 / `ok` 或原因码（`posture_not_standing`、`roll_too_large`、`vp_at_infinity`、`f_invalid`、`one_family_only`、`vps_not_orthogonal`、`pitch_unavailable`） |
-| `psi_deg` | **D17 的 ψ**，(−90°,+90°]；不可用时为 `None`（绝不返回数字） |
+| `psi_deg` | **D17 的折叠 ψ**，(−90°,+90°]；不可用时为 `None`（绝不返回数字） |
+| `psi_ambiguous` / `facing` | **D24 三段式**：单族=True/None；两族/模式 B=False/"wall"（见 3.2） |
+| `usable_for_turning` | D24 门禁：`psi_ambiguous=False 且 facing 非空` 才为 True，否则禁止用于转向 |
+| `n_families` / `reference_family` | 用了几族 / 返回 ψ 对应哪一族 |
 | `f_px` / `f_eff_px` / `pitch_deg` / `pitch_assumed_zero` / `posture` / `roll_deg` | 诊断 |
 | `delta_px` | Δ = f·tan(pitch)（地平线相对主点的行偏移） |
 | `u_offset_px` | u−cx |
@@ -935,8 +939,9 @@ def describe_wall_alignment(result: WallAngleResult, *, source_note: str) -> str
 
 * 纯函数、无全局可变状态；同输入应基本确定（LSD 确定，若引入 RANSAC 必须固定种子）；
 * 输入分辨率自适应：内部统一到长边 ≤1200 px，阈值按图像对角线归一化；
-* 耗时（环节 3 实测，`bench_real.py`，20 张真实照片）：单帧中位 **51 ms**、p90 89 ms、
-  最大 103 ms（≤1200 px，含 JPEG 解码，WSL/CPU 无 GPU）——远低于 5 Hz 取帧周期（200 ms）；
+* 耗时（环节 3 实测，`bench_real.py`，20 张真实照片，多次运行）：单帧中位 **~51 ms**、
+  p90 ~82–89 ms、最大 ~110 ms（≤1200 px，含 JPEG 解码，WSL/CPU 无 GPU）——
+  远低于 5 Hz 取帧周期（200 ms）；
 * 依赖：仅 `cv2` + `numpy`（`scipy` 已装但未使用）。
 
 ---
@@ -1019,6 +1024,7 @@ myenv/bin/python plugins/visual_angle/selfcheck.py      # 退出码 0 = 全部 P
 |---|---|---|
 | 可用 | **16/20 = 80%** | 返回 D24 三段式结果 |
 | 严格可用 | **6/20 = 30%** | 两族各 ≥3 内点、coverage ≥0.25、σψ ≤2°、σf/f ≤0.15 |
+| 仅可用（可用但不满足严格判据） | **10/20 = 50%** | 给出了 D24 结果，但置信度/覆盖度/σ 未达严格线，调用方应降权使用 |
 | 两族确认 | 16/16 可用结果都是两族 | 模式 B 必须两族；`psi_ambiguous=True` 出现 0 次 |
 | 失败原因码 | `pitch_out_of_range`×1、`family_support_low`×2、`no_orthogonal_pair`×1 | 见 9.3 |
 | LSD 线段数 | 中位 1294（369–2665） | 与阶段 1 一致 |
@@ -1027,7 +1033,7 @@ myenv/bin/python plugins/visual_angle/selfcheck.py      # 退出码 0 = 全部 P
 | 稳定性 ψ 圆标准差（模 180°，基准+8 扰动） | 中位 **0.652°**（n=19，p90 23.1°，最大 42.2°） | 分布双峰，见 9.4 |
 | 解析 σψ | 中位 **0.014°**，最大 0.036°（n=16） | **只是线拟合噪声的统计量，不是总误差** |
 | 置信度（启发式） | 中位 0.818，范围 0.525–1.0 | 未标定，见 6.3 |
-| 单帧耗时 | 中位 **51.1 ms**，p90 88.5 ms，最大 103.5 ms | ≤1200 px、含 JPEG 解码、WSL/CPU |
+| 单帧耗时 | 中位 **~51 ms**，p90 ~82–89 ms，最大 ~110 ms（多次运行有 ±10% 波动） | ≤1200 px、含 JPEG 解码、WSL/CPU |
 | 8 扰动平均解出率 | 中位 0.875，均值 0.800 | 每图 8 种扰动 |
 
 逐图明细（LSD 数、≥5% 线数、两族内点、ψ、ambiguous、facing、置信度、σψ、覆盖率、
@@ -1239,7 +1245,7 @@ agent 工具注册 → D19（lead 集成阶段改）。
 | **正式实现可用率（20 张真实照片）** | **16/20 = 80%** | `bench_real_report.txt` aggregate |
 | **正式实现严格可用率** | **6/20 = 30%** | 同上 |
 | **正式实现稳定性 ψ 圆标准差（模 180°）** | 中位 **0.652°**（n=19，p90 23.1°，最大 42.2°） | 同上 |
-| **正式实现单帧耗时** | 中位 **51.1 ms**，p90 88.5 ms（≤1200 px 含解码） | 同上 |
+| **正式实现单帧耗时** | 中位 **~51 ms**，p90 ~82–89 ms（≤1200 px 含解码，多次运行） | 同上 |
 | **正式实现解析 σψ** | 中位 **0.014°**，最大 0.036°（统计量，非总误差） | 同上 |
 | **正式实现两族一致性** | 中位 0.0°，最大 0.049°（数值自检） | 同上 |
 | **正式实现 vs 环节 1 探针 ψ 差** | 中位 0.043°，p90 1.468°，最大 6.687°（低支持度帧） | 同上 |

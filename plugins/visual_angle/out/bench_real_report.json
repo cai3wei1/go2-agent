@@ -79,7 +79,7 @@
         ],
         "coverage": 0.5719,
         "consistency_deg": 0.0,
-        "latency_ms": 98.76,
+        "latency_ms": 95.75,
         "vps": [
           [
             947.88,
@@ -102,7 +102,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4607,
           "sigma_psi_deg": 0.0069,
-          "latency_ms": 63.14
+          "latency_ms": 61.77
         },
         {
           "name": "jpeg_q85",
@@ -112,7 +112,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4609,
           "sigma_psi_deg": 0.0083,
-          "latency_ms": 60.06
+          "latency_ms": 73.13
         },
         {
           "name": "noise_sigma2",
@@ -122,7 +122,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4608,
           "sigma_psi_deg": 0.0074,
-          "latency_ms": 62.82
+          "latency_ms": 58.17
         },
         {
           "name": "noise_sigma5",
@@ -132,7 +132,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4615,
           "sigma_psi_deg": 0.0083,
-          "latency_ms": 63.83
+          "latency_ms": 61.18
         },
         {
           "name": "blur_sigma0.8",
@@ -142,7 +142,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.463,
           "sigma_psi_deg": 0.0087,
-          "latency_ms": 53.83
+          "latency_ms": 51.05
         },
         {
           "name": "blur_sigma1.6",
@@ -152,7 +152,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4586,
           "sigma_psi_deg": 0.0121,
-          "latency_ms": 49.09
+          "latency_ms": 44.14
         },
         {
           "name": "scale_0.7",
@@ -162,7 +162,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4643,
           "sigma_psi_deg": 0.0109,
-          "latency_ms": 53.77
+          "latency_ms": 49.83
         },
         {
           "name": "crop_5pct",
@@ -172,7 +172,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4963,
           "sigma_psi_deg": 0.0081,
-          "latency_ms": 54.3
+          "latency_ms": 50.84
         }
       ],
       "stability": {
@@ -187,7 +187,7 @@
         "reason": "ok",
         "psi_deg": 42.7755789656633,
         "f_over_w": 0.4626,
-        "latency_ms": 68.56,
+        "latency_ms": 61.79,
         "delta_psi_vs_mode_b_deg": 0.074,
         "delta_psi_f_minus5pct_deg": -1.439,
         "delta_psi_f_plus5pct_deg": 1.373
@@ -209,7 +209,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 105 local pairs, best RANSAC score 4906)",
         "delta_psi_vs_default_deg": -1.015
       },
-      "wall_clock_ms": 914.9
+      "wall_clock_ms": 862.3
     },
     {
       "name": "image 2.png",
@@ -241,7 +241,7 @@
         ],
         "coverage": 0.6498,
         "consistency_deg": 0.0,
-        "latency_ms": 103.07,
+        "latency_ms": 94.53,
         "vps": [
           [
             -3.55,
@@ -264,7 +264,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7187,
           "sigma_psi_deg": 0.0215,
-          "latency_ms": 97.4
+          "latency_ms": 88.56
         },
         {
           "name": "jpeg_q85",
@@ -274,7 +274,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7211,
           "sigma_psi_deg": 0.0059,
-          "latency_ms": 88.69
+          "latency_ms": 83.97
         },
         {
           "name": "noise_sigma2",
@@ -284,7 +284,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7068,
           "sigma_psi_deg": 0.005,
-          "latency_ms": 88.42
+          "latency_ms": 85.31
         },
         {
           "name": "noise_sigma5",
@@ -294,7 +294,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7224,
           "sigma_psi_deg": 0.0059,
-          "latency_ms": 76.88
+          "latency_ms": 81.94
         },
         {
           "name": "blur_sigma0.8",
@@ -304,7 +304,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7032,
           "sigma_psi_deg": 0.0049,
-          "latency_ms": 52.21
+          "latency_ms": 52.14
         },
         {
           "name": "blur_sigma1.6",
@@ -314,7 +314,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.684,
           "sigma_psi_deg": 0.0072,
-          "latency_ms": 43.79
+          "latency_ms": 42.05
         },
         {
           "name": "scale_0.7",
@@ -324,7 +324,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7045,
           "sigma_psi_deg": 0.0086,
-          "latency_ms": 56.03
+          "latency_ms": 55.87
         },
         {
           "name": "crop_5pct",
@@ -334,7 +334,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7957,
           "sigma_psi_deg": 0.0172,
-          "latency_ms": 67.76
+          "latency_ms": 70.02
         }
       ],
       "stability": {
@@ -349,7 +349,7 @@
         "reason": "ok",
         "psi_deg": -34.80309979087227,
         "f_over_w": 0.7181,
-        "latency_ms": 86.02,
+        "latency_ms": 80.07,
         "delta_psi_vs_mode_b_deg": 0.155,
         "delta_psi_f_minus5pct_deg": 1.365,
         "delta_psi_f_plus5pct_deg": -1.321
@@ -371,7 +371,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 28 local pairs, best RANSAC score 9391)",
         "delta_psi_vs_default_deg": -0.992
       },
-      "wall_clock_ms": 1113.5
+      "wall_clock_ms": 1058.5
     },
     {
       "name": "image 3.png",
@@ -403,7 +403,7 @@
         ],
         "coverage": 0.2612,
         "consistency_deg": 0.0001,
-        "latency_ms": 55.85,
+        "latency_ms": 54.07,
         "vps": [
           [
             29.18,
@@ -426,7 +426,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4932,
           "sigma_psi_deg": 0.0125,
-          "latency_ms": 48.6
+          "latency_ms": 47.4
         },
         {
           "name": "jpeg_q85",
@@ -436,7 +436,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4922,
           "sigma_psi_deg": 0.0083,
-          "latency_ms": 50.61
+          "latency_ms": 46.46
         },
         {
           "name": "noise_sigma2",
@@ -446,7 +446,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4923,
           "sigma_psi_deg": 0.0063,
-          "latency_ms": 54.67
+          "latency_ms": 51.3
         },
         {
           "name": "noise_sigma5",
@@ -456,7 +456,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4922,
           "sigma_psi_deg": 0.0085,
-          "latency_ms": 53.87
+          "latency_ms": 56.12
         },
         {
           "name": "blur_sigma0.8",
@@ -466,7 +466,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4917,
           "sigma_psi_deg": 0.0113,
-          "latency_ms": 41.29
+          "latency_ms": 39.26
         },
         {
           "name": "blur_sigma1.6",
@@ -476,7 +476,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4897,
           "sigma_psi_deg": 0.017,
-          "latency_ms": 36.98
+          "latency_ms": 33.17
         },
         {
           "name": "scale_0.7",
@@ -486,7 +486,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4924,
           "sigma_psi_deg": 0.0092,
-          "latency_ms": 50.73
+          "latency_ms": 42.03
         },
         {
           "name": "crop_5pct",
@@ -496,7 +496,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.5179,
           "sigma_psi_deg": 0.0078,
-          "latency_ms": 50.47
+          "latency_ms": 48.41
         }
       ],
       "stability": {
@@ -511,7 +511,7 @@
         "reason": "ok",
         "psi_deg": -44.16009373341742,
         "f_over_w": 0.4842,
-        "latency_ms": 60.32,
+        "latency_ms": 55.07,
         "delta_psi_vs_mode_b_deg": 0.027,
         "delta_psi_f_minus5pct_deg": 1.459,
         "delta_psi_f_plus5pct_deg": -1.408
@@ -533,7 +533,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 78 local pairs, best RANSAC score 3632)",
         "delta_psi_vs_default_deg": 0.0
       },
-      "wall_clock_ms": 762.5
+      "wall_clock_ms": 715.0
     },
     {
       "name": "image 4.png",
@@ -565,7 +565,7 @@
         ],
         "coverage": 0.1812,
         "consistency_deg": 0.0,
-        "latency_ms": 52.98,
+        "latency_ms": 47.21,
         "vps": [
           [
             1408.79,
@@ -588,7 +588,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3219,
           "sigma_psi_deg": 0.0125,
-          "latency_ms": 48.55
+          "latency_ms": 44.66
         },
         {
           "name": "jpeg_q85",
@@ -598,7 +598,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3077,
           "sigma_psi_deg": 0.0082,
-          "latency_ms": 47.58
+          "latency_ms": 43.57
         },
         {
           "name": "noise_sigma2",
@@ -608,7 +608,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3157,
           "sigma_psi_deg": 0.0109,
-          "latency_ms": 45.64
+          "latency_ms": 43.81
         },
         {
           "name": "noise_sigma5",
@@ -618,7 +618,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3134,
           "sigma_psi_deg": 0.0129,
-          "latency_ms": 42.02
+          "latency_ms": 43.42
         },
         {
           "name": "blur_sigma0.8",
@@ -628,7 +628,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3104,
           "sigma_psi_deg": 0.0132,
-          "latency_ms": 40.8
+          "latency_ms": 39.71
         },
         {
           "name": "blur_sigma1.6",
@@ -638,7 +638,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.9898,
           "sigma_psi_deg": 0.0086,
-          "latency_ms": 34.13
+          "latency_ms": 31.47
         },
         {
           "name": "scale_0.7",
@@ -648,7 +648,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3166,
           "sigma_psi_deg": 0.0126,
-          "latency_ms": 45.19
+          "latency_ms": 41.62
         },
         {
           "name": "crop_5pct",
@@ -658,7 +658,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3288,
           "sigma_psi_deg": 0.0085,
-          "latency_ms": 40.95
+          "latency_ms": 39.27
         }
       ],
       "stability": {
@@ -673,7 +673,7 @@
         "reason": "ok",
         "psi_deg": -44.04062275373466,
         "f_over_w": 1.1001,
-        "latency_ms": 47.4,
+        "latency_ms": 49.48,
         "delta_psi_vs_mode_b_deg": 0.153,
         "delta_psi_f_minus5pct_deg": 1.467,
         "delta_psi_f_plus5pct_deg": -1.398
@@ -695,7 +695,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 45 local pairs, best RANSAC score 1707)",
         "delta_psi_vs_default_deg": 85.45
       },
-      "wall_clock_ms": 640.0
+      "wall_clock_ms": 620.3
     },
     {
       "name": "image 5.png",
@@ -727,7 +727,7 @@
         ],
         "coverage": 0.1521,
         "consistency_deg": 0.0015,
-        "latency_ms": 69.57,
+        "latency_ms": 60.92,
         "vps": [
           [
             117.41,
@@ -750,7 +750,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2729,
           "sigma_psi_deg": 0.0107,
-          "latency_ms": 54.15
+          "latency_ms": 50.23
         },
         {
           "name": "jpeg_q85",
@@ -760,7 +760,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3204,
           "sigma_psi_deg": 0.004,
-          "latency_ms": 53.76
+          "latency_ms": 50.74
         },
         {
           "name": "noise_sigma2",
@@ -770,7 +770,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.267,
           "sigma_psi_deg": 0.0102,
-          "latency_ms": 60.03
+          "latency_ms": 62.28
         },
         {
           "name": "noise_sigma5",
@@ -780,7 +780,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3398,
           "sigma_psi_deg": 0.0066,
-          "latency_ms": 52.38
+          "latency_ms": 54.07
         },
         {
           "name": "blur_sigma0.8",
@@ -790,7 +790,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2694,
           "sigma_psi_deg": 0.0108,
-          "latency_ms": 59.12
+          "latency_ms": 51.01
         },
         {
           "name": "blur_sigma1.6",
@@ -800,7 +800,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3625,
           "sigma_psi_deg": 0.0068,
-          "latency_ms": 37.36
+          "latency_ms": 36.12
         },
         {
           "name": "scale_0.7",
@@ -810,7 +810,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2847,
           "sigma_psi_deg": 0.0099,
-          "latency_ms": 60.85
+          "latency_ms": 48.62
         },
         {
           "name": "crop_5pct",
@@ -820,7 +820,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2978,
           "sigma_psi_deg": 0.0095,
-          "latency_ms": 59.34
+          "latency_ms": 53.29
         }
       ],
       "stability": {
@@ -835,7 +835,7 @@
         "reason": "ok",
         "psi_deg": -43.003649765486365,
         "f_over_w": 0.3215,
-        "latency_ms": 59.2,
+        "latency_ms": 57.04,
         "delta_psi_vs_mode_b_deg": -0.071,
         "delta_psi_f_minus5pct_deg": 1.467,
         "delta_psi_f_plus5pct_deg": -1.4
@@ -857,7 +857,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 10 local pairs, best RANSAC score 3141)",
         "delta_psi_vs_default_deg": 0.0
       },
-      "wall_clock_ms": 811.9
+      "wall_clock_ms": 775.2
     },
     {
       "name": "image 6.png",
@@ -889,7 +889,7 @@
         ],
         "coverage": 0.1888,
         "consistency_deg": 0.0,
-        "latency_ms": 39.01,
+        "latency_ms": 37.05,
         "vps": [
           [
             785.11,
@@ -912,7 +912,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6836,
           "sigma_psi_deg": 0.0301,
-          "latency_ms": 33.68
+          "latency_ms": 33.48
         },
         {
           "name": "jpeg_q85",
@@ -922,7 +922,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7176,
           "sigma_psi_deg": 0.0115,
-          "latency_ms": 33.38
+          "latency_ms": 33.2
         },
         {
           "name": "noise_sigma2",
@@ -932,7 +932,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6993,
           "sigma_psi_deg": 0.0364,
-          "latency_ms": 34.13
+          "latency_ms": 32.84
         },
         {
           "name": "noise_sigma5",
@@ -942,7 +942,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7031,
           "sigma_psi_deg": 0.0374,
-          "latency_ms": 35.94
+          "latency_ms": 32.4
         },
         {
           "name": "blur_sigma0.8",
@@ -952,7 +952,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6581,
           "sigma_psi_deg": 0.0266,
-          "latency_ms": 32.73
+          "latency_ms": 30.08
         },
         {
           "name": "blur_sigma1.6",
@@ -962,7 +962,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.5768,
           "sigma_psi_deg": 0.0224,
-          "latency_ms": 30.53
+          "latency_ms": 27.46
         },
         {
           "name": "scale_0.7",
@@ -972,7 +972,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.5782,
           "sigma_psi_deg": 0.0217,
-          "latency_ms": 29.97
+          "latency_ms": 29.89
         },
         {
           "name": "crop_5pct",
@@ -982,7 +982,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6041,
           "sigma_psi_deg": 0.0094,
-          "latency_ms": 32.86
+          "latency_ms": 33.39
         }
       ],
       "stability": {
@@ -997,7 +997,7 @@
         "reason": "family_support_low",
         "psi_deg": null,
         "f_over_w": null,
-        "latency_ms": 38.52,
+        "latency_ms": 37.68,
         "delta_psi_vs_mode_b_deg": null,
         "delta_psi_f_minus5pct_deg": null,
         "delta_psi_f_plus5pct_deg": null
@@ -1019,7 +1019,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 21 local pairs, best RANSAC score 2339)",
         "delta_psi_vs_default_deg": 0.0
       },
-      "wall_clock_ms": 497.3
+      "wall_clock_ms": 482.1
     },
     {
       "name": "image copy 2.png",
@@ -1048,7 +1048,7 @@
         "n_inliers": [],
         "coverage": 0.0,
         "consistency_deg": null,
-        "latency_ms": 107.17,
+        "latency_ms": 89.75,
         "vps": [
           null,
           null
@@ -1065,7 +1065,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 86.27
+          "latency_ms": 71.54
         },
         {
           "name": "jpeg_q85",
@@ -1075,7 +1075,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 94.49
+          "latency_ms": 75.46
         },
         {
           "name": "noise_sigma2",
@@ -1085,7 +1085,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 76.46
+          "latency_ms": 72.52
         },
         {
           "name": "noise_sigma5",
@@ -1095,7 +1095,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 98.36
+          "latency_ms": 91.51
         },
         {
           "name": "blur_sigma0.8",
@@ -1105,7 +1105,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 73.98
+          "latency_ms": 68.99
         },
         {
           "name": "blur_sigma1.6",
@@ -1115,7 +1115,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4616,
           "sigma_psi_deg": 0.0234,
-          "latency_ms": 66.84
+          "latency_ms": 59.47
         },
         {
           "name": "scale_0.7",
@@ -1125,7 +1125,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4256,
           "sigma_psi_deg": 0.041,
-          "latency_ms": 74.27
+          "latency_ms": 66.89
         },
         {
           "name": "crop_5pct",
@@ -1135,7 +1135,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 77.5
+          "latency_ms": 70.34
         }
       ],
       "stability": {
@@ -1150,7 +1150,7 @@
         "reason": "ok",
         "psi_deg": -24.666806503533326,
         "f_over_w": 0.4162,
-        "latency_ms": 103.16,
+        "latency_ms": 83.9,
         "delta_psi_vs_mode_b_deg": null,
         "delta_psi_f_minus5pct_deg": -2.4,
         "delta_psi_f_plus5pct_deg": -1.077
@@ -1163,7 +1163,7 @@
         "solver_debug": "ransac+local_exhaustive",
         "delta_psi_vs_default_deg": null
       },
-      "wall_clock_ms": 1267.4
+      "wall_clock_ms": 1080.0
     },
     {
       "name": "image copy.png",
@@ -1195,7 +1195,7 @@
         ],
         "coverage": 0.2894,
         "consistency_deg": 0.0003,
-        "latency_ms": 24.32,
+        "latency_ms": 21.97,
         "vps": [
           [
             790.44,
@@ -1218,7 +1218,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.648,
           "sigma_psi_deg": 0.0185,
-          "latency_ms": 21.74
+          "latency_ms": 19.96
         },
         {
           "name": "jpeg_q85",
@@ -1228,7 +1228,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6354,
           "sigma_psi_deg": 0.02,
-          "latency_ms": 27.77
+          "latency_ms": 22.14
         },
         {
           "name": "noise_sigma2",
@@ -1238,7 +1238,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6539,
           "sigma_psi_deg": 0.0212,
-          "latency_ms": 25.44
+          "latency_ms": 21.1
         },
         {
           "name": "noise_sigma5",
@@ -1248,7 +1248,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6493,
           "sigma_psi_deg": 0.0131,
-          "latency_ms": 24.95
+          "latency_ms": 21.08
         },
         {
           "name": "blur_sigma0.8",
@@ -1258,7 +1258,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6304,
           "sigma_psi_deg": 0.0132,
-          "latency_ms": 20.83
+          "latency_ms": 17.15
         },
         {
           "name": "blur_sigma1.6",
@@ -1268,7 +1268,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6754,
           "sigma_psi_deg": 0.0156,
-          "latency_ms": 20.11
+          "latency_ms": 16.31
         },
         {
           "name": "scale_0.7",
@@ -1278,7 +1278,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 21.83
+          "latency_ms": 18.58
         },
         {
           "name": "crop_5pct",
@@ -1288,7 +1288,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6886,
           "sigma_psi_deg": 0.0223,
-          "latency_ms": 20.82
+          "latency_ms": 18.58
         }
       ],
       "stability": {
@@ -1303,7 +1303,7 @@
         "reason": "ok",
         "psi_deg": -28.777800132657266,
         "f_over_w": 0.6422,
-        "latency_ms": 23.14,
+        "latency_ms": 19.66,
         "delta_psi_vs_mode_b_deg": -0.144,
         "delta_psi_f_minus5pct_deg": 1.25,
         "delta_psi_f_plus5pct_deg": -1.242
@@ -1325,7 +1325,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 136 local pairs, best RANSAC score 1401)",
         "delta_psi_vs_default_deg": 0.531
       },
-      "wall_clock_ms": 328.8
+      "wall_clock_ms": 272.6
     },
     {
       "name": "image(1).png",
@@ -1357,7 +1357,7 @@
         ],
         "coverage": 0.1477,
         "consistency_deg": 0.0336,
-        "latency_ms": 63.22,
+        "latency_ms": 57.75,
         "vps": [
           [
             318.56,
@@ -1380,7 +1380,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2656,
           "sigma_psi_deg": 0.013,
-          "latency_ms": 48.02
+          "latency_ms": 42.72
         },
         {
           "name": "jpeg_q85",
@@ -1390,7 +1390,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2651,
           "sigma_psi_deg": 0.013,
-          "latency_ms": 51.13
+          "latency_ms": 45.41
         },
         {
           "name": "noise_sigma2",
@@ -1400,7 +1400,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2655,
           "sigma_psi_deg": 0.013,
-          "latency_ms": 91.3
+          "latency_ms": 44.78
         },
         {
           "name": "noise_sigma5",
@@ -1410,7 +1410,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 112.83
+          "latency_ms": 50.2
         },
         {
           "name": "blur_sigma0.8",
@@ -1420,7 +1420,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2657,
           "sigma_psi_deg": 0.0116,
-          "latency_ms": 54.78
+          "latency_ms": 43.79
         },
         {
           "name": "blur_sigma1.6",
@@ -1430,7 +1430,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2524,
           "sigma_psi_deg": 0.0092,
-          "latency_ms": 53.04
+          "latency_ms": 37.53
         },
         {
           "name": "scale_0.7",
@@ -1440,7 +1440,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 56.0
+          "latency_ms": 44.05
         },
         {
           "name": "crop_5pct",
@@ -1450,7 +1450,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4141,
           "sigma_psi_deg": 0.0196,
-          "latency_ms": 58.09
+          "latency_ms": 45.86
         }
       ],
       "stability": {
@@ -1465,7 +1465,7 @@
         "reason": "ok",
         "psi_deg": -41.207130268038505,
         "f_over_w": 0.3137,
-        "latency_ms": 77.02,
+        "latency_ms": 58.16,
         "delta_psi_vs_mode_b_deg": -6.663,
         "delta_psi_f_minus5pct_deg": null,
         "delta_psi_f_plus5pct_deg": -1.389
@@ -1487,7 +1487,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 66 local pairs, best RANSAC score 2094)",
         "delta_psi_vs_default_deg": -3.895
       },
-      "wall_clock_ms": 948.1
+      "wall_clock_ms": 709.6
     },
     {
       "name": "image(10).png",
@@ -1519,7 +1519,7 @@
         ],
         "coverage": 0.4333,
         "consistency_deg": 0.0,
-        "latency_ms": 29.72,
+        "latency_ms": 28.51,
         "vps": [
           [
             513.76,
@@ -1542,7 +1542,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3988,
           "sigma_psi_deg": 0.0193,
-          "latency_ms": 27.89
+          "latency_ms": 23.65
         },
         {
           "name": "jpeg_q85",
@@ -1552,7 +1552,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3723,
           "sigma_psi_deg": 0.0119,
-          "latency_ms": 24.55
+          "latency_ms": 24.57
         },
         {
           "name": "noise_sigma2",
@@ -1562,7 +1562,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3717,
           "sigma_psi_deg": 0.0115,
-          "latency_ms": 21.96
+          "latency_ms": 22.17
         },
         {
           "name": "noise_sigma5",
@@ -1572,7 +1572,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3695,
           "sigma_psi_deg": 0.0176,
-          "latency_ms": 25.82
+          "latency_ms": 26.47
         },
         {
           "name": "blur_sigma0.8",
@@ -1582,7 +1582,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3643,
           "sigma_psi_deg": 0.0175,
-          "latency_ms": 23.48
+          "latency_ms": 21.59
         },
         {
           "name": "blur_sigma1.6",
@@ -1592,7 +1592,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3699,
           "sigma_psi_deg": 0.012,
-          "latency_ms": 18.7
+          "latency_ms": 19.11
         },
         {
           "name": "scale_0.7",
@@ -1602,7 +1602,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 23.68
+          "latency_ms": 23.37
         },
         {
           "name": "crop_5pct",
@@ -1612,7 +1612,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4001,
           "sigma_psi_deg": 0.0094,
-          "latency_ms": 27.33
+          "latency_ms": 24.18
         }
       ],
       "stability": {
@@ -1627,7 +1627,7 @@
         "reason": "ok",
         "psi_deg": 39.72959049508303,
         "f_over_w": 0.3724,
-        "latency_ms": 28.64,
+        "latency_ms": 25.49,
         "delta_psi_vs_mode_b_deg": -3.062,
         "delta_psi_f_minus5pct_deg": null,
         "delta_psi_f_plus5pct_deg": 4.404
@@ -1649,7 +1649,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 105 local pairs, best RANSAC score 2081)",
         "delta_psi_vs_default_deg": -3.311
       },
-      "wall_clock_ms": 364.5
+      "wall_clock_ms": 346.6
     },
     {
       "name": "image(2).png",
@@ -1681,7 +1681,7 @@
         ],
         "coverage": 0.1826,
         "consistency_deg": 0.0,
-        "latency_ms": 67.23,
+        "latency_ms": 59.11,
         "vps": [
           [
             -1002.79,
@@ -1704,7 +1704,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 51.02
+          "latency_ms": 41.9
         },
         {
           "name": "jpeg_q85",
@@ -1714,7 +1714,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3461,
           "sigma_psi_deg": 0.035,
-          "latency_ms": 49.04
+          "latency_ms": 42.07
         },
         {
           "name": "noise_sigma2",
@@ -1724,7 +1724,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3614,
           "sigma_psi_deg": 0.0241,
-          "latency_ms": 47.47
+          "latency_ms": 43.23
         },
         {
           "name": "noise_sigma5",
@@ -1734,7 +1734,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7238,
           "sigma_psi_deg": 0.0078,
-          "latency_ms": 44.35
+          "latency_ms": 42.49
         },
         {
           "name": "blur_sigma0.8",
@@ -1744,7 +1744,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4192,
           "sigma_psi_deg": 0.007,
-          "latency_ms": 40.19
+          "latency_ms": 42.87
         },
         {
           "name": "blur_sigma1.6",
@@ -1754,7 +1754,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 34.79
+          "latency_ms": 36.65
         },
         {
           "name": "scale_0.7",
@@ -1764,7 +1764,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7688,
           "sigma_psi_deg": 0.0124,
-          "latency_ms": 39.23
+          "latency_ms": 40.63
         },
         {
           "name": "crop_5pct",
@@ -1774,7 +1774,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3679,
           "sigma_psi_deg": 0.0123,
-          "latency_ms": 38.43
+          "latency_ms": 40.54
         }
       ],
       "stability": {
@@ -1789,7 +1789,7 @@
         "reason": "ok",
         "psi_deg": 13.794329020888,
         "f_over_w": 0.3634,
-        "latency_ms": 52.79,
+        "latency_ms": 51.86,
         "delta_psi_vs_mode_b_deg": -0.005,
         "delta_psi_f_minus5pct_deg": -0.665,
         "delta_psi_f_plus5pct_deg": 0.661
@@ -1811,7 +1811,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 10 local pairs, best RANSAC score 2099)",
         "delta_psi_vs_default_deg": null
       },
-      "wall_clock_ms": 682.5
+      "wall_clock_ms": 672.0
     },
     {
       "name": "image(3).png",
@@ -1843,7 +1843,7 @@
         ],
         "coverage": 0.1363,
         "consistency_deg": 0.0037,
-        "latency_ms": 49.88,
+        "latency_ms": 53.64,
         "vps": [
           [
             220.45,
@@ -1866,7 +1866,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 45.32
+          "latency_ms": 43.8
         },
         {
           "name": "jpeg_q85",
@@ -1876,7 +1876,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 44.59
+          "latency_ms": 41.81
         },
         {
           "name": "noise_sigma2",
@@ -1886,7 +1886,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 44.75
+          "latency_ms": 44.81
         },
         {
           "name": "noise_sigma5",
@@ -1896,7 +1896,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2864,
           "sigma_psi_deg": 0.0088,
-          "latency_ms": 50.74
+          "latency_ms": 45.62
         },
         {
           "name": "blur_sigma0.8",
@@ -1906,7 +1906,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 43.08
+          "latency_ms": 41.56
         },
         {
           "name": "blur_sigma1.6",
@@ -1916,7 +1916,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.2831,
           "sigma_psi_deg": 0.007,
-          "latency_ms": 39.99
+          "latency_ms": 33.99
         },
         {
           "name": "scale_0.7",
@@ -1926,7 +1926,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 46.47
+          "latency_ms": 38.55
         },
         {
           "name": "crop_5pct",
@@ -1936,7 +1936,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3014,
           "sigma_psi_deg": 0.008,
-          "latency_ms": 43.02
+          "latency_ms": 40.65
         }
       ],
       "stability": {
@@ -1951,7 +1951,7 @@
         "reason": "ok",
         "psi_deg": -43.70837742312152,
         "f_over_w": 0.3139,
-        "latency_ms": 47.83,
+        "latency_ms": 48.02,
         "delta_psi_vs_mode_b_deg": -2.386,
         "delta_psi_f_minus5pct_deg": 1.209,
         "delta_psi_f_plus5pct_deg": -88.806
@@ -1973,7 +1973,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 1 local pairs, best RANSAC score 1626)",
         "delta_psi_vs_default_deg": 1.133
       },
-      "wall_clock_ms": 658.6
+      "wall_clock_ms": 633.6
     },
     {
       "name": "image(4).png",
@@ -2005,7 +2005,7 @@
         ],
         "coverage": 0.2324,
         "consistency_deg": 0.0,
-        "latency_ms": 61.13,
+        "latency_ms": 50.54,
         "vps": [
           [
             -1567.5,
@@ -2028,7 +2028,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4449,
           "sigma_psi_deg": 0.0117,
-          "latency_ms": 45.39
+          "latency_ms": 44.4
         },
         {
           "name": "jpeg_q85",
@@ -2038,7 +2038,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7158,
           "sigma_psi_deg": 0.0082,
-          "latency_ms": 47.52
+          "latency_ms": 44.43
         },
         {
           "name": "noise_sigma2",
@@ -2048,7 +2048,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.705,
           "sigma_psi_deg": 0.009,
-          "latency_ms": 47.51
+          "latency_ms": 42.86
         },
         {
           "name": "noise_sigma5",
@@ -2058,7 +2058,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.68,
           "sigma_psi_deg": 0.012,
-          "latency_ms": 43.4
+          "latency_ms": 40.33
         },
         {
           "name": "blur_sigma0.8",
@@ -2068,7 +2068,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6824,
           "sigma_psi_deg": 0.0086,
-          "latency_ms": 51.34
+          "latency_ms": 37.12
         },
         {
           "name": "blur_sigma1.6",
@@ -2078,7 +2078,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4718,
           "sigma_psi_deg": 0.0157,
-          "latency_ms": 59.73
+          "latency_ms": 37.66
         },
         {
           "name": "scale_0.7",
@@ -2088,7 +2088,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4611,
           "sigma_psi_deg": 0.0257,
-          "latency_ms": 57.92
+          "latency_ms": 43.56
         },
         {
           "name": "crop_5pct",
@@ -2098,7 +2098,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.7397,
           "sigma_psi_deg": 0.0109,
-          "latency_ms": 61.09
+          "latency_ms": 40.53
         }
       ],
       "stability": {
@@ -2113,7 +2113,7 @@
         "reason": "ok",
         "psi_deg": 19.16377560534054,
         "f_over_w": 0.7055,
-        "latency_ms": 72.78,
+        "latency_ms": 48.59,
         "delta_psi_vs_mode_b_deg": 0.02,
         "delta_psi_f_minus5pct_deg": -0.838,
         "delta_psi_f_plus5pct_deg": 0.824
@@ -2135,7 +2135,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 120 local pairs, best RANSAC score 2336)",
         "delta_psi_vs_default_deg": 0.008
       },
-      "wall_clock_ms": 801.2
+      "wall_clock_ms": 630.8
     },
     {
       "name": "image(5).png",
@@ -2167,7 +2167,7 @@
         ],
         "coverage": 0.3912,
         "consistency_deg": 0.0,
-        "latency_ms": 55.19,
+        "latency_ms": 55.16,
         "vps": [
           [
             914.18,
@@ -2190,7 +2190,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.342,
           "sigma_psi_deg": 0.0157,
-          "latency_ms": 51.2
+          "latency_ms": 51.17
         },
         {
           "name": "jpeg_q85",
@@ -2200,7 +2200,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.5443,
           "sigma_psi_deg": 0.014,
-          "latency_ms": 50.22
+          "latency_ms": 51.85
         },
         {
           "name": "noise_sigma2",
@@ -2210,7 +2210,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.5416,
           "sigma_psi_deg": 0.0202,
-          "latency_ms": 49.73
+          "latency_ms": 49.85
         },
         {
           "name": "noise_sigma5",
@@ -2220,7 +2220,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.564,
           "sigma_psi_deg": 0.0124,
-          "latency_ms": 48.44
+          "latency_ms": 51.09
         },
         {
           "name": "blur_sigma0.8",
@@ -2230,7 +2230,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.5469,
           "sigma_psi_deg": 0.0106,
-          "latency_ms": 52.11
+          "latency_ms": 42.61
         },
         {
           "name": "blur_sigma1.6",
@@ -2240,7 +2240,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.5464,
           "sigma_psi_deg": 0.016,
-          "latency_ms": 33.44
+          "latency_ms": 33.27
         },
         {
           "name": "scale_0.7",
@@ -2250,7 +2250,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.5469,
           "sigma_psi_deg": 0.0132,
-          "latency_ms": 43.77
+          "latency_ms": 41.92
         },
         {
           "name": "crop_5pct",
@@ -2260,7 +2260,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.598,
           "sigma_psi_deg": 0.0072,
-          "latency_ms": 46.64
+          "latency_ms": 45.04
         }
       ],
       "stability": {
@@ -2275,7 +2275,7 @@
         "reason": "ok",
         "psi_deg": 35.75003208900005,
         "f_over_w": 0.5429,
-        "latency_ms": 56.52,
+        "latency_ms": 54.02,
         "delta_psi_vs_mode_b_deg": 0.047,
         "delta_psi_f_minus5pct_deg": -1.397,
         "delta_psi_f_plus5pct_deg": 1.352
@@ -2297,7 +2297,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 153 local pairs, best RANSAC score 3777)",
         "delta_psi_vs_default_deg": -77.044
       },
-      "wall_clock_ms": 713.3
+      "wall_clock_ms": 698.1
     },
     {
       "name": "image(6).png",
@@ -2329,7 +2329,7 @@
         ],
         "coverage": 0.2208,
         "consistency_deg": 0.0011,
-        "latency_ms": 41.64,
+        "latency_ms": 47.69,
         "vps": [
           [
             -418.27,
@@ -2352,7 +2352,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4456,
           "sigma_psi_deg": 0.0219,
-          "latency_ms": 37.52
+          "latency_ms": 35.3
         },
         {
           "name": "jpeg_q85",
@@ -2362,7 +2362,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4446,
           "sigma_psi_deg": 0.0206,
-          "latency_ms": 35.1
+          "latency_ms": 33.27
         },
         {
           "name": "noise_sigma2",
@@ -2372,7 +2372,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4381,
           "sigma_psi_deg": 0.0159,
-          "latency_ms": 35.9
+          "latency_ms": 34.73
         },
         {
           "name": "noise_sigma5",
@@ -2382,7 +2382,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4724,
           "sigma_psi_deg": 0.0156,
-          "latency_ms": 35.75
+          "latency_ms": 35.25
         },
         {
           "name": "blur_sigma0.8",
@@ -2392,7 +2392,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4726,
           "sigma_psi_deg": 0.0172,
-          "latency_ms": 30.07
+          "latency_ms": 31.8
         },
         {
           "name": "blur_sigma1.6",
@@ -2402,7 +2402,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4781,
           "sigma_psi_deg": 0.0245,
-          "latency_ms": 26.93
+          "latency_ms": 26.97
         },
         {
           "name": "scale_0.7",
@@ -2412,7 +2412,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4125,
           "sigma_psi_deg": 0.0163,
-          "latency_ms": 32.84
+          "latency_ms": 34.79
         },
         {
           "name": "crop_5pct",
@@ -2422,7 +2422,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4777,
           "sigma_psi_deg": 0.0246,
-          "latency_ms": 34.31
+          "latency_ms": 34.73
         }
       ],
       "stability": {
@@ -2437,7 +2437,7 @@
         "reason": "ok",
         "psi_deg": 25.573120037291375,
         "f_over_w": 0.4372,
-        "latency_ms": 40.1,
+        "latency_ms": 41.01,
         "delta_psi_vs_mode_b_deg": -0.464,
         "delta_psi_f_minus5pct_deg": -0.946,
         "delta_psi_f_plus5pct_deg": 0.947
@@ -2459,7 +2459,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 45 local pairs, best RANSAC score 2848)",
         "delta_psi_vs_default_deg": 1.001
       },
-      "wall_clock_ms": 524.0
+      "wall_clock_ms": 539.3
     },
     {
       "name": "image(7).png",
@@ -2491,7 +2491,7 @@
         ],
         "coverage": 0.0803,
         "consistency_deg": 0.0487,
-        "latency_ms": 32.89,
+        "latency_ms": 36.43,
         "vps": [
           [
             495.69,
@@ -2514,7 +2514,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4021,
           "sigma_psi_deg": 0.0387,
-          "latency_ms": 32.58
+          "latency_ms": 33.07
         },
         {
           "name": "jpeg_q85",
@@ -2524,7 +2524,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4018,
           "sigma_psi_deg": 0.0287,
-          "latency_ms": 29.66
+          "latency_ms": 31.35
         },
         {
           "name": "noise_sigma2",
@@ -2534,7 +2534,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4016,
           "sigma_psi_deg": 0.0252,
-          "latency_ms": 30.9
+          "latency_ms": 30.57
         },
         {
           "name": "noise_sigma5",
@@ -2544,7 +2544,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 31.96
+          "latency_ms": 31.97
         },
         {
           "name": "blur_sigma0.8",
@@ -2554,7 +2554,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.402,
           "sigma_psi_deg": 0.0137,
-          "latency_ms": 26.42
+          "latency_ms": 25.82
         },
         {
           "name": "blur_sigma1.6",
@@ -2564,7 +2564,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3774,
           "sigma_psi_deg": 0.0452,
-          "latency_ms": 23.5
+          "latency_ms": 21.61
         },
         {
           "name": "scale_0.7",
@@ -2574,7 +2574,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3974,
           "sigma_psi_deg": 0.0463,
-          "latency_ms": 27.79
+          "latency_ms": 26.61
         },
         {
           "name": "crop_5pct",
@@ -2584,7 +2584,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4253,
           "sigma_psi_deg": 0.0162,
-          "latency_ms": 30.67
+          "latency_ms": 27.13
         }
       ],
       "stability": {
@@ -2599,7 +2599,7 @@
         "reason": "ok",
         "psi_deg": 38.267147589927376,
         "f_over_w": 0.3986,
-        "latency_ms": 33.26,
+        "latency_ms": 32.07,
         "delta_psi_vs_mode_b_deg": 0.533,
         "delta_psi_f_minus5pct_deg": -1.403,
         "delta_psi_f_plus5pct_deg": 1.383
@@ -2621,7 +2621,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 66 local pairs, best RANSAC score 1997)",
         "delta_psi_vs_default_deg": 0.0
       },
-      "wall_clock_ms": 428.6
+      "wall_clock_ms": 422.7
     },
     {
       "name": "image(8).png",
@@ -2653,7 +2653,7 @@
         ],
         "coverage": 0.1948,
         "consistency_deg": 0.0011,
-        "latency_ms": 23.55,
+        "latency_ms": 22.16,
         "vps": [
           [
             43.55,
@@ -2676,7 +2676,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3355,
           "sigma_psi_deg": 0.0079,
-          "latency_ms": 25.58
+          "latency_ms": 23.37
         },
         {
           "name": "jpeg_q85",
@@ -2686,7 +2686,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4044,
           "sigma_psi_deg": 0.0069,
-          "latency_ms": 22.17
+          "latency_ms": 20.36
         },
         {
           "name": "noise_sigma2",
@@ -2696,7 +2696,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4045,
           "sigma_psi_deg": 0.0074,
-          "latency_ms": 25.1
+          "latency_ms": 23.6
         },
         {
           "name": "noise_sigma5",
@@ -2706,7 +2706,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4043,
           "sigma_psi_deg": 0.0077,
-          "latency_ms": 22.3
+          "latency_ms": 22.08
         },
         {
           "name": "blur_sigma0.8",
@@ -2716,7 +2716,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4055,
           "sigma_psi_deg": 0.0085,
-          "latency_ms": 25.92
+          "latency_ms": 22.84
         },
         {
           "name": "blur_sigma1.6",
@@ -2726,7 +2726,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3746,
           "sigma_psi_deg": 0.0423,
-          "latency_ms": 18.41
+          "latency_ms": 15.24
         },
         {
           "name": "scale_0.7",
@@ -2736,7 +2736,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 22.46
+          "latency_ms": 19.97
         },
         {
           "name": "crop_5pct",
@@ -2746,7 +2746,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.359,
           "sigma_psi_deg": 0.0072,
-          "latency_ms": 25.41
+          "latency_ms": 22.45
         }
       ],
       "stability": {
@@ -2761,7 +2761,7 @@
         "reason": "ok",
         "psi_deg": 43.938710587749235,
         "f_over_w": 0.4042,
-        "latency_ms": 24.47,
+        "latency_ms": 22.04,
         "delta_psi_vs_mode_b_deg": -0.013,
         "delta_psi_f_minus5pct_deg": -1.509,
         "delta_psi_f_plus5pct_deg": null
@@ -2783,7 +2783,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 15 local pairs, best RANSAC score 1311)",
         "delta_psi_vs_default_deg": null
       },
-      "wall_clock_ms": 340.4
+      "wall_clock_ms": 308.5
     },
     {
       "name": "image(9).png",
@@ -2815,7 +2815,7 @@
         ],
         "coverage": 0.0,
         "consistency_deg": null,
-        "latency_ms": 28.79,
+        "latency_ms": 23.87,
         "vps": [
           [
             -0.68,
@@ -2838,7 +2838,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 21.78
+          "latency_ms": 21.75
         },
         {
           "name": "jpeg_q85",
@@ -2848,7 +2848,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3653,
           "sigma_psi_deg": 0.016,
-          "latency_ms": 21.62
+          "latency_ms": 20.52
         },
         {
           "name": "noise_sigma2",
@@ -2858,7 +2858,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3877,
           "sigma_psi_deg": 0.013,
-          "latency_ms": 22.43
+          "latency_ms": 20.04
         },
         {
           "name": "noise_sigma5",
@@ -2868,7 +2868,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3887,
           "sigma_psi_deg": 0.0156,
-          "latency_ms": 24.25
+          "latency_ms": 22.42
         },
         {
           "name": "blur_sigma0.8",
@@ -2878,7 +2878,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3877,
           "sigma_psi_deg": 0.0093,
-          "latency_ms": 20.66
+          "latency_ms": 19.54
         },
         {
           "name": "blur_sigma1.6",
@@ -2888,7 +2888,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3773,
           "sigma_psi_deg": 0.013,
-          "latency_ms": 21.16
+          "latency_ms": 21.31
         },
         {
           "name": "scale_0.7",
@@ -2898,7 +2898,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3928,
           "sigma_psi_deg": 0.0151,
-          "latency_ms": 21.59
+          "latency_ms": 20.89
         },
         {
           "name": "crop_5pct",
@@ -2908,7 +2908,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4228,
           "sigma_psi_deg": 0.0169,
-          "latency_ms": 21.46
+          "latency_ms": 20.33
         }
       ],
       "stability": {
@@ -2923,7 +2923,7 @@
         "reason": "ok",
         "psi_deg": 36.120991723427004,
         "f_over_w": 0.3642,
-        "latency_ms": 23.72,
+        "latency_ms": 22.63,
         "delta_psi_vs_mode_b_deg": null,
         "delta_psi_f_minus5pct_deg": -1.388,
         "delta_psi_f_plus5pct_deg": null
@@ -2936,7 +2936,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 78 local pairs, best RANSAC score 1816)",
         "delta_psi_vs_default_deg": null
       },
-      "wall_clock_ms": 326.5
+      "wall_clock_ms": 306.4
     },
     {
       "name": "image.png",
@@ -2965,7 +2965,7 @@
         "n_inliers": [],
         "coverage": 0.0,
         "consistency_deg": null,
-        "latency_ms": 29.63,
+        "latency_ms": 27.58,
         "vps": [
           null,
           null
@@ -2982,7 +2982,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 26.47
+          "latency_ms": 25.68
         },
         {
           "name": "jpeg_q85",
@@ -2992,7 +2992,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 25.71
+          "latency_ms": 23.99
         },
         {
           "name": "noise_sigma2",
@@ -3002,7 +3002,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 27.67
+          "latency_ms": 26.96
         },
         {
           "name": "noise_sigma5",
@@ -3012,7 +3012,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 31.68
+          "latency_ms": 28.24
         },
         {
           "name": "blur_sigma0.8",
@@ -3022,7 +3022,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 24.91
+          "latency_ms": 22.96
         },
         {
           "name": "blur_sigma1.6",
@@ -3032,7 +3032,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 30.19
+          "latency_ms": 19.74
         },
         {
           "name": "scale_0.7",
@@ -3042,7 +3042,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 23.6
+          "latency_ms": 22.53
         },
         {
           "name": "crop_5pct",
@@ -3052,7 +3052,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 24.38
+          "latency_ms": 21.89
         }
       ],
       "stability": {
@@ -3071,7 +3071,7 @@
         "solver_debug": "ransac+local_exhaustive",
         "delta_psi_vs_default_deg": null
       },
-      "wall_clock_ms": 311.3
+      "wall_clock_ms": 281.8
     },
     {
       "name": "test_pic.jpg",
@@ -3103,7 +3103,7 @@
         ],
         "coverage": 0.0,
         "consistency_deg": null,
-        "latency_ms": 66.29,
+        "latency_ms": 73.7,
         "vps": [
           [
             1173.17,
@@ -3126,7 +3126,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 65.01
+          "latency_ms": 60.28
         },
         {
           "name": "jpeg_q85",
@@ -3136,7 +3136,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.4068,
           "sigma_psi_deg": 0.0055,
-          "latency_ms": 68.26
+          "latency_ms": 65.13
         },
         {
           "name": "noise_sigma2",
@@ -3146,7 +3146,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 61.84
+          "latency_ms": 59.07
         },
         {
           "name": "noise_sigma5",
@@ -3156,7 +3156,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 68.02
+          "latency_ms": 60.04
         },
         {
           "name": "blur_sigma0.8",
@@ -3166,7 +3166,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3888,
           "sigma_psi_deg": 0.0074,
-          "latency_ms": 56.96
+          "latency_ms": 54.28
         },
         {
           "name": "blur_sigma1.6",
@@ -3176,7 +3176,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.3889,
           "sigma_psi_deg": 0.0087,
-          "latency_ms": 54.99
+          "latency_ms": 51.64
         },
         {
           "name": "scale_0.7",
@@ -3186,7 +3186,7 @@
           "psi_ambiguous": true,
           "f_over_w": null,
           "sigma_psi_deg": null,
-          "latency_ms": 58.99
+          "latency_ms": 56.05
         },
         {
           "name": "crop_5pct",
@@ -3196,7 +3196,7 @@
           "psi_ambiguous": false,
           "f_over_w": 0.6692,
           "sigma_psi_deg": 0.1335,
-          "latency_ms": 56.83
+          "latency_ms": 54.05
         }
       ],
       "stability": {
@@ -3211,7 +3211,7 @@
         "reason": "family_support_low",
         "psi_deg": null,
         "f_over_w": null,
-        "latency_ms": 62.93,
+        "latency_ms": 59.37,
         "delta_psi_vs_mode_b_deg": null,
         "delta_psi_f_minus5pct_deg": null,
         "delta_psi_f_plus5pct_deg": null
@@ -3224,7 +3224,7 @@
         "solver_debug": "ransac+local_exhaustive (600 sampled + 36 local pairs, best RANSAC score 3198)",
         "delta_psi_vs_default_deg": null
       },
-      "wall_clock_ms": 1001.3
+      "wall_clock_ms": 954.3
     }
   ],
   "aggregate": {
@@ -3294,11 +3294,11 @@
     },
     "latency_ms": {
       "n": 20,
-      "median": 54.085,
-      "mean": 54.994,
-      "min": 23.55,
-      "max": 107.17,
-      "p90": 99.191
+      "median": 52.09,
+      "mean": 51.87,
+      "min": 21.97,
+      "max": 95.75,
+      "p90": 90.228
     },
     "n_lines_total": {
       "n": 20,
@@ -3368,6 +3368,6 @@
       "max": 4.404,
       "p90": 1.379
     },
-    "elapsed_s": 14.77
+    "elapsed_s": 13.63
   }
 }

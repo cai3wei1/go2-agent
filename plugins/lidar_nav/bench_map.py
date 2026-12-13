@@ -405,7 +405,10 @@ def _sample_box_surfaces(center, size, yaw_rad, step: float = 0.05
 def dynamics(frames, truth: list[B.TruthObject], align: Optional[dict],
              cfg: P.PerceptionConfig, map_cfg: MapConfig) -> dict[str, Any]:
     """Removal and addition latency, in perception frames."""
-    trash = [t for t in truth if t.id == TRASH_TARGET][0]
+    matches = [t for t in truth if t.id == TRASH_TARGET]
+    if not matches:
+        return {"skipped": f"no object with id {TRASH_TARGET!r} in this scene"}
+    trash = matches[0]
     idx = _best_frame_for_object(frames, trash)
     base = np.asarray(frames[idx][0], dtype=float)
     pose = frames[idx][1]
@@ -647,9 +650,15 @@ def main() -> None:
         print(f"[{name}] reference single-pass: matched={ref['n_matched_one_to_one']} "
               f"center_median={ref['center_error_m']['median']} m")
         d = dyn
-        print(f"[{name}] dynamics: removal stale={d['removal']['stale_latency_frames']}"
-              f" frames, removed={d['removal']['removed_latency_frames']} frames; "
-              f"addition confirmed={d['addition']['confirmed_latency_frames']} frames")
+        if "skipped" in d:
+            # The dynamics test needs a specific object that the hand-built room had.
+            # In a scanned scene it may not exist; say so rather than crash.
+            print(f"[{name}] dynamics: skipped ({d['skipped']})")
+        else:
+            print(f"[{name}] dynamics: "
+                  f"removal stale={d['removal']['stale_latency_frames']} frames, "
+                  f"removed={d['removal']['removed_latency_frames']} frames; "
+                  f"addition confirmed={d['addition']['confirmed_latency_frames']} frames")
 
     qp = query_performance(args.queries)
     results["query_performance"] = qp
@@ -709,11 +718,13 @@ def write_markdown(results: dict) -> None:
               f"{ref['size_abs_error_l_m']['median']} / "
               f"{ref['size_abs_error_w_m']['median']} / "
               f"{ref['size_abs_error_h_m']['median']} m",
-              f"- dynamics: removal stale latency "
-              f"{r['dynamics']['removal']['stale_latency_frames']} frames, removed "
-              f"latency {r['dynamics']['removal']['removed_latency_frames']} frames; "
-              f"addition confirmed latency "
-              f"{r['dynamics']['addition']['confirmed_latency_frames']} frames",
+              ("- dynamics: skipped (" + str(r['dynamics'].get('skipped')) + ")"
+               if "skipped" in r['dynamics'] else
+               f"- dynamics: removal stale latency "
+               f"{r['dynamics']['removal']['stale_latency_frames']} frames, removed "
+               f"latency {r['dynamics']['removal']['removed_latency_frames']} frames; "
+               f"addition confirmed latency "
+               f"{r['dynamics']['addition']['confirmed_latency_frames']} frames"),
               f"- persistence: entries {r['persistence']['entries']}, ids match "
               f"{r['persistence']['ids_match']}", ""]
         L.append("per-object:")

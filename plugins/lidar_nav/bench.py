@@ -167,17 +167,41 @@ def load_truth():
     objs: list[TruthObject] = []
     for o in world.objects:
         ent = catalog.get(o.kind)
-        if ent is None:
-            continue                      # door: no geometry in this build (D15)
-        fx0, fx1, fy0, fy1 = ent.footprint()
-        lx, ly = 0.5 * (fx0 + fx1), 0.5 * (fy0 + fy1)
-        c, s = math.cos(o.yaw), math.sin(o.yaw)
-        cx, cy = o.x + lx * c - ly * s, o.y + lx * s + ly * c
-        L, W = max(fx1 - fx0, fy1 - fy0), min(fx1 - fx0, fy1 - fy0)
+        if ent is not None:
+            # A hand-defined kind: its catalogue footprint is the intended truth.
+            fx0, fx1, fy0, fy1 = ent.footprint()
+            lx, ly = 0.5 * (fx0 + fx1), 0.5 * (fy0 + fy1)
+            c, s = math.cos(o.yaw), math.sin(o.yaw)
+            cx, cy = o.x + lx * c - ly * s, o.y + lx * s + ly * c
+            L, W = max(fx1 - fx0, fy1 - fy0), min(fx1 - fx0, fy1 - fy0)
+            objs.append(TruthObject(
+                id=o.id or o.kind, kind=o.kind, cls=TRUTH_CLASS.get(o.kind, "other"),
+                center=(cx, cy), size=(L, W, ent.height()),
+                yaw_rad=math.atan2(s, c), n_boxes=len(o.boxes())))
+            continue
+
+        # No catalogue entry: the object came from real geometry (the scanned flat
+        # carries its extents in `parts`). Ground truth is then whatever the scene
+        # actually contains. Skipping these emptied the truth list on the scanned
+        # scene, which silently made pose selection and every metric meaningless.
+        boxes = o.boxes()
+        if not boxes:
+            continue
+        if getattr(o, "parts", None):
+            (x0, x1, y0, y1, z0, z1), = (o.parts[0],)
+            L, W = max(x1 - x0, y1 - y0), min(x1 - x0, y1 - y0)
+            H = z1 - z0
+            cx, cy = o.x, o.y
+        else:
+            L = max(bb.hx for bb in boxes) * 2.0
+            W = max(bb.hy for bb in boxes) * 2.0
+            H = max(bb.z1 for bb in boxes) - min(bb.z0 for bb in boxes)
+            cx = sum(bb.cx for bb in boxes) / len(boxes)
+            cy = sum(bb.cy for bb in boxes) / len(boxes)
         objs.append(TruthObject(
             id=o.id or o.kind, kind=o.kind, cls=TRUTH_CLASS.get(o.kind, "other"),
-            center=(cx, cy), size=(L, W, ent.height()),
-            yaw_rad=math.atan2(s, c), n_boxes=len(o.boxes())))
+            center=(cx, cy), size=(L, W, H),
+            yaw_rad=o.yaw, n_boxes=len(boxes)))
     return world, objs
 
 
@@ -215,9 +239,14 @@ def select_poses(world, truth: list[TruthObject], max_poses: int = 8
     lidar is 360 deg, so yaw does not affect coverage.
     """
     boxes = world.boxes()
+    # The candidate grid comes from the scene, not from fixed numbers: the previous
+    # hard-coded range was the hand-built test room, and after the world became a
+    # scanned flat it covered a fraction of the floor plus points outside the building.
+    bounds = getattr(world, "floor_bounds", None) or ((-3.9, -2.5), (3.9, 2.5))
+    (x0, y0), (x1, y1) = bounds
     cands = []
-    for x in np.arange(-3.9, 3.91, 0.30):
-        for y in np.arange(-2.5, 2.51, 0.30):
+    for x in np.arange(x0 + 0.3, x1 - 0.3, 0.30):
+        for y in np.arange(y0 + 0.3, y1 - 0.3, 0.30):
             if any(_point_box_distance(float(x), float(y), b) < 0.62 for b in boxes):
                 continue
             cands.append((round(float(x), 2), round(float(y), 2)))
@@ -260,7 +289,12 @@ def select_poses(world, truth: list[TruthObject], max_poses: int = 8
         if best is None:
             break
         chosen.append(best)
-    poses = [(x, y, math.degrees(math.atan2(-y, -x))) for x, y in chosen]
+    # Yaw faces the centre of the free candidates rather than the origin: in the
+    # scanned flat the origin is off in a corner room, and "face the origin" had the
+    # robot looking at a wall for half the poses.
+    cx = sum(c[0] for c in cands) / max(1, len(cands))
+    cy = sum(c[1] for c in cands) / max(1, len(cands))
+    poses = [(x, y, math.degrees(math.atan2(cy - y, cx - x))) for x, y in chosen]
     info = [{"xy": list(c), "visible": sorted(vis[c])} for c in chosen]
     return poses, info
 

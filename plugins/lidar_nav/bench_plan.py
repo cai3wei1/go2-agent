@@ -54,8 +54,17 @@ OUT.mkdir(parents=True, exist_ok=True)
 # Start pose: the first reset pose used by stages 2 and 3 (true frame).
 START_TRUTH = (1.8, 1.7)
 # Five coordinate goals in the true frame (same set as the stage-2 planning probes).
-GOAL_POINTS_TRUTH = [(0.5, 1.0), (2.5, 0.5), (3.2, -2.0),
-                     (0.5, -1.0), (-3.0, -1.0)]
+def _goals_from_file() -> list[tuple[float, float]]:
+    path = Path(__file__).resolve().parent / "data" / "bench_goals.json"
+    if path.exists():
+        d = json.loads(path.read_text(encoding="utf-8"))
+        goals = [tuple(float(v) for v in g) for g in d.get("goals") or []]
+        if goals:
+            return goals
+    return [(0.5, 1.0), (2.5, 0.5), (3.2, -2.0), (0.5, -1.0), (-3.0, -1.0)]
+
+
+GOAL_POINTS_TRUTH = _goals_from_file()
 OBJECT_TRUTH_IDS = ["table", "box", "trash", "plant", "cabinet"]
 INFLATIONS = [0.40, 0.45, 0.48, 0.50]
 DEFAULT_INFLATION = 0.45        # D13

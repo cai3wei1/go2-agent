@@ -43,6 +43,17 @@ class AnchoringConfig:
     fallback_z_min: float = 0.10
     min_map_points: int = 200
     use_wall_lengths: bool = True
+    # Which estimator estimates the yaw correction. "cloud" is a point-cloud
+    # correlation against the accumulated map and does not need wall lines; "walls"
+    # is the original wall-direction histogram, kept for the ablation in the paper.
+    method: str = "cloud"
+    cloud_res_m: float = 0.05
+    cloud_sigma_m: float = 0.15        # smooth score: exp(-(d/sigma)^2)
+    cloud_score_min: float = 0.55      # absolute floor for accepting a peak
+    cloud_improve_margin: float = 0.02  # must beat "no rotation" by this much
+    cloud_max_points: int = 1500       # subsample of the frame used for scoring
+    cloud_z_min: float = 0.20          # ignore floor/leg noise
+    cloud_step_deg: float = 0.5
 
 
 def _smooth(hist: np.ndarray, sigma_bins: float = 1.5) -> np.ndarray:
@@ -107,12 +118,121 @@ def _line_support_score(frame_pts: np.ndarray, lines, centre: tuple[float, float
     return float(np.mean(best <= perp_m))
 
 
+def _occupancy_edt(points: np.ndarray, res: float = 0.05):
+    """2D Euclidean distance transform of the map cloud, in metres.
+
+    Returns (edt, origin_xy, res) where edt[iy, ix] is the distance from that cell to
+    the nearest map point. Cheap enough to rebuild per frame: the map is a few tens of
+    thousands of points and the grid is a couple of hundred cells per side.
+    """
+    from scipy.ndimage import distance_transform_edt
+
+    xy = np.asarray(points, dtype=float)[:, :2]
+    if len(xy) < 20:
+        return None
+    lo = xy.min(axis=0) - 1.0
+    hi = xy.max(axis=0) + 1.0
+    w = int(math.ceil((hi[0] - lo[0]) / res)) + 1
+    h = int(math.ceil((hi[1] - lo[1]) / res)) + 1
+    occ = np.zeros((h, w), dtype=bool)
+    ix = np.floor((xy[:, 0] - lo[0]) / res).astype(int)
+    iy = np.floor((xy[:, 1] - lo[1]) / res).astype(int)
+    ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)
+    occ[iy[ok], ix[ok]] = True
+    return distance_transform_edt(~occ) * res, lo, res
+
+
+def _cloud_score(frame_xy: np.ndarray, centre: tuple[float, float], deg: float,
+                 edt, origin, res: float, sigma: float) -> float:
+    """Mean of exp(-(d/sigma)^2) over rotated frame points; out-of-grid counts as 0."""
+    if edt is None or len(frame_xy) == 0:
+        return 0.0
+    a = math.radians(deg)
+    c, s = math.cos(a), math.sin(a)
+    dx = frame_xy[:, 0] - centre[0]
+    dy = frame_xy[:, 1] - centre[1]
+    rx = centre[0] + c * dx - s * dy
+    ry = centre[1] + s * dx + c * dy
+    h, w = edt.shape
+    ix = np.floor((rx - origin[0]) / res).astype(int)
+    iy = np.floor((ry - origin[1]) / res).astype(int)
+    ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)
+    if ok.sum() < 20:
+        return 0.0
+    d = edt[iy[ok], ix[ok]]
+    return float(np.mean(np.exp(-(d / sigma) ** 2)))
+
+
+def _estimate_dyaw_cloud(frame_points: np.ndarray, map_points: np.ndarray,
+                         acfg: AnchoringConfig,
+                         centre: Optional[tuple[float, float]]) -> dict[str, Any]:
+    """Yaw correction from point-cloud correlation, no wall lines involved."""
+    frame = np.asarray(frame_points, dtype=float)
+    if frame.ndim != 2 or len(frame) < 30:
+        return {"applied_deg": 0.0, "accepted": False, "score": None,
+                "reason": "frame_too_sparse", "mode": "cloud"}
+    frame = frame[frame[:, 2] >= acfg.cloud_z_min]
+    if len(frame) < 30:
+        frame = np.asarray(frame_points, dtype=float)
+    if len(frame) > acfg.cloud_max_points:
+        idx = np.linspace(0, len(frame) - 1, acfg.cloud_max_points).astype(int)
+        frame = frame[idx]
+    xy = frame[:, :2]
+    if centre is None:
+        centre = (float(np.median(xy[:, 0])), float(np.median(xy[:, 1])))
+    edt = _occupancy_edt(map_points, acfg.cloud_res_m)
+    if edt is None:
+        return {"applied_deg": 0.0, "accepted": True, "score": None,
+                "reason": "bootstrap_empty_map", "mode": "cloud"}
+    ed, origin, res = edt
+    lim = acfg.max_correction_deg
+    cands = np.arange(-lim, lim + 1e-9, acfg.cloud_step_deg)
+    scores = np.array([_cloud_score(xy, centre, float(a), ed, origin, res,
+                                    acfg.cloud_sigma_m) for a in cands])
+    order = np.argsort(scores)[::-1]
+    best_i = int(order[0])
+    best_a = float(cands[best_i])
+    best_s = float(scores[best_i])
+    base_s = float(scores[int(np.argmin(np.abs(cands)))])  # the no-rotation score
+    second = None
+    for i in order[1:]:
+        if abs(float(cands[i]) - best_a) >= acfg.min_ambiguous_sep_deg:
+            second = (float(cands[i]), float(scores[i]))
+            break
+    reason = "accepted"
+    if best_s < acfg.cloud_score_min:
+        reason = "rejected_weak_score"
+    elif best_s - base_s < acfg.cloud_improve_margin:
+        # The rotation buys nothing over standing still: no evidence of misalignment.
+        reason = "rejected_no_improvement"
+    elif second is not None and best_s - second[1] < acfg.ambiguity_margin:
+        reason = "rejected_ambiguous"
+    accepted = reason == "accepted"
+    return {"applied_deg": best_a if accepted else 0.0, "accepted": accepted,
+            "score": round(best_s, 4), "mode": "cloud", "reason": reason,
+            "best_deg": best_a, "base_score": round(base_s, 4),
+            "second_deg": (second[0] if second else None),
+            "second_score": (round(second[1], 4) if second else None),
+            "candidates": int(len(cands)),
+            "frame_points_scored": int(len(frame))}
+
+
 def estimate_dyaw(frame_points: np.ndarray, map_points: np.ndarray,
                   cfg: Optional[P.PerceptionConfig] = None,
-                  acfg: Optional[AnchoringConfig] = None) -> dict[str, Any]:
-    """Best yaw correction (deg) to apply to the frame before merging into the map."""
+                  acfg: Optional[AnchoringConfig] = None,
+                  centre: Optional[tuple[float, float]] = None) -> dict[str, Any]:
+    """Best yaw correction (deg) to apply to the frame before merging into the map.
+
+    `centre` is the robot's believed position: a yaw error rotates the scan about the
+    sensor, so the pivot matters. Callers that know it should pass it.
+    """
     cfg = cfg or P.PerceptionConfig()
     acfg = acfg or AnchoringConfig()
+    if getattr(acfg, "method", "cloud") == "cloud":
+        if map_points is None or len(map_points) < acfg.min_map_points:
+            return {"applied_deg": 0.0, "accepted": True, "score": None,
+                    "reason": "bootstrap_empty_map", "mode": "cloud"}
+        return _estimate_dyaw_cloud(frame_points, map_points, acfg, centre)
     if map_points is None or len(map_points) < acfg.min_map_points:
         return {"applied_deg": 0.0, "accepted": True, "score": None,
                 "reason": "bootstrap_empty_map"}
@@ -199,7 +319,7 @@ def build_anchored_map(frames: list[tuple[np.ndarray, tuple[float, float]]],
     log: list[dict[str, Any]] = []
     cumulative = 0.0
     for k, (frame, centre) in enumerate(frames):
-        est = estimate_dyaw(frame, map_pts, cfg, acfg)
+        est = estimate_dyaw(frame, map_pts, cfg, acfg, centre=centre)
         applied = float(est["applied_deg"])
         if not est["accepted"] and reject_outliers:
             applied = 0.0
@@ -253,7 +373,8 @@ class AnchoredMap:
 
     def add_frame(self, body: np.ndarray, pose: P.Pose) -> dict[str, Any]:
         frame = P.body_to_world(body, pose)
-        est = estimate_dyaw(frame, self.points, self.cfg, self.acfg)
+        est = estimate_dyaw(frame, self.points, self.cfg, self.acfg,
+                            centre=(pose.x, pose.y))
         applied = float(est["applied_deg"])
         if est["accepted"]:
             corrected = (frame if abs(applied) < 1e-9

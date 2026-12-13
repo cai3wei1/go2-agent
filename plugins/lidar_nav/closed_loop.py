@@ -43,8 +43,25 @@ BASE = "http://127.0.0.1:8800"
 OUT = HERE / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 
-START_TRUTH = (1.8, 1.7)
-GOALS = [(0.5, 1.0), (2.5, 0.5), (3.2, -2.0), (0.5, -1.0), (-3.0, -1.0)]
+def _load_bench_goals() -> tuple[tuple[float, float], list[tuple[float, float]]]:
+    """Start pose and goal points for the current scene.
+
+    Read from data/bench_goals.json (written by regen_bench_goals.py). The constants
+    below are the previous hand-built room's points and are kept only as a fallback:
+    four of the five sit inside the inflation radius of real furniture in the scanned
+    flat, so measuring arrival against them would measure the wrong thing.
+    """
+    path = HERE / "data" / "bench_goals.json"
+    if path.exists():
+        d = json.loads(path.read_text(encoding="utf-8"))
+        start = tuple(float(v) for v in d["start"])
+        goals = [tuple(float(v) for v in g) for g in d["goals"]]
+        if goals:
+            return start, goals
+    return (1.8, 1.7), [(0.5, 1.0), (2.5, 0.5), (3.2, -2.0), (0.5, -1.0), (-3.0, -1.0)]
+
+
+START_TRUTH, GOALS = _load_bench_goals()
 MAX_REPLANS = 3
 ARRIVE_XY_M = 0.25
 ARRIVE_YAW_DEG = 20.0
@@ -62,7 +79,26 @@ SAFETY_FRONT_M = 0.15
 MIN_STRUCT_R_M = 0.25      # closer than this is self/leg return
 STRUCT_Z_MIN = -0.10       # legs/floor live below this in the body frame
 FRONT_SECTOR_DEG = 35.0
+# Per-goal wall-clock cap. 75 s was calibrated on the hand-built room, whose goals
+# were 1-3 m apart. The scanned flat has 4-5 m goals behind partitions and needs more;
+# the cap is therefore a CLI override rather than a constant.
 GOAL_TIMEOUT_S = 75.0
+
+# Planning inflation, overwritten from --inflation at start-up.
+INFLATION_M = 0.45
+# Where planner walls come from: "truth" (simulator geometry), "manual" (the user's
+# annotation) or "none" (cloud only, the previous behaviour).
+WALLS_KIND = "truth"
+PLANNER_WALLS: list = []
+
+# Path-following tuning, overwritten from the CLI. The defaults are the values that
+# worked in the open hand-built room; tight indoor spaces need a shorter look-ahead,
+# shorter steps and a slower walk, because the heading error turns into lateral error
+# that grows with step length.
+CARROT_M = 0.70
+SEGMENT_M = 0.80
+WALK_SPEED = 0.35
+TURN_THRESHOLD_DEG = 8.0
 STEP_S = 0.20
 VMAX = 0.40
 WMAX = 0.90
@@ -280,10 +316,163 @@ def pure_pursuit(pose: P.Pose, path: list[tuple[float, float]],
     return vx, vyaw, abs(err)
 
 
-def make_raw_planner(points: np.ndarray) -> PL.Planner:
+def load_bench_walls(kind: str = "truth") -> list:
+    """Wall segments for the planner: [((x1, y1), (x2, y2)), ...].
+
+    "truth"  the simulator's own walls, sliced from the stage mesh (106 faces);
+    "manual" the user's annotation from data/manual_walls_merged.json;
+    "none"   no walls (previous behaviour: planning from the cloud alone).
+    """
+    if kind == "none":
+        return []
+    if kind in ("manual", "both"):
+        path = HERE / "data" / "manual_walls_merged.json"
+        manual: list = []
+        if path.exists():
+            d = json.loads(path.read_text(encoding="utf-8"))
+            manual = [((w["a"][0], w["a"][1]), (w["b"][0], w["b"][1]))
+                      for w in d["walls"]]
+        if kind == "manual":
+            if not manual:
+                print("[walls] manual_walls_merged.json missing; falling back to none")
+            return manual
+        # "both": union of the simulator's walls and the user's annotation, so a
+        # missing piece in either source is covered by the other.
+        try:
+            from apps.sim.seed import default_room
+            world = default_room()
+            truth = [((w.x1, w.y1), (w.x2, w.y2)) for w in world.walls]
+        except Exception:  # noqa: BLE001
+            truth = []
+        print(f"[walls] union: {len(truth)} sim + {len(manual)} manual")
+        return truth + manual
+    # truth: the scene the simulator is running
+    try:
+        from apps.sim.seed import default_room
+        world = default_room()
+        return [((w.x1, w.y1), (w.x2, w.y2)) for w in world.walls]
+    except Exception as exc:  # noqa: BLE001
+        print(f"[walls] could not load truth walls ({exc}); using none")
+        return []
+
+
+def _wall_mask_on_grid(grid, walls, half_thickness: float = 0.06):
+    """Boolean mask of wall cells on the existing grid."""
+    import numpy as np
+    from planner import _segment_distance_grid
+
+    if not walls:
+        return np.zeros((grid.height, grid.width), dtype=bool)
+    res = grid.res
+    xs = grid.origin[0] + (np.arange(grid.width) + 0.5) * res
+    ys = grid.origin[1] + (np.arange(grid.height) + 0.5) * res
+    xx, yy = np.meshgrid(xs, ys)
+    mask = np.zeros((grid.height, grid.width), dtype=bool)
+    for a, b in walls:
+        d = _segment_distance_grid(xx, yy, a, b)
+        mask |= (d <= half_thickness)
+    return mask
+
+
+def _floor_footprint_mask(grid):
+    """Cells standing on the storey floor, rasterised from the floor triangles.
+
+    A flood fill from the image border cannot work: the flat has door and window
+    openings, so "outside" reaches inside (measured: 7744 known cells without walls,
+    2549 with). The section-based polygon fill also failed -- the floor mesh is made of
+    many small triangles, so the slice produced many small loops instead of one
+    outline (known cells: 1152). Projecting the near-horizontal, near-the-floor
+    triangles fills the actual footprint, doorways included.
+    """
+    import numpy as np
+    try:
+        from apps.sim.replicacad import _stage_mesh, assets_dir
+        mesh = _stage_mesh(Path(assets_dir()) / "frl_apartment_stage.glb")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[walls] floor footprint unavailable ({exc}); keeping cloud extent")
+        return None
+    tri = np.asarray(mesh.triangles, dtype=float)          # (N, 3, 3)
+    nz = np.abs(np.asarray(mesh.face_normals, dtype=float)[:, 2])
+    zc = tri[:, :, 2].mean(axis=1)
+    floor = (nz > 0.9) & (zc < 0.08) & (zc > -0.20)
+    tri = tri[floor]
+    if len(tri) == 0:
+        return None
+    from PIL import Image, ImageDraw
+
+    scale = 4
+    w, h = grid.width * scale, grid.height * scale
+    img = Image.new("1", (w, h), 0)
+    draw = ImageDraw.Draw(img)
+    res = grid.res / scale
+    for t in tri:
+        pts = []
+        for k in range(3):
+            px = (t[k, 0] - grid.origin[0]) / res
+            py = h - 1 - (t[k, 1] - grid.origin[1]) / res   # PIL y grows downward
+            pts.append((px, py))
+        draw.polygon(pts, fill=1)
+    small = img.resize((grid.width, grid.height), Image.BILINEAR)
+    mask = np.array(small) > 128
+    return mask if mask.sum() > 200 else None
+
+
+def _interior_from_walls(wall_mask):
+    """Fallback used only when the floor footprint is unavailable."""
+    import numpy as np
+    from scipy import ndimage
+
+    if not wall_mask.any():
+        return np.ones_like(wall_mask)
+    solid = ndimage.binary_dilation(wall_mask, iterations=1)
+    lab, _n = ndimage.label(~solid)
+    border = set(lab[0, :]) | set(lab[-1, :]) | set(lab[:, 0]) | set(lab[:, -1])
+    border.discard(0)
+    outside = np.isin(lab, list(border))
+    return ~outside
+
+
+def _apply_walls_to_grid(grid, walls, inflation_m: float):
+    """Add walls as obstacles, mark the enclosed interior as known, re-inflate."""
+    import numpy as np
+    from scipy.ndimage import distance_transform_edt
+    import planner as PL
+
+    if not walls:
+        return grid
+    wall_mask = _wall_mask_on_grid(grid, walls, half_thickness=0.06)
+    # The known area stays what it was: the observed cloud extent. Every attempt to
+    # derive the interior from the walls failed on this flat (open doors let a border
+    # flood fill in; the floor mesh is fragmented, so polygon fills came out tiny).
+    known = grid.known
+    occupied = grid.occupied | wall_mask
+    dist = distance_transform_edt(~occupied) * grid.res
+    blocked = occupied | (dist <= inflation_m) | ~known
+    return PL.Grid(origin=grid.origin, res=grid.res, width=grid.width,
+                   height=grid.height, occupied=occupied, known=known,
+                   blocked=blocked, dist_m=dist, inflation_m=inflation_m,
+                   wall_bbox=grid.wall_bbox)
+
+
+def _cloud_extent(points: np.ndarray) -> Optional[tuple[float, float, float, float]]:
+    """2/98 percentile xy extent of the observed cloud, or None if too few points."""
+    arr = np.asarray(points, dtype=float)
+    if arr.ndim != 2 or len(arr) < 20 or arr.shape[1] < 2:
+        return None
+    xs = np.percentile(arr[:, 0], [2.0, 98.0])
+    ys = np.percentile(arr[:, 1], [2.0, 98.0])
+    return (float(xs[0]), float(xs[1]), float(ys[0]), float(ys[1]))
+
+
+def make_raw_planner(points: np.ndarray, inflation_m: float = 0.45,
+                      walls: Optional[list] = None) -> PL.Planner:
     """Planner whose passable region comes from the RAW cloud (not the fitted boxes)."""
-    pl = make_planner(points)
+    pl = make_planner(points, inflation_m=inflation_m, walls=walls)
     pl.grid = T.build_raw_grid(points, pl.grid)
+    if walls:
+        # build_raw_grid rebuilds occupied/blocked from the cloud alone, which would
+        # drop the walls again; re-apply them and keep the interior as the known area.
+        pl.grid = _apply_walls_to_grid(pl.grid, walls, float(inflation_m))
     return pl
 
 
@@ -295,20 +484,30 @@ def B_Map():
     return m
 
 
-def make_planner(points: np.ndarray) -> PL.Planner:
+def make_planner(points: np.ndarray, inflation_m: float = 0.45,
+                  walls: Optional[list] = None) -> PL.Planner:
     dets, diag = P.perceive_world(points, P.PerceptionConfig())
     smap = B_Map()
     for d in dets:
         smap.update([d], now=0.0)
-    smap.walls = [{"a": [w.a[0], w.a[1]], "b": [w.b[0], w.b[1]],
-                   "angle_deg": w.angle_deg, "length_m": w.length_m}
-                  for w in diag.wall_lines]
+    if walls:
+        # Real wall geometry supplied by the caller (truth or user annotation).
+        smap.walls = [{"a": [a[0], a[1]], "b": [b[0], b[1]]} for a, b in walls]
+    else:
+        smap.walls = [{"a": [w.a[0], w.a[1]], "b": [w.b[0], w.b[1]],
+                       "angle_deg": w.angle_deg, "length_m": w.length_m}
+                      for w in diag.wall_lines]
     try:
         smap._refresh_known_bbox()
     except Exception:  # noqa: BLE001
         pass
-    pl = PL.Planner(smap, PL.PlannerConfig(inflation_m=0.45))
+    pl = PL.Planner(smap, PL.PlannerConfig(inflation_m=float(inflation_m)))
+    # The observed extent bounds the known area; on a scanned flat the wall lines
+    # alone can leave the robot's own start pose "outside the map".
+    pl.known_extent = _cloud_extent(points)
     pl.build_grid()
+    if walls:
+        pl.grid = _apply_walls_to_grid(pl.grid, walls, float(inflation_m))
     return pl
 
 
@@ -605,7 +804,7 @@ def run_goal(goal_truth: tuple[float, float], settle: float,
     # plan from the ANCHORED BASE MAP; live frames are merged only during execution.
     # (merging them before planning could turn the start cell occupied on the drift
     #  map because the first live frame is a single scan, not an accumulated map.)
-    planner = make_raw_planner(amap.points)
+    planner = make_raw_planner(amap.points, inflation_m=INFLATION_M, walls=PLANNER_WALLS)
     pose = read_pose()
     plan = plan_with_rescue(planner, pose, goal_truth)
     try:
@@ -687,7 +886,7 @@ def run_goal(goal_truth: tuple[float, float], settle: float,
             _calibrated_walk(-0.20, speed=0.20)
             pose = read_pose()
             marked = mark_local_obstacle(planner, body, pose)
-            planner = make_raw_planner(amap.points)
+            planner = make_raw_planner(amap.points, inflation_m=INFLATION_M, walls=PLANNER_WALLS)
             # mark on the fresh planner too
             marked += mark_local_obstacle(planner, body, pose)
             if rec["replans"] >= MAX_REPLANS:
@@ -734,7 +933,7 @@ def run_goal(goal_truth: tuple[float, float], settle: float,
                 path = list(plan5["path"])
                 goal_actual = tuple(plan5["goal_actual"])
         # carrot: point on the path ~0.7 m ahead of the nearest path point
-        s_target = s_path + 0.70
+        s_target = s_path + CARROT_M
         target = path[-1]
         acc = 0.0
         for k in range(best_i, len(path) - 1):
@@ -746,16 +945,16 @@ def run_goal(goal_truth: tuple[float, float], settle: float,
                 break
         bearing = math.degrees(wrap(math.atan2(target[1] - pose.y,
                                                target[0] - pose.x) - pose.yaw))
-        if abs(bearing) > 8.0:
+        if abs(bearing) > TURN_THRESHOLD_DEG:
             ok = _turn_actual(bearing)
             if len(rec["trace"]) < 300:
                 rec["trace"][-1]["action"] = f"turn {bearing:.1f}"
                 rec["trace"][-1]["ok"] = ok
             continue
-        dist = min(0.80, math.hypot(target[0] - pose.x, target[1] - pose.y))
+        dist = min(SEGMENT_M, math.hypot(target[0] - pose.x, target[1] - pose.y))
         if dist < 0.10:
             dist = 0.10
-        ok = _calibrated_walk(dist, speed=0.35)
+        ok = _calibrated_walk(dist, speed=WALK_SPEED)
         rec["segments"] += 1
         pose2 = read_pose()
         moved = math.hypot(pose2.x - pose.x, pose2.y - pose.y)
@@ -791,7 +990,7 @@ def run_goal(goal_truth: tuple[float, float], settle: float,
             if rec["replans"] < MAX_REPLANS:
                 rec["replans"] += 1
                 rec["replan_reasons"]["blocked"] += 1
-                planner = make_raw_planner(amap.points)
+                planner = make_raw_planner(amap.points, inflation_m=INFLATION_M, walls=PLANNER_WALLS)
                 mark_local_obstacle(planner, body, pose3)
                 plan3 = plan_with_rescue(planner, pose3, goal_truth)
                 if plan3["ok"]:
@@ -893,9 +1092,28 @@ def _recovery_stats(runs):
 
 
 def main() -> None:
+    global INFLATION_M, CARROT_M, SEGMENT_M, WALK_SPEED, TURN_THRESHOLD_DEG
+    global WALLS_KIND, PLANNER_WALLS
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--goals", default="0,1,2,3,4")
     ap.add_argument("--settle", type=float, default=1.0)
+    ap.add_argument("--carrot", type=float, default=CARROT_M,
+                    help="look-ahead distance along the path, metres")
+    ap.add_argument("--segment", type=float, default=SEGMENT_M,
+                    help="maximum length of one walk action, metres")
+    ap.add_argument("--walk-speed", type=float, default=WALK_SPEED,
+                    help="forward speed for path following, m/s")
+    ap.add_argument("--turn-threshold", type=float, default=TURN_THRESHOLD_DEG,
+                    help="heading error above which the robot turns first, degrees")
+    ap.add_argument("--walls", default="both",
+                    choices=["truth", "manual", "both", "none"],
+                    help="wall source for planning: simulator geometry, the user's "
+                         "annotation, or none")
+    ap.add_argument("--inflation", type=float, default=0.45,
+                    help="planning inflation radius in metres (body half-diagonal is "
+                         "0.405; the default leaves only 4.5 cm of margin)")
+    ap.add_argument("--goal-timeout", type=float, default=GOAL_TIMEOUT_S,
+                    help="per-goal wall-clock cap in seconds")
     ap.add_argument("--time-budget", type=float, default=28.0,
                     help="wall-clock budget for the whole invocation (seconds)")
     ap.add_argument("--map", default="data/map_clean.npz")
@@ -907,6 +1125,14 @@ def main() -> None:
     ap.add_argument("--goal", default=None,
                     help="custom goal x,y; runs this single goal instead of the list")
     args = ap.parse_args()
+    INFLATION_M = float(args.inflation)
+    WALLS_KIND = args.walls
+    PLANNER_WALLS = load_bench_walls(WALLS_KIND)
+    print(f"[walls] using {WALLS_KIND}: {len(PLANNER_WALLS)} segments")
+    CARROT_M = float(args.carrot)
+    SEGMENT_M = float(args.segment)
+    WALK_SPEED = float(args.walk_speed)
+    TURN_THRESHOLD_DEG = float(args.turn_threshold)
     global DEADLOCK_ENABLED
     if args.disable_deadlock:
         DEADLOCK_ENABLED = False
@@ -936,7 +1162,8 @@ def main() -> None:
         parts = [float(v) for v in args.goal.replace(",", " ").split()]
         custom_goal = (parts[0], parts[1])
         rec = run_goal(custom_goal, args.settle, world, base_map,
-                       timeout_s=min(GOAL_TIMEOUT_S, max(5.0, args.time_budget)),
+                       timeout_s=min(args.goal_timeout,
+                                     max(5.0, args.time_budget)),
                        start_truth=start_truth)
         runs = [{"goal_index": -1, **rec}]
         idx = []
@@ -963,7 +1190,7 @@ def main() -> None:
         g = GOALS[gi]
         print(f"[goal {gi}] {g} (budget {remaining:.1f}s) ...", flush=True)
         rec = run_goal(g, args.settle, world, base_map,
-                       timeout_s=min(GOAL_TIMEOUT_S, remaining),
+                       timeout_s=min(args.goal_timeout, remaining),
                        start_truth=start_truth)
         runs.append({"goal_index": gi, **rec})
         print(f"[goal {gi}] pos={rec['arrival_position']} head={rec['arrival_heading']} "

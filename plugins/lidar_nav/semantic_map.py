@@ -444,6 +444,7 @@ class SemanticMap:
                 merged_away.append(b.id)
         return merged_away
 
+
     def _refresh_known_bbox(self) -> None:
         pts = [o.center[:2] for o in self.objects.values()
                if o.status in ("confirmed", "tentative")]

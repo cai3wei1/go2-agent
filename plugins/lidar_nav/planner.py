@@ -190,6 +190,12 @@ class Planner:
         self.cfg = cfg or PlannerConfig()
         self.grid: Optional[Grid] = None
         self.start: Optional[tuple[float, float]] = None
+        # Horizontal extent of what has actually been observed, as
+        # (x0, x1, y0, y1). When set, the known area is the union of this and the
+        # wall-line bounding box. The walls alone are not enough on a real flat:
+        # extracting few wall lines leaves the robot's own start pose outside the
+        # rectangle, every plan is refused, and each goal fails in under a second.
+        self.known_extent: Optional[tuple[float, float, float, float]] = None
 
     # -- setup ------------------------------------------------------------
     def set_start(self, x: float, y: float) -> None:
@@ -231,6 +237,10 @@ class Planner:
             wall_bbox = (min(wx), max(wx), min(wy), max(wy))
         known_bbox = wall_bbox if wall_bbox is not None else (min(xs), max(xs),
                                                               min(ys), max(ys))
+        if self.known_extent is not None:
+            kx0, kx1, ky0, ky1 = self.known_extent
+            known_bbox = (min(known_bbox[0], kx0), max(known_bbox[1], kx1),
+                          min(known_bbox[2], ky0), max(known_bbox[3], ky1))
         margin = cfg.unknown_margin_m
         x0 = known_bbox[0] - margin
         y0 = known_bbox[2] - margin
@@ -255,9 +265,10 @@ class Planner:
 
         dist = distance_transform_edt(~occupied) * res
         known = np.ones((h, w), dtype=bool)
-        if wall_bbox is not None:
-            known = ((xx >= wall_bbox[0]) & (xx <= wall_bbox[1]) &
-                     (yy >= wall_bbox[2]) & (yy <= wall_bbox[3]))
+        if wall_bbox is not None or self.known_extent is not None:
+            kb = known_bbox
+            known = ((xx >= kb[0]) & (xx <= kb[1]) &
+                     (yy >= kb[2]) & (yy <= kb[3]))
         blocked = occupied | (dist <= cfg.inflation_m)
         if not cfg.allow_unknown:
             blocked |= ~known

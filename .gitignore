@@ -139,3 +139,6 @@ plugins/*/out/synth_*/
 
 # 探针生成的叠加图（jpg 版），与 png 同理：可重跑，不入库
 plugins/*/out/bench_overlays/
+
+# 一次性可视化产物（图已归档到 figures/）
+plugins/*/out/demo/

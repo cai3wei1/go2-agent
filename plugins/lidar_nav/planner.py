@@ -52,8 +52,11 @@ class PlannerConfig:
     unknown_margin_m: float = 0.20      # grid extends this far past the known-area bbox
     wall_half_thickness_m: float = DEFAULT_WALL_HALF_THICKNESS_M
     allow_unknown: bool = False         # unknown != free (default: blocked)
-    obstacle_extra_cost: float = 0.0    # optional proximity cost (0 = pure Euclidean)
-    obstacle_cost_radius_m: float = 0.30
+    # Obstacle penalty: the closer to an obstacle, the higher the cost
+    # (0 = pure Euclidean).
+    # closeness = clip((inflation + r - dist)/r, 0, 1); cost += weight*closeness.
+    obstacle_extra_cost: float = 3.0
+    obstacle_cost_radius_m: float = 0.70
     max_expansions: int = 400_000
     smoothing: bool = True
     smoothing_sample_m: float = 0.05

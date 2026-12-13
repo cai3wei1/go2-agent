@@ -54,6 +54,7 @@ class _State:
     collisions: int = 0
     actions: int = 0
     rejected: int = 0
+    collided: bool = False   # 本轮已碰撞 -> 立即判失败
 
 
 _S = _State()
@@ -72,6 +73,9 @@ def _set_pose(x: float, y: float, yaw: float) -> None:
 
 def _apply_action(name: str, params: dict) -> bool:
     """Ideal instant execution: move the pose by exactly the commanded amount."""
+    if _S.collided:
+        # 需求：检测到碰撞立即判失败，不再重试、不刷碰撞计数
+        return False
     _S.actions += 1
     name = str(name)
     if name in ("stop", "damp", "estop", "recovery_stand", "stand_up", "sit", "lie"):
@@ -86,7 +90,8 @@ def _apply_action(name: str, params: dict) -> bool:
         if _WORLD is not None and _WORLD.rotation_collides(_pose_cls()(_S.x, _S.y, new_yaw)):
             _S.collisions += 1
             _S.rejected += 1
-            return True                      # the sim refuses the move but the turn ends
+            _S.collided = True               # 立即判失败
+            return False
         _S.yaw = new_yaw
         return True
     if name in ("walk_forward", "walk_backward", "strafe"):
@@ -102,7 +107,8 @@ def _apply_action(name: str, params: dict) -> bool:
         if _WORLD is not None and _WORLD.collides(_pose_cls()(nx, ny, _S.yaw)):
             _S.collisions += 1
             _S.rejected += 1
-            return True                      # blocked: pose unchanged, as in the sim
+            _S.collided = True               # 立即判失败
+            return False
         _S.x, _S.y = nx, ny
         return True
     return True
@@ -144,6 +150,7 @@ def _fake_get(path: str):
 
 def _fake_post(path: str, payload: dict):
     if path.startswith("/sim/reset"):
+        _S.collided = False                  # 新目标重新开始
         _set_pose(payload.get("x", _S.x), payload.get("y", _S.y),
                   math.radians(float(payload.get("yaw", math.degrees(_S.yaw)))))
         return {"ok": True}
@@ -190,9 +197,13 @@ def main() -> None:
     ap.add_argument("--scale", type=float, default=2.0)
     ap.add_argument("--map", default="data/map_clean.npz")
     ap.add_argument("--goals", default="0,1,2,3,4")
+    ap.add_argument("--goals-file", default="data/bench_goals.json",
+                    help="goal file with start/goals; scaled by --scale")
     ap.add_argument("--start", default=None)
     ap.add_argument("--goal", default=None)
     ap.add_argument("--inflation", type=float, default=0.50)
+    ap.add_argument("--carrot", type=float, default=0.30)
+    ap.add_argument("--segment", type=float, default=0.30)
     ap.add_argument("--walls", default="both", choices=["truth", "manual", "both", "none"])
     ap.add_argument("--settle", type=float, default=0.0)
     ap.add_argument("--max-replans", type=int, default=None)
@@ -238,7 +249,10 @@ def main() -> None:
     # The original module loaded the UNSCALED goal list at import time. Override its
     # module-level GOALS/START_TRUTH with the coordinates for this stretched layout
     # (same rule as the walls and objects: pos' = centre + k*(pos-centre)).
-    goals_raw = json.loads((HERE / "data" / "bench_goals.json").read_text(encoding="utf-8"))
+    goals_path = Path(args.goals_file)
+    if not goals_path.is_absolute():
+        goals_path = HERE / goals_path
+    goals_raw = json.loads(goals_path.read_text(encoding="utf-8"))
     scaled_goals = [(CX + K * (float(q[0]) - CX), CY + K * (float(q[1]) - CY))
                     for q in goals_raw["goals"]]
     CL.GOALS = scaled_goals
@@ -250,9 +264,9 @@ def main() -> None:
         goals = None
     forwarded = ["closed_loop.py", "--settle", str(args.settle),
                  "--inflation", str(args.inflation), "--walls", args.walls,
-                 "--map", scaled_map_path, "--time-budget", "1e6",
-                 "--goal-timeout", "1e6",
-                 "--carrot", "0.45", "--segment", "0.45",
+                 "--map", scaled_map_path, "--time-budget", "600",
+                 "--goal-timeout", "10",
+                 "--carrot", str(args.carrot), "--segment", str(args.segment),
                  "--walk-speed", "0.22", "--turn-threshold", "6"]
     if args.goal:
         # "=" form: argparse reads a value starting with '-' as another option otherwise
@@ -282,7 +296,7 @@ def main() -> None:
         src = json.loads(candidates[0].read_text(encoding="utf-8"))
         payload["runs"] = src.get("runs")
         payload["summary"] = src.get("summary")
-    out_path = CL.OUT / "fast_closed_loop.json"
+    out_path = CL.OUT / os.environ.get("FAST_OUT", "fast_closed_loop.json")
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2),
                         encoding="utf-8")
     print(json.dumps({k: v for k, v in payload.items()

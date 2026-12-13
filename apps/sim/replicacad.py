@@ -434,6 +434,13 @@ def load_scene(scene: str = "apt_0", assets: Optional[Path] = None,
         obj.template = tpl_name
         objects.append(obj)
 
+    # Scene tweak requested for the paper: table_02 moved 0.8 m towards -y to widen
+    # the passage beside it. Dimensions are untouched; only the placement moves.
+    for _o in objects:
+        if "table_02" in str(getattr(_o, "template", "")):
+            _o.y -= 0.8
+            print(f"[scene-tweak] {_o.template} y -= 0.8 -> y={_o.y:+.2f}")
+
     world = World()
     world.walls = walls
     world.objects = objects

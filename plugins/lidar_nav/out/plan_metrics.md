@@ -1,139 +1,155 @@
 # bench_plan.py 输出（自动生成，数字与 out/plan_metrics.json 一致）
 
-- generated_at: 2026-12-13 18:28:17
+- generated_at: 2026-12-14 04:39:27
 - command: `/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench_plan.py --dataset all`
 - validation: paths are checked against apps/sim ground-truth boxes (SimObject.boxes() + Wall.boxes()), NOT against the map
-- start_truth [1.8, 1.7] (truth clearance 0.9 m, closest wall:wall)
+- start_truth [1.8, 1.7] (truth clearance 0.0 m, closest wall:wall)
 
 ## clean
 
-- grid: 95x65 @ 0.1 m; known 5310, unknown 865, occupied 857, free 2384
-- inflation 0.45 m; wall bbox [-4.5, 4.45, -2.95, 2.95]
-- start_map [1.8, 1.7] state free
+- grid: 55x118 @ 0.1 m; known 5488, unknown 1002, occupied 889, free 2740
+- inflation 0.45 m; wall bbox [-2.55, 2.35, -8.16, 3.04]
+- start_map [-0.58, -0.96] state free  (FALLBACK: primary [1.8, 1.7] was inflated)
 
 ### coordinate goals
 
-- success: **4/5** (0.8)
-- ratio: median **1.031**, max 1.076, p90 1.067
-- plan time: median 0.5 ms, p90 4.354 ms, max 6.43 ms
-- map clearance: min 0.5 m, median 0.519 m, map-clearance violations 0
-- TRUTH clearance: min 0.215 m, median 0.563 m, clearance violations 1, true collisions 0
-
-| truth violation | min clearance | closest |
-|---|---|---|
-| [-3.0, -1.0] | 0.215 | part:table |
+- success: **0/5** (0.0)
+- ratio: median **None**, max None, p90 None
+- plan time: median 0.01 ms, p90 0.016 ms, max 0.02 ms
+- map clearance: min None m, median None m, map-clearance violations 0
+- TRUTH clearance: min None m, median None m, clearance violations 0, true collisions 0
 
 | failure goal | reason | goal_state |
 |---|---|---|
-| [3.2, -2.0] | no_path | free |
+| [-1.03, -3.51] | goal_blocked | inflated |
+| [-0.03, 3.74] | goal_outside_known | outside |
+| [-1.53, 0.99] | goal_blocked | inflated |
+| [2.22, 3.74] | goal_outside_known | outside |
+| [0.22, -0.76] | goal_blocked | inflated |
 
 ### object goals
 
-- success: **5/5** (1.0)
-- ratio: median **1.0**, max 1.095, p90 1.081
-- plan time: median 0.2 ms, p90 0.89 ms, max 1.27 ms
-- map clearance: min 0.5 m, median 0.566 m, map-clearance violations 0
-- TRUTH clearance: min 0.453 m, median 0.534 m, clearance violations 0, true collisions 0
+- success: **0/5** (0.0)
+- ratio: median **None**, max None, p90 None
+- plan time: median 0.0 ms, p90 0.0 ms, max 0.0 ms
+- map clearance: min None m, median None m, map-clearance violations 0
+- TRUTH clearance: min None m, median None m, clearance violations 0, true collisions 0
+
+| failure goal | reason | goal_state |
+|---|---|---|
+| table | object_not_in_map | None |
+| box | object_not_in_map | None |
+| trash | object_not_in_map | None |
+| plant | object_not_in_map | None |
+| cabinet | object_not_in_map | None |
 
 ### object-goal by class (`plan_to_object(kind)`)
 
 | kind | ok | reason | target |
 |---|---|---|---|
-| table | False | object_not_found | None |
-| box | True | ok | {'id': 'obj-0016', 'kind': 'cube', 'center': [2.46, -1.06]} |
-| trash | True | ok | {'id': 'obj-0003', 'kind': 'other', 'center': [2.82, 1.82]} |
-| plant | True | ok | {'id': 'obj-0012', 'kind': 'other', 'center': [0.11, 2.19]} |
-| cabinet | False | object_not_found | None |
+| table | True | ok | {'id': 'obj-0007', 'kind': 'table', 'center': [0.85, -2.46]} |
+| box | False | object_not_found | None |
+| trash | True | ok | {'id': 'obj-0050', 'kind': 'other', 'center': [-2.02, -0.24]} |
+| plant | True | ok | {'id': 'obj-0004', 'kind': 'other', 'center': [-2.19, 1.87]} |
+| cabinet | True | ok | {'id': 'obj-0049', 'kind': 'other', 'center': [-2.21, 0.69]} |
 
 ### ghost-filter sensitivity (stage-3 unmatched entries removed)
 
-{"removed_entries": 0, "n": 0, "success": 0, "note": "semantic map had no unmatched entries"}
+{"removed_entries": 4, "removed_ids": ["obj-0012", "obj-0013", "obj-0014", "obj-0019"], "n": 5, "success": 1, "success_rate": 0.2, "ratio_median": 1.0, "truth_violations": 0, "failures": [{"goal": [-0.03, 3.74], "reason": "goal_outside_known", "goal_map": [-0.03, 3.74], "goal_state": "outside"}, {"goal": [-1.53, 0.99], "reason": "goal_blocked", "goal_map": [-1.53, 0.99], "goal_state": "inflated"}, {"goal": [2.22, 3.74], "reason": "goal_outside_known", "goal_map": [2.22, 3.74], "goal_state": "outside"}, {"goal": [0.22, -0.76], "reason": "goal_blocked", "goal_map": [0.22, -0.76], "goal_state": "inflated"}]}
 
 ### resolution sensitivity (failed goals retried at 0.05 m)
 
 | goal | ok at 0.05 m | reason | ratio | path (m) |
 |---|---|---|---|---|
-| [0.5, 1.0] | True | ok | 1.0 | 1.476 |
-| [2.5, 0.5] | True | ok | 1.019 | 1.415 |
-| [3.2, -2.0] | False | no_path | None | None |
-| [0.5, -1.0] | True | ok | 1.022 | 3.062 |
-| [-3.0, -1.0] | True | ok | 1.001 | 5.512 |
+| [-1.03, -3.51] | False | goal_blocked | None | None |
+| [-0.03, 3.74] | False | goal_outside_known | None | None |
+| [-1.53, 0.99] | False | goal_blocked | None | None |
+| [2.22, 3.74] | False | goal_outside_known | None | None |
+| [0.22, -0.76] | False | goal_blocked | None | None |
 
 ### inflation sweep (coordinate goals)
 
 | inflation (m) | success | ratio median | ratio max | map clearance | truth violations |
 |---|---|---|---|---|---|
-| 0.40 | 4/5 | 1.0 | 1.041 | 0.5 | 0 |
-| 0.45 | 4/5 | 1.031 | 1.076 | 0.519 | 1 |
-| 0.48 | 4/5 | 1.031 | 1.076 | 0.519 | 1 |
-| 0.50 | 4/5 | 1.044 | 1.076 | 0.561 | 1 |
+| 0.40 | 1/5 | 1.263 | 1.263 | 0.447 | 0 |
+| 0.45 | 0/5 | None | None | None | 0 |
+| 0.48 | 0/5 | None | None | None | 0 |
+| 0.50 | 0/5 | None | None | None | 0 |
 
 ## drift
 
-- grid: 97x65 @ 0.1 m; known 5460, unknown 845, occupied 737, free 2294
-- inflation 0.45 m; wall bbox [-4.55, 4.55, -2.95, 3.0]
-- start_map [1.796, 1.671] state free
+- grid: 6x45 @ 0.1 m; known 0, unknown 270, occupied 89, free 0
+- inflation 0.45 m; wall bbox [-2.5, -2.5, -3.65, 0.3]
+- start_map [3.253, 1.573] state outside
 
 ### coordinate goals
 
-- success: **4/5** (0.8)
-- ratio: median **1.012**, max 1.055, p90 1.046
-- plan time: median 0.5 ms, p90 4.786 ms, max 7.13 ms
-- map clearance: min 0.5 m, median 0.561 m, map-clearance violations 0
-- TRUTH clearance: min 0.394 m, median 0.598 m, clearance violations 1, true collisions 0
-
-| truth violation | min clearance | closest |
-|---|---|---|
-| [-3.0, -1.0] | 0.394 | part:table |
+- success: **0/5** (0.0)
+- ratio: median **None**, max None, p90 None
+- plan time: median 0.0 ms, p90 0.006 ms, max 0.01 ms
+- map clearance: min None m, median None m, map-clearance violations 0
+- TRUTH clearance: min None m, median None m, clearance violations 0, true collisions 0
 
 | failure goal | reason | goal_state |
 |---|---|---|
-| [3.2, -2.0] | no_path | free |
+| [-1.03, -3.51] | start_outside_known | outside |
+| [-0.03, 3.74] | start_outside_known | outside |
+| [-1.53, 0.99] | start_outside_known | outside |
+| [2.22, 3.74] | start_outside_known | outside |
+| [0.22, -0.76] | start_outside_known | outside |
 
 ### object goals
 
-- success: **5/5** (1.0)
-- ratio: median **1.0**, max 1.063, p90 1.061
-- plan time: median 0.17 ms, p90 0.894 ms, max 1.31 ms
-- map clearance: min 0.5 m, median 0.583 m, map-clearance violations 0
-- TRUTH clearance: min 0.457 m, median 0.534 m, clearance violations 0, true collisions 0
+- success: **0/5** (0.0)
+- ratio: median **None**, max None, p90 None
+- plan time: median 0.0 ms, p90 0.0 ms, max 0.0 ms
+- map clearance: min None m, median None m, map-clearance violations 0
+- TRUTH clearance: min None m, median None m, clearance violations 0, true collisions 0
+
+| failure goal | reason | goal_state |
+|---|---|---|
+| table | object_not_in_map | None |
+| box | object_not_in_map | None |
+| trash | object_not_in_map | None |
+| plant | object_not_in_map | None |
+| cabinet | object_not_in_map | None |
 
 ### object-goal by class (`plan_to_object(kind)`)
 
 | kind | ok | reason | target |
 |---|---|---|---|
-| table | True | ok | {'id': 'obj-0024', 'kind': 'table', 'center': [-2.23, 1.07]} |
-| box | True | ok | {'id': 'obj-0013', 'kind': 'cube', 'center': [2.45, -1.06]} |
-| trash | True | ok | {'id': 'obj-0002', 'kind': 'other', 'center': [2.84, 1.8]} |
-| plant | True | ok | {'id': 'obj-0003', 'kind': 'other', 'center': [3.93, 0.37]} |
-| cabinet | True | ok | {'id': 'obj-0018', 'kind': 'other', 'center': [1.73, -2.24]} |
+| table | False | no_reachable_standoff | None |
+| box | False | object_not_found | None |
+| trash | False | no_reachable_standoff | None |
+| plant | False | no_reachable_standoff | None |
+| cabinet | False | no_reachable_standoff | None |
 
 ### ghost-filter sensitivity (stage-3 unmatched entries removed)
 
-{"removed_entries": 5, "removed_ids": ["obj-0009", "obj-0018", "obj-0045", "obj-0046", "obj-0050"], "n": 5, "success": 4, "success_rate": 0.8, "ratio_median": 1.012, "truth_violations": 1, "failures": [{"goal": [3.2, -2.0], "reason": "no_path", "goal_map": [3.15, -2.05], "goal_state": "free"}]}
+{"removed_entries": 9, "removed_ids": ["obj-0007", "obj-0008", "obj-0009", "obj-0010", "obj-0018", "obj-0023", "obj-0027", "obj-0037", "obj-0045"], "n": 5, "success": 0, "success_rate": 0.0, "ratio_median": null, "truth_violations": 0, "failures": [{"goal": [-1.03, -3.51], "reason": "start_outside_known", "goal_map": [1.51, -4.09], "goal_state": "outside"}, {"goal": [-0.03, 3.74], "reason": "start_outside_known", "goal_map": [1.06, 3.21], "goal_state": "outside"}, {"goal": [-1.53, 0.99], "reason": "start_outside_known", "goal_map": [0.13, 0.22], "goal_state": "outside"}, {"goal": [2.22, 3.74], "reason": "start_outside_known", "goal_map": [3.26, 3.66], "goal_state": "outside"}, {"goal": [0.22, -0.76], "reason": "start_outside_known", "goal_map": [2.19, -1.15], "goal_state": "outside"}]}
 
 ### resolution sensitivity (failed goals retried at 0.05 m)
 
 | goal | ok at 0.05 m | reason | ratio | path (m) |
 |---|---|---|---|---|
-| [0.5, 1.0] | True | ok | 1.0 | 1.476 |
-| [2.5, 0.5] | True | ok | 1.03 | 1.431 |
-| [3.2, -2.0] | False | no_path | None | None |
-| [0.5, -1.0] | True | ok | 1.028 | 3.081 |
-| [-3.0, -1.0] | True | ok | 1.074 | 5.916 |
+| [-1.03, -3.51] | False | start_outside_known | None | None |
+| [-0.03, 3.74] | False | start_outside_known | None | None |
+| [-1.53, 0.99] | False | start_outside_known | None | None |
+| [2.22, 3.74] | False | start_outside_known | None | None |
+| [0.22, -0.76] | False | start_outside_known | None | None |
 
 ### inflation sweep (coordinate goals)
 
 | inflation (m) | success | ratio median | ratio max | map clearance | truth violations |
 |---|---|---|---|---|---|
-| 0.40 | 5/5 | 1.013 | 1.102 | 0.5 | 0 |
-| 0.45 | 4/5 | 1.012 | 1.055 | 0.561 | 1 |
-| 0.48 | 4/5 | 1.012 | 1.055 | 0.561 | 1 |
-| 0.50 | 4/5 | 1.022 | 1.095 | 0.583 | 1 |
+| 0.40 | 0/5 | None | None | None | 0 |
+| 0.45 | 0/5 | None | None | None | 0 |
+| 0.48 | 0/5 | None | None | None | 0 |
+| 0.50 | 0/5 | None | None | None | 0 |
 
 ## truth-grid sensitivity (diagnosis, truth geometry as the map)
 
-{"success": 5, "n": 5, "success_rate": 1.0, "failures": [], "note": "grid built from apps/sim truth (SimObject catalog footprint + Wall centerlines); diagnosis only, not used as a planning input"}
+{"success": 0, "n": 5, "success_rate": 0.0, "failures": [{"goal": [-1.03, -3.51], "reason": "start_occupied", "goal_map": [-1.03, -3.51], "goal_state": "free"}, {"goal": [-0.03, 3.74], "reason": "start_occupied", "goal_map": [-0.03, 3.74], "goal_state": "free"}, {"goal": [-1.53, 0.99], "reason": "start_occupied", "goal_map": [-1.53, 0.99], "goal_state": "inflated"}, {"goal": [2.22, 3.74], "reason": "start_occupied", "goal_map": [2.22, 3.74], "goal_state": "free"}, {"goal": [0.22, -0.76], "reason": "start_occupied", "goal_map": [0.22, -0.76], "goal_state": "free"}], "note": "grid built from apps/sim truth (SimObject catalog footprint + Wall centerlines); diagnosis only, not used as a planning input"}
 
 ## failure-mode unit tests
 
@@ -147,5 +163,5 @@
 
 ## smoothing re-validation
 
-{"paths_smoothed": 15, "map_clearance_violations_after_smoothing": 0, "ok": true}
+{"paths_smoothed": 0, "map_clearance_violations_after_smoothing": 0, "ok": true}
 

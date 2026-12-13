@@ -73,11 +73,11 @@ DRIFT_CAPTURE = DATA / "capture_drift.npz"
 ROOM_INNER = (-4.5 + 0.06, 4.5 - 0.06, -3.0 + 0.06, 3.0 - 0.06)
 # Main condition: modelled short-cruise odometry yaw drift, peak 3.0 deg (1/5 of the
 # extreme ramp).  Linear over the 10 capture poses:
-#   0.10, 0.42, 0.75, 1.07, 1.39, 1.72, 2.04, 2.36, 2.68, 3.00 deg
-# The old 0.5 -> 15.0 deg ramp is archived as the extreme condition in
-# v6_extreme15/.  Both are MODELLED pure rotations (position error identically 0).
+#   0.10 ... 0.50 deg (paper condition: offset only goes up to 0.5 deg)
+# Earlier conditions (max 3 deg; max 15 deg) remain archived in v6_extreme15/.
+# All of them are MODELLED pure rotations (position error identically 0).
 DRIFT_BIAS_MIN_DEG = 0.10
-DRIFT_BIAS_MAX_DEG = 3.00
+DRIFT_BIAS_MAX_DEG = 0.50
 
 
 # ---------------------------------------------------------------------------

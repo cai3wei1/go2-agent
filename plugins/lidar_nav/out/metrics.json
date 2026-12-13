@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "generated_at": "2026-12-13 22:48:26",
-    "command": "/home/student/go2-agent/myenv/bin/python bench.py --dataset all --max-poses 10",
+    "generated_at": "2026-12-14 04:49:03",
+    "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench.py --dataset clean --recapture --settle 10 --max-poses 10",
     "sim_only": true,
     "seed": 20260101,
     "settle_s": 10.0,
@@ -10,52 +10,52 @@
       {
         "x": -0.58,
         "y": -0.96,
-        "yaw_deg": -73.42599224309102
+        "yaw_deg": -73.22190512460048
+      },
+      {
+        "x": -1.18,
+        "y": 3.54,
+        "yaw_deg": -80.17099942707979
+      },
+      {
+        "x": -1.18,
+        "y": -3.36,
+        "yaw_deg": 44.350170252089434
       },
       {
         "x": -0.28,
-        "y": -3.66,
-        "yaw_deg": 84.5715271752926
-      },
-      {
-        "x": -0.88,
         "y": 3.84,
-        "yaw_deg": -83.37739725765871
+        "yaw_deg": -88.87012186685361
       },
       {
         "x": -2.38,
         "y": -7.86,
-        "yaw_deg": 67.93892336724876
-      },
-      {
-        "x": 2.12,
-        "y": -0.06,
-        "yaw_deg": -134.5091057002407
+        "yaw_deg": 67.99636289018669
       },
       {
         "x": 0.32,
         "y": 2.04,
-        "yaw_deg": -96.17732147532914
+        "yaw_deg": -96.19542987087603
       },
       {
-        "x": -0.58,
-        "y": 3.84,
-        "yaw_deg": -86.11826881786428
+        "x": 1.82,
+        "y": -0.66,
+        "yaw_deg": -139.3076513521684
       },
       {
         "x": 3.02,
         "y": -0.66,
-        "yaw_deg": -151.61263697689697
+        "yaw_deg": -151.84531739754652
       },
       {
         "x": -0.28,
         "y": -1.26,
-        "yaw_deg": -83.77589827291206
+        "yaw_deg": -83.6598082540901
       },
       {
         "x": -1.18,
         "y": -0.36,
-        "yaw_deg": -63.13753180087083
+        "yaw_deg": -62.93370526648234
       }
     ],
     "pose_selection": [
@@ -102,45 +102,14 @@
       },
       {
         "xy": [
-          -0.28,
-          -3.66
-        ],
-        "visible": [
-          "frl_apartment_bike_02-100",
-          "frl_apartment_book_01-109",
-          "frl_apartment_book_01-110",
-          "frl_apartment_book_01-111",
-          "frl_apartment_bowl_06-066",
-          "frl_apartment_box-107",
-          "frl_apartment_chair_04-055",
-          "frl_apartment_chair_04-056",
-          "frl_apartment_clock-006",
-          "frl_apartment_cloth_01-103",
-          "frl_apartment_cloth_03-104",
-          "frl_apartment_cup_03-063",
-          "frl_apartment_handbag-089",
-          "frl_apartment_indoor_plant_02-016",
-          "frl_apartment_kitchen_utensil_05-051",
-          "frl_apartment_mat-057",
-          "frl_apartment_plate_01-062",
-          "frl_apartment_plate_02-065",
-          "frl_apartment_rug_01-017",
-          "frl_apartment_shoe_01-092",
-          "frl_apartment_shoe_04-095",
-          "frl_apartment_table_02-049",
-          "frl_apartment_wall_cabinet_01-005"
-        ]
-      },
-      {
-        "xy": [
-          -0.88,
-          3.84
+          -1.18,
+          3.54
         ],
         "visible": [
           "frl_apartment_basket-000",
           "frl_apartment_bike_02-100",
-          "frl_apartment_bin_01-002",
           "frl_apartment_bin_02-003",
+          "frl_apartment_bowl_06-066",
           "frl_apartment_camera_02-061",
           "frl_apartment_indoor_plant_01-058",
           "frl_apartment_mat-057",
@@ -154,7 +123,47 @@
           "frl_apartment_shoe_02-093",
           "frl_apartment_shoe_03-094",
           "frl_apartment_shoe_04-095",
+          "frl_apartment_umbrella-091"
+        ]
+      },
+      {
+        "xy": [
+          -1.18,
+          -3.36
+        ],
+        "visible": [
+          "frl_apartment_bike_02-100",
+          "frl_apartment_bowl_06-066",
+          "frl_apartment_chair_04-055",
+          "frl_apartment_cup_03-063",
+          "frl_apartment_indoor_plant_02-016",
+          "frl_apartment_mat-057",
+          "frl_apartment_plate_01-062",
+          "frl_apartment_plate_02-065",
+          "frl_apartment_rug_01-017",
           "frl_apartment_table_01-059",
+          "frl_apartment_table_02-049",
+          "frl_apartment_wall_cabinet_02-030"
+        ]
+      },
+      {
+        "xy": [
+          -0.28,
+          3.84
+        ],
+        "visible": [
+          "frl_apartment_basket-000",
+          "frl_apartment_bin_01-002",
+          "frl_apartment_bin_02-003",
+          "frl_apartment_cup_02-067",
+          "frl_apartment_indoor_plant_01-058",
+          "frl_apartment_picture_01-097",
+          "frl_apartment_rack_01-090",
+          "frl_apartment_shoe_01-092",
+          "frl_apartment_shoe_02-093",
+          "frl_apartment_shoe_04-095",
+          "frl_apartment_shoebox_01-105",
+          "frl_apartment_small_appliance_01-070",
           "frl_apartment_umbrella-091"
         ]
       },
@@ -165,31 +174,11 @@
         ],
         "visible": [
           "frl_apartment_chair_04-055",
-          "frl_apartment_kitchen_utensil_05-051",
           "frl_apartment_lamp_01-024",
           "frl_apartment_rug_01-017",
           "frl_apartment_stool_02-025",
           "frl_apartment_table_02-049",
           "frl_apartment_wall_cabinet_02-030"
-        ]
-      },
-      {
-        "xy": [
-          2.12,
-          -0.06
-        ],
-        "visible": [
-          "frl_apartment_beanbag-098",
-          "frl_apartment_beanbag-099",
-          "frl_apartment_bike_01-001",
-          "frl_apartment_chair_05-008",
-          "frl_apartment_chair_05-009",
-          "frl_apartment_cup_03-063",
-          "frl_apartment_mat-057",
-          "frl_apartment_plate_01-062",
-          "frl_apartment_rug_01-017",
-          "frl_apartment_small_appliance_01-070",
-          "frl_apartment_table_01-059"
         ]
       },
       {
@@ -217,23 +206,32 @@
       },
       {
         "xy": [
-          -0.58,
-          3.84
+          1.82,
+          -0.66
         ],
         "visible": [
           "frl_apartment_basket-000",
-          "frl_apartment_bike_02-100",
-          "frl_apartment_bin_01-002",
-          "frl_apartment_bin_02-003",
-          "frl_apartment_cup_02-067",
-          "frl_apartment_indoor_plant_01-058",
-          "frl_apartment_mat-057",
-          "frl_apartment_picture_01-097",
-          "frl_apartment_rack_01-090",
-          "frl_apartment_shoe_01-092",
-          "frl_apartment_shoe_02-093",
-          "frl_apartment_shoe_04-095",
-          "frl_apartment_umbrella-091"
+          "frl_apartment_beanbag-098",
+          "frl_apartment_beanbag-099",
+          "frl_apartment_bike_01-001",
+          "frl_apartment_chair_05-008",
+          "frl_apartment_chair_05-009",
+          "frl_apartment_kitchen_utensil_03-072",
+          "frl_apartment_kitchen_utensil_03-073",
+          "frl_apartment_kitchen_utensil_03-074",
+          "frl_apartment_kitchen_utensil_03-075",
+          "frl_apartment_kitchen_utensil_03-076",
+          "frl_apartment_kitchen_utensil_03-077",
+          "frl_apartment_kitchen_utensil_03-078",
+          "frl_apartment_kitchen_utensil_03-079",
+          "frl_apartment_kitchen_utensil_04-071",
+          "frl_apartment_kitchen_utensil_06-080",
+          "frl_apartment_kitchen_utensil_08-084",
+          "frl_apartment_kitchen_utensil_09-085",
+          "frl_apartment_knifeblock-083",
+          "frl_apartment_picture_03-082",
+          "frl_apartment_rug_01-017",
+          "frl_apartment_table_01-059"
         ]
       },
       {
@@ -1085,7 +1083,7 @@
         "cls": "other",
         "center": [
           0.921,
-          -2.378
+          -3.178
         ],
         "size_lwh": [
           1.281,
@@ -2047,82 +2045,42 @@
       "clean": {
         "poses": 10,
         "per_pose_points": [
-          2169,
-          1933,
-          1624,
-          697,
-          2235,
-          2069,
-          1612,
-          2135,
-          2167,
-          2149
+          2157,
+          1591,
+          2171,
+          1667,
+          704,
+          2070,
+          2266,
+          2111,
+          2170,
+          2158
         ],
         "eps_deg": [
-          -0.167,
-          -0.17,
-          -0.171,
-          -0.162,
-          -0.17,
-          -0.171,
-          -0.164,
-          -0.166,
+          -0.165,
+          -0.168,
+          -0.169,
+          -0.169,
+          -0.163,
           -0.173,
+          -0.171,
+          -0.171,
+          -0.169,
           -0.165
         ],
         "fetch_s": [
-          11.71,
+          10.7,
+          10.04,
+          10.12,
           10.01,
+          10.57,
           10.01,
-          11.81,
+          10.09,
+          10.71,
           10.01,
-          10.02,
-          11.81,
-          10.05,
-          10.07,
-          11.72
+          10.11
         ],
         "cached_file": "capture_clean.npz"
-      },
-      "drift": {
-        "poses": 10,
-        "per_pose_points": [
-          2188,
-          1948,
-          1588,
-          715,
-          2205,
-          2058,
-          1648,
-          2130,
-          2132,
-          2150
-        ],
-        "eps_deg": [
-          0.129,
-          0.454,
-          0.78,
-          1.102,
-          1.421,
-          1.742,
-          2.07,
-          2.392,
-          2.707,
-          3.037
-        ],
-        "fetch_s": [
-          10.0,
-          10.0,
-          10.0,
-          10.0,
-          10.0,
-          10.0,
-          10.0,
-          10.0,
-          10.0,
-          10.0
-        ],
-        "cached_file": "capture_drift.npz"
       }
     },
     "perception_cfg": {
@@ -2162,28 +2120,28 @@
     "drift_experiment": {
       "bias_ramp_deg": [
         0.1,
-        3.0
+        0.5
       ],
       "mechanism": "same reset poses; sim motion.yaw_bias_deg ramped so the driver stores each pose map rotated by its odometry heading error (apps/sim/lidar.py:203); no correction applied. This is the measured mechanism of the dirty live session map, reproduced deterministically.",
       "note": "the drift map is not a rigid image of the truth (each point was rotated about a different robot pose), so scoring uses the best-fit rigid room alignment and reports its residual"
     }
   },
   "alignment_check_clean": {
-    "theta_deg": -8.65,
-    "theta_rad": -0.15097785186645796,
-    "dx": -1.731,
-    "dy": 0.89,
-    "residual_p50_m": 0.467,
-    "residual_p90_m": 3.109,
-    "wall_inlier_frac": 0.407,
-    "wall_points": 1053
+    "theta_deg": -23.513,
+    "theta_rad": -0.4103741861927144,
+    "dx": -1.257,
+    "dy": 1.6,
+    "residual_p50_m": 0.62,
+    "residual_p90_m": 2.479,
+    "wall_inlier_frac": 0.232,
+    "wall_points": 997
   },
   "anchoring_clean": {
     "frames": 10,
-    "rejected": 9,
-    "n_accepted": 1,
-    "cumulative_dyaw_deg": 0.0,
-    "map_points": 16178,
+    "rejected": 8,
+    "n_accepted": 2,
+    "cumulative_dyaw_deg": 0.5,
+    "map_points": 16570,
     "search_range_deg": [
       -10.0,
       10.0
@@ -2200,324 +2158,98 @@
         -0.96
       ],
       "travel_m": 0.0,
-      "n_frame_points": 2169,
+      "n_frame_points": 2157,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": true,
       "rejected": false,
       "score": null,
       "reason": "bootstrap_empty_map",
-      "mode": null,
+      "mode": "cloud",
       "best_deg": null,
       "second_deg": null,
-      "audit_true_eps_deg": -0.167,
-      "map_points_after": 2169
-    },
-    {
-      "frame": 1,
-      "robot_xy": [
-        -0.28,
-        -3.66
-      ],
-      "travel_m": 2.72,
-      "n_frame_points": 1933,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": null,
-      "reason": "no_wall_lines",
-      "mode": null,
-      "best_deg": null,
-      "second_deg": null,
-      "audit_true_eps_deg": -0.17,
-      "map_points_after": 4034
-    },
-    {
-      "frame": 2,
-      "robot_xy": [
-        -0.88,
-        3.84
-      ],
-      "travel_m": 10.24,
-      "n_frame_points": 1624,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": 0.0464,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": -8.75,
-      "second_deg": -5.75,
-      "audit_true_eps_deg": -0.171,
-      "map_points_after": 5647
-    },
-    {
-      "frame": 3,
-      "robot_xy": [
-        -2.38,
-        -7.86
-      ],
-      "travel_m": 22.04,
-      "n_frame_points": 697,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": 0.0886,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 2.0,
-      "second_deg": -1.0,
-      "audit_true_eps_deg": -0.162,
-      "map_points_after": 6333
-    },
-    {
-      "frame": 4,
-      "robot_xy": [
-        2.12,
-        -0.06
-      ],
-      "travel_m": 31.04,
-      "n_frame_points": 2235,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": 0.0728,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": -3.0,
-      "second_deg": 0.25,
-      "audit_true_eps_deg": -0.17,
-      "map_points_after": 8524
-    },
-    {
-      "frame": 5,
-      "robot_xy": [
-        0.32,
-        2.04
-      ],
-      "travel_m": 33.81,
-      "n_frame_points": 2069,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": 0.0137,
-      "reason": "rejected_weak_score",
-      "mode": "point_to_map_lines",
-      "best_deg": 10.0,
-      "second_deg": 7.0,
-      "audit_true_eps_deg": -0.171,
-      "map_points_after": 10536
-    },
-    {
-      "frame": 6,
-      "robot_xy": [
-        -0.58,
-        3.84
-      ],
-      "travel_m": 35.82,
-      "n_frame_points": 1612,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": 0.068,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": -1.75,
-      "second_deg": 1.25,
-      "audit_true_eps_deg": -0.164,
-      "map_points_after": 11607
-    },
-    {
-      "frame": 7,
-      "robot_xy": [
-        3.02,
-        -0.66
-      ],
-      "travel_m": 41.58,
-      "n_frame_points": 2135,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": 0.0702,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 2.75,
-      "second_deg": -0.25,
-      "audit_true_eps_deg": -0.166,
-      "map_points_after": 13316
-    },
-    {
-      "frame": 8,
-      "robot_xy": [
-        -0.28,
-        -1.26
-      ],
-      "travel_m": 44.94,
-      "n_frame_points": 2167,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": 0.2989,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 2.0,
-      "second_deg": -1.25,
-      "audit_true_eps_deg": -0.173,
-      "map_points_after": 14706
-    },
-    {
-      "frame": 9,
-      "robot_xy": [
-        -1.18,
-        -0.36
-      ],
-      "travel_m": 46.21,
-      "n_frame_points": 2149,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": 0.3465,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": -1.75,
-      "second_deg": 1.25,
       "audit_true_eps_deg": -0.165,
-      "map_points_after": 16178
-    }
-  ],
-  "alignment_drift": {
-    "theta_deg": -9.142,
-    "theta_rad": -0.1595496454609472,
-    "dx": -1.66,
-    "dy": 0.806,
-    "residual_p50_m": 0.432,
-    "residual_p90_m": 3.366,
-    "wall_inlier_frac": 0.407,
-    "wall_points": 1026
-  },
-  "anchoring_drift": {
-    "frames": 10,
-    "rejected": 9,
-    "n_accepted": 1,
-    "cumulative_dyaw_deg": 0.0,
-    "map_points": 16501,
-    "search_range_deg": [
-      -10.0,
-      10.0
-    ],
-    "search_step_deg": 0.25,
-    "score": "Bhattacharyya coefficient of smoothed 1-deg wall-direction histograms; fallback point-to-map-wall-line support for sparse frames",
-    "prior_used": "wall direction only; no room-rectangle / orthogonality prior"
-  },
-  "anchoring_drift_log": [
-    {
-      "frame": 0,
-      "robot_xy": [
-        -0.58,
-        -0.96
-      ],
-      "travel_m": 0.0,
-      "n_frame_points": 2188,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": true,
-      "rejected": false,
-      "score": null,
-      "reason": "bootstrap_empty_map",
-      "mode": null,
-      "best_deg": null,
-      "second_deg": null,
-      "audit_true_eps_deg": 0.129,
-      "map_points_after": 2188
+      "map_points_after": 2157
     },
     {
       "frame": 1,
       "robot_xy": [
-        -0.28,
-        -3.66
+        -1.18,
+        3.54
       ],
-      "travel_m": 2.72,
-      "n_frame_points": 1948,
+      "travel_m": 4.54,
+      "n_frame_points": 1591,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": null,
-      "reason": "no_wall_lines",
-      "mode": null,
-      "best_deg": null,
-      "second_deg": null,
-      "audit_true_eps_deg": 0.454,
-      "map_points_after": 4071
+      "score": 0.1846,
+      "reason": "rejected_weak_score",
+      "mode": "cloud",
+      "best_deg": 0.5,
+      "second_deg": 3.5,
+      "audit_true_eps_deg": -0.168,
+      "map_points_after": 3740
     },
     {
       "frame": 2,
       "robot_xy": [
-        -0.88,
-        3.84
+        -1.18,
+        -3.36
       ],
-      "travel_m": 10.24,
-      "n_frame_points": 1588,
+      "travel_m": 11.44,
+      "n_frame_points": 2171,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": null,
-      "reason": "no_wall_lines",
-      "mode": null,
-      "best_deg": null,
-      "second_deg": null,
-      "audit_true_eps_deg": 0.78,
-      "map_points_after": 5656
+      "score": 0.7368,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.5,
+      "second_deg": 3.5,
+      "audit_true_eps_deg": -0.169,
+      "map_points_after": 5778
     },
     {
       "frame": 3,
       "robot_xy": [
-        -2.38,
-        -7.86
+        -0.28,
+        3.84
       ],
-      "travel_m": 22.04,
-      "n_frame_points": 715,
+      "travel_m": 18.7,
+      "n_frame_points": 1667,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.069,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 2.75,
-      "second_deg": -0.25,
-      "audit_true_eps_deg": 1.102,
-      "map_points_after": 6364
+      "score": 0.911,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": -0.169,
+      "map_points_after": 7172
     },
     {
       "frame": 4,
       "robot_xy": [
-        2.12,
-        -0.06
+        -2.38,
+        -7.86
       ],
-      "travel_m": 31.04,
-      "n_frame_points": 2205,
-      "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
-      "accepted": false,
-      "rejected": true,
-      "score": 0.0785,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": -3.25,
-      "second_deg": -0.25,
-      "audit_true_eps_deg": 1.421,
-      "map_points_after": 8538
+      "travel_m": 30.58,
+      "n_frame_points": 704,
+      "applied_dyaw_deg": 0.5,
+      "cumulative_dyaw_deg": 0.5,
+      "accepted": true,
+      "rejected": false,
+      "score": 0.5726,
+      "reason": "accepted",
+      "mode": "cloud",
+      "best_deg": 0.5,
+      "second_deg": 5.5,
+      "audit_true_eps_deg": -0.163,
+      "map_points_after": 7873
     },
     {
       "frame": 5,
@@ -2525,39 +2257,39 @@
         0.32,
         2.04
       ],
-      "travel_m": 33.81,
-      "n_frame_points": 2058,
+      "travel_m": 40.84,
+      "n_frame_points": 2070,
       "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
+      "cumulative_dyaw_deg": 0.5,
       "accepted": false,
       "rejected": true,
-      "score": 0.0,
-      "reason": "rejected_weak_score",
-      "mode": "point_to_map_lines",
-      "best_deg": 10.0,
-      "second_deg": 7.0,
-      "audit_true_eps_deg": 1.742,
-      "map_points_after": 10550
+      "score": 0.681,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 4.5,
+      "second_deg": -0.5,
+      "audit_true_eps_deg": -0.173,
+      "map_points_after": 9853
     },
     {
       "frame": 6,
       "robot_xy": [
-        -0.58,
-        3.84
+        1.82,
+        -0.66
       ],
-      "travel_m": 35.82,
-      "n_frame_points": 1648,
+      "travel_m": 43.93,
+      "n_frame_points": 2266,
       "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
+      "cumulative_dyaw_deg": 0.5,
       "accepted": false,
       "rejected": true,
-      "score": 0.0308,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 0.75,
-      "second_deg": -3.25,
-      "audit_true_eps_deg": 2.07,
-      "map_points_after": 11693
+      "score": 0.6429,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": -0.171,
+      "map_points_after": 12023
     },
     {
       "frame": 7,
@@ -2565,19 +2297,19 @@
         3.02,
         -0.66
       ],
-      "travel_m": 41.58,
-      "n_frame_points": 2130,
+      "travel_m": 45.13,
+      "n_frame_points": 2111,
       "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
+      "cumulative_dyaw_deg": 0.5,
       "accepted": false,
       "rejected": true,
-      "score": 0.2706,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 6.5,
-      "second_deg": 3.5,
-      "audit_true_eps_deg": 2.392,
-      "map_points_after": 13460
+      "score": 0.9026,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": -0.171,
+      "map_points_after": 13806
     },
     {
       "frame": 8,
@@ -2585,19 +2317,19 @@
         -0.28,
         -1.26
       ],
-      "travel_m": 44.94,
-      "n_frame_points": 2132,
+      "travel_m": 48.49,
+      "n_frame_points": 2170,
       "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
+      "cumulative_dyaw_deg": 0.5,
       "accepted": false,
       "rejected": true,
-      "score": 0.2826,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": -1.5,
-      "second_deg": 5.5,
-      "audit_true_eps_deg": 2.707,
-      "map_points_after": 14889
+      "score": 0.9654,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": -0.169,
+      "map_points_after": 15137
     },
     {
       "frame": 9,
@@ -2605,37 +2337,23 @@
         -1.18,
         -0.36
       ],
-      "travel_m": 46.21,
-      "n_frame_points": 2150,
+      "travel_m": 49.76,
+      "n_frame_points": 2158,
       "applied_dyaw_deg": 0.0,
-      "cumulative_dyaw_deg": 0.0,
+      "cumulative_dyaw_deg": 0.5,
       "accepted": false,
       "rejected": true,
-      "score": 0.3214,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 5.0,
-      "second_deg": 1.0,
-      "audit_true_eps_deg": 3.037,
-      "map_points_after": 16501
+      "score": 0.97,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": -0.165,
+      "map_points_after": 16570
     }
   ],
-  "anchoring_ablation": {
-    "no_anchoring": {
-      "fit_rotation_deg": -9.142,
-      "wall_residual_p50_m": 0.432,
-      "map_points": 16501
-    },
-    "anchoring_no_rejection": {
-      "fit_rotation_deg": -9.142,
-      "wall_residual_p50_m": 0.432,
-      "rejected": 0,
-      "map_points": 16501
-    },
-    "note": "cross-version for no-anchoring baseline: v5 numbers are the archived unanchored map; here the same clean capture is replayed"
-  },
   "clean": {
-    "map_points": 16178,
+    "map_points": 16570,
     "coverage": {
       "observed_ids": [
         "frl_apartment_bike_01-001",
@@ -2649,15 +2367,12 @@
         "frl_apartment_rug_01-017",
         "frl_apartment_table_02-049",
         "frl_apartment_bowl_07-050",
-        "frl_apartment_kitchen_utensil_05-051",
         "frl_apartment_pan_01-052",
-        "frl_apartment_kitchen_utensil_01-053",
         "frl_apartment_chair_04-055",
         "frl_apartment_chair_04-056",
         "frl_apartment_indoor_plant_01-058",
         "frl_apartment_table_01-059",
         "frl_apartment_monitor-060",
-        "frl_apartment_camera_02-061",
         "frl_apartment_sponge_dish-068",
         "frl_apartment_kitchen_utensil_02-069",
         "frl_apartment_kitchen_utensil_04-071",
@@ -2682,7 +2397,6 @@
         "frl_apartment_shoe_02-093",
         "frl_apartment_shoe_04-095",
         "frl_apartment_cloth_02-096",
-        "frl_apartment_picture_01-097",
         "frl_apartment_beanbag-098",
         "frl_apartment_beanbag-099",
         "frl_apartment_bike_02-100",
@@ -2732,8 +2446,11 @@
         "frl_apartment_book_04-046",
         "frl_apartment_book_03-047",
         "frl_apartment_book_03-048",
+        "frl_apartment_kitchen_utensil_05-051",
+        "frl_apartment_kitchen_utensil_01-053",
         "frl_apartment_choppingboard_02-054",
         "frl_apartment_mat-057",
+        "frl_apartment_camera_02-061",
         "frl_apartment_plate_01-062",
         "frl_apartment_cup_03-063",
         "frl_apartment_cup_01-064",
@@ -2745,6 +2462,7 @@
         "frl_apartment_kitchen_utensil_09-085",
         "frl_apartment_setupbox-087",
         "frl_apartment_shoe_03-094",
+        "frl_apartment_picture_01-097",
         "frl_apartment_lamp_02-102",
         "frl_apartment_shoebox_01-105",
         "frl_apartment_box-107",
@@ -2757,35 +2475,35 @@
       "per_object": {
         "frl_apartment_basket-000": 0,
         "frl_apartment_bike_01-001": 53,
-        "frl_apartment_bin_01-002": 30,
-        "frl_apartment_bin_02-003": 191,
+        "frl_apartment_bin_01-002": 20,
+        "frl_apartment_bin_02-003": 180,
         "frl_apartment_bin_03-004": 0,
-        "frl_apartment_wall_cabinet_01-005": 41,
+        "frl_apartment_wall_cabinet_01-005": 27,
         "frl_apartment_clock-006": 1,
-        "frl_apartment_stool_02-007": 8,
-        "frl_apartment_chair_05-008": 136,
-        "frl_apartment_chair_05-009": 152,
+        "frl_apartment_stool_02-007": 12,
+        "frl_apartment_chair_05-008": 121,
+        "frl_apartment_chair_05-009": 160,
         "frl_apartment_cushion_03-010": 0,
-        "frl_apartment_sofa-011": 19,
+        "frl_apartment_sofa-011": 27,
         "frl_apartment_cushion_03-012": 1,
         "frl_apartment_cushion_03-013": 0,
         "frl_apartment_table_04-014": 0,
         "frl_apartment_indoor_plant_02-015": 10,
-        "frl_apartment_indoor_plant_02-016": 206,
-        "frl_apartment_rug_01-017": 32,
+        "frl_apartment_indoor_plant_02-016": 160,
+        "frl_apartment_rug_01-017": 40,
         "frl_apartment_rug_02-018": 1,
-        "frl_apartment_table_03-019": 9,
+        "frl_apartment_table_03-019": 12,
         "frl_apartment_cushion_01-020": 1,
-        "frl_apartment_chair_01-021": 9,
-        "frl_apartment_chair_01-022": 6,
+        "frl_apartment_chair_01-021": 14,
+        "frl_apartment_chair_01-022": 9,
         "frl_apartment_towel-023": 0,
-        "frl_apartment_lamp_01-024": 13,
-        "frl_apartment_stool_02-025": 0,
+        "frl_apartment_lamp_01-024": 14,
+        "frl_apartment_stool_02-025": 2,
         "frl_apartment_remote-control_01-026": 0,
         "frl_apartment_remote-control_01-027": 0,
         "frl_apartment_tv_object-028": 0,
-        "frl_apartment_tv_screen-029": 8,
-        "frl_apartment_wall_cabinet_02-030": 5,
+        "frl_apartment_tv_screen-029": 5,
+        "frl_apartment_wall_cabinet_02-030": 3,
         "frl_apartment_picture_04-031": 0,
         "frl_apartment_book_02-032": 0,
         "frl_apartment_book_03-033": 0,
@@ -2804,161 +2522,150 @@
         "frl_apartment_book_04-046": 0,
         "frl_apartment_book_03-047": 0,
         "frl_apartment_book_03-048": 0,
-        "frl_apartment_table_02-049": 468,
-        "frl_apartment_bowl_07-050": 30,
-        "frl_apartment_kitchen_utensil_05-051": 29,
-        "frl_apartment_pan_01-052": 23,
-        "frl_apartment_kitchen_utensil_01-053": 23,
-        "frl_apartment_choppingboard_02-054": 4,
-        "frl_apartment_chair_04-055": 154,
-        "frl_apartment_chair_04-056": 141,
+        "frl_apartment_table_02-049": 59,
+        "frl_apartment_bowl_07-050": 32,
+        "frl_apartment_kitchen_utensil_05-051": 10,
+        "frl_apartment_pan_01-052": 27,
+        "frl_apartment_kitchen_utensil_01-053": 7,
+        "frl_apartment_choppingboard_02-054": 2,
+        "frl_apartment_chair_04-055": 205,
+        "frl_apartment_chair_04-056": 113,
         "frl_apartment_mat-057": 0,
-        "frl_apartment_indoor_plant_01-058": 48,
-        "frl_apartment_table_01-059": 569,
-        "frl_apartment_monitor-060": 49,
-        "frl_apartment_camera_02-061": 16,
+        "frl_apartment_indoor_plant_01-058": 47,
+        "frl_apartment_table_01-059": 529,
+        "frl_apartment_monitor-060": 40,
+        "frl_apartment_camera_02-061": 12,
         "frl_apartment_plate_01-062": 0,
         "frl_apartment_cup_03-063": 0,
         "frl_apartment_cup_01-064": 0,
         "frl_apartment_plate_02-065": 0,
         "frl_apartment_bowl_06-066": 0,
         "frl_apartment_cup_02-067": 0,
-        "frl_apartment_sponge_dish-068": 18,
-        "frl_apartment_kitchen_utensil_02-069": 20,
+        "frl_apartment_sponge_dish-068": 17,
+        "frl_apartment_kitchen_utensil_02-069": 17,
         "frl_apartment_small_appliance_01-070": 0,
-        "frl_apartment_kitchen_utensil_04-071": 27,
-        "frl_apartment_kitchen_utensil_03-072": 17,
-        "frl_apartment_kitchen_utensil_03-073": 16,
+        "frl_apartment_kitchen_utensil_04-071": 29,
+        "frl_apartment_kitchen_utensil_03-072": 15,
+        "frl_apartment_kitchen_utensil_03-073": 17,
         "frl_apartment_kitchen_utensil_03-074": 17,
         "frl_apartment_kitchen_utensil_03-075": 19,
-        "frl_apartment_kitchen_utensil_03-076": 16,
+        "frl_apartment_kitchen_utensil_03-076": 15,
         "frl_apartment_kitchen_utensil_03-077": 16,
         "frl_apartment_kitchen_utensil_03-078": 17,
         "frl_apartment_kitchen_utensil_03-079": 19,
-        "frl_apartment_kitchen_utensil_06-080": 18,
-        "frl_apartment_choppingboard_02-081": 57,
-        "frl_apartment_picture_03-082": 16,
+        "frl_apartment_kitchen_utensil_06-080": 24,
+        "frl_apartment_choppingboard_02-081": 56,
+        "frl_apartment_picture_03-082": 18,
         "frl_apartment_knifeblock-083": 41,
         "frl_apartment_kitchen_utensil_08-084": 0,
         "frl_apartment_kitchen_utensil_09-085": 0,
-        "frl_apartment_small_appliance_02-086": 37,
-        "frl_apartment_setupbox-087": 6,
-        "frl_apartment_picture_02-088": 35,
-        "frl_apartment_handbag-089": 22,
-        "frl_apartment_rack_01-090": 148,
-        "frl_apartment_umbrella-091": 70,
-        "frl_apartment_shoe_01-092": 40,
-        "frl_apartment_shoe_02-093": 26,
+        "frl_apartment_small_appliance_02-086": 43,
+        "frl_apartment_setupbox-087": 3,
+        "frl_apartment_picture_02-088": 31,
+        "frl_apartment_handbag-089": 15,
+        "frl_apartment_rack_01-090": 142,
+        "frl_apartment_umbrella-091": 76,
+        "frl_apartment_shoe_01-092": 30,
+        "frl_apartment_shoe_02-093": 16,
         "frl_apartment_shoe_03-094": 3,
-        "frl_apartment_shoe_04-095": 51,
-        "frl_apartment_cloth_02-096": 50,
-        "frl_apartment_picture_01-097": 17,
-        "frl_apartment_beanbag-098": 330,
-        "frl_apartment_beanbag-099": 100,
-        "frl_apartment_bike_02-100": 230,
+        "frl_apartment_shoe_04-095": 46,
+        "frl_apartment_cloth_02-096": 28,
+        "frl_apartment_picture_01-097": 14,
+        "frl_apartment_beanbag-098": 336,
+        "frl_apartment_beanbag-099": 77,
+        "frl_apartment_bike_02-100": 201,
         "frl_apartment_lamp_02-101": 25,
         "frl_apartment_lamp_02-102": 0,
-        "frl_apartment_cloth_01-103": 122,
-        "frl_apartment_cloth_03-104": 53,
-        "frl_apartment_shoebox_01-105": 11,
-        "frl_apartment_monitor_stand-106": 141,
-        "frl_apartment_box-107": 4,
+        "frl_apartment_cloth_01-103": 110,
+        "frl_apartment_cloth_03-104": 47,
+        "frl_apartment_shoebox_01-105": 2,
+        "frl_apartment_monitor_stand-106": 113,
+        "frl_apartment_box-107": 1,
         "frl_apartment_box-108": 0,
         "frl_apartment_book_01-109": 0,
         "frl_apartment_book_01-110": 0,
         "frl_apartment_book_01-111": 0,
-        "frl_apartment_tvstand-112": 9
+        "frl_apartment_tvstand-112": 14
       },
-      "coverage": 0.46
+      "coverage": 0.425
     },
     "diagnostics": {
-      "map_points": 16178,
-      "after_height_crop": 6606,
-      "wall_points_removed": 1267,
-      "clustering_points": 5339,
-      "n_wall_lines": 3,
-      "n_clusters_raw": 41,
-      "n_clusters_kept": 15,
-      "n_clusters_filtered": 3,
+      "map_points": 16570,
+      "after_height_crop": 6748,
+      "wall_points_removed": 1168,
+      "clustering_points": 5580,
+      "n_wall_lines": 2,
+      "n_clusters_raw": 42,
+      "n_clusters_kept": 16,
+      "n_clusters_filtered": 5,
       "timings_ms": {
         "to_world": 0.0,
-        "height_crop": 0.12,
-        "wall_removal": 1.32,
-        "dbscan": 12.25,
-        "obb_classify": 6.39,
-        "total": 20.08
+        "height_crop": 0.13,
+        "wall_removal": 2.05,
+        "dbscan": 15.86,
+        "obb_classify": 6.85,
+        "total": 24.89
       },
       "wall_lines": [
         {
           "a": [
             -2.55,
-            0.3
+            0.273
           ],
           "b": [
             -2.55,
-            -3.65
+            -3.677
           ],
           "angle_deg": -90.0,
           "length_m": 3.95
         },
         {
           "a": [
-            0.15,
-            -7.5
+            0.1,
+            -7.277
           ],
           "b": [
             0.15,
-            -4.3
+            -4.277
           ],
-          "angle_deg": 90.0,
-          "length_m": 3.2
-        },
-        {
-          "a": [
-            -0.25,
-            4.45
-          ],
-          "b": [
-            2.0,
-            4.45
-          ],
-          "angle_deg": 0.0,
-          "length_m": 2.25
+          "angle_deg": 87.95,
+          "length_m": 3.0
         }
       ]
     },
     "timing_ms": {
       "repeats": 5,
-      "total_ms_median": 15.74,
-      "total_ms_min": 15.36,
+      "total_ms_median": 19.42,
+      "total_ms_min": 18.13,
       "stages_ms_median": {
         "to_world": 0.0,
-        "height_crop": 0.11,
-        "wall_removal": 1.28,
-        "dbscan": 8.29,
-        "obb_classify": 5.96,
-        "total": 15.73
+        "height_crop": 0.13,
+        "wall_removal": 1.4,
+        "dbscan": 10.73,
+        "obb_classify": 7.13,
+        "total": 19.41
       }
     },
     "metrics": {
-      "n_detections": 12,
-      "n_matched_one_to_one": 11,
+      "n_detections": 11,
+      "n_matched_one_to_one": 10,
       "matched_ids": [
         "frl_apartment_beanbag-098",
         "frl_apartment_beanbag-099",
         "frl_apartment_bike_01-001",
-        "frl_apartment_bin_01-002",
-        "frl_apartment_book_01-109",
+        "frl_apartment_bin_02-003",
         "frl_apartment_chair_04-055",
         "frl_apartment_cloth_03-104",
         "frl_apartment_cushion_03-010",
         "frl_apartment_indoor_plant_01-058",
         "frl_apartment_indoor_plant_02-016",
-        "frl_apartment_table_02-049"
+        "frl_apartment_lamp_02-101"
       ],
       "missed_ids": [
         "frl_apartment_basket-000",
         "frl_apartment_bin_03-004",
+        "frl_apartment_wall_cabinet_01-005",
+        "frl_apartment_clock-006",
         "frl_apartment_chair_05-008",
         "frl_apartment_chair_05-009",
         "frl_apartment_cushion_03-012",
@@ -3023,26 +2730,28 @@
         "frl_apartment_knifeblock-083",
         "frl_apartment_kitchen_utensil_08-084",
         "frl_apartment_kitchen_utensil_09-085",
-        "frl_apartment_small_appliance_02-086",
         "frl_apartment_setupbox-087",
         "frl_apartment_picture_02-088",
         "frl_apartment_umbrella-091",
         "frl_apartment_picture_01-097",
         "frl_apartment_bike_02-100",
+        "frl_apartment_shoebox_01-105",
         "frl_apartment_monitor_stand-106",
+        "frl_apartment_box-107",
         "frl_apartment_box-108",
+        "frl_apartment_book_01-109",
+        "frl_apartment_book_01-110",
+        "frl_apartment_book_01-111",
         "frl_apartment_tvstand-112"
       ],
       "over_segmented_ids": [
-        "frl_apartment_sofa-011",
-        "frl_apartment_rug_02-018",
-        "frl_apartment_beanbag-099"
+        "frl_apartment_rug_02-018"
       ],
       "under_segmented_detections": [
         {
           "det_center": [
-            0.89,
-            -2.36
+            0.9,
+            -2.35
           ],
           "claims": [
             "frl_apartment_rug_01-017",
@@ -3060,7 +2769,7 @@
         {
           "det_center": [
             -2.1,
-            2.22
+            2.21
           ],
           "claims": [
             "frl_apartment_chair_04-056",
@@ -3074,7 +2783,7 @@
             "frl_apartment_cloth_01-103",
             "frl_apartment_cloth_03-104"
           ],
-          "n_points": 395
+          "n_points": 390
         },
         {
           "det_center": [
@@ -3085,151 +2794,134 @@
             "frl_apartment_indoor_plant_02-016",
             "frl_apartment_rug_02-018"
           ],
-          "n_points": 207
+          "n_points": 163
         },
         {
           "det_center": [
-            -2.21,
-            0.77
+            -2.15,
+            0.47
           ],
           "claims": [
             "frl_apartment_bin_01-002",
             "frl_apartment_bin_02-003",
-            "frl_apartment_shoebox_01-105"
+            "frl_apartment_small_appliance_02-086"
           ],
-          "n_points": 193
+          "n_points": 128
         },
         {
           "det_center": [
-            3.45,
-            -2.77
+            3.46,
+            -2.76
           ],
           "claims": [
             "frl_apartment_stool_02-007",
             "frl_apartment_beanbag-099"
           ],
-          "n_points": 106
-        },
-        {
-          "det_center": [
-            4.05,
-            -3.85
-          ],
-          "claims": [
-            "frl_apartment_wall_cabinet_01-005",
-            "frl_apartment_clock-006",
-            "frl_apartment_sofa-011",
-            "frl_apartment_beanbag-099",
-            "frl_apartment_box-107",
-            "frl_apartment_book_01-109",
-            "frl_apartment_book_01-110",
-            "frl_apartment_book_01-111"
-          ],
-          "n_points": 39
+          "n_points": 77
         },
         {
           "det_center": [
             3.38,
-            -4.47
+            -4.4
           ],
           "claims": [
             "frl_apartment_cushion_03-010",
             "frl_apartment_sofa-011",
             "frl_apartment_rug_02-018"
           ],
-          "n_points": 21
+          "n_points": 17
         }
       ],
       "false_alarms": [
         {
           "center": [
-            -0.19,
-            4.61
+            0.93,
+            4.49
           ],
-          "kind": "other",
-          "subkind": "trash",
-          "n_points": 21,
+          "kind": "table",
+          "subkind": null,
+          "n_points": 309,
           "size_lwh_m": [
-            0.07,
-            0.04,
-            0.5
+            2.35,
+            0.2,
+            0.8
           ]
         }
       ],
       "center_error_m": {
-        "n": 11,
-        "mean": 0.33,
-        "median": 0.329,
-        "p90": 0.583,
-        "max": 0.592
+        "n": 10,
+        "mean": 0.361,
+        "median": 0.401,
+        "p90": 0.557,
+        "max": 0.588
       },
       "size_error_l_m": {
-        "n": 11,
-        "mean": 0.588,
-        "median": 0.403,
-        "p90": 1.204,
-        "max": 1.547
+        "n": 10,
+        "mean": 0.421,
+        "median": 0.243,
+        "p90": 1.06,
+        "max": 1.195
       },
       "size_error_w_m": {
-        "n": 11,
-        "mean": -0.002,
-        "median": 0.06,
-        "p90": 0.323,
-        "max": 0.852
+        "n": 10,
+        "mean": -0.037,
+        "median": -0.094,
+        "p90": 0.645,
+        "max": 0.855
       },
       "size_error_h_m": {
-        "n": 11,
-        "mean": 0.309,
-        "median": -0.041,
-        "p90": 1.242,
-        "max": 1.672
+        "n": 10,
+        "mean": 0.083,
+        "median": -0.033,
+        "p90": 0.506,
+        "max": 0.792
       },
       "size_abs_error_l_m": {
-        "n": 11,
-        "mean": 0.588,
-        "median": 0.403,
-        "p90": 1.204,
-        "max": 1.547
+        "n": 10,
+        "mean": 0.469,
+        "median": 0.243,
+        "p90": 1.06,
+        "max": 1.195
       },
       "size_abs_error_w_m": {
-        "n": 11,
-        "mean": 0.32,
-        "median": 0.219,
-        "p90": 0.828,
-        "max": 0.852
+        "n": 10,
+        "mean": 0.394,
+        "median": 0.35,
+        "p90": 0.802,
+        "max": 0.855
       },
       "size_abs_error_h_m": {
-        "n": 11,
-        "mean": 0.474,
-        "median": 0.34,
-        "p90": 1.242,
-        "max": 1.672
+        "n": 10,
+        "mean": 0.324,
+        "median": 0.349,
+        "p90": 0.567,
+        "max": 0.792
       },
       "yaw_error_deg_all": {
-        "n": 11,
-        "mean": 14.741,
-        "median": 8.429,
-        "p90": 37.88,
-        "max": 43.49
+        "n": 10,
+        "mean": 13.294,
+        "median": 8.148,
+        "p90": 36.121,
+        "max": 42.381
       },
       "yaw_error_reliable_deg": {
-        "n": 4,
-        "mean": 10.268,
-        "median": 8.691,
-        "p90": 19.389,
-        "max": 22.981
+        "n": 3,
+        "mean": 11.367,
+        "median": 10.317,
+        "p90": 20.66,
+        "max": 23.245
       },
       "yaw_error_ambiguous_deg": {
         "n": 7,
-        "mean": 17.297,
-        "median": 8.429,
-        "p90": 40.124,
-        "max": 43.49
+        "mean": 14.119,
+        "median": 5.979,
+        "p90": 38.208,
+        "max": 42.381
       },
-      "n_yaw_reliable": 4,
-      "class_correct": 9,
-      "class_total": 11,
-      "class_accuracy": 0.818,
+      "n_yaw_reliable": 3,
+      "class_correct": 6,
+      "class_total": 10,
+      "class_accuracy": 0.6,
       "confusion_matrix": {
         "cube": {
           "cube": 0,
@@ -3251,125 +2943,49 @@
         },
         "other": {
           "cube": 0,
-          "chair": 1,
+          "chair": 3,
           "table": 1,
-          "other": 9
+          "other": 6
         }
       },
       "per_object": [
         {
-          "truth_id": "frl_apartment_table_02-049",
-          "truth_kind": "frl_apartment_table_02",
+          "truth_id": "frl_apartment_bin_02-003",
+          "truth_kind": "frl_apartment_bin_02",
           "truth_class": "other",
-          "pred_class": "table",
+          "pred_class": "chair",
           "pred_subkind": null,
-          "n_points": 505,
-          "confidence": 0.82,
-          "center_error_m": 0.034,
+          "n_points": 128,
+          "confidence": 0.777,
+          "center_error_m": 0.068,
           "size_error_lwh_m": [
-            0.005,
-            0.06,
-            -0.068
+            -0.06,
+            0.031,
+            -0.025
           ],
-          "yaw_error_deg": 0.71,
+          "yaw_error_deg": -0.54,
           "yaw_reliable": true,
           "yaw_note": "",
           "truth_center": [
-            0.92,
-            -2.38
+            -2.22,
+            0.47
           ],
           "pred_center": [
-            0.89,
-            -2.36
+            -2.15,
+            0.47
           ],
           "truth_size_lwh_m": [
-            1.28,
-            0.81,
-            0.92
+            0.56,
+            0.32,
+            0.73
           ],
           "pred_size_lwh_m": [
-            1.29,
-            0.87,
-            0.85
-          ],
-          "pred_yaw_deg": 145.0,
-          "truth_yaw_deg": 144.3
-        },
-        {
-          "truth_id": "frl_apartment_bin_01-002",
-          "truth_kind": "frl_apartment_bin_01",
-          "truth_class": "other",
-          "pred_class": "other",
-          "pred_subkind": "sofa",
-          "n_points": 193,
-          "confidence": 0.69,
-          "center_error_m": 0.082,
-          "size_error_lwh_m": [
-            1.547,
-            0.323,
-            0.482
-          ],
-          "yaw_error_deg": 6.37,
-          "yaw_reliable": true,
-          "yaw_note": "",
-          "truth_center": [
-            -2.28,
-            0.74
-          ],
-          "pred_center": [
-            -2.21,
-            0.77
-          ],
-          "truth_size_lwh_m": [
+            0.5,
             0.35,
-            0.24,
-            0.62
+            0.7
           ],
-          "pred_size_lwh_m": [
-            1.9,
-            0.57,
-            1.1
-          ],
-          "pred_yaw_deg": 96.0,
-          "truth_yaw_deg": 89.7
-        },
-        {
-          "truth_id": "frl_apartment_book_01-109",
-          "truth_kind": "frl_apartment_book_01",
-          "truth_class": "other",
-          "pred_class": "other",
-          "pred_subkind": "cabinet",
-          "n_points": 39,
-          "confidence": 0.553,
-          "center_error_m": 0.151,
-          "size_error_lwh_m": [
-            0.403,
-            0.146,
-            1.672
-          ],
-          "yaw_error_deg": -37.88,
-          "yaw_reliable": false,
-          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
-          "truth_center": [
-            4.2,
-            -3.86
-          ],
-          "pred_center": [
-            4.05,
-            -3.85
-          ],
-          "truth_size_lwh_m": [
-            0.17,
-            0.15,
-            0.09
-          ],
-          "pred_size_lwh_m": [
-            0.57,
-            0.29,
-            1.76
-          ],
-          "pred_yaw_deg": 52.1,
-          "truth_yaw_deg": 180.0
+          "pred_yaw_deg": 0.1,
+          "truth_yaw_deg": 90.6
         },
         {
           "truth_id": "frl_apartment_indoor_plant_02-016",
@@ -3377,15 +2993,15 @@
           "truth_class": "other",
           "pred_class": "other",
           "pred_subkind": "plant",
-          "n_points": 207,
-          "confidence": 0.762,
+          "n_points": 163,
+          "confidence": 0.757,
           "center_error_m": 0.152,
           "size_error_lwh_m": [
-            0.082,
+            0.088,
             -0.219,
-            -0.491
+            -0.541
           ],
-          "yaw_error_deg": 0.77,
+          "yaw_error_deg": 0.73,
           "yaw_reliable": false,
           "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
           "truth_center": [
@@ -3402,11 +3018,11 @@
             1.79
           ],
           "pred_size_lwh_m": [
-            0.79,
+            0.8,
             0.45,
-            1.3
+            1.25
           ],
-          "pred_yaw_deg": 0.0,
+          "pred_yaw_deg": 180.0,
           "truth_yaw_deg": 179.2
         },
         {
@@ -3415,15 +3031,15 @@
           "truth_class": "other",
           "pred_class": "other",
           "pred_subkind": "sofa",
-          "n_points": 395,
-          "confidence": 0.616,
-          "center_error_m": 0.176,
+          "n_points": 390,
+          "confidence": 0.676,
+          "center_error_m": 0.168,
           "size_error_lwh_m": [
-            0.951,
-            0.852,
-            0.571
+            1.04,
+            0.855,
+            0.315
           ],
-          "yaw_error_deg": 11.01,
+          "yaw_error_deg": 10.32,
           "yaw_reliable": true,
           "yaw_note": "",
           "truth_center": [
@@ -3432,7 +3048,7 @@
           ],
           "pred_center": [
             -2.1,
-            2.22
+            2.21
           ],
           "truth_size_lwh_m": [
             0.53,
@@ -3440,12 +3056,50 @@
             0.79
           ],
           "pred_size_lwh_m": [
-            1.48,
+            1.57,
             0.98,
-            1.36
+            1.1
           ],
-          "pred_yaw_deg": 96.1,
+          "pred_yaw_deg": 95.4,
           "truth_yaw_deg": 175.1
+        },
+        {
+          "truth_id": "frl_apartment_lamp_02-101",
+          "truth_kind": "frl_apartment_lamp_02",
+          "truth_class": "other",
+          "pred_class": "table",
+          "pred_subkind": null,
+          "n_points": 505,
+          "confidence": 0.836,
+          "center_error_m": 0.302,
+          "size_error_lwh_m": [
+            1.045,
+            0.622,
+            0.454
+          ],
+          "yaw_error_deg": -35.43,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            0.65,
+            -2.18
+          ],
+          "pred_center": [
+            0.9,
+            -2.35
+          ],
+          "truth_size_lwh_m": [
+            0.24,
+            0.23,
+            0.35
+          ],
+          "pred_size_lwh_m": [
+            1.29,
+            0.86,
+            0.8
+          ],
+          "pred_yaw_deg": 144.6,
+          "truth_yaw_deg": 0.0
         },
         {
           "truth_id": "frl_apartment_bike_01-001",
@@ -3453,15 +3107,15 @@
           "truth_class": "other",
           "pred_class": "other",
           "pred_subkind": "sofa",
-          "n_points": 306,
-          "confidence": 0.744,
-          "center_error_m": 0.329,
+          "n_points": 302,
+          "confidence": 0.74,
+          "center_error_m": 0.379,
           "size_error_lwh_m": [
-            0.376,
-            0.113,
-            -0.17
+            0.281,
+            0.07,
+            -0.12
           ],
-          "yaw_error_deg": 22.98,
+          "yaw_error_deg": 23.25,
           "yaw_reliable": true,
           "yaw_note": "",
           "truth_center": [
@@ -3469,8 +3123,8 @@
             0.93
           ],
           "pred_center": [
-            3.88,
-            0.7
+            3.86,
+            0.65
           ],
           "truth_size_lwh_m": [
             1.67,
@@ -3478,11 +3132,11 @@
             1.02
           ],
           "pred_size_lwh_m": [
-            2.05,
-            0.64,
-            0.85
+            1.96,
+            0.6,
+            0.9
           ],
-          "pred_yaw_deg": 95.3,
+          "pred_yaw_deg": 95.6,
           "truth_yaw_deg": 162.3
         },
         {
@@ -3492,14 +3146,14 @@
           "pred_class": "other",
           "pred_subkind": "sofa",
           "n_points": 370,
-          "confidence": 0.69,
-          "center_error_m": 0.462,
+          "confidence": 0.708,
+          "center_error_m": 0.423,
           "size_error_lwh_m": [
-            0.508,
-            -0.398,
+            0.548,
+            -0.378,
             -0.092
           ],
-          "yaw_error_deg": 43.49,
+          "yaw_error_deg": -42.38,
           "yaw_reliable": false,
           "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
           "truth_center": [
@@ -3507,8 +3161,8 @@
             -1.56
           ],
           "pred_center": [
-            3.42,
-            -1.3
+            3.44,
+            -1.34
           ],
           "truth_size_lwh_m": [
             1.09,
@@ -3516,50 +3170,50 @@
             0.79
           ],
           "pred_size_lwh_m": [
-            1.6,
-            0.64,
+            1.64,
+            0.66,
             0.7
           ],
-          "pred_yaw_deg": 81.6,
+          "pred_yaw_deg": 85.8,
           "truth_yaw_deg": 128.1
         },
         {
-          "truth_id": "frl_apartment_cushion_03-010",
-          "truth_kind": "frl_apartment_cushion_03",
+          "truth_id": "frl_apartment_indoor_plant_01-058",
+          "truth_kind": "frl_apartment_indoor_plant_01",
           "truth_class": "other",
           "pred_class": "chair",
           "pred_subkind": null,
-          "n_points": 21,
-          "confidence": 0.452,
-          "center_error_m": 0.513,
+          "n_points": 15,
+          "confidence": 0.357,
+          "center_error_m": 0.43,
           "size_error_lwh_m": [
-            0.118,
-            -0.328,
-            0.34
+            -0.181,
+            -0.44,
+            -0.383
           ],
-          "yaw_error_deg": 6.55,
+          "yaw_error_deg": 0.21,
           "yaw_reliable": false,
           "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
           "truth_center": [
-            3.79,
-            -4.77
+            3.42,
+            4.13
           ],
           "pred_center": [
-            3.38,
-            -4.47
+            3.82,
+            4.28
           ],
           "truth_size_lwh_m": [
-            0.44,
-            0.42,
-            0.26
+            0.52,
+            0.49,
+            1.49
           ],
           "pred_size_lwh_m": [
-            0.56,
-            0.09,
-            0.6
+            0.34,
+            0.05,
+            1.11
           ],
-          "pred_yaw_deg": 84.2,
-          "truth_yaw_deg": 77.6
+          "pred_yaw_deg": 90.0,
+          "truth_yaw_deg": 179.8
         },
         {
           "truth_id": "frl_apartment_chair_04-055",
@@ -3567,15 +3221,15 @@
           "truth_class": "other",
           "pred_class": "other",
           "pred_subkind": "cabinet",
-          "n_points": 460,
-          "confidence": 0.548,
-          "center_error_m": 0.551,
+          "n_points": 516,
+          "confidence": 0.561,
+          "center_error_m": 0.543,
           "size_error_lwh_m": [
-            1.204,
-            0.21,
-            1.242
+            1.195,
+            0.209,
+            0.792
           ],
-          "yaw_error_deg": 0.0,
+          "yaw_error_deg": 0.49,
           "yaw_reliable": false,
           "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
           "truth_center": [
@@ -3584,7 +3238,7 @@
           ],
           "pred_center": [
             -1.67,
-            -3.95
+            -3.94
           ],
           "truth_size_lwh_m": [
             0.53,
@@ -3592,12 +3246,50 @@
             0.86
           ],
           "pred_size_lwh_m": [
-            1.73,
+            1.72,
             0.7,
-            2.1
+            1.65
           ],
-          "pred_yaw_deg": 180.0,
+          "pred_yaw_deg": 0.5,
           "truth_yaw_deg": 90.0
+        },
+        {
+          "truth_id": "frl_apartment_cushion_03-010",
+          "truth_kind": "frl_apartment_cushion_03",
+          "truth_class": "other",
+          "pred_class": "chair",
+          "pred_subkind": null,
+          "n_points": 17,
+          "confidence": 0.422,
+          "center_error_m": 0.554,
+          "size_error_lwh_m": [
+            0.043,
+            -0.322,
+            0.474
+          ],
+          "yaw_error_deg": 5.98,
+          "yaw_reliable": false,
+          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
+          "truth_center": [
+            3.79,
+            -4.77
+          ],
+          "pred_center": [
+            3.38,
+            -4.4
+          ],
+          "truth_size_lwh_m": [
+            0.44,
+            0.42,
+            0.26
+          ],
+          "pred_size_lwh_m": [
+            0.48,
+            0.1,
+            0.73
+          ],
+          "pred_yaw_deg": 83.6,
+          "truth_yaw_deg": 77.6
         },
         {
           "truth_id": "frl_apartment_beanbag-099",
@@ -3605,15 +3297,15 @@
           "truth_class": "other",
           "pred_class": "other",
           "pred_subkind": "sofa",
-          "n_points": 106,
-          "confidence": 0.553,
-          "center_error_m": 0.583,
+          "n_points": 77,
+          "confidence": 0.559,
+          "center_error_m": 0.588,
           "size_error_lwh_m": [
-            0.19,
-            -0.828,
-            -0.047
+            0.206,
+            -0.796,
+            -0.042
           ],
-          "yaw_error_deg": 8.43,
+          "yaw_error_deg": 13.63,
           "yaw_reliable": false,
           "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
           "truth_center": [
@@ -3621,8 +3313,8 @@
             -3.15
           ],
           "pred_center": [
-            3.45,
-            -2.77
+            3.46,
+            -2.76
           ],
           "truth_size_lwh_m": [
             1.09,
@@ -3630,154 +3322,137 @@
             0.79
           ],
           "pred_size_lwh_m": [
-            1.28,
-            0.21,
-            0.74
+            1.29,
+            0.24,
+            0.75
           ],
-          "pred_yaw_deg": 72.3,
+          "pred_yaw_deg": 77.5,
           "truth_yaw_deg": 153.8
-        },
-        {
-          "truth_id": "frl_apartment_indoor_plant_01-058",
-          "truth_kind": "frl_apartment_indoor_plant_01",
-          "truth_class": "other",
-          "pred_class": "other",
-          "pred_subkind": "sofa",
-          "n_points": 100,
-          "confidence": 0.596,
-          "center_error_m": 0.592,
-          "size_error_lwh_m": [
-            1.083,
-            0.046,
-            -0.041
-          ],
-          "yaw_error_deg": -23.95,
-          "yaw_reliable": false,
-          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
-          "truth_center": [
-            3.42,
-            4.13
-          ],
-          "pred_center": [
-            3.73,
-            3.63
-          ],
-          "truth_size_lwh_m": [
-            0.52,
-            0.49,
-            1.49
-          ],
-          "pred_size_lwh_m": [
-            1.6,
-            0.54,
-            1.45
-          ],
-          "pred_yaw_deg": 65.9,
-          "truth_yaw_deg": 179.8
         }
       ]
     },
     "detections": [
       {
-        "kind": "table",
-        "subkind": null,
-        "confidence": 0.82,
-        "n_points": 505,
-        "center": [
-          0.895,
-          -2.357,
-          0.5
-        ],
-        "size": [
-          1.286,
-          0.868,
-          0.85
-        ],
-        "yaw_deg": -35.0,
-        "reasons": [
-          "L 1.29 >= 0.95, W 0.87 >= 0.55, H 0.85 in [0.55,0.95], L/W 1.48 <= 1.9 -> table",
-          "confidence: proto=0.82 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
         "kind": "other",
         "subkind": "cabinet",
-        "confidence": 0.548,
-        "n_points": 460,
+        "confidence": 0.561,
+        "n_points": 516,
         "center": [
-          -1.666,
-          -3.95,
-          1.125
+          -1.673,
+          -3.944,
+          0.9
         ],
         "size": [
-          1.732,
-          0.701,
-          2.1
+          1.723,
+          0.699,
+          1.65
         ],
-        "yaw_deg": -0.0,
+        "yaw_deg": 0.5,
         "reasons": [
           "no cube/chair/table rule matched; nearest prototype cabinet 0.92x0.47x1.84",
-          "confidence: proto=0.24 points=1.00 height=0.95 views=0.33"
+          "confidence: proto=0.25 points=1.00 height=1.00 views=0.33"
         ]
       },
       {
-        "kind": "other",
-        "subkind": "sofa",
-        "confidence": 0.616,
-        "n_points": 395,
+        "kind": "table",
+        "subkind": null,
+        "confidence": 0.836,
+        "n_points": 505,
         "center": [
-          -2.096,
-          2.222,
-          0.753
+          0.897,
+          -2.351,
+          0.475
         ],
         "size": [
-          1.479,
-          0.979,
-          1.356
+          1.285,
+          0.856,
+          0.8
         ],
-        "yaw_deg": -83.9,
+        "yaw_deg": -35.4,
         "reasons": [
-          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
-          "confidence: proto=0.37 points=1.00 height=1.00 views=0.33"
+          "L 1.29 >= 0.95, W 0.86 >= 0.55, H 0.80 in [0.55,0.95], L/W 1.50 <= 1.9 -> table",
+          "confidence: proto=0.86 points=1.00 height=1.00 views=0.33"
         ]
       },
       {
         "kind": "other",
         "subkind": "sofa",
-        "confidence": 0.69,
+        "confidence": 0.676,
+        "n_points": 390,
+        "center": [
+          -2.101,
+          2.214,
+          0.625
+        ],
+        "size": [
+          1.568,
+          0.982,
+          1.1
+        ],
+        "yaw_deg": -84.6,
+        "reasons": [
+          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
+          "confidence: proto=0.50 points=1.00 height=1.00 views=0.33"
+        ]
+      },
+      {
+        "kind": "other",
+        "subkind": "sofa",
+        "confidence": 0.708,
         "n_points": 370,
         "center": [
-          3.417,
-          -1.3,
+          3.435,
+          -1.344,
           0.425
         ],
         "size": [
-          1.596,
-          0.642,
+          1.636,
+          0.661,
           0.7
         ],
-        "yaw_deg": 81.6,
+        "yaw_deg": 85.8,
         "reasons": [
           "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
-          "confidence: proto=0.53 points=1.00 height=1.00 views=0.33"
+          "confidence: proto=0.57 points=1.00 height=1.00 views=0.33"
+        ]
+      },
+      {
+        "kind": "table",
+        "subkind": null,
+        "confidence": 0.487,
+        "n_points": 309,
+        "center": [
+          0.926,
+          4.492,
+          0.475
+        ],
+        "size": [
+          2.349,
+          0.199,
+          0.8
+        ],
+        "yaw_deg": -2.9,
+        "reasons": [
+          "thin slab (W 0.20) with L 2.35 >= 0.75 and H 0.80 -> partially observed table",
+          "confidence: proto=0.08 points=1.00 height=1.00 views=0.33"
         ]
       },
       {
         "kind": "other",
         "subkind": "sofa",
-        "confidence": 0.744,
-        "n_points": 306,
+        "confidence": 0.74,
+        "n_points": 302,
         "center": [
-          3.88,
-          0.7,
-          0.5
+          3.862,
+          0.649,
+          0.525
         ],
         "size": [
-          2.05,
-          0.641,
-          0.85
+          1.955,
+          0.598,
+          0.9
         ],
-        "yaw_deg": -84.7,
+        "yaw_deg": -84.4,
         "reasons": [
           "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
           "confidence: proto=0.65 points=1.00 height=1.00 views=0.33"
@@ -3786,168 +3461,126 @@
       {
         "kind": "other",
         "subkind": "plant",
-        "confidence": 0.762,
-        "n_points": 207,
+        "confidence": 0.757,
+        "n_points": 163,
         "center": [
-          0.697,
+          0.7,
           -4.325,
-          0.725
+          0.7
         ],
         "size": [
-          0.794,
+          0.8,
           0.451,
-          1.3
+          1.25
         ],
-        "yaw_deg": 0.0,
+        "yaw_deg": -0.0,
         "reasons": [
           "no cube/chair/table rule matched; nearest prototype plant 0.60x0.56x1.30",
-          "confidence: proto=0.69 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "other",
-        "subkind": "sofa",
-        "confidence": 0.69,
-        "n_points": 193,
-        "center": [
-          -2.207,
-          0.773,
-          0.625
-        ],
-        "size": [
-          1.901,
-          0.566,
-          1.1
-        ],
-        "yaw_deg": -84.0,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
-          "confidence: proto=0.55 points=1.00 height=0.95 views=0.33"
-        ]
-      },
-      {
-        "kind": "other",
-        "subkind": "sofa",
-        "confidence": 0.553,
-        "n_points": 106,
-        "center": [
-          3.45,
-          -2.773,
-          0.447
-        ],
-        "size": [
-          1.278,
-          0.212,
-          0.745
-        ],
-        "yaw_deg": 72.3,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
-          "confidence: proto=0.23 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "other",
-        "subkind": "sofa",
-        "confidence": 0.596,
-        "n_points": 100,
-        "center": [
-          3.733,
-          3.628,
-          0.8
-        ],
-        "size": [
-          1.6,
-          0.536,
-          1.45
-        ],
-        "yaw_deg": 65.9,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
-          "confidence: proto=0.34 points=1.00 height=0.97 views=0.33"
-        ]
-      },
-      {
-        "kind": "other",
-        "subkind": "cabinet",
-        "confidence": 0.553,
-        "n_points": 39,
-        "center": [
-          4.049,
-          -3.848,
-          1.006
-        ],
-        "size": [
-          0.57,
-          0.293,
-          1.762
-        ],
-        "yaw_deg": 52.1,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype cabinet 0.92x0.47x1.84",
-          "confidence: proto=0.52 points=0.78 height=0.57 views=0.33"
+          "confidence: proto=0.68 points=1.00 height=1.00 views=0.33"
         ]
       },
       {
         "kind": "chair",
         "subkind": null,
-        "confidence": 0.452,
-        "n_points": 21,
+        "confidence": 0.777,
+        "n_points": 128,
         "center": [
-          3.375,
-          -4.473,
-          0.525
+          -2.15,
+          0.475,
+          0.425
         ],
         "size": [
-          0.558,
-          0.095,
-          0.6
+          0.501,
+          0.351,
+          0.7
         ],
-        "yaw_deg": 84.2,
+        "yaw_deg": 0.1,
         "reasons": [
-          "max footprint 0.56 <= 0.75 and H 0.60 in [0.55,1.15] -> chair",
-          "confidence: proto=0.34 points=0.42 height=0.83 views=0.33"
+          "max footprint 0.50 <= 0.75 and H 0.70 in [0.55,1.15] -> chair",
+          "confidence: proto=0.73 points=1.00 height=1.00 views=0.33"
         ]
       },
       {
         "kind": "other",
-        "subkind": "trash",
-        "confidence": 0.566,
-        "n_points": 21,
+        "subkind": "sofa",
+        "confidence": 0.559,
+        "n_points": 77,
         "center": [
-          -0.187,
-          4.612,
-          0.325
+          3.457,
+          -2.758,
+          0.45
         ],
         "size": [
-          0.071,
-          0.036,
-          0.5
+          1.294,
+          0.244,
+          0.75
         ],
-        "yaw_deg": -45.1,
+        "yaw_deg": 77.5,
         "reasons": [
-          "no cube/chair/table rule matched; nearest prototype trash 0.35x0.32x0.56",
-          "confidence: proto=0.52 points=0.42 height=1.00 views=0.33"
+          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
+          "confidence: proto=0.24 points=1.00 height=1.00 views=0.33"
+        ]
+      },
+      {
+        "kind": "chair",
+        "subkind": null,
+        "confidence": 0.422,
+        "n_points": 17,
+        "center": [
+          3.377,
+          -4.404,
+          0.458
+        ],
+        "size": [
+          0.482,
+          0.1,
+          0.734
+        ],
+        "yaw_deg": 83.6,
+        "reasons": [
+          "max footprint 0.48 <= 0.75 and H 0.73 in [0.55,1.15] -> chair",
+          "confidence: proto=0.37 points=0.34 height=0.68 views=0.33"
+        ]
+      },
+      {
+        "kind": "chair",
+        "subkind": null,
+        "confidence": 0.357,
+        "n_points": 15,
+        "center": [
+          3.825,
+          4.282,
+          0.729
+        ],
+        "size": [
+          0.336,
+          0.05,
+          1.108
+        ],
+        "yaw_deg": -90.0,
+        "reasons": [
+          "max footprint 0.34 <= 0.75 and H 1.11 in [0.55,1.15] -> chair",
+          "confidence: proto=0.33 points=0.30 height=0.50 views=0.33"
         ]
       }
     ],
     "ablation_no_wall_removal": {
       "diagnostics": {
-        "map_points": 16178,
-        "after_height_crop": 6606,
+        "map_points": 16570,
+        "after_height_crop": 6748,
         "wall_points_removed": 0,
-        "clustering_points": 6606,
+        "clustering_points": 6748,
         "n_wall_lines": 0,
-        "n_clusters_raw": 39,
-        "n_clusters_kept": 14,
-        "n_clusters_filtered": 5,
+        "n_clusters_raw": 40,
+        "n_clusters_kept": 15,
+        "n_clusters_filtered": 6,
         "timings_ms": {
           "to_world": 0.0,
-          "height_crop": 0.12,
+          "height_crop": 0.16,
           "wall_removal": 0.0,
-          "dbscan": 11.06,
-          "obb_classify": 6.28,
-          "total": 17.46
+          "dbscan": 13.32,
+          "obb_classify": 7.49,
+          "total": 20.97
         },
         "wall_lines": []
       },
@@ -3955,9 +3588,9 @@
       "n_matched": 8,
       "missed_ids": [
         "frl_apartment_basket-000",
-        "frl_apartment_bin_01-002",
-        "frl_apartment_bin_02-003",
         "frl_apartment_bin_03-004",
+        "frl_apartment_wall_cabinet_01-005",
+        "frl_apartment_clock-006",
         "frl_apartment_chair_05-008",
         "frl_apartment_chair_05-009",
         "frl_apartment_cushion_03-012",
@@ -4030,36 +3663,36 @@
         "frl_apartment_umbrella-091",
         "frl_apartment_picture_01-097",
         "frl_apartment_bike_02-100",
-        "frl_apartment_shoebox_01-105",
         "frl_apartment_monitor_stand-106",
+        "frl_apartment_box-107",
         "frl_apartment_box-108",
+        "frl_apartment_book_01-109",
+        "frl_apartment_book_01-110",
+        "frl_apartment_book_01-111",
         "frl_apartment_tvstand-112"
       ],
       "false_alarms": [
         {
           "center": [
-            0.62,
-            4.52
+            0.93,
+            4.49
           ],
           "kind": "table",
           "subkind": null,
-          "n_points": 214,
+          "n_points": 309,
           "size_lwh_m": [
-            1.65,
-            0.15,
-            0.7
+            2.35,
+            0.2,
+            0.8
           ]
         }
       ],
-      "over_seg": [
-        "frl_apartment_sofa-011",
-        "frl_apartment_beanbag-099"
-      ],
+      "over_seg": [],
       "under_seg": [
         {
           "det_center": [
-            0.89,
-            -2.36
+            0.9,
+            -2.35
           ],
           "claims": [
             "frl_apartment_rug_01-017",
@@ -4076,8 +3709,8 @@
         },
         {
           "det_center": [
-            -2.1,
-            2.22
+            -2.11,
+            2.18
           ],
           "claims": [
             "frl_apartment_chair_04-056",
@@ -4091,435 +3724,417 @@
             "frl_apartment_cloth_01-103",
             "frl_apartment_cloth_03-104"
           ],
-          "n_points": 395
+          "n_points": 393
         },
         {
           "det_center": [
-            3.45,
-            -2.77
+            3.46,
+            -2.76
           ],
           "claims": [
             "frl_apartment_stool_02-007",
             "frl_apartment_beanbag-099"
           ],
-          "n_points": 106
+          "n_points": 77
         },
         {
           "det_center": [
-            4.05,
-            -3.85
+            -2.47,
+            0.87
           ],
           "claims": [
-            "frl_apartment_wall_cabinet_01-005",
-            "frl_apartment_clock-006",
-            "frl_apartment_sofa-011",
-            "frl_apartment_beanbag-099",
-            "frl_apartment_box-107",
-            "frl_apartment_book_01-109",
-            "frl_apartment_book_01-110",
-            "frl_apartment_book_01-111"
+            "frl_apartment_bin_01-002",
+            "frl_apartment_bin_02-003",
+            "frl_apartment_shoebox_01-105"
           ],
-          "n_points": 39
+          "n_points": 29
         },
         {
           "det_center": [
             3.38,
-            -4.47
+            -4.4
           ],
           "claims": [
             "frl_apartment_cushion_03-010",
             "frl_apartment_sofa-011",
             "frl_apartment_rug_02-018"
           ],
-          "n_points": 21
+          "n_points": 17
         }
       ],
       "center_error_m": {
         "n": 8,
-        "mean": 0.355,
-        "median": 0.396,
-        "p90": 0.586,
-        "max": 0.592
+        "mean": 0.381,
+        "median": 0.401,
+        "p90": 0.564,
+        "max": 0.588
       },
-      "class_correct": 6,
+      "class_correct": 4,
       "class_total": 8
     },
     "sensitivity": [
       {
         "eps": 0.08,
         "min_samples": 3,
-        "n_wall_lines": 3,
-        "n_clusters": 22,
-        "n_matched": 10,
-        "class_correct": 5,
-        "center_median_m": 0.309,
-        "false_alarms": 4,
-        "over_seg": 3,
-        "under_seg": 8
+        "n_wall_lines": 2,
+        "n_clusters": 25,
+        "n_matched": 11,
+        "class_correct": 7,
+        "center_median_m": 0.387,
+        "false_alarms": 8,
+        "over_seg": 4,
+        "under_seg": 6
       },
       {
         "eps": 0.08,
         "min_samples": 5,
-        "n_wall_lines": 3,
-        "n_clusters": 22,
+        "n_wall_lines": 2,
+        "n_clusters": 26,
         "n_matched": 11,
-        "class_correct": 5,
-        "center_median_m": 0.299,
-        "false_alarms": 4,
+        "class_correct": 7,
+        "center_median_m": 0.481,
+        "false_alarms": 9,
         "over_seg": 5,
-        "under_seg": 9
+        "under_seg": 7
       },
       {
         "eps": 0.08,
         "min_samples": 10,
-        "n_wall_lines": 3,
-        "n_clusters": 25,
+        "n_wall_lines": 2,
+        "n_clusters": 21,
         "n_matched": 13,
-        "class_correct": 6,
-        "center_median_m": 0.314,
-        "false_alarms": 8,
-        "over_seg": 6,
-        "under_seg": 7
+        "class_correct": 7,
+        "center_median_m": 0.302,
+        "false_alarms": 3,
+        "over_seg": 14,
+        "under_seg": 9
       },
       {
         "eps": 0.1,
         "min_samples": 3,
-        "n_wall_lines": 3,
+        "n_wall_lines": 2,
+        "n_clusters": 22,
+        "n_matched": 11,
+        "class_correct": 6,
+        "center_median_m": 0.379,
+        "false_alarms": 5,
+        "over_seg": 4,
+        "under_seg": 7
+      },
+      {
+        "eps": 0.1,
+        "min_samples": 5,
+        "n_wall_lines": 2,
+        "n_clusters": 21,
+        "n_matched": 10,
+        "class_correct": 6,
+        "center_median_m": 0.448,
+        "false_alarms": 5,
+        "over_seg": 4,
+        "under_seg": 7
+      },
+      {
+        "eps": 0.1,
+        "min_samples": 10,
+        "n_wall_lines": 2,
         "n_clusters": 17,
+        "n_matched": 9,
+        "class_correct": 6,
+        "center_median_m": 0.302,
+        "false_alarms": 2,
+        "over_seg": 0,
+        "under_seg": 6
+      },
+      {
+        "eps": 0.12,
+        "min_samples": 3,
+        "n_wall_lines": 2,
+        "n_clusters": 18,
+        "n_matched": 11,
+        "class_correct": 6,
+        "center_median_m": 0.423,
+        "false_alarms": 1,
+        "over_seg": 3,
+        "under_seg": 7
+      },
+      {
+        "eps": 0.12,
+        "min_samples": 5,
+        "n_wall_lines": 2,
+        "n_clusters": 16,
+        "n_matched": 10,
+        "class_correct": 6,
+        "center_median_m": 0.401,
+        "false_alarms": 1,
+        "over_seg": 1,
+        "under_seg": 6
+      },
+      {
+        "eps": 0.12,
+        "min_samples": 10,
+        "n_wall_lines": 2,
+        "n_clusters": 19,
+        "n_matched": 10,
+        "class_correct": 7,
+        "center_median_m": 0.43,
+        "false_alarms": 3,
+        "over_seg": 3,
+        "under_seg": 7
+      },
+      {
+        "eps": 0.15,
+        "min_samples": 3,
+        "n_wall_lines": 2,
+        "n_clusters": 19,
         "n_matched": 12,
         "class_correct": 8,
-        "center_median_m": 0.322,
-        "false_alarms": 2,
-        "over_seg": 6,
-        "under_seg": 9
+        "center_median_m": 0.358,
+        "false_alarms": 1,
+        "over_seg": 4,
+        "under_seg": 8
       },
       {
-        "eps": 0.1,
+        "eps": 0.15,
         "min_samples": 5,
-        "n_wall_lines": 3,
-        "n_clusters": 16,
+        "n_wall_lines": 2,
+        "n_clusters": 17,
         "n_matched": 11,
         "class_correct": 8,
-        "center_median_m": 0.314,
-        "false_alarms": 2,
-        "over_seg": 4,
-        "under_seg": 8
-      },
-      {
-        "eps": 0.1,
-        "min_samples": 10,
-        "n_wall_lines": 3,
-        "n_clusters": 23,
-        "n_matched": 11,
-        "class_correct": 5,
-        "center_median_m": 0.314,
-        "false_alarms": 6,
-        "over_seg": 4,
-        "under_seg": 8
-      },
-      {
-        "eps": 0.12,
-        "min_samples": 3,
-        "n_wall_lines": 3,
-        "n_clusters": 16,
-        "n_matched": 11,
-        "class_correct": 9,
-        "center_median_m": 0.329,
-        "false_alarms": 1,
-        "over_seg": 3,
-        "under_seg": 8
-      },
-      {
-        "eps": 0.12,
-        "min_samples": 5,
-        "n_wall_lines": 3,
-        "n_clusters": 15,
-        "n_matched": 11,
-        "class_correct": 9,
-        "center_median_m": 0.329,
+        "center_median_m": 0.337,
         "false_alarms": 1,
         "over_seg": 3,
         "under_seg": 7
       },
       {
-        "eps": 0.12,
-        "min_samples": 10,
-        "n_wall_lines": 3,
-        "n_clusters": 13,
-        "n_matched": 10,
-        "class_correct": 9,
-        "center_median_m": 0.254,
-        "false_alarms": 1,
-        "over_seg": 1,
-        "under_seg": 7
-      },
-      {
-        "eps": 0.15,
-        "min_samples": 3,
-        "n_wall_lines": 3,
-        "n_clusters": 15,
-        "n_matched": 7,
-        "class_correct": 5,
-        "center_median_m": 0.329,
-        "false_alarms": 3,
-        "over_seg": 3,
-        "under_seg": 4
-      },
-      {
-        "eps": 0.15,
-        "min_samples": 5,
-        "n_wall_lines": 3,
-        "n_clusters": 14,
-        "n_matched": 7,
-        "class_correct": 5,
-        "center_median_m": 0.329,
-        "false_alarms": 3,
-        "over_seg": 3,
-        "under_seg": 4
-      },
-      {
         "eps": 0.15,
         "min_samples": 10,
-        "n_wall_lines": 3,
-        "n_clusters": 14,
-        "n_matched": 10,
-        "class_correct": 9,
-        "center_median_m": 0.253,
-        "false_alarms": 2,
-        "over_seg": 1,
-        "under_seg": 6
-      },
-      {
-        "eps": 0.2,
-        "min_samples": 3,
-        "n_wall_lines": 3,
-        "n_clusters": 14,
+        "n_wall_lines": 2,
+        "n_clusters": 17,
         "n_matched": 8,
         "class_correct": 6,
-        "center_median_m": 0.345,
-        "false_alarms": 2,
-        "over_seg": 3,
-        "under_seg": 6
-      },
-      {
-        "eps": 0.2,
-        "min_samples": 5,
-        "n_wall_lines": 3,
-        "n_clusters": 14,
-        "n_matched": 7,
-        "class_correct": 5,
-        "center_median_m": 0.471,
-        "false_alarms": 3,
-        "over_seg": 3,
+        "center_median_m": 0.319,
+        "false_alarms": 4,
+        "over_seg": 1,
         "under_seg": 5
       },
       {
         "eps": 0.2,
-        "min_samples": 10,
-        "n_wall_lines": 3,
-        "n_clusters": 12,
-        "n_matched": 6,
-        "class_correct": 5,
-        "center_median_m": 0.237,
+        "min_samples": 3,
+        "n_wall_lines": 2,
+        "n_clusters": 20,
+        "n_matched": 13,
+        "class_correct": 9,
+        "center_median_m": 0.302,
         "false_alarms": 2,
-        "over_seg": 0,
-        "under_seg": 4
+        "over_seg": 5,
+        "under_seg": 10
+      },
+      {
+        "eps": 0.2,
+        "min_samples": 5,
+        "n_wall_lines": 2,
+        "n_clusters": 19,
+        "n_matched": 13,
+        "class_correct": 9,
+        "center_median_m": 0.302,
+        "false_alarms": 2,
+        "over_seg": 4,
+        "under_seg": 10
+      },
+      {
+        "eps": 0.2,
+        "min_samples": 10,
+        "n_wall_lines": 2,
+        "n_clusters": 15,
+        "n_matched": 10,
+        "class_correct": 8,
+        "center_median_m": 0.34,
+        "false_alarms": 2,
+        "over_seg": 3,
+        "under_seg": 7
       }
     ],
     "obb_methods": {
       "rows": [
         {
-          "truth_id": "frl_apartment_table_02-049",
-          "rect_yaw_err_deg": 0.71,
-          "pca_yaw_err_deg": 5.72,
+          "truth_id": "frl_apartment_bin_02-003",
+          "rect_yaw_err_deg": 0.54,
+          "pca_yaw_err_deg": 31.08,
           "rect_size_err_lw_m": [
-            0.005,
-            0.06
+            -0.06,
+            0.031
           ],
           "pca_size_err_lw_m": [
             0.001,
-            0.128
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_bin_01-002",
-          "rect_yaw_err_deg": 6.37,
-          "pca_yaw_err_deg": 15.08,
-          "rect_size_err_lw_m": [
-            1.547,
-            0.323
-          ],
-          "pca_size_err_lw_m": [
-            1.53,
-            0.328
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_book_01-109",
-          "rect_yaw_err_deg": 37.88,
-          "pca_yaw_err_deg": 28.66,
-          "rect_size_err_lw_m": [
-            0.403,
-            0.146
-          ],
-          "pca_size_err_lw_m": [
-            0.408,
-            0.152
+            0.14
           ]
         },
         {
           "truth_id": "frl_apartment_indoor_plant_02-016",
-          "rect_yaw_err_deg": 0.77,
-          "pca_yaw_err_deg": 15.14,
+          "rect_yaw_err_deg": 0.73,
+          "pca_yaw_err_deg": 2.49,
           "rect_size_err_lw_m": [
-            0.082,
+            0.088,
             -0.219
           ],
           "pca_size_err_lw_m": [
-            0.099,
-            -0.209
+            0.086,
+            -0.22
           ]
         },
         {
           "truth_id": "frl_apartment_cloth_03-104",
-          "rect_yaw_err_deg": 11.01,
-          "pca_yaw_err_deg": 9.12,
+          "rect_yaw_err_deg": 10.32,
+          "pca_yaw_err_deg": 7.64,
           "rect_size_err_lw_m": [
-            0.951,
-            0.852
+            1.04,
+            0.855
           ],
           "pca_size_err_lw_m": [
-            0.922,
-            0.944
+            0.964,
+            0.958
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_lamp_02-101",
+          "rect_yaw_err_deg": 35.43,
+          "pca_yaw_err_deg": 18.08,
+          "rect_size_err_lw_m": [
+            1.045,
+            0.622
+          ],
+          "pca_size_err_lw_m": [
+            1.185,
+            0.862
           ]
         },
         {
           "truth_id": "frl_apartment_bike_01-001",
-          "rect_yaw_err_deg": 22.98,
-          "pca_yaw_err_deg": 14.86,
+          "rect_yaw_err_deg": 23.25,
+          "pca_yaw_err_deg": 16.63,
           "rect_size_err_lw_m": [
-            0.376,
-            0.113
+            0.281,
+            0.07
           ],
           "pca_size_err_lw_m": [
-            0.385,
-            0.099
+            0.279,
+            0.083
           ]
         },
         {
           "truth_id": "frl_apartment_beanbag-098",
-          "rect_yaw_err_deg": 43.49,
-          "pca_yaw_err_deg": 22.13,
+          "rect_yaw_err_deg": 42.38,
+          "pca_yaw_err_deg": 25.18,
           "rect_size_err_lw_m": [
-            0.508,
-            -0.398
+            0.548,
+            -0.378
           ],
           "pca_size_err_lw_m": [
-            0.394,
-            -0.259
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_cushion_03-010",
-          "rect_yaw_err_deg": 6.55,
-          "pca_yaw_err_deg": 8.48,
-          "rect_size_err_lw_m": [
-            0.118,
-            -0.328
-          ],
-          "pca_size_err_lw_m": [
-            0.116,
-            -0.326
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_chair_04-055",
-          "rect_yaw_err_deg": 0.0,
-          "pca_yaw_err_deg": 10.04,
-          "rect_size_err_lw_m": [
-            1.204,
-            0.21
-          ],
-          "pca_size_err_lw_m": [
-            1.19,
-            0.268
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_beanbag-099",
-          "rect_yaw_err_deg": 8.43,
-          "pca_yaw_err_deg": 3.7,
-          "rect_size_err_lw_m": [
-            0.19,
-            -0.828
-          ],
-          "pca_size_err_lw_m": [
-            0.191,
-            -0.861
+            0.431,
+            -0.197
           ]
         },
         {
           "truth_id": "frl_apartment_indoor_plant_01-058",
-          "rect_yaw_err_deg": 23.95,
-          "pca_yaw_err_deg": 10.15,
+          "rect_yaw_err_deg": 0.21,
+          "pca_yaw_err_deg": 1.02,
           "rect_size_err_lw_m": [
-            1.083,
-            0.046
+            -0.181,
+            -0.44
           ],
           "pca_size_err_lw_m": [
-            1.088,
-            -0.19
+            -0.181,
+            -0.437
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_chair_04-055",
+          "rect_yaw_err_deg": 0.49,
+          "pca_yaw_err_deg": 10.87,
+          "rect_size_err_lw_m": [
+            1.195,
+            0.209
+          ],
+          "pca_size_err_lw_m": [
+            1.137,
+            0.266
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_cushion_03-010",
+          "rect_yaw_err_deg": 5.98,
+          "pca_yaw_err_deg": 12.61,
+          "rect_size_err_lw_m": [
+            0.043,
+            -0.322
+          ],
+          "pca_size_err_lw_m": [
+            0.044,
+            -0.337
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_beanbag-099",
+          "rect_yaw_err_deg": 13.63,
+          "pca_yaw_err_deg": 5.46,
+          "rect_size_err_lw_m": [
+            0.206,
+            -0.796
+          ],
+          "pca_size_err_lw_m": [
+            0.203,
+            -0.853
           ]
         }
       ],
       "minAreaRect_yaw_abs": {
-        "n": 11,
-        "mean": 14.741,
-        "median": 8.429,
-        "p90": 37.88,
-        "max": 43.49
+        "n": 10,
+        "mean": 13.294,
+        "median": 8.148,
+        "p90": 36.121,
+        "max": 42.381
       },
       "pca_yaw_abs": {
-        "n": 11,
-        "mean": 13.007,
-        "median": 10.147,
-        "p90": 22.129,
-        "max": 28.657
+        "n": 10,
+        "mean": 13.106,
+        "median": 11.74,
+        "p90": 25.771,
+        "max": 31.08
       },
       "minAreaRect_size_abs_l": {
-        "n": 11,
-        "mean": 0.588,
-        "median": 0.403,
-        "p90": 1.204,
-        "max": 1.547
+        "n": 10,
+        "mean": 0.469,
+        "median": 0.243,
+        "p90": 1.06,
+        "max": 1.195
       },
       "pca_size_abs_l": {
-        "n": 11,
-        "mean": 0.575,
-        "median": 0.394,
-        "p90": 1.19,
-        "max": 1.53
+        "n": 10,
+        "mean": 0.451,
+        "median": 0.241,
+        "p90": 1.142,
+        "max": 1.185
       },
       "minAreaRect_size_abs_w": {
-        "n": 11,
-        "mean": 0.32,
-        "median": 0.219,
-        "p90": 0.828,
-        "max": 0.852
+        "n": 10,
+        "mean": 0.394,
+        "median": 0.35,
+        "p90": 0.802,
+        "max": 0.855
       },
       "pca_size_abs_w": {
-        "n": 11,
-        "mean": 0.342,
-        "median": 0.259,
-        "p90": 0.861,
-        "max": 0.944
+        "n": 10,
+        "mean": 0.435,
+        "median": 0.302,
+        "p90": 0.872,
+        "max": 0.958
       }
     },
     "alignment": null,
     "wall_line_eval": {
-      "n_detected": 3,
+      "n_detected": 2,
       "n_truth_walls": 106,
-      "matched_walls": 9,
+      "matched_walls": 7,
       "missed": [
         {
           "wall": 0,
@@ -4882,6 +4497,28 @@
           "b": [
             2.66,
             4.49
+          ]
+        },
+        {
+          "wall": 40,
+          "a": [
+            2.66,
+            4.49
+          ],
+          "b": [
+            -0.23,
+            4.49
+          ]
+        },
+        {
+          "wall": 41,
+          "a": [
+            -0.2,
+            4.62
+          ],
+          "b": [
+            1.58,
+            4.62
           ]
         },
         {
@@ -5594,23 +5231,16 @@
         {
           "wall": 6,
           "line": 1,
-          "angle_deg": 0.0,
-          "perp_m": 0.19,
-          "overlap_frac": 0.8
+          "angle_deg": 2.05,
+          "perp_m": 0.21,
+          "overlap_frac": 0.71
         },
         {
           "wall": 7,
           "line": 1,
-          "angle_deg": 0.0,
-          "perp_m": 0.19,
-          "overlap_frac": 0.88
-        },
-        {
-          "wall": 41,
-          "line": 2,
-          "angle_deg": 0.0,
-          "perp_m": 0.17,
-          "overlap_frac": 1.0
+          "angle_deg": 2.05,
+          "perp_m": 0.21,
+          "overlap_frac": 0.89
         }
       ],
       "false_lines": [],
@@ -5618,38 +5248,26 @@
         {
           "a": [
             -2.55,
-            0.3
+            0.27
           ],
           "b": [
             -2.55,
-            -3.65
+            -3.68
           ],
           "length_m": 3.95,
           "angle_deg": -90.0
         },
         {
           "a": [
-            0.15,
-            -7.5
+            0.1,
+            -7.28
           ],
           "b": [
             0.15,
-            -4.3
+            -4.28
           ],
-          "length_m": 3.2,
-          "angle_deg": 90.0
-        },
-        {
-          "a": [
-            -0.25,
-            4.45
-          ],
-          "b": [
-            2.0,
-            4.45
-          ],
-          "length_m": 2.25,
-          "angle_deg": 0.0
+          "length_m": 3.0,
+          "angle_deg": 88.0
         }
       ]
     },
@@ -5660,3033 +5278,24 @@
       "rows": [
         {
           "center": [
-            -0.19,
-            4.61
+            0.93,
+            4.49
           ],
-          "kind": "other",
+          "kind": "table",
           "size_lwh_m": [
-            0.07,
-            0.04,
-            0.5
+            2.35,
+            0.2,
+            0.8
           ],
-          "nearest_wall_m": 0.01,
-          "nearest_object_m": 1.43,
+          "nearest_wall_m": 0.0,
+          "nearest_object_m": 1.82,
           "nearest_object": "frl_apartment_picture_01-097:part",
           "class": "wall_remnant"
-        }
-      ]
-    }
-  },
-  "drift": {
-    "map_points": 16501,
-    "coverage": {
-      "observed_ids": [
-        "frl_apartment_bin_01-002",
-        "frl_apartment_bin_02-003",
-        "frl_apartment_indoor_plant_02-016",
-        "frl_apartment_rug_01-017",
-        "frl_apartment_table_02-049",
-        "frl_apartment_chair_04-055",
-        "frl_apartment_chair_04-056",
-        "frl_apartment_mat-057",
-        "frl_apartment_table_01-059",
-        "frl_apartment_picture_02-088",
-        "frl_apartment_handbag-089",
-        "frl_apartment_rack_01-090",
-        "frl_apartment_umbrella-091",
-        "frl_apartment_shoe_01-092",
-        "frl_apartment_shoe_02-093",
-        "frl_apartment_shoe_04-095",
-        "frl_apartment_bike_02-100",
-        "frl_apartment_lamp_02-102",
-        "frl_apartment_cloth_01-103",
-        "frl_apartment_shoebox_01-105"
-      ],
-      "not_observed_ids": [
-        "frl_apartment_basket-000",
-        "frl_apartment_bike_01-001",
-        "frl_apartment_bin_03-004",
-        "frl_apartment_wall_cabinet_01-005",
-        "frl_apartment_clock-006",
-        "frl_apartment_stool_02-007",
-        "frl_apartment_chair_05-008",
-        "frl_apartment_chair_05-009",
-        "frl_apartment_cushion_03-010",
-        "frl_apartment_sofa-011",
-        "frl_apartment_cushion_03-012",
-        "frl_apartment_cushion_03-013",
-        "frl_apartment_table_04-014",
-        "frl_apartment_indoor_plant_02-015",
-        "frl_apartment_rug_02-018",
-        "frl_apartment_table_03-019",
-        "frl_apartment_cushion_01-020",
-        "frl_apartment_chair_01-021",
-        "frl_apartment_chair_01-022",
-        "frl_apartment_towel-023",
-        "frl_apartment_lamp_01-024",
-        "frl_apartment_stool_02-025",
-        "frl_apartment_remote-control_01-026",
-        "frl_apartment_remote-control_01-027",
-        "frl_apartment_tv_object-028",
-        "frl_apartment_tv_screen-029",
-        "frl_apartment_wall_cabinet_02-030",
-        "frl_apartment_picture_04-031",
-        "frl_apartment_book_02-032",
-        "frl_apartment_book_03-033",
-        "frl_apartment_book_04-034",
-        "frl_apartment_book_06-035",
-        "frl_apartment_book_05-036",
-        "frl_apartment_book_01-037",
-        "frl_apartment_book_05-038",
-        "frl_apartment_book_01-039",
-        "frl_apartment_book_01-040",
-        "frl_apartment_book_01-041",
-        "frl_apartment_book_05-042",
-        "frl_apartment_book_02-043",
-        "frl_apartment_book_06-044",
-        "frl_apartment_book_04-045",
-        "frl_apartment_book_04-046",
-        "frl_apartment_book_03-047",
-        "frl_apartment_book_03-048",
-        "frl_apartment_bowl_07-050",
-        "frl_apartment_kitchen_utensil_05-051",
-        "frl_apartment_pan_01-052",
-        "frl_apartment_kitchen_utensil_01-053",
-        "frl_apartment_choppingboard_02-054",
-        "frl_apartment_indoor_plant_01-058",
-        "frl_apartment_monitor-060",
-        "frl_apartment_camera_02-061",
-        "frl_apartment_plate_01-062",
-        "frl_apartment_cup_03-063",
-        "frl_apartment_cup_01-064",
-        "frl_apartment_plate_02-065",
-        "frl_apartment_bowl_06-066",
-        "frl_apartment_cup_02-067",
-        "frl_apartment_sponge_dish-068",
-        "frl_apartment_kitchen_utensil_02-069",
-        "frl_apartment_small_appliance_01-070",
-        "frl_apartment_kitchen_utensil_04-071",
-        "frl_apartment_kitchen_utensil_03-072",
-        "frl_apartment_kitchen_utensil_03-073",
-        "frl_apartment_kitchen_utensil_03-074",
-        "frl_apartment_kitchen_utensil_03-075",
-        "frl_apartment_kitchen_utensil_03-076",
-        "frl_apartment_kitchen_utensil_03-077",
-        "frl_apartment_kitchen_utensil_03-078",
-        "frl_apartment_kitchen_utensil_03-079",
-        "frl_apartment_kitchen_utensil_06-080",
-        "frl_apartment_choppingboard_02-081",
-        "frl_apartment_picture_03-082",
-        "frl_apartment_knifeblock-083",
-        "frl_apartment_kitchen_utensil_08-084",
-        "frl_apartment_kitchen_utensil_09-085",
-        "frl_apartment_small_appliance_02-086",
-        "frl_apartment_setupbox-087",
-        "frl_apartment_shoe_03-094",
-        "frl_apartment_cloth_02-096",
-        "frl_apartment_picture_01-097",
-        "frl_apartment_beanbag-098",
-        "frl_apartment_beanbag-099",
-        "frl_apartment_lamp_02-101",
-        "frl_apartment_cloth_03-104",
-        "frl_apartment_monitor_stand-106",
-        "frl_apartment_box-107",
-        "frl_apartment_box-108",
-        "frl_apartment_book_01-109",
-        "frl_apartment_book_01-110",
-        "frl_apartment_book_01-111",
-        "frl_apartment_tvstand-112"
-      ],
-      "per_object": {
-        "frl_apartment_basket-000": 5,
-        "frl_apartment_bike_01-001": 0,
-        "frl_apartment_bin_01-002": 116,
-        "frl_apartment_bin_02-003": 62,
-        "frl_apartment_bin_03-004": 0,
-        "frl_apartment_wall_cabinet_01-005": 0,
-        "frl_apartment_clock-006": 0,
-        "frl_apartment_stool_02-007": 0,
-        "frl_apartment_chair_05-008": 0,
-        "frl_apartment_chair_05-009": 0,
-        "frl_apartment_cushion_03-010": 0,
-        "frl_apartment_sofa-011": 0,
-        "frl_apartment_cushion_03-012": 0,
-        "frl_apartment_cushion_03-013": 0,
-        "frl_apartment_table_04-014": 0,
-        "frl_apartment_indoor_plant_02-015": 0,
-        "frl_apartment_indoor_plant_02-016": 21,
-        "frl_apartment_rug_01-017": 27,
-        "frl_apartment_rug_02-018": 0,
-        "frl_apartment_table_03-019": 0,
-        "frl_apartment_cushion_01-020": 0,
-        "frl_apartment_chair_01-021": 0,
-        "frl_apartment_chair_01-022": 0,
-        "frl_apartment_towel-023": 0,
-        "frl_apartment_lamp_01-024": 1,
-        "frl_apartment_stool_02-025": 0,
-        "frl_apartment_remote-control_01-026": 0,
-        "frl_apartment_remote-control_01-027": 0,
-        "frl_apartment_tv_object-028": 0,
-        "frl_apartment_tv_screen-029": 0,
-        "frl_apartment_wall_cabinet_02-030": 3,
-        "frl_apartment_picture_04-031": 0,
-        "frl_apartment_book_02-032": 0,
-        "frl_apartment_book_03-033": 0,
-        "frl_apartment_book_04-034": 0,
-        "frl_apartment_book_06-035": 0,
-        "frl_apartment_book_05-036": 0,
-        "frl_apartment_book_01-037": 0,
-        "frl_apartment_book_05-038": 0,
-        "frl_apartment_book_01-039": 0,
-        "frl_apartment_book_01-040": 0,
-        "frl_apartment_book_01-041": 0,
-        "frl_apartment_book_05-042": 0,
-        "frl_apartment_book_02-043": 0,
-        "frl_apartment_book_06-044": 0,
-        "frl_apartment_book_04-045": 0,
-        "frl_apartment_book_04-046": 0,
-        "frl_apartment_book_03-047": 0,
-        "frl_apartment_book_03-048": 0,
-        "frl_apartment_table_02-049": 86,
-        "frl_apartment_bowl_07-050": 0,
-        "frl_apartment_kitchen_utensil_05-051": 11,
-        "frl_apartment_pan_01-052": 0,
-        "frl_apartment_kitchen_utensil_01-053": 12,
-        "frl_apartment_choppingboard_02-054": 4,
-        "frl_apartment_chair_04-055": 113,
-        "frl_apartment_chair_04-056": 26,
-        "frl_apartment_mat-057": 31,
-        "frl_apartment_indoor_plant_01-058": 14,
-        "frl_apartment_table_01-059": 19,
-        "frl_apartment_monitor-060": 10,
-        "frl_apartment_camera_02-061": 9,
-        "frl_apartment_plate_01-062": 0,
-        "frl_apartment_cup_03-063": 0,
-        "frl_apartment_cup_01-064": 2,
-        "frl_apartment_plate_02-065": 0,
-        "frl_apartment_bowl_06-066": 0,
-        "frl_apartment_cup_02-067": 0,
-        "frl_apartment_sponge_dish-068": 0,
-        "frl_apartment_kitchen_utensil_02-069": 0,
-        "frl_apartment_small_appliance_01-070": 0,
-        "frl_apartment_kitchen_utensil_04-071": 1,
-        "frl_apartment_kitchen_utensil_03-072": 0,
-        "frl_apartment_kitchen_utensil_03-073": 0,
-        "frl_apartment_kitchen_utensil_03-074": 0,
-        "frl_apartment_kitchen_utensil_03-075": 0,
-        "frl_apartment_kitchen_utensil_03-076": 0,
-        "frl_apartment_kitchen_utensil_03-077": 0,
-        "frl_apartment_kitchen_utensil_03-078": 0,
-        "frl_apartment_kitchen_utensil_03-079": 0,
-        "frl_apartment_kitchen_utensil_06-080": 2,
-        "frl_apartment_choppingboard_02-081": 9,
-        "frl_apartment_picture_03-082": 13,
-        "frl_apartment_knifeblock-083": 7,
-        "frl_apartment_kitchen_utensil_08-084": 13,
-        "frl_apartment_kitchen_utensil_09-085": 12,
-        "frl_apartment_small_appliance_02-086": 13,
-        "frl_apartment_setupbox-087": 9,
-        "frl_apartment_picture_02-088": 42,
-        "frl_apartment_handbag-089": 15,
-        "frl_apartment_rack_01-090": 156,
-        "frl_apartment_umbrella-091": 42,
-        "frl_apartment_shoe_01-092": 45,
-        "frl_apartment_shoe_02-093": 18,
-        "frl_apartment_shoe_03-094": 5,
-        "frl_apartment_shoe_04-095": 60,
-        "frl_apartment_cloth_02-096": 5,
-        "frl_apartment_picture_01-097": 0,
-        "frl_apartment_beanbag-098": 0,
-        "frl_apartment_beanbag-099": 0,
-        "frl_apartment_bike_02-100": 216,
-        "frl_apartment_lamp_02-101": 0,
-        "frl_apartment_lamp_02-102": 25,
-        "frl_apartment_cloth_01-103": 49,
-        "frl_apartment_cloth_03-104": 9,
-        "frl_apartment_shoebox_01-105": 65,
-        "frl_apartment_monitor_stand-106": 8,
-        "frl_apartment_box-107": 0,
-        "frl_apartment_box-108": 0,
-        "frl_apartment_book_01-109": 0,
-        "frl_apartment_book_01-110": 0,
-        "frl_apartment_book_01-111": 0,
-        "frl_apartment_tvstand-112": 0
-      },
-      "coverage": 0.177
-    },
-    "diagnostics": {
-      "map_points": 16501,
-      "after_height_crop": 6988,
-      "wall_points_removed": 1223,
-      "clustering_points": 5765,
-      "n_wall_lines": 2,
-      "n_clusters_raw": 45,
-      "n_clusters_kept": 17,
-      "n_clusters_filtered": 4,
-      "timings_ms": {
-        "to_world": 0.0,
-        "height_crop": 0.28,
-        "wall_removal": 1.41,
-        "dbscan": 10.81,
-        "obb_classify": 9.06,
-        "total": 21.55
-      },
-      "wall_lines": [
-        {
-          "a": [
-            -2.5,
-            -3.65
-          ],
-          "b": [
-            -2.45,
-            0.35
-          ],
-          "angle_deg": 89.18,
-          "length_m": 4.0
-        },
-        {
-          "a": [
-            1.1,
-            0.4
-          ],
-          "b": [
-            2.45,
-            2.6
-          ],
-          "angle_deg": 58.47,
-          "length_m": 2.58
-        }
-      ]
-    },
-    "timing_ms": {
-      "repeats": 5,
-      "total_ms_median": 19.44,
-      "total_ms_min": 18.6,
-      "stages_ms_median": {
-        "to_world": 0.0,
-        "height_crop": 0.12,
-        "wall_removal": 1.16,
-        "dbscan": 10.56,
-        "obb_classify": 7.46,
-        "total": 19.43
-      }
-    },
-    "metrics": {
-      "n_detections": 13,
-      "n_matched_one_to_one": 4,
-      "matched_ids": [
-        "frl_apartment_indoor_plant_02-016",
-        "frl_apartment_lamp_02-102",
-        "frl_apartment_mat-057",
-        "frl_apartment_picture_01-097"
-      ],
-      "missed_ids": [
-        "frl_apartment_basket-000",
-        "frl_apartment_bike_01-001",
-        "frl_apartment_bin_01-002",
-        "frl_apartment_bin_02-003",
-        "frl_apartment_bin_03-004",
-        "frl_apartment_wall_cabinet_01-005",
-        "frl_apartment_clock-006",
-        "frl_apartment_stool_02-007",
-        "frl_apartment_chair_05-008",
-        "frl_apartment_chair_05-009",
-        "frl_apartment_cushion_03-010",
-        "frl_apartment_sofa-011",
-        "frl_apartment_cushion_03-012",
-        "frl_apartment_cushion_03-013",
-        "frl_apartment_table_04-014",
-        "frl_apartment_indoor_plant_02-015",
-        "frl_apartment_table_03-019",
-        "frl_apartment_cushion_01-020",
-        "frl_apartment_chair_01-021",
-        "frl_apartment_chair_01-022",
-        "frl_apartment_towel-023",
-        "frl_apartment_lamp_01-024",
-        "frl_apartment_stool_02-025",
-        "frl_apartment_remote-control_01-026",
-        "frl_apartment_remote-control_01-027",
-        "frl_apartment_tv_object-028",
-        "frl_apartment_tv_screen-029",
-        "frl_apartment_wall_cabinet_02-030",
-        "frl_apartment_picture_04-031",
-        "frl_apartment_book_02-032",
-        "frl_apartment_book_03-033",
-        "frl_apartment_book_04-034",
-        "frl_apartment_book_06-035",
-        "frl_apartment_book_05-036",
-        "frl_apartment_book_01-037",
-        "frl_apartment_book_05-038",
-        "frl_apartment_book_01-039",
-        "frl_apartment_book_01-040",
-        "frl_apartment_book_01-041",
-        "frl_apartment_book_05-042",
-        "frl_apartment_book_02-043",
-        "frl_apartment_book_06-044",
-        "frl_apartment_book_04-045",
-        "frl_apartment_book_04-046",
-        "frl_apartment_book_03-047",
-        "frl_apartment_book_03-048",
-        "frl_apartment_bowl_07-050",
-        "frl_apartment_pan_01-052",
-        "frl_apartment_chair_04-055",
-        "frl_apartment_chair_04-056",
-        "frl_apartment_indoor_plant_01-058",
-        "frl_apartment_table_01-059",
-        "frl_apartment_monitor-060",
-        "frl_apartment_camera_02-061",
-        "frl_apartment_plate_01-062",
-        "frl_apartment_cup_03-063",
-        "frl_apartment_cup_01-064",
-        "frl_apartment_plate_02-065",
-        "frl_apartment_bowl_06-066",
-        "frl_apartment_cup_02-067",
-        "frl_apartment_sponge_dish-068",
-        "frl_apartment_kitchen_utensil_02-069",
-        "frl_apartment_small_appliance_01-070",
-        "frl_apartment_kitchen_utensil_04-071",
-        "frl_apartment_kitchen_utensil_03-072",
-        "frl_apartment_kitchen_utensil_03-073",
-        "frl_apartment_kitchen_utensil_03-074",
-        "frl_apartment_kitchen_utensil_03-075",
-        "frl_apartment_kitchen_utensil_03-076",
-        "frl_apartment_kitchen_utensil_03-077",
-        "frl_apartment_kitchen_utensil_03-078",
-        "frl_apartment_kitchen_utensil_03-079",
-        "frl_apartment_kitchen_utensil_06-080",
-        "frl_apartment_choppingboard_02-081",
-        "frl_apartment_picture_03-082",
-        "frl_apartment_knifeblock-083",
-        "frl_apartment_kitchen_utensil_08-084",
-        "frl_apartment_kitchen_utensil_09-085",
-        "frl_apartment_small_appliance_02-086",
-        "frl_apartment_setupbox-087",
-        "frl_apartment_picture_02-088",
-        "frl_apartment_handbag-089",
-        "frl_apartment_rack_01-090",
-        "frl_apartment_umbrella-091",
-        "frl_apartment_shoe_01-092",
-        "frl_apartment_shoe_02-093",
-        "frl_apartment_shoe_03-094",
-        "frl_apartment_shoe_04-095",
-        "frl_apartment_cloth_02-096",
-        "frl_apartment_picture_01-097",
-        "frl_apartment_beanbag-098",
-        "frl_apartment_beanbag-099",
-        "frl_apartment_lamp_02-101",
-        "frl_apartment_cloth_01-103",
-        "frl_apartment_cloth_03-104",
-        "frl_apartment_shoebox_01-105",
-        "frl_apartment_monitor_stand-106",
-        "frl_apartment_box-107",
-        "frl_apartment_box-108",
-        "frl_apartment_book_01-109",
-        "frl_apartment_book_01-110",
-        "frl_apartment_book_01-111",
-        "frl_apartment_tvstand-112"
-      ],
-      "over_segmented_ids": [
-        "frl_apartment_rug_01-017"
-      ],
-      "under_segmented_detections": [
-        {
-          "det_center": [
-            3.41,
-            -2.79
-          ],
-          "claims": [
-            "frl_apartment_rug_01-017",
-            "frl_apartment_table_02-049",
-            "frl_apartment_kitchen_utensil_05-051",
-            "frl_apartment_kitchen_utensil_01-053",
-            "frl_apartment_choppingboard_02-054",
-            "frl_apartment_lamp_02-102"
-          ],
-          "n_points": 111
-        },
-        {
-          "det_center": [
-            3.32,
-            -4.58
-          ],
-          "claims": [
-            "frl_apartment_indoor_plant_02-016",
-            "frl_apartment_rug_02-018"
-          ],
-          "n_points": 23
-        }
-      ],
-      "false_alarms": [
-        {
-          "center": [
-            0.1,
-            0.1
-          ],
-          "kind": "other",
-          "subkind": "sofa",
-          "n_points": 647,
-          "size_lwh_m": [
-            2.09,
-            0.91,
-            0.65
-          ]
-        },
-        {
-          "center": [
-            -1.59,
-            -3.95
-          ],
-          "kind": "other",
-          "subkind": "cabinet",
-          "n_points": 469,
-          "size_lwh_m": [
-            1.6,
-            0.76,
-            1.75
-          ]
-        },
-        {
-          "center": [
-            -2.13,
-            2.21
-          ],
-          "kind": "other",
-          "subkind": "sofa",
-          "n_points": 425,
-          "size_lwh_m": [
-            1.58,
-            1.08,
-            1.15
-          ]
-        },
-        {
-          "center": [
-            0.62,
-            4.45
-          ],
-          "kind": "table",
-          "subkind": null,
-          "n_points": 197,
-          "size_lwh_m": [
-            1.66,
-            0.19,
-            0.7
-          ]
-        },
-        {
-          "center": [
-            -2.05,
-            0.54
-          ],
-          "kind": "chair",
-          "subkind": null,
-          "n_points": 183,
-          "size_lwh_m": [
-            0.51,
-            0.42,
-            0.7
-          ]
-        },
-        {
-          "center": [
-            3.18,
-            2.54
-          ],
-          "kind": "table",
-          "subkind": null,
-          "n_points": 120,
-          "size_lwh_m": [
-            1.16,
-            0.2,
-            1.05
-          ]
-        },
-        {
-          "center": [
-            3.7,
-            3.55
-          ],
-          "kind": "other",
-          "subkind": "cabinet",
-          "n_points": 84,
-          "size_lwh_m": [
-            1.53,
-            0.17,
-            1.3
-          ]
-        },
-        {
-          "center": [
-            3.93,
-            -3.94
-          ],
-          "kind": "other",
-          "subkind": "plant",
-          "n_points": 26,
-          "size_lwh_m": [
-            0.56,
-            0.18,
-            1.35
-          ]
-        },
-        {
-          "center": [
-            -2.65,
-            -1.81
-          ],
-          "kind": "chair",
-          "subkind": null,
-          "n_points": 23,
-          "size_lwh_m": [
-            0.48,
-            0.1,
-            0.81
-          ]
-        }
-      ],
-      "center_error_m": {
-        "n": 4,
-        "mean": 0.377,
-        "median": 0.343,
-        "p90": 0.593,
-        "max": 0.676
-      },
-      "size_error_l_m": {
-        "n": 4,
-        "mean": 0.265,
-        "median": 0.103,
-        "p90": 0.868,
-        "max": 1.106
-      },
-      "size_error_w_m": {
-        "n": 4,
-        "mean": 0.004,
-        "median": 0.112,
-        "p90": 0.26,
-        "max": 0.313
-      },
-      "size_error_h_m": {
-        "n": 4,
-        "mean": -0.073,
-        "median": -0.021,
-        "p90": 0.707,
-        "max": 0.837
-      },
-      "size_abs_error_l_m": {
-        "n": 4,
-        "mean": 0.445,
-        "median": 0.283,
-        "p90": 0.868,
-        "max": 1.106
-      },
-      "size_abs_error_w_m": {
-        "n": 4,
-        "mean": 0.264,
-        "median": 0.225,
-        "p90": 0.458,
-        "max": 0.52
-      },
-      "size_abs_error_h_m": {
-        "n": 4,
-        "mean": 0.693,
-        "median": 0.642,
-        "p90": 1.011,
-        "max": 1.085
-      },
-      "yaw_error_deg_all": {
-        "n": 4,
-        "mean": 28.154,
-        "median": 29.714,
-        "p90": 42.447,
-        "max": 44.672
-      },
-      "yaw_error_reliable_deg": {
-        "n": 2,
-        "mean": 40.964,
-        "median": 40.964,
-        "p90": 43.93,
-        "max": 44.672
-      },
-      "yaw_error_ambiguous_deg": {
-        "n": 2,
-        "mean": 15.343,
-        "median": 15.343,
-        "p90": 20.805,
-        "max": 22.171
-      },
-      "n_yaw_reliable": 2,
-      "class_correct": 1,
-      "class_total": 4,
-      "class_accuracy": 0.25,
-      "confusion_matrix": {
-        "cube": {
-          "cube": 0,
-          "chair": 0,
-          "table": 0,
-          "other": 0
-        },
-        "chair": {
-          "cube": 0,
-          "chair": 0,
-          "table": 0,
-          "other": 0
-        },
-        "table": {
-          "cube": 0,
-          "chair": 0,
-          "table": 0,
-          "other": 0
-        },
-        "other": {
-          "cube": 1,
-          "chair": 1,
-          "table": 1,
-          "other": 1
-        }
-      },
-      "per_object": [
-        {
-          "truth_id": "frl_apartment_lamp_02-102",
-          "truth_kind": "frl_apartment_lamp_02",
-          "truth_class": "other",
-          "pred_class": "other",
-          "pred_subkind": "sofa",
-          "n_points": 111,
-          "confidence": 0.577,
-          "center_error_m": 0.145,
-          "size_error_lwh_m": [
-            1.106,
-            0.086,
-            0.404
-          ],
-          "yaw_error_deg": -22.17,
-          "yaw_reliable": false,
-          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
-          "truth_center": [
-            1.14,
-            -2.58
-          ],
-          "pred_center": [
-            1.26,
-            -2.49
-          ],
-          "truth_size_lwh_m": [
-            0.24,
-            0.23,
-            0.35
-          ],
-          "pred_size_lwh_m": [
-            1.35,
-            0.32,
-            0.75
-          ],
-          "pred_yaw_deg": 67.8,
-          "truth_yaw_deg": 0.0
-        },
-        {
-          "truth_id": "frl_apartment_indoor_plant_02-016",
-          "truth_kind": "frl_apartment_indoor_plant_02",
-          "truth_class": "other",
-          "pred_class": "chair",
-          "pred_subkind": null,
-          "n_points": 23,
-          "confidence": 0.482,
-          "center_error_m": 0.285,
-          "size_error_lwh_m": [
-            -0.106,
-            -0.52,
-            -1.085
-          ],
-          "yaw_error_deg": -8.52,
-          "yaw_reliable": false,
-          "yaw_note": "near-square footprint or thin slab: yaw ambiguous",
-          "truth_center": [
-            0.73,
-            -4.47
-          ],
-          "pred_center": [
-            0.9,
-            -4.24
-          ],
-          "truth_size_lwh_m": [
-            0.71,
-            0.67,
-            1.79
-          ],
-          "pred_size_lwh_m": [
-            0.61,
-            0.15,
-            0.71
-          ],
-          "pred_yaw_deg": 80.7,
-          "truth_yaw_deg": 179.2
-        },
-        {
-          "truth_id": "frl_apartment_mat-057",
-          "truth_kind": "frl_apartment_mat",
-          "truth_class": "other",
-          "pred_class": "table",
-          "pred_subkind": null,
-          "n_points": 560,
-          "confidence": 0.817,
-          "center_error_m": 0.4,
-          "size_error_lwh_m": [
-            0.313,
-            0.313,
-            0.837
-          ],
-          "yaw_error_deg": -44.67,
-          "yaw_reliable": true,
-          "yaw_note": "",
-          "truth_center": [
-            -1.55,
-            -1.53
-          ],
-          "pred_center": [
-            -1.16,
-            -1.63
-          ],
-          "truth_size_lwh_m": [
-            0.94,
-            0.59,
-            0.01
-          ],
-          "pred_size_lwh_m": [
-            1.26,
-            0.9,
-            0.85
-          ],
-          "pred_yaw_deg": 135.3,
-          "truth_yaw_deg": 90.0
-        },
-        {
-          "truth_id": "frl_apartment_picture_01-097",
-          "truth_kind": "frl_apartment_picture_01",
-          "truth_class": "other",
-          "pred_class": "cube",
-          "pred_subkind": null,
-          "n_points": 30,
-          "confidence": 0.532,
-          "center_error_m": 0.676,
-          "size_error_lwh_m": [
-            -0.253,
-            0.137,
-            -0.447
-          ],
-          "yaw_error_deg": 37.26,
-          "yaw_reliable": true,
-          "yaw_note": "",
-          "truth_center": [
-            -0.37,
-            2.98
-          ],
-          "pred_center": [
-            -1.01,
-            2.78
-          ],
-          "truth_size_lwh_m": [
-            0.43,
-            0.04,
-            0.55
-          ],
-          "pred_size_lwh_m": [
-            0.18,
-            0.18,
-            0.1
-          ],
-          "pred_yaw_deg": 36.0,
-          "truth_yaw_deg": 88.7
-        }
-      ]
-    },
-    "detections": [
-      {
-        "kind": "other",
-        "subkind": "sofa",
-        "confidence": 0.751,
-        "n_points": 647,
-        "center": [
-          0.097,
-          0.098,
-          0.4
-        ],
-        "size": [
-          2.094,
-          0.914,
-          0.65
-        ],
-        "yaw_deg": -22.8,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
-          "confidence: proto=0.67 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "table",
-        "subkind": null,
-        "confidence": 0.817,
-        "n_points": 560,
-        "center": [
-          0.878,
-          -2.331,
-          0.5
-        ],
-        "size": [
-          1.256,
-          0.901,
-          0.85
-        ],
-        "yaw_deg": -35.5,
-        "reasons": [
-          "L 1.26 >= 0.95, W 0.90 >= 0.55, H 0.85 in [0.55,0.95], L/W 1.39 <= 1.9 -> table",
-          "confidence: proto=0.82 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "other",
-        "subkind": "cabinet",
-        "confidence": 0.583,
-        "n_points": 469,
-        "center": [
-          -1.589,
-          -3.949,
-          0.95
-        ],
-        "size": [
-          1.598,
-          0.761,
-          1.75
-        ],
-        "yaw_deg": -2.1,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype cabinet 0.92x0.47x1.84",
-          "confidence: proto=0.29 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "other",
-        "subkind": "sofa",
-        "confidence": 0.658,
-        "n_points": 425,
-        "center": [
-          -2.129,
-          2.206,
-          0.65
-        ],
-        "size": [
-          1.585,
-          1.079,
-          1.15
-        ],
-        "yaw_deg": -87.6,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
-          "confidence: proto=0.46 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "table",
-        "subkind": null,
-        "confidence": 0.539,
-        "n_points": 197,
-        "center": [
-          0.619,
-          4.451,
-          0.425
-        ],
-        "size": [
-          1.662,
-          0.193,
-          0.7
-        ],
-        "yaw_deg": -6.7,
-        "reasons": [
-          "thin slab (W 0.19) with L 1.66 >= 0.75 and H 0.70 -> partially observed table",
-          "confidence: proto=0.20 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "chair",
-        "subkind": null,
-        "confidence": 0.792,
-        "n_points": 183,
-        "center": [
-          -2.048,
-          0.535,
-          0.425
-        ],
-        "size": [
-          0.508,
-          0.422,
-          0.7
-        ],
-        "yaw_deg": 78.7,
-        "reasons": [
-          "max footprint 0.51 <= 0.75 and H 0.70 in [0.55,1.15] -> chair",
-          "confidence: proto=0.76 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "table",
-        "subkind": null,
-        "confidence": 0.557,
-        "n_points": 120,
-        "center": [
-          3.179,
-          2.538,
-          0.65
-        ],
-        "size": [
-          1.157,
-          0.199,
-          1.05
-        ],
-        "yaw_deg": 5.7,
-        "reasons": [
-          "thin slab (W 0.20) with L 1.16 >= 0.75 and H 1.05 -> partially observed table",
-          "confidence: proto=0.24 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "other",
-        "subkind": "sofa",
-        "confidence": 0.577,
-        "n_points": 111,
-        "center": [
-          3.409,
-          -2.794,
-          0.45
-        ],
-        "size": [
-          1.346,
-          0.321,
-          0.75
-        ],
-        "yaw_deg": 77.0,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype sofa 1.90x0.85x0.82",
-          "confidence: proto=0.28 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "other",
-        "subkind": "cabinet",
-        "confidence": 0.57,
-        "n_points": 84,
-        "center": [
-          3.697,
-          3.548,
-          0.726
-        ],
-        "size": [
-          1.53,
-          0.172,
-          1.301
-        ],
-        "yaw_deg": 82.9,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype cabinet 0.92x0.47x1.84",
-          "confidence: proto=0.27 points=1.00 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "cube",
-        "subkind": null,
-        "confidence": 0.532,
-        "n_points": 30,
-        "center": [
-          0.325,
-          2.05,
-          0.125
-        ],
-        "size": [
-          0.177,
-          0.176,
-          0.1
-        ],
-        "yaw_deg": 45.1,
-        "reasons": [
-          "max footprint 0.18 <= 0.60 and H 0.10 <= 0.32 -> cube",
-          "confidence: proto=0.36 points=0.60 height=1.00 views=0.33"
-        ]
-      },
-      {
-        "kind": "other",
-        "subkind": "plant",
-        "confidence": 0.527,
-        "n_points": 26,
-        "center": [
-          3.934,
-          -3.941,
-          0.85
-        ],
-        "size": [
-          0.561,
-          0.182,
-          1.35
-        ],
-        "yaw_deg": -70.0,
-        "reasons": [
-          "no cube/chair/table rule matched; nearest prototype plant 0.60x0.56x1.30",
-          "confidence: proto=0.53 points=0.52 height=0.67 views=0.33"
-        ]
-      },
-      {
-        "kind": "chair",
-        "subkind": null,
-        "confidence": 0.482,
-        "n_points": 23,
-        "center": [
-          3.325,
-          -4.575,
-          0.472
-        ],
-        "size": [
-          0.606,
-          0.15,
-          0.706
-        ],
-        "yaw_deg": 89.9,
-        "reasons": [
-          "max footprint 0.61 <= 0.75 and H 0.71 in [0.55,1.15] -> chair",
-          "confidence: proto=0.38 points=0.46 height=0.85 views=0.33"
-        ]
-      },
-      {
-        "kind": "chair",
-        "subkind": null,
-        "confidence": 0.45,
-        "n_points": 23,
-        "center": [
-          -2.65,
-          -1.811,
-          0.478
-        ],
-        "size": [
-          0.478,
-          0.101,
-          0.806
-        ],
-        "yaw_deg": -90.0,
-        "reasons": [
-          "max footprint 0.48 <= 0.75 and H 0.81 in [0.55,1.15] -> chair",
-          "confidence: proto=0.38 points=0.46 height=0.68 views=0.33"
-        ]
-      }
-    ],
-    "ablation_no_wall_removal": {
-      "diagnostics": {
-        "map_points": 16501,
-        "after_height_crop": 6988,
-        "wall_points_removed": 0,
-        "clustering_points": 6988,
-        "n_wall_lines": 0,
-        "n_clusters_raw": 39,
-        "n_clusters_kept": 14,
-        "n_clusters_filtered": 5,
-        "timings_ms": {
-          "to_world": 0.0,
-          "height_crop": 0.13,
-          "wall_removal": 0.0,
-          "dbscan": 11.38,
-          "obb_classify": 5.89,
-          "total": 17.41
-        },
-        "wall_lines": []
-      },
-      "n_detections": 9,
-      "n_matched": 4,
-      "missed_ids": [
-        "frl_apartment_basket-000",
-        "frl_apartment_bike_01-001",
-        "frl_apartment_bin_01-002",
-        "frl_apartment_bin_02-003",
-        "frl_apartment_bin_03-004",
-        "frl_apartment_wall_cabinet_01-005",
-        "frl_apartment_clock-006",
-        "frl_apartment_stool_02-007",
-        "frl_apartment_chair_05-008",
-        "frl_apartment_chair_05-009",
-        "frl_apartment_cushion_03-010",
-        "frl_apartment_sofa-011",
-        "frl_apartment_cushion_03-012",
-        "frl_apartment_cushion_03-013",
-        "frl_apartment_table_04-014",
-        "frl_apartment_indoor_plant_02-015",
-        "frl_apartment_table_03-019",
-        "frl_apartment_cushion_01-020",
-        "frl_apartment_chair_01-021",
-        "frl_apartment_chair_01-022",
-        "frl_apartment_towel-023",
-        "frl_apartment_lamp_01-024",
-        "frl_apartment_stool_02-025",
-        "frl_apartment_remote-control_01-026",
-        "frl_apartment_remote-control_01-027",
-        "frl_apartment_tv_object-028",
-        "frl_apartment_tv_screen-029",
-        "frl_apartment_wall_cabinet_02-030",
-        "frl_apartment_picture_04-031",
-        "frl_apartment_book_02-032",
-        "frl_apartment_book_03-033",
-        "frl_apartment_book_04-034",
-        "frl_apartment_book_06-035",
-        "frl_apartment_book_05-036",
-        "frl_apartment_book_01-037",
-        "frl_apartment_book_05-038",
-        "frl_apartment_book_01-039",
-        "frl_apartment_book_01-040",
-        "frl_apartment_book_01-041",
-        "frl_apartment_book_05-042",
-        "frl_apartment_book_02-043",
-        "frl_apartment_book_06-044",
-        "frl_apartment_book_04-045",
-        "frl_apartment_book_04-046",
-        "frl_apartment_book_03-047",
-        "frl_apartment_book_03-048",
-        "frl_apartment_bowl_07-050",
-        "frl_apartment_pan_01-052",
-        "frl_apartment_chair_04-055",
-        "frl_apartment_chair_04-056",
-        "frl_apartment_indoor_plant_01-058",
-        "frl_apartment_table_01-059",
-        "frl_apartment_monitor-060",
-        "frl_apartment_camera_02-061",
-        "frl_apartment_plate_01-062",
-        "frl_apartment_cup_03-063",
-        "frl_apartment_cup_01-064",
-        "frl_apartment_plate_02-065",
-        "frl_apartment_bowl_06-066",
-        "frl_apartment_cup_02-067",
-        "frl_apartment_sponge_dish-068",
-        "frl_apartment_kitchen_utensil_02-069",
-        "frl_apartment_small_appliance_01-070",
-        "frl_apartment_kitchen_utensil_04-071",
-        "frl_apartment_kitchen_utensil_03-072",
-        "frl_apartment_kitchen_utensil_03-073",
-        "frl_apartment_kitchen_utensil_03-074",
-        "frl_apartment_kitchen_utensil_03-075",
-        "frl_apartment_kitchen_utensil_03-076",
-        "frl_apartment_kitchen_utensil_03-077",
-        "frl_apartment_kitchen_utensil_03-078",
-        "frl_apartment_kitchen_utensil_03-079",
-        "frl_apartment_kitchen_utensil_06-080",
-        "frl_apartment_choppingboard_02-081",
-        "frl_apartment_picture_03-082",
-        "frl_apartment_knifeblock-083",
-        "frl_apartment_kitchen_utensil_08-084",
-        "frl_apartment_kitchen_utensil_09-085",
-        "frl_apartment_small_appliance_02-086",
-        "frl_apartment_setupbox-087",
-        "frl_apartment_picture_02-088",
-        "frl_apartment_handbag-089",
-        "frl_apartment_rack_01-090",
-        "frl_apartment_umbrella-091",
-        "frl_apartment_shoe_01-092",
-        "frl_apartment_shoe_02-093",
-        "frl_apartment_shoe_03-094",
-        "frl_apartment_shoe_04-095",
-        "frl_apartment_cloth_02-096",
-        "frl_apartment_picture_01-097",
-        "frl_apartment_beanbag-098",
-        "frl_apartment_beanbag-099",
-        "frl_apartment_bike_02-100",
-        "frl_apartment_lamp_02-101",
-        "frl_apartment_cloth_01-103",
-        "frl_apartment_cloth_03-104",
-        "frl_apartment_shoebox_01-105",
-        "frl_apartment_monitor_stand-106",
-        "frl_apartment_box-107",
-        "frl_apartment_box-108",
-        "frl_apartment_book_01-109",
-        "frl_apartment_book_01-110",
-        "frl_apartment_book_01-111",
-        "frl_apartment_tvstand-112"
-      ],
-      "false_alarms": [
-        {
-          "center": [
-            -2.13,
-            2.21
-          ],
-          "kind": "other",
-          "subkind": "sofa",
-          "n_points": 425,
-          "size_lwh_m": [
-            1.58,
-            1.08,
-            1.15
-          ]
-        },
-        {
-          "center": [
-            0.62,
-            4.45
-          ],
-          "kind": "table",
-          "subkind": null,
-          "n_points": 197,
-          "size_lwh_m": [
-            1.66,
-            0.19,
-            0.7
-          ]
-        },
-        {
-          "center": [
-            3.7,
-            3.55
-          ],
-          "kind": "other",
-          "subkind": "cabinet",
-          "n_points": 84,
-          "size_lwh_m": [
-            1.53,
-            0.17,
-            1.3
-          ]
-        },
-        {
-          "center": [
-            3.93,
-            -3.94
-          ],
-          "kind": "other",
-          "subkind": "plant",
-          "n_points": 26,
-          "size_lwh_m": [
-            0.56,
-            0.18,
-            1.35
-          ]
-        },
-        {
-          "center": [
-            -2.58,
-            -4.0
-          ],
-          "kind": "chair",
-          "subkind": null,
-          "n_points": 15,
-          "size_lwh_m": [
-            0.25,
-            0.2,
-            0.96
-          ]
-        }
-      ],
-      "over_seg": [
-        "frl_apartment_rug_01-017"
-      ],
-      "under_seg": [
-        {
-          "det_center": [
-            3.41,
-            -2.79
-          ],
-          "claims": [
-            "frl_apartment_rug_01-017",
-            "frl_apartment_table_02-049",
-            "frl_apartment_kitchen_utensil_05-051",
-            "frl_apartment_kitchen_utensil_01-053",
-            "frl_apartment_choppingboard_02-054",
-            "frl_apartment_lamp_02-102"
-          ],
-          "n_points": 111
-        },
-        {
-          "det_center": [
-            3.32,
-            -4.58
-          ],
-          "claims": [
-            "frl_apartment_indoor_plant_02-016",
-            "frl_apartment_rug_02-018"
-          ],
-          "n_points": 23
-        }
-      ],
-      "center_error_m": {
-        "n": 4,
-        "mean": 0.377,
-        "median": 0.343,
-        "p90": 0.593,
-        "max": 0.676
-      },
-      "class_correct": 1,
-      "class_total": 4
-    },
-    "sensitivity": [
-      {
-        "eps": 0.08,
-        "min_samples": 3,
-        "n_wall_lines": 2,
-        "n_clusters": 24,
-        "n_matched": 4,
-        "class_correct": 2,
-        "center_median_m": 0.379,
-        "false_alarms": 13,
-        "over_seg": 0,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.08,
-        "min_samples": 5,
-        "n_wall_lines": 2,
-        "n_clusters": 26,
-        "n_matched": 4,
-        "class_correct": 3,
-        "center_median_m": 0.358,
-        "false_alarms": 16,
-        "over_seg": 0,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.08,
-        "min_samples": 10,
-        "n_wall_lines": 2,
-        "n_clusters": 26,
-        "n_matched": 6,
-        "class_correct": 4,
-        "center_median_m": 0.333,
-        "false_alarms": 17,
-        "over_seg": 5,
-        "under_seg": 3
-      },
-      {
-        "eps": 0.1,
-        "min_samples": 3,
-        "n_wall_lines": 2,
-        "n_clusters": 18,
-        "n_matched": 3,
-        "class_correct": 1,
-        "center_median_m": 0.4,
-        "false_alarms": 10,
-        "over_seg": 0,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.1,
-        "min_samples": 5,
-        "n_wall_lines": 2,
-        "n_clusters": 20,
-        "n_matched": 4,
-        "class_correct": 2,
-        "center_median_m": 0.454,
-        "false_alarms": 12,
-        "over_seg": 0,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.1,
-        "min_samples": 10,
-        "n_wall_lines": 2,
-        "n_clusters": 23,
-        "n_matched": 4,
-        "class_correct": 3,
-        "center_median_m": 0.42,
-        "false_alarms": 17,
-        "over_seg": 2,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.12,
-        "min_samples": 3,
-        "n_wall_lines": 2,
-        "n_clusters": 18,
-        "n_matched": 4,
-        "class_correct": 1,
-        "center_median_m": 0.343,
-        "false_alarms": 10,
-        "over_seg": 1,
-        "under_seg": 2
-      },
-      {
-        "eps": 0.12,
-        "min_samples": 5,
-        "n_wall_lines": 2,
-        "n_clusters": 17,
-        "n_matched": 4,
-        "class_correct": 1,
-        "center_median_m": 0.343,
-        "false_alarms": 9,
-        "over_seg": 1,
-        "under_seg": 2
-      },
-      {
-        "eps": 0.12,
-        "min_samples": 10,
-        "n_wall_lines": 2,
-        "n_clusters": 21,
-        "n_matched": 4,
-        "class_correct": 3,
-        "center_median_m": 0.302,
-        "false_alarms": 14,
-        "over_seg": 0,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.15,
-        "min_samples": 3,
-        "n_wall_lines": 2,
-        "n_clusters": 18,
-        "n_matched": 3,
-        "class_correct": 0,
-        "center_median_m": 0.4,
-        "false_alarms": 10,
-        "over_seg": 0,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.15,
-        "min_samples": 5,
-        "n_wall_lines": 2,
-        "n_clusters": 17,
-        "n_matched": 4,
-        "class_correct": 1,
-        "center_median_m": 0.523,
-        "false_alarms": 9,
-        "over_seg": 0,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.15,
-        "min_samples": 10,
-        "n_wall_lines": 2,
-        "n_clusters": 21,
-        "n_matched": 6,
-        "class_correct": 4,
-        "center_median_m": 0.3,
-        "false_alarms": 11,
-        "over_seg": 1,
-        "under_seg": 2
-      },
-      {
-        "eps": 0.2,
-        "min_samples": 3,
-        "n_wall_lines": 2,
-        "n_clusters": 16,
-        "n_matched": 3,
-        "class_correct": 0,
-        "center_median_m": 0.4,
-        "false_alarms": 7,
-        "over_seg": 0,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.2,
-        "min_samples": 5,
-        "n_wall_lines": 2,
-        "n_clusters": 15,
-        "n_matched": 3,
-        "class_correct": 0,
-        "center_median_m": 0.4,
-        "false_alarms": 7,
-        "over_seg": 0,
-        "under_seg": 1
-      },
-      {
-        "eps": 0.2,
-        "min_samples": 10,
-        "n_wall_lines": 2,
-        "n_clusters": 18,
-        "n_matched": 4,
-        "class_correct": 1,
-        "center_median_m": 0.511,
-        "false_alarms": 10,
-        "over_seg": 0,
-        "under_seg": 1
-      }
-    ],
-    "obb_methods": {
-      "rows": [
-        {
-          "truth_id": "frl_apartment_lamp_02-102",
-          "rect_yaw_err_deg": 22.17,
-          "pca_yaw_err_deg": 29.24,
-          "rect_size_err_lw_m": [
-            1.106,
-            0.086
-          ],
-          "pca_size_err_lw_m": [
-            1.102,
-            -0.007
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_indoor_plant_02-016",
-          "rect_yaw_err_deg": 8.52,
-          "pca_yaw_err_deg": 10.79,
-          "rect_size_err_lw_m": [
-            -0.106,
-            -0.52
-          ],
-          "pca_size_err_lw_m": [
-            -0.105,
-            -0.51
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_mat-057",
-          "rect_yaw_err_deg": 44.67,
-          "pca_yaw_err_deg": 27.16,
-          "rect_size_err_lw_m": [
-            0.313,
-            0.313
-          ],
-          "pca_size_err_lw_m": [
-            0.416,
-            0.556
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_picture_01-097",
-          "rect_yaw_err_deg": 37.26,
-          "pca_yaw_err_deg": 27.77,
-          "rect_size_err_lw_m": [
-            -0.253,
-            0.137
-          ],
-          "pca_size_err_lw_m": [
-            -0.225,
-            0.149
-          ]
-        }
-      ],
-      "minAreaRect_yaw_abs": {
-        "n": 4,
-        "mean": 28.154,
-        "median": 29.714,
-        "p90": 42.447,
-        "max": 44.672
-      },
-      "pca_yaw_abs": {
-        "n": 4,
-        "mean": 23.741,
-        "median": 27.465,
-        "p90": 28.8,
-        "max": 29.24
-      },
-      "minAreaRect_size_abs_l": {
-        "n": 4,
-        "mean": 0.445,
-        "median": 0.283,
-        "p90": 0.868,
-        "max": 1.106
-      },
-      "pca_size_abs_l": {
-        "n": 4,
-        "mean": 0.462,
-        "median": 0.321,
-        "p90": 0.896,
-        "max": 1.102
-      },
-      "minAreaRect_size_abs_w": {
-        "n": 4,
-        "mean": 0.264,
-        "median": 0.225,
-        "p90": 0.458,
-        "max": 0.52
-      },
-      "pca_size_abs_w": {
-        "n": 4,
-        "mean": 0.306,
-        "median": 0.33,
-        "p90": 0.543,
-        "max": 0.556
-      }
-    },
-    "alignment": {
-      "theta_deg": -9.142,
-      "theta_rad": -0.1595496454609472,
-      "dx": -1.66,
-      "dy": 0.806,
-      "residual_p50_m": 0.432,
-      "residual_p90_m": 3.366,
-      "wall_inlier_frac": 0.407,
-      "wall_points": 1026
-    },
-    "wall_line_eval": {
-      "n_detected": 2,
-      "n_truth_walls": 106,
-      "matched_walls": 0,
-      "missed": [
-        {
-          "wall": 0,
-          "a": [
-            3.25,
-            -8.56
-          ],
-          "b": [
-            6.32,
-            -8.07
-          ]
-        },
-        {
-          "wall": 1,
-          "a": [
-            6.32,
-            -8.07
-          ],
-          "b": [
-            7.59,
-            -7.86
-          ]
-        },
-        {
-          "wall": 2,
-          "a": [
-            7.59,
-            -7.86
-          ],
-          "b": [
-            7.47,
-            -7.12
-          ]
-        },
-        {
-          "wall": 3,
-          "a": [
-            7.23,
-            -6.84
-          ],
-          "b": [
-            7.33,
-            -7.46
-          ]
-        },
-        {
-          "wall": 4,
-          "a": [
-            7.38,
-            -7.72
-          ],
-          "b": [
-            4.86,
-            -8.13
-          ]
-        },
-        {
-          "wall": 5,
-          "a": [
-            4.86,
-            -8.13
-          ],
-          "b": [
-            3.37,
-            -8.37
-          ]
-        },
-        {
-          "wall": 6,
-          "a": [
-            3.37,
-            -8.37
-          ],
-          "b": [
-            2.98,
-            -5.97
-          ]
-        },
-        {
-          "wall": 7,
-          "a": [
-            2.98,
-            -5.97
-          ],
-          "b": [
-            2.76,
-            -4.55
-          ]
-        },
-        {
-          "wall": 8,
-          "a": [
-            2.63,
-            -4.71
-          ],
-          "b": [
-            3.02,
-            -7.13
-          ]
-        },
-        {
-          "wall": 9,
-          "a": [
-            3.02,
-            -7.13
-          ],
-          "b": [
-            3.25,
-            -8.56
-          ]
-        },
-        {
-          "wall": 10,
-          "a": [
-            7.19,
-            -5.38
-          ],
-          "b": [
-            7.0,
-            -4.24
-          ]
-        },
-        {
-          "wall": 11,
-          "a": [
-            6.74,
-            -3.8
-          ],
-          "b": [
-            6.93,
-            -4.93
-          ]
-        },
-        {
-          "wall": 12,
-          "a": [
-            0.98,
-            -4.98
-          ],
-          "b": [
-            1.67,
-            -4.86
-          ]
-        },
-        {
-          "wall": 13,
-          "a": [
-            1.65,
-            -4.72
-          ],
-          "b": [
-            0.57,
-            -4.9
-          ]
-        },
-        {
-          "wall": 14,
-          "a": [
-            0.57,
-            -4.9
-          ],
-          "b": [
-            -0.07,
-            -5.0
-          ]
-        },
-        {
-          "wall": 15,
-          "a": [
-            -0.07,
-            -5.0
-          ],
-          "b": [
-            -0.76,
-            -0.68
-          ]
-        },
-        {
-          "wall": 16,
-          "a": [
-            -0.76,
-            -0.68
-          ],
-          "b": [
-            -1.17,
-            1.88
-          ]
-        },
-        {
-          "wall": 17,
-          "a": [
-            -1.35,
-            1.99
-          ],
-          "b": [
-            -0.62,
-            -2.5
-          ]
-        },
-        {
-          "wall": 18,
-          "a": [
-            -0.62,
-            -2.5
-          ],
-          "b": [
-            -0.2,
-            -5.16
-          ]
-        },
-        {
-          "wall": 19,
-          "a": [
-            -0.2,
-            -5.16
-          ],
-          "b": [
-            0.98,
-            -4.98
-          ]
-        },
-        {
-          "wall": 20,
-          "a": [
-            6.21,
-            0.68
-          ],
-          "b": [
-            6.03,
-            1.8
-          ]
-        },
-        {
-          "wall": 21,
-          "a": [
-            5.77,
-            2.25
-          ],
-          "b": [
-            5.95,
-            1.12
-          ]
-        },
-        {
-          "wall": 22,
-          "a": [
-            2.95,
-            0.41
-          ],
-          "b": [
-            3.26,
-            1.32
-          ]
-        },
-        {
-          "wall": 23,
-          "a": [
-            3.26,
-            1.32
-          ],
-          "b": [
-            3.74,
-            2.76
-          ]
-        },
-        {
-          "wall": 24,
-          "a": [
-            3.58,
-            2.88
-          ],
-          "b": [
-            2.05,
-            2.63
-          ]
-        },
-        {
-          "wall": 25,
-          "a": [
-            2.05,
-            2.63
-          ],
-          "b": [
-            1.07,
-            2.47
-          ]
-        },
-        {
-          "wall": 26,
-          "a": [
-            1.11,
-            2.34
-          ],
-          "b": [
-            2.64,
-            2.58
-          ]
-        },
-        {
-          "wall": 27,
-          "a": [
-            2.64,
-            2.58
-          ],
-          "b": [
-            3.6,
-            2.74
-          ]
-        },
-        {
-          "wall": 28,
-          "a": [
-            3.6,
-            2.74
-          ],
-          "b": [
-            3.3,
-            1.84
-          ]
-        },
-        {
-          "wall": 29,
-          "a": [
-            3.3,
-            1.84
-          ],
-          "b": [
-            2.81,
-            0.4
-          ]
-        },
-        {
-          "wall": 30,
-          "a": [
-            2.81,
-            0.4
-          ],
-          "b": [
-            2.27,
-            0.32
-          ]
-        },
-        {
-          "wall": 31,
-          "a": [
-            2.27,
-            0.32
-          ],
-          "b": [
-            1.42,
-            0.19
-          ]
-        },
-        {
-          "wall": 32,
-          "a": [
-            1.42,
-            0.19
-          ],
-          "b": [
-            1.34,
-            0.77
-          ]
-        },
-        {
-          "wall": 33,
-          "a": [
-            1.12,
-            1.11
-          ],
-          "b": [
-            1.21,
-            0.53
-          ]
-        },
-        {
-          "wall": 34,
-          "a": [
-            1.43,
-            0.08
-          ],
-          "b": [
-            1.97,
-            0.16
-          ]
-        },
-        {
-          "wall": 35,
-          "a": [
-            1.97,
-            0.16
-          ],
-          "b": [
-            2.83,
-            0.29
-          ]
-        },
-        {
-          "wall": 36,
-          "a": [
-            3.61,
-            2.68
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 37,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            3.61,
-            2.68
-          ]
-        },
-        {
-          "wall": 38,
-          "a": [
-            5.49,
-            4.02
-          ],
-          "b": [
-            5.39,
-            4.6
-          ]
-        },
-        {
-          "wall": 39,
-          "a": [
-            5.39,
-            4.6
-          ],
-          "b": [
-            3.68,
-            4.32
-          ]
-        },
-        {
-          "wall": 40,
-          "a": [
-            3.68,
-            4.32
-          ],
-          "b": [
-            0.83,
-            3.86
-          ]
-        },
-        {
-          "wall": 41,
-          "a": [
-            0.83,
-            4.0
-          ],
-          "b": [
-            2.59,
-            4.28
-          ]
-        },
-        {
-          "wall": 42,
-          "a": [
-            2.59,
-            4.28
-          ],
-          "b": [
-            5.56,
-            4.76
-          ]
-        },
-        {
-          "wall": 43,
-          "a": [
-            5.61,
-            4.45
-          ],
-          "b": [
-            5.72,
-            3.71
-          ]
-        },
-        {
-          "wall": 44,
-          "a": [
-            -0.41,
-            3.9
-          ],
-          "b": [
-            0.16,
-            4.0
-          ]
-        },
-        {
-          "wall": 45,
-          "a": [
-            -0.16,
-            3.99
-          ],
-          "b": [
-            -0.73,
-            3.89
-          ]
-        },
-        {
-          "wall": 46,
-          "a": [
-            5.05,
-            3.27
-          ],
-          "b": [
-            4.85,
-            4.5
-          ]
-        },
-        {
-          "wall": 47,
-          "a": [
-            5.05,
-            3.27
-          ],
-          "b": [
-            4.85,
-            4.5
-          ]
-        },
-        {
-          "wall": 48,
-          "a": [
-            4.76,
-            4.1
-          ],
-          "b": [
-            4.96,
-            2.86
-          ]
-        },
-        {
-          "wall": 49,
-          "a": [
-            5.05,
-            3.27
-          ],
-          "b": [
-            4.85,
-            4.5
-          ]
-        },
-        {
-          "wall": 50,
-          "a": [
-            4.96,
-            2.86
-          ],
-          "b": [
-            4.76,
-            4.1
-          ]
-        },
-        {
-          "wall": 51,
-          "a": [
-            4.76,
-            4.1
-          ],
-          "b": [
-            4.96,
-            2.86
-          ]
-        },
-        {
-          "wall": 52,
-          "a": [
-            4.96,
-            2.86
-          ],
-          "b": [
-            4.76,
-            4.1
-          ]
-        },
-        {
-          "wall": 53,
-          "a": [
-            4.76,
-            4.1
-          ],
-          "b": [
-            4.96,
-            2.86
-          ]
-        },
-        {
-          "wall": 54,
-          "a": [
-            4.96,
-            2.86
-          ],
-          "b": [
-            4.76,
-            4.1
-          ]
-        },
-        {
-          "wall": 55,
-          "a": [
-            4.76,
-            4.1
-          ],
-          "b": [
-            4.96,
-            2.86
-          ]
-        },
-        {
-          "wall": 56,
-          "a": [
-            4.96,
-            2.86
-          ],
-          "b": [
-            4.76,
-            4.1
-          ]
-        },
-        {
-          "wall": 57,
-          "a": [
-            4.76,
-            4.1
-          ],
-          "b": [
-            4.96,
-            2.86
-          ]
-        },
-        {
-          "wall": 58,
-          "a": [
-            4.76,
-            4.1
-          ],
-          "b": [
-            4.96,
-            2.86
-          ]
-        },
-        {
-          "wall": 59,
-          "a": [
-            5.05,
-            3.27
-          ],
-          "b": [
-            4.85,
-            4.5
-          ]
-        },
-        {
-          "wall": 60,
-          "a": [
-            3.53,
-            2.35
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 61,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            3.53,
-            2.35
-          ]
-        },
-        {
-          "wall": 62,
-          "a": [
-            5.01,
-            2.59
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 63,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            3.53,
-            2.35
-          ]
-        },
-        {
-          "wall": 64,
-          "a": [
-            3.61,
-            2.68
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 65,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            4.98,
-            2.76
-          ]
-        },
-        {
-          "wall": 66,
-          "a": [
-            5.01,
-            2.59
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 67,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            3.53,
-            2.35
-          ]
-        },
-        {
-          "wall": 68,
-          "a": [
-            3.61,
-            2.68
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 69,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            4.98,
-            2.76
-          ]
-        },
-        {
-          "wall": 70,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            5.01,
-            2.59
-          ]
-        },
-        {
-          "wall": 71,
-          "a": [
-            5.01,
-            2.59
-          ],
-          "b": [
-            3.53,
-            2.35
-          ]
-        },
-        {
-          "wall": 72,
-          "a": [
-            3.53,
-            2.35
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 73,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            5.01,
-            2.59
-          ]
-        },
-        {
-          "wall": 74,
-          "a": [
-            5.01,
-            2.59
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 75,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            5.01,
-            2.59
-          ]
-        },
-        {
-          "wall": 76,
-          "a": [
-            5.01,
-            2.59
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 77,
-          "a": [
-            3.53,
-            2.35
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 78,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            5.01,
-            2.59
-          ]
-        },
-        {
-          "wall": 79,
-          "a": [
-            5.01,
-            2.59
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 80,
-          "a": [
-            3.53,
-            2.35
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 81,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            5.01,
-            2.59
-          ]
-        },
-        {
-          "wall": 82,
-          "a": [
-            5.01,
-            2.59
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 83,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            3.53,
-            2.35
-          ]
-        },
-        {
-          "wall": 84,
-          "a": [
-            3.53,
-            2.35
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 85,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            5.01,
-            2.59
-          ]
-        },
-        {
-          "wall": 86,
-          "a": [
-            5.01,
-            2.59
-          ],
-          "b": [
-            4.33,
-            2.48
-          ]
-        },
-        {
-          "wall": 87,
-          "a": [
-            4.33,
-            2.48
-          ],
-          "b": [
-            3.53,
-            2.35
-          ]
-        },
-        {
-          "wall": 88,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            3.61,
-            2.68
-          ]
-        },
-        {
-          "wall": 89,
-          "a": [
-            3.61,
-            2.68
-          ],
-          "b": [
-            4.96,
-            2.9
-          ]
-        },
-        {
-          "wall": 90,
-          "a": [
-            4.96,
-            2.9
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 91,
-          "a": [
-            4.96,
-            2.9
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 92,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            3.61,
-            2.68
-          ]
-        },
-        {
-          "wall": 93,
-          "a": [
-            3.61,
-            2.68
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 94,
-          "a": [
-            4.96,
-            2.9
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 95,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            3.61,
-            2.68
-          ]
-        },
-        {
-          "wall": 96,
-          "a": [
-            3.61,
-            2.68
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 97,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            4.96,
-            2.9
-          ]
-        },
-        {
-          "wall": 98,
-          "a": [
-            4.96,
-            2.9
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 99,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            3.61,
-            2.68
-          ]
-        },
-        {
-          "wall": 100,
-          "a": [
-            3.61,
-            2.68
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 101,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            4.98,
-            2.76
-          ]
-        },
-        {
-          "wall": 102,
-          "a": [
-            4.96,
-            2.9
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 103,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            3.61,
-            2.68
-          ]
-        },
-        {
-          "wall": 104,
-          "a": [
-            3.61,
-            2.68
-          ],
-          "b": [
-            4.23,
-            2.78
-          ]
-        },
-        {
-          "wall": 105,
-          "a": [
-            4.23,
-            2.78
-          ],
-          "b": [
-            4.98,
-            2.76
-          ]
-        }
-      ],
-      "fragmented": [],
-      "misplaced": [],
-      "false_lines": [
-        {
-          "a": [
-            -2.5,
-            -3.65
-          ],
-          "b": [
-            -2.45,
-            0.35
-          ],
-          "length_m": 4.0,
-          "angle_deg": 89.2
-        },
-        {
-          "a": [
-            1.1,
-            0.4
-          ],
-          "b": [
-            2.45,
-            2.6
-          ],
-          "length_m": 2.58,
-          "angle_deg": 58.5
-        }
-      ],
-      "lines": [
-        {
-          "a": [
-            -2.5,
-            -3.65
-          ],
-          "b": [
-            -2.45,
-            0.35
-          ],
-          "length_m": 4.0,
-          "angle_deg": 89.2
-        },
-        {
-          "a": [
-            1.1,
-            0.4
-          ],
-          "b": [
-            2.45,
-            2.6
-          ],
-          "length_m": 2.58,
-          "angle_deg": 58.5
-        }
-      ]
-    },
-    "fa_attribution": {
-      "counts": {
-        "isolated": 7,
-        "wall_remnant": 1,
-        "object_fragment": 1
-      },
-      "rows": [
-        {
-          "center": [
-            0.1,
-            0.1
-          ],
-          "kind": "other",
-          "size_lwh_m": [
-            2.09,
-            0.91,
-            0.65
-          ],
-          "nearest_wall_m": 0.98,
-          "nearest_object_m": 0.47,
-          "nearest_object": "frl_apartment_bin_02-003:part",
-          "class": "isolated"
-        },
-        {
-          "center": [
-            -1.59,
-            -3.95
-          ],
-          "kind": "other",
-          "size_lwh_m": [
-            1.6,
-            0.76,
-            1.75
-          ],
-          "nearest_wall_m": 1.18,
-          "nearest_object_m": 1.56,
-          "nearest_object": "frl_apartment_cup_01-064:part",
-          "class": "isolated"
-        },
-        {
-          "center": [
-            -2.13,
-            2.21
-          ],
-          "kind": "other",
-          "size_lwh_m": [
-            1.58,
-            1.08,
-            1.15
-          ],
-          "nearest_wall_m": 0.81,
-          "nearest_object_m": 1.08,
-          "nearest_object": "frl_apartment_umbrella-091:part",
-          "class": "isolated"
-        },
-        {
-          "center": [
-            0.62,
-            4.45
-          ],
-          "kind": "table",
-          "size_lwh_m": [
-            1.66,
-            0.19,
-            0.7
-          ],
-          "nearest_wall_m": 0.5,
-          "nearest_object_m": 1.91,
-          "nearest_object": "frl_apartment_picture_01-097:part",
-          "class": "isolated"
-        },
-        {
-          "center": [
-            -2.05,
-            0.54
-          ],
-          "kind": "chair",
-          "size_lwh_m": [
-            0.51,
-            0.42,
-            0.7
-          ],
-          "nearest_wall_m": 0.92,
-          "nearest_object_m": 0.99,
-          "nearest_object": "frl_apartment_cloth_01-103:part",
-          "class": "isolated"
-        },
-        {
-          "center": [
-            3.18,
-            2.54
-          ],
-          "kind": "table",
-          "size_lwh_m": [
-            1.16,
-            0.2,
-            1.05
-          ],
-          "nearest_wall_m": 0.13,
-          "nearest_object_m": 1.67,
-          "nearest_object": "frl_apartment_indoor_plant_01-058:part",
-          "class": "wall_remnant"
-        },
-        {
-          "center": [
-            3.7,
-            3.55
-          ],
-          "kind": "other",
-          "size_lwh_m": [
-            1.53,
-            0.17,
-            1.3
-          ],
-          "nearest_wall_m": 0.68,
-          "nearest_object_m": 0.63,
-          "nearest_object": "frl_apartment_indoor_plant_01-058:part",
-          "class": "isolated"
-        },
-        {
-          "center": [
-            3.93,
-            -3.94
-          ],
-          "kind": "other",
-          "size_lwh_m": [
-            0.56,
-            0.18,
-            1.35
-          ],
-          "nearest_wall_m": 1.32,
-          "nearest_object_m": 0.1,
-          "nearest_object": "frl_apartment_rug_01-017:part",
-          "class": "object_fragment"
-        },
-        {
-          "center": [
-            -2.65,
-            -1.81
-          ],
-          "kind": "chair",
-          "size_lwh_m": [
-            0.48,
-            0.1,
-            0.81
-          ],
-          "nearest_wall_m": 1.89,
-          "nearest_object_m": 2.08,
-          "nearest_object": "frl_apartment_kitchen_utensil_04-071:part",
-          "class": "isolated"
         }
       ]
     }
   },
   "meta": {
-    "total_s": 7.3
+    "total_s": 107.3
   }
 }

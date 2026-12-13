@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "generated_at": "2026-12-13 22:47:46",
-    "command": "/home/student/go2-agent/myenv/bin/python bench_map.py --dataset all --max-poses 10",
+    "generated_at": "2026-12-14 04:49:11",
+    "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench_map.py --dataset all",
     "sim_only": true,
     "dataset": "all",
     "captured_now": false,
@@ -169,236 +169,231 @@
       ]
     }
   },
-  "clean_reference_map_points": 16178,
+  "clean_reference_map_points": 16570,
   "clean_alignment": {
-    "theta_deg": -8.65,
-    "theta_rad": -0.15097785186645796,
-    "dx": -1.731,
-    "dy": 0.89,
-    "residual_p50_m": 0.467,
-    "residual_p90_m": 3.109,
-    "wall_inlier_frac": 0.407,
-    "wall_points": 1053
+    "theta_deg": -23.513,
+    "theta_rad": -0.4103741861927144,
+    "dx": -1.257,
+    "dy": 1.6,
+    "residual_p50_m": 0.62,
+    "residual_p90_m": 2.479,
+    "wall_inlier_frac": 0.232,
+    "wall_points": 997
   },
-  "drift_reference_map_points": 16501,
+  "drift_reference_map_points": 10084,
   "drift_alignment": {
-    "theta_deg": -9.142,
-    "theta_rad": -0.1595496454609472,
-    "dx": -1.66,
-    "dy": 0.806,
-    "residual_p50_m": 0.432,
-    "residual_p90_m": 3.366,
-    "wall_inlier_frac": 0.407,
-    "wall_points": 1026
+    "theta_deg": -11.391,
+    "theta_rad": -0.1988120174005245,
+    "dx": -1.7,
+    "dy": 0.801,
+    "residual_p50_m": 0.452,
+    "residual_p90_m": 2.853,
+    "wall_inlier_frac": 0.364,
+    "wall_points": 489
   },
   "clean": {
     "frames": 10,
     "sensor_updates": [
       {
         "frame": 0,
-        "detections": 6,
-        "entries": 6,
+        "detections": 5,
+        "entries": 5,
         "confirmed": 0,
         "new_ids": [
           "obj-0001",
           "obj-0002",
           "obj-0003",
           "obj-0004",
-          "obj-0005",
-          "obj-0006"
+          "obj-0005"
         ],
         "removed_ids": []
       },
       {
         "frame": 1,
-        "detections": 7,
-        "entries": 10,
-        "confirmed": 3,
+        "detections": 14,
+        "entries": 15,
+        "confirmed": 4,
         "new_ids": [
+          "obj-0006",
           "obj-0007",
           "obj-0008",
           "obj-0009",
           "obj-0010",
-          "obj-0011"
-        ],
-        "removed_ids": [
-          "obj-0008"
-        ]
-      },
-      {
-        "frame": 2,
-        "detections": 12,
-        "entries": 16,
-        "confirmed": 7,
-        "new_ids": [
+          "obj-0011",
           "obj-0012",
           "obj-0013",
           "obj-0014",
-          "obj-0015",
+          "obj-0015"
+        ],
+        "removed_ids": []
+      },
+      {
+        "frame": 2,
+        "detections": 14,
+        "entries": 20,
+        "confirmed": 12,
+        "new_ids": [
           "obj-0016",
           "obj-0017",
           "obj-0018",
-          "obj-0019"
-        ],
-        "removed_ids": [
-          "obj-0017",
-          "obj-0015"
-        ]
-      },
-      {
-        "frame": 3,
-        "detections": 12,
-        "entries": 15,
-        "confirmed": 12,
-        "new_ids": [
+          "obj-0019",
           "obj-0020",
-          "obj-0021",
-          "obj-0022",
-          "obj-0023"
+          "obj-0021"
         ],
         "removed_ids": [
-          "obj-0023",
-          "obj-0005",
-          "obj-0021",
-          "obj-0022",
           "obj-0020"
         ]
       },
       {
-        "frame": 4,
+        "frame": 3,
         "detections": 13,
-        "entries": 18,
-        "confirmed": 11,
+        "entries": 21,
+        "confirmed": 17,
         "new_ids": [
-          "obj-0024",
+          "obj-0022",
+          "obj-0023",
+          "obj-0024"
+        ],
+        "removed_ids": [
+          "obj-0022",
+          "obj-0023"
+        ]
+      },
+      {
+        "frame": 4,
+        "detections": 14,
+        "entries": 20,
+        "confirmed": 17,
+        "new_ids": [
           "obj-0025",
           "obj-0026",
           "obj-0027",
-          "obj-0028",
-          "obj-0029",
-          "obj-0030"
+          "obj-0028"
         ],
         "removed_ids": [
+          "obj-0012",
           "obj-0025",
-          "obj-0028",
-          "obj-0029",
-          "obj-0024"
+          "obj-0026",
+          "obj-0027",
+          "obj-0028"
         ]
       },
       {
         "frame": 5,
-        "detections": 14,
-        "entries": 19,
-        "confirmed": 14,
+        "detections": 12,
+        "entries": 24,
+        "confirmed": 15,
         "new_ids": [
+          "obj-0029",
+          "obj-0030",
           "obj-0031",
           "obj-0032",
           "obj-0033",
-          "obj-0034",
-          "obj-0035",
-          "obj-0036"
+          "obj-0034"
         ],
         "removed_ids": [
-          "obj-0032",
-          "obj-0036",
-          "obj-0035",
-          "obj-0033",
-          "obj-0034"
+          "obj-0031",
+          "obj-0033"
         ]
       },
       {
         "frame": 6,
-        "detections": 12,
-        "entries": 20,
-        "confirmed": 14,
+        "detections": 18,
+        "entries": 29,
+        "confirmed": 18,
         "new_ids": [
+          "obj-0035",
+          "obj-0036",
           "obj-0037",
           "obj-0038",
           "obj-0039",
           "obj-0040",
-          "obj-0041"
+          "obj-0041",
+          "obj-0042",
+          "obj-0043",
+          "obj-0044"
         ],
         "removed_ids": [
-          "obj-0038",
-          "obj-0039",
           "obj-0037",
-          "obj-0040"
+          "obj-0035",
+          "obj-0040",
+          "obj-0041",
+          "obj-0036"
         ]
       },
       {
         "frame": 7,
-        "detections": 11,
-        "entries": 20,
-        "confirmed": 12,
+        "detections": 16,
+        "entries": 29,
+        "confirmed": 20,
         "new_ids": [
-          "obj-0042",
-          "obj-0043",
-          "obj-0044",
           "obj-0045",
-          "obj-0046"
-        ],
-        "removed_ids": [
-          "obj-0044",
-          "obj-0045",
-          "obj-0042",
           "obj-0046",
-          "obj-0043"
-        ]
-      },
-      {
-        "frame": 8,
-        "detections": 11,
-        "entries": 21,
-        "confirmed": 11,
-        "new_ids": [
           "obj-0047",
-          "obj-0048",
-          "obj-0049",
-          "obj-0050",
-          "obj-0051",
-          "obj-0052"
+          "obj-0048"
         ],
         "removed_ids": [
-          "obj-0049",
-          "obj-0050",
           "obj-0047",
-          "obj-0052",
+          "obj-0045",
+          "obj-0046",
           "obj-0048"
         ]
       },
       {
-        "frame": 9,
-        "detections": 12,
-        "entries": 22,
-        "confirmed": 12,
+        "frame": 8,
+        "detections": 16,
+        "entries": 29,
+        "confirmed": 17,
         "new_ids": [
-          "obj-0053",
-          "obj-0054",
-          "obj-0055",
-          "obj-0056",
-          "obj-0057"
+          "obj-0049",
+          "obj-0050",
+          "obj-0051",
+          "obj-0052",
+          "obj-0053"
         ],
         "removed_ids": [
-          "obj-0055",
+          "obj-0052",
+          "obj-0049",
+          "obj-0050",
+          "obj-0053",
+          "obj-0051"
+        ]
+      },
+      {
+        "frame": 9,
+        "detections": 14,
+        "entries": 29,
+        "confirmed": 16,
+        "new_ids": [
           "obj-0054",
+          "obj-0055",
           "obj-0056",
-          "obj-0053"
+          "obj-0057",
+          "obj-0058"
+        ],
+        "removed_ids": [
+          "obj-0057",
+          "obj-0055",
+          "obj-0058",
+          "obj-0054",
+          "obj-0056"
         ]
       }
     ],
     "map": {
-      "entries_total": 12,
-      "entries_confirmed": 12,
-      "entries_tentative": 2,
-      "entries_stale": 8,
-      "truth_observed": 28,
-      "truth_with_entry": 11,
+      "entries_total": 16,
+      "entries_confirmed": 16,
+      "entries_tentative": 0,
+      "entries_stale": 13,
+      "truth_observed": 40,
+      "truth_with_entry": 14,
       "missed_ids": [
         "frl_apartment_basket-000",
+        "frl_apartment_bin_01-002",
         "frl_apartment_bin_03-004",
-        "frl_apartment_wall_cabinet_01-005",
         "frl_apartment_clock-006",
         "frl_apartment_stool_02-007",
+        "frl_apartment_chair_05-008",
         "frl_apartment_chair_05-009",
         "frl_apartment_sofa-011",
         "frl_apartment_cushion_03-012",
@@ -437,8 +432,8 @@
         "frl_apartment_book_04-046",
         "frl_apartment_book_03-047",
         "frl_apartment_book_03-048",
+        "frl_apartment_table_02-049",
         "frl_apartment_bowl_07-050",
-        "frl_apartment_kitchen_utensil_05-051",
         "frl_apartment_pan_01-052",
         "frl_apartment_kitchen_utensil_01-053",
         "frl_apartment_choppingboard_02-054",
@@ -446,7 +441,6 @@
         "frl_apartment_mat-057",
         "frl_apartment_table_01-059",
         "frl_apartment_monitor-060",
-        "frl_apartment_camera_02-061",
         "frl_apartment_plate_01-062",
         "frl_apartment_cup_03-063",
         "frl_apartment_cup_01-064",
@@ -473,7 +467,6 @@
         "frl_apartment_kitchen_utensil_09-085",
         "frl_apartment_small_appliance_02-086",
         "frl_apartment_setupbox-087",
-        "frl_apartment_picture_02-088",
         "frl_apartment_handbag-089",
         "frl_apartment_rack_01-090",
         "frl_apartment_umbrella-091",
@@ -482,8 +475,6 @@
         "frl_apartment_shoe_03-094",
         "frl_apartment_shoe_04-095",
         "frl_apartment_picture_01-097",
-        "frl_apartment_beanbag-098",
-        "frl_apartment_bike_02-100",
         "frl_apartment_lamp_02-101",
         "frl_apartment_lamp_02-102",
         "frl_apartment_cloth_01-103",
@@ -498,63 +489,120 @@
         "frl_apartment_tvstand-112"
       ],
       "duplicate_truth_ids": [
-        "frl_apartment_bin_01-002",
-        "frl_apartment_bin_02-003"
+        "frl_apartment_cloth_01-103"
       ],
-      "duplicate_entry_rate": 0.071,
-      "extra_entries": 2,
+      "duplicate_entry_rate": 0.025,
+      "extra_entries": 1,
       "wrong_merge_entry_ids": [
-        "obj-0004",
-        "obj-0007",
-        "obj-0013",
-        "obj-0030",
-        "obj-0051"
+        "obj-0011",
+        "obj-0017",
+        "obj-0021",
+        "obj-0032",
+        "obj-0034",
+        "obj-0043",
+        "obj-0044"
       ],
-      "wrong_merge_rate": 0.417,
+      "wrong_merge_rate": 0.438,
       "unmatched_entry_ids": [
-        "obj-0012",
-        "obj-0014",
-        "obj-0019"
+        "obj-0008",
+        "obj-0016",
+        "obj-0029"
       ],
-      "unmatched_entry_rate": 0.25,
+      "unmatched_entry_rate": 0.188,
       "entries": [
         {
           "id": "obj-0004",
+          "kind": "other",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 7,
+          "center": [
+            0.659,
+            -4.21
+          ],
+          "size_lwh": [
+            0.762,
+            0.336,
+            1.135
+          ],
+          "yaw_deg": 13.9,
+          "claims": [
+            "frl_apartment_indoor_plant_02-016"
+          ]
+        },
+        {
+          "id": "obj-0008",
+          "kind": "table",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 12,
+          "center": [
+            0.732,
+            4.011
+          ],
+          "size_lwh": [
+            1.918,
+            0.185,
+            0.767
+          ],
+          "yaw_deg": -1.54,
+          "claims": []
+        },
+        {
+          "id": "obj-0011",
           "kind": "chair",
           "subkind": null,
           "status": "confirmed",
-          "seen_count": 8,
+          "seen_count": 9,
           "center": [
-            -2.183,
-            0.58
+            -2.118,
+            0.478
           ],
           "size_lwh": [
-            0.683,
-            0.453,
-            0.782
+            0.444,
+            0.351,
+            0.693
           ],
-          "yaw_deg": 19.71,
+          "yaw_deg": -0.01,
           "claims": [
             "frl_apartment_bin_01-002",
             "frl_apartment_bin_02-003"
           ]
         },
         {
-          "id": "obj-0007",
+          "id": "obj-0016",
+          "kind": "other",
+          "subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 8,
+          "center": [
+            -1.658,
+            -3.944
+          ],
+          "size_lwh": [
+            1.666,
+            0.694,
+            1.701
+          ],
+          "yaw_deg": -0.18,
+          "claims": []
+        },
+        {
+          "id": "obj-0017",
           "kind": "table",
           "subkind": null,
           "status": "confirmed",
-          "seen_count": 9,
+          "seen_count": 8,
           "center": [
-            0.846,
-            -2.463
+            0.812,
+            -2.616
           ],
           "size_lwh": [
-            1.484,
-            0.843,
-            0.79
+            1.801,
+            0.812,
+            0.852
           ],
-          "yaw_deg": -44.8,
+          "yaw_deg": 35.75,
           "claims": [
             "frl_apartment_rug_01-017",
             "frl_apartment_table_02-049",
@@ -563,84 +611,107 @@
             "frl_apartment_pan_01-052",
             "frl_apartment_kitchen_utensil_01-053",
             "frl_apartment_choppingboard_02-054",
-            "frl_apartment_lamp_02-101",
             "frl_apartment_lamp_02-102"
           ]
         },
         {
-          "id": "obj-0009",
+          "id": "obj-0021",
           "kind": "other",
-          "subkind": "sofa",
-          "status": "confirmed",
-          "seen_count": 10,
-          "center": [
-            0.538,
-            -4.304
-          ],
-          "size_lwh": [
-            0.954,
-            0.431,
-            1.088
-          ],
-          "yaw_deg": -28.23,
-          "claims": [
-            "frl_apartment_indoor_plant_02-016"
-          ]
-        },
-        {
-          "id": "obj-0010",
-          "kind": "table",
-          "subkind": "sofa",
-          "status": "confirmed",
-          "seen_count": 9,
-          "center": [
-            3.447,
-            -2.788
-          ],
-          "size_lwh": [
-            1.279,
-            0.196,
-            0.73
-          ],
-          "yaw_deg": -16.76,
-          "claims": [
-            "frl_apartment_beanbag-099"
-          ]
-        },
-        {
-          "id": "obj-0012",
-          "kind": "other",
-          "subkind": "cabinet",
+          "subkind": "trash",
           "status": "confirmed",
           "seen_count": 8,
           "center": [
-            -1.66,
-            -3.953
+            0.582,
+            0.524
           ],
           "size_lwh": [
-            1.774,
-            0.696,
-            2.059
+            0.442,
+            0.16,
+            0.559
           ],
-          "yaw_deg": -1.02,
+          "yaw_deg": -0.22,
+          "claims": [
+            "frl_apartment_table_01-059",
+            "frl_apartment_monitor-060",
+            "frl_apartment_camera_02-061",
+            "frl_apartment_setupbox-087",
+            "frl_apartment_monitor_stand-106"
+          ]
+        },
+        {
+          "id": "obj-0024",
+          "kind": "chair",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 7,
+          "center": [
+            3.827,
+            4.27
+          ],
+          "size_lwh": [
+            0.336,
+            0.051,
+            1.108
+          ],
+          "yaw_deg": -0.3,
+          "claims": [
+            "frl_apartment_indoor_plant_01-058"
+          ]
+        },
+        {
+          "id": "obj-0029",
+          "kind": "other",
+          "subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 5,
+          "center": [
+            0.926,
+            2.992
+          ],
+          "size_lwh": [
+            2.237,
+            0.369,
+            0.74
+          ],
+          "yaw_deg": -5.05,
           "claims": []
         },
         {
-          "id": "obj-0013",
+          "id": "obj-0030",
           "kind": "other",
           "subkind": "sofa",
           "status": "confirmed",
-          "seen_count": 8,
+          "seen_count": 5,
           "center": [
-            -2.1,
-            2.253
+            0.011,
+            1.095
           ],
           "size_lwh": [
-            1.488,
-            0.977,
-            1.342
+            2.083,
+            1.052,
+            0.904
           ],
-          "yaw_deg": 6.31,
+          "yaw_deg": -33.56,
+          "claims": [
+            "frl_apartment_bike_02-100"
+          ]
+        },
+        {
+          "id": "obj-0032",
+          "kind": "other",
+          "subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 5,
+          "center": [
+            -2.107,
+            2.283
+          ],
+          "size_lwh": [
+            1.453,
+            0.982,
+            1.067
+          ],
+          "yaw_deg": 6.32,
           "claims": [
             "frl_apartment_chair_04-056",
             "frl_apartment_handbag-089",
@@ -655,185 +726,193 @@
           ]
         },
         {
-          "id": "obj-0014",
-          "kind": "table",
+          "id": "obj-0034",
+          "kind": "chair",
           "subkind": null,
           "status": "confirmed",
-          "seen_count": 12,
+          "seen_count": 3,
           "center": [
-            0.702,
-            4.012
+            -2.478,
+            1.569
           ],
           "size_lwh": [
-            1.829,
-            0.166,
-            0.741
+            0.388,
+            0.05,
+            0.987
           ],
-          "yaw_deg": -0.94,
-          "claims": []
+          "yaw_deg": -2.68,
+          "claims": [
+            "frl_apartment_picture_02-088",
+            "frl_apartment_cloth_01-103"
+          ]
         },
         {
-          "id": "obj-0019",
-          "kind": "other",
-          "subkind": "cabinet",
-          "status": "confirmed",
-          "seen_count": 8,
-          "center": [
-            3.716,
-            3.717
-          ],
-          "size_lwh": [
-            1.434,
-            0.334,
-            1.429
-          ],
-          "yaw_deg": -15.83,
-          "claims": []
-        },
-        {
-          "id": "obj-0026",
+          "id": "obj-0038",
           "kind": "other",
           "subkind": "sofa",
           "status": "confirmed",
-          "seen_count": 6,
+          "seen_count": 4,
           "center": [
-            3.521,
-            -1.02
+            3.484,
+            -1.074
           ],
           "size_lwh": [
-            1.562,
-            0.431,
-            0.701
+            1.845,
+            0.604,
+            0.725
           ],
-          "yaw_deg": -26.9,
+          "yaw_deg": -9.46,
           "claims": [
             "frl_apartment_beanbag-098"
           ]
         },
         {
-          "id": "obj-0027",
+          "id": "obj-0039",
           "kind": "other",
           "subkind": "sofa",
           "status": "confirmed",
-          "seen_count": 6,
+          "seen_count": 4,
           "center": [
-            3.868,
-            0.713
+            3.859,
+            0.658
           ],
           "size_lwh": [
-            2.04,
-            0.562,
-            0.848
+            1.949,
+            0.545,
+            0.886
           ],
-          "yaw_deg": 2.14,
+          "yaw_deg": 2.74,
           "claims": [
             "frl_apartment_bike_01-001"
           ]
         },
         {
-          "id": "obj-0030",
+          "id": "obj-0042",
+          "kind": "other",
+          "subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 4,
+          "center": [
+            3.448,
+            -2.786
+          ],
+          "size_lwh": [
+            1.221,
+            0.236,
+            0.75
+          ],
+          "yaw_deg": -13.06,
+          "claims": [
+            "frl_apartment_beanbag-099"
+          ]
+        },
+        {
+          "id": "obj-0043",
           "kind": "chair",
           "subkind": null,
           "status": "confirmed",
-          "seen_count": 6,
+          "seen_count": 4,
           "center": [
-            3.369,
-            -4.48
+            3.371,
+            -4.409
           ],
           "size_lwh": [
-            0.564,
-            0.084,
-            0.6
+            0.482,
+            0.091,
+            0.734
           ],
-          "yaw_deg": -5.7,
+          "yaw_deg": -6.55,
           "claims": [
             "frl_apartment_sofa-011",
             "frl_apartment_rug_02-018"
           ]
         },
         {
-          "id": "obj-0051",
+          "id": "obj-0044",
           "kind": "other",
-          "subkind": "sofa",
+          "subkind": "plant",
           "status": "confirmed",
-          "seen_count": 2,
+          "seen_count": 3,
           "center": [
-            -2.209,
-            0.786
+            3.973,
+            -3.989
           ],
           "size_lwh": [
-            1.979,
-            0.553,
-            1.125
+            0.322,
+            0.051,
+            1.16
           ],
-          "yaw_deg": 7.05,
+          "yaw_deg": -0.11,
           "claims": [
-            "frl_apartment_bin_01-002",
-            "frl_apartment_bin_02-003",
-            "frl_apartment_shoebox_01-105"
+            "frl_apartment_wall_cabinet_01-005",
+            "frl_apartment_clock-006",
+            "frl_apartment_box-107",
+            "frl_apartment_book_01-109",
+            "frl_apartment_book_01-110",
+            "frl_apartment_book_01-111"
           ]
         }
       ],
       "center_error_m": {
-        "n": 11,
-        "mean": 0.348,
-        "median": 0.33,
-        "p90": 0.576,
-        "max": 0.596
+        "n": 14,
+        "mean": 0.337,
+        "median": 0.324,
+        "p90": 0.571,
+        "max": 0.581
       },
       "size_error_l_m": {
-        "n": 11,
-        "mean": 0.639,
-        "median": 0.366,
-        "p90": 1.246,
-        "max": 1.625
+        "n": 14,
+        "mean": 0.329,
+        "median": 0.195,
+        "p90": 1.053,
+        "max": 1.138
       },
       "size_error_w_m": {
-        "n": 11,
-        "mean": 0.009,
-        "median": 0.034,
-        "p90": 0.311,
-        "max": 0.937
+        "n": 14,
+        "mean": -0.027,
+        "median": 0.015,
+        "p90": 0.521,
+        "max": 0.942
       },
       "size_error_h_m": {
-        "n": 11,
-        "mean": 0.081,
-        "median": -0.061,
-        "p90": 0.507,
-        "max": 1.201
+        "n": 14,
+        "mean": 0.038,
+        "median": -0.054,
+        "p90": 0.648,
+        "max": 0.843
       },
       "size_abs_error_l_m": {
-        "n": 11,
-        "mean": 0.639,
-        "median": 0.366,
-        "p90": 1.246,
-        "max": 1.625
+        "n": 14,
+        "mean": 0.397,
+        "median": 0.219,
+        "p90": 1.053,
+        "max": 1.138
       },
       "size_abs_error_w_m": {
-        "n": 11,
-        "mean": 0.296,
-        "median": 0.206,
-        "p90": 0.844,
-        "max": 0.937
+        "n": 14,
+        "mean": 0.355,
+        "median": 0.333,
+        "p90": 0.72,
+        "max": 0.942
       },
       "size_abs_error_h_m": {
-        "n": 11,
-        "mean": 0.322,
-        "median": 0.172,
-        "p90": 0.703,
-        "max": 1.201
+        "n": 14,
+        "mean": 0.381,
+        "median": 0.4,
+        "p90": 0.776,
+        "max": 0.843
       },
       "yaw_error_reliable_deg": {
-        "n": 6,
-        "mean": 15.706,
-        "median": 15.566,
-        "p90": 23.322,
-        "max": 26.836
+        "n": 8,
+        "mean": 11.488,
+        "median": 7.279,
+        "p90": 25.004,
+        "max": 35.725
       },
-      "n_yaw_reliable": 6,
-      "class_correct": 7,
-      "class_total": 11,
-      "class_accuracy": 0.636,
+      "n_yaw_reliable": 8,
+      "class_correct": 9,
+      "class_total": 14,
+      "class_accuracy": 0.643,
       "confusion_matrix": {
         "cube": {
           "cube": 0,
@@ -855,328 +934,414 @@
         },
         "other": {
           "cube": 0,
-          "chair": 2,
-          "table": 2,
-          "other": 7
+          "chair": 4,
+          "table": 1,
+          "other": 9
         }
       },
       "per_object": [
         {
-          "truth_id": "frl_apartment_bin_01-002",
-          "truth_kind": "frl_apartment_bin_01",
+          "truth_id": "frl_apartment_picture_02-088",
+          "truth_kind": "frl_apartment_picture_02",
           "truth_class": "other",
-          "entry_id": "obj-0051",
-          "pred_class": "other",
-          "pred_subkind": "sofa",
-          "status": "confirmed",
-          "seen_count": 2,
-          "n_points": 182,
-          "center_error_m": 0.086,
-          "size_error_lwh_m": [
-            1.625,
-            0.311,
-            0.507
-          ],
-          "yaw_error_deg": 7.39,
-          "yaw_reliable": true,
-          "pred_center": [
-            -2.21,
-            0.79
-          ],
-          "pred_size_lwh_m": [
-            1.98,
-            0.55,
-            1.12
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_table_02-049",
-          "truth_kind": "frl_apartment_table_02",
-          "truth_class": "other",
-          "entry_id": "obj-0007",
-          "pred_class": "table",
+          "entry_id": "obj-0034",
+          "pred_class": "chair",
           "pred_subkind": null,
           "status": "confirmed",
-          "seen_count": 9,
-          "n_points": 504,
-          "center_error_m": 0.114,
+          "seen_count": 3,
+          "n_points": 22,
+          "center_error_m": 0.059,
           "size_error_lwh_m": [
-            0.203,
-            0.035,
-            -0.128
+            -0.013,
+            0.012,
+            0.487
           ],
-          "yaw_error_deg": -9.07,
+          "yaw_error_deg": -2.51,
           "yaw_reliable": true,
           "pred_center": [
-            0.85,
-            -2.46
+            -2.48,
+            1.57
           ],
           "pred_size_lwh_m": [
-            1.48,
-            0.84,
-            0.79
+            0.39,
+            0.05,
+            0.99
           ]
         },
         {
           "truth_id": "frl_apartment_bin_02-003",
           "truth_kind": "frl_apartment_bin_02",
           "truth_class": "other",
-          "entry_id": "obj-0004",
+          "entry_id": "obj-0011",
           "pred_class": "chair",
           "pred_subkind": null,
           "status": "confirmed",
-          "seen_count": 8,
-          "n_points": 88,
-          "center_error_m": 0.116,
+          "seen_count": 9,
+          "n_points": 121,
+          "center_error_m": 0.1,
           "size_error_lwh_m": [
-            0.123,
-            0.134,
-            0.057
+            -0.116,
+            0.031,
+            -0.033
           ],
-          "yaw_error_deg": 19.09,
+          "yaw_error_deg": -0.63,
           "yaw_reliable": true,
           "pred_center": [
-            -2.18,
-            0.58
+            -2.12,
+            0.48
           ],
           "pred_size_lwh_m": [
-            0.68,
-            0.45,
-            0.78
+            0.44,
+            0.35,
+            0.69
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_camera_02-061",
+          "truth_kind": "frl_apartment_camera_02",
+          "truth_class": "other",
+          "entry_id": "obj-0021",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 8,
+          "n_points": 20,
+          "center_error_m": 0.136,
+          "size_error_lwh_m": [
+            0.258,
+            0.059,
+            0.417
+          ],
+          "yaw_error_deg": -0.65,
+          "yaw_reliable": true,
+          "pred_center": [
+            0.58,
+            0.52
+          ],
+          "pred_size_lwh_m": [
+            0.44,
+            0.16,
+            0.56
           ]
         },
         {
           "truth_id": "frl_apartment_cloth_02-096",
           "truth_kind": "frl_apartment_cloth_02",
           "truth_class": "other",
-          "entry_id": "obj-0013",
+          "entry_id": "obj-0032",
           "pred_class": "other",
           "pred_subkind": "sofa",
           "status": "confirmed",
-          "seen_count": 8,
-          "n_points": 395,
-          "center_error_m": 0.17,
+          "seen_count": 5,
+          "n_points": 390,
+          "center_error_m": 0.15,
           "size_error_lwh_m": [
+            0.907,
             0.942,
-            0.937,
-            0.107
+            -0.168
           ],
-          "yaw_error_deg": 12.04,
+          "yaw_error_deg": 12.05,
           "yaw_reliable": true,
           "pred_center": [
-            -2.1,
-            2.25
+            -2.11,
+            2.28
           ],
           "pred_size_lwh_m": [
-            1.49,
+            1.45,
             0.98,
-            1.34
+            1.07
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_kitchen_utensil_05-051",
+          "truth_kind": "frl_apartment_kitchen_utensil_05",
+          "truth_class": "other",
+          "entry_id": "obj-0017",
+          "pred_class": "table",
+          "pred_subkind": null,
+          "status": "confirmed",
+          "seen_count": 8,
+          "n_points": 505,
+          "center_error_m": 0.168,
+          "size_error_lwh_m": [
+            1.116,
+            0.51,
+            0.717
+          ],
+          "yaw_error_deg": -17.67,
+          "yaw_reliable": true,
+          "pred_center": [
+            0.81,
+            -2.62
+          ],
+          "pred_size_lwh_m": [
+            1.8,
+            0.81,
+            0.85
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_wall_cabinet_01-005",
+          "truth_kind": "frl_apartment_wall_cabinet_01",
+          "truth_class": "other",
+          "entry_id": "obj-0044",
+          "pred_class": "other",
+          "pred_subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 3,
+          "n_points": 16,
+          "center_error_m": 0.199,
+          "size_error_lwh_m": [
+            -0.169,
+            -0.33,
+            -0.801
+          ],
+          "yaw_error_deg": -2.26,
+          "yaw_reliable": true,
+          "pred_center": [
+            3.97,
+            -3.99
+          ],
+          "pred_size_lwh_m": [
+            0.32,
+            0.05,
+            1.16
           ]
         },
         {
           "truth_id": "frl_apartment_indoor_plant_02-016",
           "truth_kind": "frl_apartment_indoor_plant_02",
           "truth_class": "other",
-          "entry_id": "obj-0009",
+          "entry_id": "obj-0004",
           "pred_class": "other",
-          "pred_subkind": "sofa",
+          "pred_subkind": null,
           "status": "confirmed",
-          "seen_count": 10,
-          "n_points": 276,
-          "center_error_m": 0.258,
+          "seen_count": 7,
+          "n_points": 163,
+          "center_error_m": 0.273,
           "size_error_lwh_m": [
-            0.242,
-            -0.239,
-            -0.703
+            0.05,
+            -0.334,
+            -0.657
           ],
-          "yaw_error_deg": -27.48,
+          "yaw_error_deg": 14.65,
           "yaw_reliable": false,
           "pred_center": [
-            0.54,
-            -4.3
+            0.66,
+            -4.21
           ],
           "pred_size_lwh_m": [
-            0.95,
-            0.43,
-            1.09
+            0.76,
+            0.34,
+            1.13
           ]
         },
         {
           "truth_id": "frl_apartment_bike_01-001",
           "truth_kind": "frl_apartment_bike_01",
           "truth_class": "other",
-          "entry_id": "obj-0027",
+          "entry_id": "obj-0039",
           "pred_class": "other",
           "pred_subkind": "sofa",
           "status": "confirmed",
-          "seen_count": 6,
-          "n_points": 306,
-          "center_error_m": 0.33,
+          "seen_count": 4,
+          "n_points": 302,
+          "center_error_m": 0.374,
           "size_error_lwh_m": [
-            0.366,
-            0.034,
-            -0.172
+            0.275,
+            0.017,
+            -0.134
           ],
-          "yaw_error_deg": 19.81,
+          "yaw_error_deg": 20.41,
           "yaw_reliable": true,
           "pred_center": [
-            3.87,
-            0.71
+            3.86,
+            0.66
           ],
           "pred_size_lwh_m": [
-            2.04,
-            0.56,
-            0.85
+            1.95,
+            0.55,
+            0.89
           ]
         },
         {
           "truth_id": "frl_apartment_indoor_plant_01-058",
           "truth_kind": "frl_apartment_indoor_plant_01",
           "truth_class": "other",
-          "entry_id": "obj-0019",
-          "pred_class": "other",
-          "pred_subkind": "cabinet",
+          "entry_id": "obj-0024",
+          "pred_class": "chair",
+          "pred_subkind": null,
           "status": "confirmed",
-          "seen_count": 8,
-          "n_points": 100,
-          "center_error_m": 0.509,
+          "seen_count": 7,
+          "n_points": 15,
+          "center_error_m": 0.428,
           "size_error_lwh_m": [
-            0.917,
-            -0.157,
-            -0.062
+            -0.181,
+            -0.44,
+            -0.383
           ],
-          "yaw_error_deg": -15.66,
+          "yaw_error_deg": -0.13,
           "yaw_reliable": false,
           "pred_center": [
-            3.72,
-            3.72
+            3.83,
+            4.27
           ],
           "pred_size_lwh_m": [
-            1.43,
-            0.33,
-            1.43
+            0.34,
+            0.05,
+            1.11
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_bike_02-100",
+          "truth_kind": "frl_apartment_bike_02",
+          "truth_class": "other",
+          "entry_id": "obj-0030",
+          "pred_class": "other",
+          "pred_subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 5,
+          "n_points": 1088,
+          "center_error_m": 0.555,
+          "size_error_lwh_m": [
+            0.409,
+            0.525,
+            -0.118
+          ],
+          "yaw_error_deg": -35.73,
+          "yaw_reliable": true,
+          "pred_center": [
+            0.01,
+            1.1
+          ],
+          "pred_size_lwh_m": [
+            2.08,
+            1.05,
+            0.9
           ]
         },
         {
           "truth_id": "frl_apartment_cushion_03-010",
           "truth_kind": "frl_apartment_cushion_03",
           "truth_class": "other",
-          "entry_id": "obj-0030",
+          "entry_id": "obj-0043",
           "pred_class": "chair",
           "pred_subkind": null,
           "status": "confirmed",
-          "seen_count": 6,
-          "n_points": 21,
-          "center_error_m": 0.514,
+          "seen_count": 4,
+          "n_points": 17,
+          "center_error_m": 0.556,
           "size_error_lwh_m": [
-            0.124,
-            -0.339,
-            0.34
+            0.043,
+            -0.331,
+            0.474
           ],
-          "yaw_error_deg": 6.65,
+          "yaw_error_deg": 5.81,
           "yaw_reliable": false,
           "pred_center": [
             3.37,
-            -4.48
+            -4.41
           ],
           "pred_size_lwh_m": [
-            0.56,
-            0.08,
-            0.6
+            0.48,
+            0.09,
+            0.73
           ]
         },
         {
           "truth_id": "frl_apartment_chair_04-055",
           "truth_kind": "frl_apartment_chair_04",
           "truth_class": "other",
-          "entry_id": "obj-0012",
+          "entry_id": "obj-0016",
           "pred_class": "other",
           "pred_subkind": "cabinet",
           "status": "confirmed",
           "seen_count": 8,
-          "n_points": 462,
-          "center_error_m": 0.557,
+          "n_points": 516,
+          "center_error_m": 0.558,
           "size_error_lwh_m": [
-            1.246,
-            0.206,
-            1.201
+            1.138,
+            0.204,
+            0.843
           ],
-          "yaw_error_deg": -1.01,
+          "yaw_error_deg": -0.18,
           "yaw_reliable": false,
           "pred_center": [
             -1.66,
-            -3.95
+            -3.94
           ],
           "pred_size_lwh_m": [
-            1.77,
-            0.7,
-            2.06
+            1.67,
+            0.69,
+            1.7
           ]
         },
         {
           "truth_id": "frl_apartment_beanbag-099",
           "truth_kind": "frl_apartment_beanbag",
           "truth_class": "other",
-          "entry_id": "obj-0010",
-          "pred_class": "table",
-          "pred_subkind": "sofa",
+          "entry_id": "obj-0042",
+          "pred_class": "other",
+          "pred_subkind": "trash",
           "status": "confirmed",
-          "seen_count": 9,
-          "n_points": 106,
+          "seen_count": 4,
+          "n_points": 77,
           "center_error_m": 0.576,
           "size_error_lwh_m": [
-            0.191,
-            -0.844,
-            -0.061
+            0.133,
+            -0.804,
+            -0.042
           ],
-          "yaw_error_deg": 9.41,
+          "yaw_error_deg": 13.11,
           "yaw_reliable": false,
           "pred_center": [
             3.45,
             -2.79
           ],
           "pred_size_lwh_m": [
-            1.28,
-            0.2,
-            0.73
+            1.22,
+            0.24,
+            0.75
           ]
         },
         {
-          "truth_id": "frl_apartment_chair_05-008",
-          "truth_kind": "frl_apartment_chair_05",
+          "truth_id": "frl_apartment_beanbag-098",
+          "truth_kind": "frl_apartment_beanbag",
           "truth_class": "other",
-          "entry_id": "obj-0026",
+          "entry_id": "obj-0038",
           "pred_class": "other",
           "pred_subkind": "sofa",
           "status": "confirmed",
-          "seen_count": 6,
-          "n_points": 395,
-          "center_error_m": 0.596,
+          "seen_count": 4,
+          "n_points": 370,
+          "center_error_m": 0.581,
           "size_error_lwh_m": [
-            1.05,
-            0.019,
-            -0.199
+            0.757,
+            -0.436,
+            -0.067
           ],
-          "yaw_error_deg": -26.84,
-          "yaw_reliable": true,
+          "yaw_error_deg": 42.4,
+          "yaw_reliable": false,
           "pred_center": [
-            3.52,
-            -1.02
+            3.48,
+            -1.07
           ],
           "pred_size_lwh_m": [
-            1.56,
-            0.43,
-            0.7
+            1.85,
+            0.6,
+            0.73
           ]
         }
       ]
     },
     "single_pass_reference": {
-      "n_detections": 12,
-      "n_matched": 11,
+      "n_detections": 11,
+      "n_matched": 10,
       "missed_ids": [
         "frl_apartment_basket-000",
         "frl_apartment_bin_03-004",
+        "frl_apartment_wall_cabinet_01-005",
+        "frl_apartment_clock-006",
         "frl_apartment_chair_05-008",
         "frl_apartment_chair_05-009",
         "frl_apartment_cushion_03-012",
@@ -1241,52 +1406,56 @@
         "frl_apartment_knifeblock-083",
         "frl_apartment_kitchen_utensil_08-084",
         "frl_apartment_kitchen_utensil_09-085",
-        "frl_apartment_small_appliance_02-086",
         "frl_apartment_setupbox-087",
         "frl_apartment_picture_02-088",
         "frl_apartment_umbrella-091",
         "frl_apartment_picture_01-097",
         "frl_apartment_bike_02-100",
+        "frl_apartment_shoebox_01-105",
         "frl_apartment_monitor_stand-106",
+        "frl_apartment_box-107",
         "frl_apartment_box-108",
+        "frl_apartment_book_01-109",
+        "frl_apartment_book_01-110",
+        "frl_apartment_book_01-111",
         "frl_apartment_tvstand-112"
       ],
       "center_error_m": {
-        "n": 11,
-        "mean": 0.33,
-        "median": 0.329,
-        "p90": 0.583,
-        "max": 0.592
+        "n": 10,
+        "mean": 0.361,
+        "median": 0.401,
+        "p90": 0.557,
+        "max": 0.588
       },
       "size_abs_error_l_m": {
-        "n": 11,
-        "mean": 0.588,
-        "median": 0.403,
-        "p90": 1.204,
-        "max": 1.547
+        "n": 10,
+        "mean": 0.469,
+        "median": 0.243,
+        "p90": 1.06,
+        "max": 1.195
       },
       "size_abs_error_w_m": {
-        "n": 11,
-        "mean": 0.32,
-        "median": 0.219,
-        "p90": 0.828,
-        "max": 0.852
+        "n": 10,
+        "mean": 0.394,
+        "median": 0.35,
+        "p90": 0.802,
+        "max": 0.855
       },
       "size_abs_error_h_m": {
-        "n": 11,
-        "mean": 0.474,
-        "median": 0.34,
-        "p90": 1.242,
-        "max": 1.672
+        "n": 10,
+        "mean": 0.324,
+        "median": 0.349,
+        "p90": 0.567,
+        "max": 0.792
       },
       "yaw_error_reliable_deg": {
-        "n": 4,
-        "mean": 10.268,
-        "median": 8.691,
-        "p90": 19.389,
-        "max": 22.981
+        "n": 3,
+        "mean": 11.367,
+        "median": 10.317,
+        "p90": 20.66,
+        "max": 23.245
       },
-      "class_accuracy": 0.818,
+      "class_accuracy": 0.6,
       "false_alarms": 1
     },
     "dynamics": {
@@ -1295,10 +1464,10 @@
     "persistence": {
       "schema": 1,
       "saved": "_map_roundtrip.json",
-      "entries": 22,
-      "reloaded_entries": 22,
+      "entries": 29,
+      "reloaded_entries": 29,
       "ids_match": true,
-      "max_center_diff_m": 0.000559
+      "max_center_diff_m": 0.000677
     },
     "elapsed_s": 0.3
   },
@@ -1307,168 +1476,168 @@
     "sensor_updates": [
       {
         "frame": 0,
-        "detections": 6,
-        "entries": 6,
+        "detections": 3,
+        "entries": 3,
         "confirmed": 0,
         "new_ids": [
           "obj-0001",
           "obj-0002",
-          "obj-0003",
-          "obj-0004",
-          "obj-0005",
-          "obj-0006"
+          "obj-0003"
         ],
         "removed_ids": []
       },
       {
         "frame": 1,
-        "detections": 6,
-        "entries": 8,
-        "confirmed": 4,
+        "detections": 5,
+        "entries": 6,
+        "confirmed": 2,
         "new_ids": [
-          "obj-0007",
-          "obj-0008",
-          "obj-0009",
-          "obj-0010",
-          "obj-0011"
+          "obj-0004",
+          "obj-0005",
+          "obj-0006",
+          "obj-0007"
         ],
         "removed_ids": [
-          "obj-0007",
-          "obj-0008",
-          "obj-0009"
+          "obj-0006"
         ]
       },
       {
         "frame": 2,
-        "detections": 13,
-        "entries": 13,
-        "confirmed": 7,
+        "detections": 9,
+        "entries": 11,
+        "confirmed": 5,
         "new_ids": [
-          "obj-0012",
+          "obj-0008",
+          "obj-0009",
+          "obj-0010",
+          "obj-0011",
+          "obj-0012"
+        ],
+        "removed_ids": []
+      },
+      {
+        "frame": 3,
+        "detections": 12,
+        "entries": 12,
+        "confirmed": 11,
+        "new_ids": [
           "obj-0013",
           "obj-0014",
+          "obj-0015"
+        ],
+        "removed_ids": [
           "obj-0015",
+          "obj-0014"
+        ]
+      },
+      {
+        "frame": 4,
+        "detections": 15,
+        "entries": 16,
+        "confirmed": 10,
+        "new_ids": [
           "obj-0016",
           "obj-0017",
           "obj-0018",
           "obj-0019",
-          "obj-0020"
-        ],
-        "removed_ids": [
-          "obj-0012",
-          "obj-0019",
-          "obj-0016",
-          "obj-0020"
-        ]
-      },
-      {
-        "frame": 3,
-        "detections": 13,
-        "entries": 13,
-        "confirmed": 11,
-        "new_ids": [
+          "obj-0020",
           "obj-0021",
           "obj-0022",
           "obj-0023"
         ],
         "removed_ids": [
           "obj-0022",
-          "obj-0023",
+          "obj-0016",
+          "obj-0019",
           "obj-0021"
         ]
       },
       {
-        "frame": 4,
-        "detections": 14,
-        "entries": 16,
-        "confirmed": 11,
+        "frame": 5,
+        "detections": 16,
+        "entries": 17,
+        "confirmed": 14,
         "new_ids": [
           "obj-0024",
           "obj-0025",
           "obj-0026",
           "obj-0027",
           "obj-0028",
-          "obj-0029"
+          "obj-0029",
+          "obj-0030",
+          "obj-0031"
         ],
         "removed_ids": [
-          "obj-0027",
+          "obj-0030",
+          "obj-0002",
+          "obj-0025",
+          "obj-0024",
           "obj-0028",
-          "obj-0024"
-        ]
-      },
-      {
-        "frame": 5,
-        "detections": 11,
-        "entries": 16,
-        "confirmed": 13,
-        "new_ids": [
-          "obj-0030",
-          "obj-0031",
-          "obj-0032",
-          "obj-0033"
-        ],
-        "removed_ids": [
-          "obj-0032",
-          "obj-0030",
-          "obj-0031",
-          "obj-0029"
+          "obj-0029",
+          "obj-0026"
         ]
       },
       {
         "frame": 6,
-        "detections": 15,
-        "entries": 19,
-        "confirmed": 14,
+        "detections": 17,
+        "entries": 17,
+        "confirmed": 15,
         "new_ids": [
+          "obj-0032",
+          "obj-0033",
           "obj-0034",
           "obj-0035",
           "obj-0036",
           "obj-0037",
           "obj-0038",
           "obj-0039",
-          "obj-0040",
-          "obj-0041",
-          "obj-0042",
-          "obj-0043"
+          "obj-0040"
         ],
         "removed_ids": [
-          "obj-0039",
-          "obj-0042",
-          "obj-0043",
-          "obj-0037",
-          "obj-0038",
+          "obj-0040",
+          "obj-0033",
           "obj-0036",
-          "obj-0040"
+          "obj-0039",
+          "obj-0038",
+          "obj-0011",
+          "obj-0034",
+          "obj-0035",
+          "obj-0032"
         ]
       },
       {
         "frame": 7,
-        "detections": 12,
-        "entries": 19,
-        "confirmed": 13,
+        "detections": 16,
+        "entries": 17,
+        "confirmed": 14,
         "new_ids": [
+          "obj-0041",
+          "obj-0042",
+          "obj-0043",
           "obj-0044",
           "obj-0045",
           "obj-0046",
           "obj-0047",
-          "obj-0048",
-          "obj-0049"
+          "obj-0048"
         ],
         "removed_ids": [
-          "obj-0046",
           "obj-0048",
-          "obj-0049",
+          "obj-0031",
+          "obj-0042",
           "obj-0044",
-          "obj-0045",
-          "obj-0047"
+          "obj-0047",
+          "obj-0041",
+          "obj-0046",
+          "obj-0043"
         ]
       },
       {
         "frame": 8,
-        "detections": 11,
-        "entries": 21,
-        "confirmed": 11,
+        "detections": 16,
+        "entries": 17,
+        "confirmed": 14,
         "new_ids": [
+          "obj-0049",
           "obj-0050",
           "obj-0051",
           "obj-0052",
@@ -1476,15 +1645,18 @@
           "obj-0054"
         ],
         "removed_ids": [
-          "obj-0051",
+          "obj-0049",
+          "obj-0050",
+          "obj-0053",
           "obj-0054",
-          "obj-0050"
+          "obj-0052",
+          "obj-0051"
         ]
       },
       {
         "frame": 9,
-        "detections": 13,
-        "entries": 23,
+        "detections": 14,
+        "entries": 18,
         "confirmed": 13,
         "new_ids": [
           "obj-0055",
@@ -1492,25 +1664,24 @@
           "obj-0057",
           "obj-0058",
           "obj-0059",
-          "obj-0060",
-          "obj-0061"
+          "obj-0060"
         ],
         "removed_ids": [
+          "obj-0055",
           "obj-0057",
-          "obj-0060",
-          "obj-0056",
+          "obj-0059",
           "obj-0058",
-          "obj-0055"
+          "obj-0056"
         ]
       }
     ],
     "map": {
       "entries_total": 13,
       "entries_confirmed": 13,
-      "entries_tentative": 5,
-      "entries_stale": 5,
+      "entries_tentative": 1,
+      "entries_stale": 4,
       "truth_observed": 7,
-      "truth_with_entry": 4,
+      "truth_with_entry": 3,
       "missed_ids": [
         "frl_apartment_basket-000",
         "frl_apartment_bike_01-001",
@@ -1566,585 +1737,7 @@
         "frl_apartment_kitchen_utensil_05-051",
         "frl_apartment_pan_01-052",
         "frl_apartment_kitchen_utensil_01-053",
-        "frl_apartment_chair_04-055",
-        "frl_apartment_chair_04-056",
-        "frl_apartment_indoor_plant_01-058",
-        "frl_apartment_table_01-059",
-        "frl_apartment_monitor-060",
-        "frl_apartment_camera_02-061",
-        "frl_apartment_plate_01-062",
-        "frl_apartment_cup_03-063",
-        "frl_apartment_cup_01-064",
-        "frl_apartment_plate_02-065",
-        "frl_apartment_bowl_06-066",
-        "frl_apartment_cup_02-067",
-        "frl_apartment_sponge_dish-068",
-        "frl_apartment_kitchen_utensil_02-069",
-        "frl_apartment_small_appliance_01-070",
-        "frl_apartment_kitchen_utensil_04-071",
-        "frl_apartment_kitchen_utensil_03-072",
-        "frl_apartment_kitchen_utensil_03-073",
-        "frl_apartment_kitchen_utensil_03-074",
-        "frl_apartment_kitchen_utensil_03-075",
-        "frl_apartment_kitchen_utensil_03-076",
-        "frl_apartment_kitchen_utensil_03-077",
-        "frl_apartment_kitchen_utensil_03-078",
-        "frl_apartment_kitchen_utensil_03-079",
-        "frl_apartment_kitchen_utensil_06-080",
-        "frl_apartment_choppingboard_02-081",
-        "frl_apartment_picture_03-082",
-        "frl_apartment_knifeblock-083",
-        "frl_apartment_kitchen_utensil_08-084",
-        "frl_apartment_kitchen_utensil_09-085",
-        "frl_apartment_small_appliance_02-086",
-        "frl_apartment_setupbox-087",
-        "frl_apartment_picture_02-088",
-        "frl_apartment_handbag-089",
-        "frl_apartment_rack_01-090",
-        "frl_apartment_umbrella-091",
-        "frl_apartment_shoe_01-092",
-        "frl_apartment_shoe_02-093",
-        "frl_apartment_shoe_03-094",
-        "frl_apartment_shoe_04-095",
-        "frl_apartment_cloth_02-096",
-        "frl_apartment_beanbag-098",
-        "frl_apartment_beanbag-099",
-        "frl_apartment_bike_02-100",
-        "frl_apartment_lamp_02-101",
-        "frl_apartment_cloth_01-103",
-        "frl_apartment_cloth_03-104",
-        "frl_apartment_shoebox_01-105",
-        "frl_apartment_monitor_stand-106",
-        "frl_apartment_box-107",
-        "frl_apartment_box-108",
-        "frl_apartment_book_01-109",
-        "frl_apartment_book_01-110",
-        "frl_apartment_book_01-111",
-        "frl_apartment_tvstand-112"
-      ],
-      "duplicate_truth_ids": [
-        "frl_apartment_rug_01-017"
-      ],
-      "duplicate_entry_rate": 0.143,
-      "extra_entries": 1,
-      "wrong_merge_entry_ids": [
-        "obj-0052"
-      ],
-      "wrong_merge_rate": 0.077,
-      "unmatched_entry_ids": [
-        "obj-0001",
-        "obj-0005",
-        "obj-0011",
-        "obj-0013",
-        "obj-0014",
-        "obj-0017",
-        "obj-0025",
-        "obj-0026",
-        "obj-0033",
-        "obj-0041"
-      ],
-      "unmatched_entry_rate": 0.769,
-      "entries": [
-        {
-          "id": "obj-0001",
-          "kind": "other",
-          "subkind": "sofa",
-          "status": "confirmed",
-          "seen_count": 6,
-          "center": [
-            -1.538,
-            0.715
-          ],
-          "size_lwh": [
-            1.871,
-            0.543,
-            0.739
-          ],
-          "yaw_deg": -24.83,
-          "claims": []
-        },
-        {
-          "id": "obj-0002",
-          "kind": "table",
-          "subkind": null,
-          "status": "confirmed",
-          "seen_count": 10,
-          "center": [
-            -1.232,
-            -1.637
-          ],
-          "size_lwh": [
-            1.263,
-            0.818,
-            0.78
-          ],
-          "yaw_deg": -50.61,
-          "claims": [
-            "frl_apartment_mat-057"
-          ]
-        },
-        {
-          "id": "obj-0005",
-          "kind": "other",
-          "subkind": "plant",
-          "status": "confirmed",
-          "seen_count": 10,
-          "center": [
-            -3.501,
-            3.092
-          ],
-          "size_lwh": [
-            1.266,
-            0.766,
-            1.161
-          ],
-          "yaw_deg": 11.79,
-          "claims": []
-        },
-        {
-          "id": "obj-0010",
-          "kind": "other",
-          "subkind": "trash",
-          "status": "confirmed",
-          "seen_count": 13,
-          "center": [
-            1.077,
-            -3.366
-          ],
-          "size_lwh": [
-            0.857,
-            0.184,
-            0.73
-          ],
-          "yaw_deg": -18.55,
-          "claims": [
-            "frl_apartment_rug_01-017"
-          ]
-        },
-        {
-          "id": "obj-0011",
-          "kind": "other",
-          "subkind": "plant",
-          "status": "confirmed",
-          "seen_count": 9,
-          "center": [
-            1.597,
-            -3.71
-          ],
-          "size_lwh": [
-            0.562,
-            0.179,
-            1.303
-          ],
-          "yaw_deg": 10.84,
-          "claims": []
-        },
-        {
-          "id": "obj-0013",
-          "kind": "other",
-          "subkind": "cabinet",
-          "status": "confirmed",
-          "seen_count": 8,
-          "center": [
-            -3.872,
-            -2.845
-          ],
-          "size_lwh": [
-            1.63,
-            0.734,
-            1.778
-          ],
-          "yaw_deg": -11.42,
-          "claims": []
-        },
-        {
-          "id": "obj-0014",
-          "kind": "table",
-          "subkind": null,
-          "status": "confirmed",
-          "seen_count": 14,
-          "center": [
-            -0.776,
-            4.308
-          ],
-          "size_lwh": [
-            1.515,
-            0.161,
-            0.736
-          ],
-          "yaw_deg": -11.59,
-          "claims": []
-        },
-        {
-          "id": "obj-0017",
-          "kind": "chair",
-          "subkind": null,
-          "status": "confirmed",
-          "seen_count": 8,
-          "center": [
-            -3.695,
-            1.705
-          ],
-          "size_lwh": [
-            0.626,
-            0.57,
-            0.778
-          ],
-          "yaw_deg": -9.83,
-          "claims": []
-        },
-        {
-          "id": "obj-0025",
-          "kind": "other",
-          "subkind": "sofa",
-          "status": "confirmed",
-          "seen_count": 4,
-          "center": [
-            2.13,
-            0.589
-          ],
-          "size_lwh": [
-            2.166,
-            0.53,
-            0.804
-          ],
-          "yaw_deg": -9.43,
-          "claims": []
-        },
-        {
-          "id": "obj-0026",
-          "kind": "other",
-          "subkind": "sofa",
-          "status": "confirmed",
-          "seen_count": 4,
-          "center": [
-            1.703,
-            -0.722
-          ],
-          "size_lwh": [
-            1.383,
-            0.397,
-            0.7
-          ],
-          "yaw_deg": -40.73,
-          "claims": []
-        },
-        {
-          "id": "obj-0033",
-          "kind": "cube",
-          "subkind": null,
-          "status": "confirmed",
-          "seen_count": 5,
-          "center": [
-            -1.013,
-            2.778
-          ],
-          "size_lwh": [
-            0.177,
-            0.176,
-            0.1
-          ],
-          "yaw_deg": -54.01,
-          "claims": []
-        },
-        {
-          "id": "obj-0041",
-          "kind": "other",
-          "subkind": "cabinet",
-          "status": "confirmed",
-          "seen_count": 4,
-          "center": [
-            2.554,
-            3.722
-          ],
-          "size_lwh": [
-            1.53,
-            0.172,
-            1.301
-          ],
-          "yaw_deg": -16.22,
-          "claims": []
-        },
-        {
-          "id": "obj-0052",
-          "kind": "other",
-          "subkind": "sofa",
-          "status": "confirmed",
-          "seen_count": 2,
-          "center": [
-            1.273,
-            -2.495
-          ],
-          "size_lwh": [
-            1.344,
-            0.301,
-            0.75
-          ],
-          "yaw_deg": -22.17,
-          "claims": [
-            "frl_apartment_rug_01-017",
-            "frl_apartment_table_02-049",
-            "frl_apartment_kitchen_utensil_05-051",
-            "frl_apartment_kitchen_utensil_01-053",
-            "frl_apartment_choppingboard_02-054",
-            "frl_apartment_lamp_02-102"
-          ]
-        }
-      ],
-      "center_error_m": {
-        "n": 4,
-        "mean": 0.463,
-        "median": 0.505,
-        "p90": 0.683,
-        "max": 0.686
-      },
-      "size_error_l_m": {
-        "n": 4,
-        "mean": 0.418,
-        "median": 0.411,
-        "p90": 0.924,
-        "max": 1.104
-      },
-      "size_error_w_m": {
-        "n": 4,
-        "mean": 0.086,
-        "median": 0.102,
-        "p90": 0.202,
-        "max": 0.229
-      },
-      "size_error_h_m": {
-        "n": 4,
-        "mean": 0.36,
-        "median": 0.56,
-        "p90": 0.752,
-        "max": 0.768
-      },
-      "size_abs_error_l_m": {
-        "n": 4,
-        "mean": 0.545,
-        "median": 0.411,
-        "p90": 0.924,
-        "max": 1.104
-      },
-      "size_abs_error_w_m": {
-        "n": 4,
-        "mean": 0.13,
-        "median": 0.112,
-        "p90": 0.202,
-        "max": 0.229
-      },
-      "size_abs_error_h_m": {
-        "n": 4,
-        "mean": 0.584,
-        "median": 0.581,
-        "p90": 0.752,
-        "max": 0.768
-      },
-      "yaw_error_reliable_deg": {
-        "n": 3,
-        "mean": 31.656,
-        "median": 37.257,
-        "p90": 38.964,
-        "max": 39.39
-      },
-      "n_yaw_reliable": 3,
-      "class_correct": 2,
-      "class_total": 4,
-      "class_accuracy": 0.5,
-      "confusion_matrix": {
-        "cube": {
-          "cube": 0,
-          "chair": 0,
-          "table": 0,
-          "other": 0
-        },
-        "chair": {
-          "cube": 0,
-          "chair": 0,
-          "table": 0,
-          "other": 0
-        },
-        "table": {
-          "cube": 0,
-          "chair": 0,
-          "table": 0,
-          "other": 0
-        },
-        "other": {
-          "cube": 1,
-          "chair": 0,
-          "table": 1,
-          "other": 2
-        }
-      },
-      "per_object": [
-        {
-          "truth_id": "frl_apartment_lamp_02-102",
-          "truth_kind": "frl_apartment_lamp_02",
-          "truth_class": "other",
-          "entry_id": "obj-0052",
-          "pred_class": "other",
-          "pred_subkind": "sofa",
-          "status": "confirmed",
-          "seen_count": 2,
-          "n_points": 111,
-          "center_error_m": 0.154,
-          "size_error_lwh_m": [
-            1.104,
-            0.066,
-            0.404
-          ],
-          "yaw_error_deg": -22.17,
-          "yaw_reliable": false,
-          "pred_center": [
-            1.27,
-            -2.49
-          ],
-          "pred_size_lwh_m": [
-            1.34,
-            0.3,
-            0.75
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_mat-057",
-          "truth_kind": "frl_apartment_mat",
-          "truth_class": "other",
-          "entry_id": "obj-0002",
-          "pred_class": "table",
-          "pred_subkind": null,
-          "status": "confirmed",
-          "seen_count": 10,
-          "n_points": 560,
-          "center_error_m": 0.335,
-          "size_error_lwh_m": [
-            0.32,
-            0.229,
-            0.768
-          ],
-          "yaw_error_deg": 39.39,
-          "yaw_reliable": true,
-          "pred_center": [
-            -1.23,
-            -1.64
-          ],
-          "pred_size_lwh_m": [
-            1.26,
-            0.82,
-            0.78
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_picture_01-097",
-          "truth_kind": "frl_apartment_picture_01",
-          "truth_class": "other",
-          "entry_id": "obj-0033",
-          "pred_class": "cube",
-          "pred_subkind": null,
-          "status": "confirmed",
-          "seen_count": 5,
-          "n_points": 30,
-          "center_error_m": 0.676,
-          "size_error_lwh_m": [
-            -0.253,
-            0.137,
-            -0.447
-          ],
-          "yaw_error_deg": 37.26,
-          "yaw_reliable": true,
-          "pred_center": [
-            -1.01,
-            2.78
-          ],
-          "pred_size_lwh_m": [
-            0.18,
-            0.18,
-            0.1
-          ]
-        },
-        {
-          "truth_id": "frl_apartment_choppingboard_02-054",
-          "truth_kind": "frl_apartment_choppingboard_02",
-          "truth_class": "other",
-          "entry_id": "obj-0010",
-          "pred_class": "other",
-          "pred_subkind": "trash",
-          "status": "confirmed",
-          "seen_count": 13,
-          "n_points": 73,
-          "center_error_m": 0.686,
-          "size_error_lwh_m": [
-            0.503,
-            -0.088,
-            0.716
-          ],
-          "yaw_error_deg": 18.32,
-          "yaw_reliable": true,
-          "pred_center": [
-            1.08,
-            -3.37
-          ],
-          "pred_size_lwh_m": [
-            0.86,
-            0.18,
-            0.73
-          ]
-        }
-      ]
-    },
-    "single_pass_reference": {
-      "n_detections": 13,
-      "n_matched": 4,
-      "missed_ids": [
-        "frl_apartment_basket-000",
-        "frl_apartment_bike_01-001",
-        "frl_apartment_bin_01-002",
-        "frl_apartment_bin_02-003",
-        "frl_apartment_bin_03-004",
-        "frl_apartment_wall_cabinet_01-005",
-        "frl_apartment_clock-006",
-        "frl_apartment_stool_02-007",
-        "frl_apartment_chair_05-008",
-        "frl_apartment_chair_05-009",
-        "frl_apartment_cushion_03-010",
-        "frl_apartment_sofa-011",
-        "frl_apartment_cushion_03-012",
-        "frl_apartment_cushion_03-013",
-        "frl_apartment_table_04-014",
-        "frl_apartment_indoor_plant_02-015",
-        "frl_apartment_table_03-019",
-        "frl_apartment_cushion_01-020",
-        "frl_apartment_chair_01-021",
-        "frl_apartment_chair_01-022",
-        "frl_apartment_towel-023",
-        "frl_apartment_lamp_01-024",
-        "frl_apartment_stool_02-025",
-        "frl_apartment_remote-control_01-026",
-        "frl_apartment_remote-control_01-027",
-        "frl_apartment_tv_object-028",
-        "frl_apartment_tv_screen-029",
-        "frl_apartment_wall_cabinet_02-030",
-        "frl_apartment_picture_04-031",
-        "frl_apartment_book_02-032",
-        "frl_apartment_book_03-033",
-        "frl_apartment_book_04-034",
-        "frl_apartment_book_06-035",
-        "frl_apartment_book_05-036",
-        "frl_apartment_book_01-037",
-        "frl_apartment_book_05-038",
-        "frl_apartment_book_01-039",
-        "frl_apartment_book_01-040",
-        "frl_apartment_book_01-041",
-        "frl_apartment_book_05-042",
-        "frl_apartment_book_02-043",
-        "frl_apartment_book_06-044",
-        "frl_apartment_book_04-045",
-        "frl_apartment_book_04-046",
-        "frl_apartment_book_03-047",
-        "frl_apartment_book_03-048",
-        "frl_apartment_bowl_07-050",
-        "frl_apartment_pan_01-052",
-        "frl_apartment_chair_04-055",
+        "frl_apartment_choppingboard_02-054",
         "frl_apartment_chair_04-056",
         "frl_apartment_indoor_plant_01-058",
         "frl_apartment_table_01-059",
@@ -2188,6 +1781,7 @@
         "frl_apartment_picture_01-097",
         "frl_apartment_beanbag-098",
         "frl_apartment_beanbag-099",
+        "frl_apartment_bike_02-100",
         "frl_apartment_lamp_02-101",
         "frl_apartment_cloth_01-103",
         "frl_apartment_cloth_03-104",
@@ -2200,43 +1794,594 @@
         "frl_apartment_book_01-111",
         "frl_apartment_tvstand-112"
       ],
+      "duplicate_truth_ids": [
+        "frl_apartment_rug_01-017"
+      ],
+      "duplicate_entry_rate": 0.143,
+      "extra_entries": 1,
+      "wrong_merge_entry_ids": [
+        "obj-0020"
+      ],
+      "wrong_merge_rate": 0.077,
+      "unmatched_entry_ids": [
+        "obj-0007",
+        "obj-0008",
+        "obj-0009",
+        "obj-0010",
+        "obj-0018",
+        "obj-0023",
+        "obj-0027",
+        "obj-0037",
+        "obj-0045"
+      ],
+      "unmatched_entry_rate": 0.692,
+      "entries": [
+        {
+          "id": "obj-0004",
+          "kind": "table",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 10,
+          "center": [
+            -1.361,
+            -1.672
+          ],
+          "size_lwh": [
+            1.28,
+            0.798,
+            0.766
+          ],
+          "yaw_deg": -52.91,
+          "claims": [
+            "frl_apartment_mat-057"
+          ]
+        },
+        {
+          "id": "obj-0005",
+          "kind": "other",
+          "subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 9,
+          "center": [
+            -2.219,
+            -3.736
+          ],
+          "size_lwh": [
+            1.404,
+            0.647,
+            1.128
+          ],
+          "yaw_deg": -43.39,
+          "claims": [
+            "frl_apartment_chair_04-055"
+          ]
+        },
+        {
+          "id": "obj-0007",
+          "kind": "chair",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 9,
+          "center": [
+            -3.595,
+            1.656
+          ],
+          "size_lwh": [
+            0.475,
+            0.272,
+            0.631
+          ],
+          "yaw_deg": -36.71,
+          "claims": []
+        },
+        {
+          "id": "obj-0008",
+          "kind": "other",
+          "subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 14,
+          "center": [
+            -4.127,
+            -2.817
+          ],
+          "size_lwh": [
+            1.491,
+            0.418,
+            1.33
+          ],
+          "yaw_deg": -28.98,
+          "claims": []
+        },
+        {
+          "id": "obj-0009",
+          "kind": "table",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 20,
+          "center": [
+            -0.305,
+            4.187
+          ],
+          "size_lwh": [
+            1.206,
+            0.177,
+            0.678
+          ],
+          "yaw_deg": -15.93,
+          "claims": []
+        },
+        {
+          "id": "obj-0010",
+          "kind": "other",
+          "subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 8,
+          "center": [
+            -3.278,
+            3.725
+          ],
+          "size_lwh": [
+            1.084,
+            0.505,
+            0.842
+          ],
+          "yaw_deg": -24.74,
+          "claims": []
+        },
+        {
+          "id": "obj-0017",
+          "kind": "other",
+          "subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 6,
+          "center": [
+            1.563,
+            -0.87
+          ],
+          "size_lwh": [
+            1.293,
+            0.377,
+            0.7
+          ],
+          "yaw_deg": -41.23,
+          "claims": [
+            "frl_apartment_rug_01-017"
+          ]
+        },
+        {
+          "id": "obj-0018",
+          "kind": "other",
+          "subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 6,
+          "center": [
+            2.102,
+            0.47
+          ],
+          "size_lwh": [
+            1.864,
+            0.39,
+            0.794
+          ],
+          "yaw_deg": -11.66,
+          "claims": []
+        },
+        {
+          "id": "obj-0020",
+          "kind": "table",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 6,
+          "center": [
+            1.115,
+            -2.628
+          ],
+          "size_lwh": [
+            0.966,
+            0.172,
+            0.75
+          ],
+          "yaw_deg": -27.43,
+          "claims": [
+            "frl_apartment_rug_01-017",
+            "frl_apartment_kitchen_utensil_05-051",
+            "frl_apartment_kitchen_utensil_01-053",
+            "frl_apartment_choppingboard_02-054",
+            "frl_apartment_lamp_02-102"
+          ]
+        },
+        {
+          "id": "obj-0023",
+          "kind": "table",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 3,
+          "center": [
+            1.715,
+            2.689
+          ],
+          "size_lwh": [
+            1.294,
+            0.05,
+            1.142
+          ],
+          "yaw_deg": -11.36,
+          "claims": []
+        },
+        {
+          "id": "obj-0027",
+          "kind": "other",
+          "subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 4,
+          "center": [
+            -3.465,
+            3.015
+          ],
+          "size_lwh": [
+            1.141,
+            0.47,
+            1.092
+          ],
+          "yaw_deg": -54.25,
+          "claims": []
+        },
+        {
+          "id": "obj-0037",
+          "kind": "other",
+          "subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 4,
+          "center": [
+            2.545,
+            3.662
+          ],
+          "size_lwh": [
+            1.615,
+            0.344,
+            1.122
+          ],
+          "yaw_deg": -13.78,
+          "claims": []
+        },
+        {
+          "id": "obj-0045",
+          "kind": "other",
+          "subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 3,
+          "center": [
+            -2.954,
+            -6.455
+          ],
+          "size_lwh": [
+            1.568,
+            0.174,
+            1.776
+          ],
+          "yaw_deg": -11.4,
+          "claims": []
+        }
+      ],
       "center_error_m": {
-        "n": 4,
-        "mean": 0.377,
-        "median": 0.343,
-        "p90": 0.593,
-        "max": 0.676
+        "n": 3,
+        "mean": 0.136,
+        "median": 0.115,
+        "p90": 0.211,
+        "max": 0.234
+      },
+      "size_error_l_m": {
+        "n": 3,
+        "mean": 0.646,
+        "median": 0.726,
+        "p90": 0.846,
+        "max": 0.876
+      },
+      "size_error_w_m": {
+        "n": 3,
+        "mean": 0.102,
+        "median": 0.157,
+        "p90": 0.199,
+        "max": 0.21
+      },
+      "size_error_h_m": {
+        "n": 3,
+        "mean": 0.476,
+        "median": 0.404,
+        "p90": 0.683,
+        "max": 0.753
       },
       "size_abs_error_l_m": {
-        "n": 4,
-        "mean": 0.445,
-        "median": 0.283,
-        "p90": 0.868,
-        "max": 1.106
+        "n": 3,
+        "mean": 0.646,
+        "median": 0.726,
+        "p90": 0.846,
+        "max": 0.876
       },
       "size_abs_error_w_m": {
-        "n": 4,
-        "mean": 0.264,
-        "median": 0.225,
-        "p90": 0.458,
-        "max": 0.52
+        "n": 3,
+        "mean": 0.143,
+        "median": 0.157,
+        "p90": 0.199,
+        "max": 0.21
       },
       "size_abs_error_h_m": {
-        "n": 4,
-        "mean": 0.693,
-        "median": 0.642,
-        "p90": 1.011,
-        "max": 1.085
+        "n": 3,
+        "mean": 0.476,
+        "median": 0.404,
+        "p90": 0.683,
+        "max": 0.753
+      },
+      "yaw_error_reliable_deg": {
+        "n": 1,
+        "mean": 37.085,
+        "median": 37.085,
+        "p90": 37.085,
+        "max": 37.085
+      },
+      "n_yaw_reliable": 1,
+      "class_correct": 1,
+      "class_total": 3,
+      "class_accuracy": 0.333,
+      "confusion_matrix": {
+        "cube": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 0
+        },
+        "chair": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 0
+        },
+        "table": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 0
+        },
+        "other": {
+          "cube": 0,
+          "chair": 0,
+          "table": 2,
+          "other": 1
+        }
+      },
+      "per_object": [
+        {
+          "truth_id": "frl_apartment_lamp_02-102",
+          "truth_kind": "frl_apartment_lamp_02",
+          "truth_class": "other",
+          "entry_id": "obj-0020",
+          "pred_class": "table",
+          "pred_subkind": null,
+          "status": "confirmed",
+          "seen_count": 6,
+          "n_points": 42,
+          "center_error_m": 0.058,
+          "size_error_lwh_m": [
+            0.726,
+            -0.062,
+            0.404
+          ],
+          "yaw_error_deg": -27.43,
+          "yaw_reliable": false,
+          "pred_center": [
+            1.11,
+            -2.63
+          ],
+          "pred_size_lwh_m": [
+            0.97,
+            0.17,
+            0.75
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_chair_04-055",
+          "truth_kind": "frl_apartment_chair_04",
+          "truth_class": "other",
+          "entry_id": "obj-0005",
+          "pred_class": "other",
+          "pred_subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 9,
+          "n_points": 155,
+          "center_error_m": 0.115,
+          "size_error_lwh_m": [
+            0.876,
+            0.157,
+            0.27
+          ],
+          "yaw_error_deg": -43.39,
+          "yaw_reliable": false,
+          "pred_center": [
+            -2.22,
+            -3.74
+          ],
+          "pred_size_lwh_m": [
+            1.4,
+            0.65,
+            1.13
+          ]
+        },
+        {
+          "truth_id": "frl_apartment_mat-057",
+          "truth_kind": "frl_apartment_mat",
+          "truth_class": "other",
+          "entry_id": "obj-0004",
+          "pred_class": "table",
+          "pred_subkind": null,
+          "status": "confirmed",
+          "seen_count": 10,
+          "n_points": 296,
+          "center_error_m": 0.234,
+          "size_error_lwh_m": [
+            0.337,
+            0.21,
+            0.753
+          ],
+          "yaw_error_deg": 37.09,
+          "yaw_reliable": true,
+          "pred_center": [
+            -1.36,
+            -1.67
+          ],
+          "pred_size_lwh_m": [
+            1.28,
+            0.8,
+            0.77
+          ]
+        }
+      ]
+    },
+    "single_pass_reference": {
+      "n_detections": 14,
+      "n_matched": 3,
+      "missed_ids": [
+        "frl_apartment_basket-000",
+        "frl_apartment_bike_01-001",
+        "frl_apartment_bin_01-002",
+        "frl_apartment_bin_02-003",
+        "frl_apartment_bin_03-004",
+        "frl_apartment_wall_cabinet_01-005",
+        "frl_apartment_clock-006",
+        "frl_apartment_stool_02-007",
+        "frl_apartment_chair_05-008",
+        "frl_apartment_chair_05-009",
+        "frl_apartment_cushion_03-010",
+        "frl_apartment_sofa-011",
+        "frl_apartment_cushion_03-012",
+        "frl_apartment_cushion_03-013",
+        "frl_apartment_table_04-014",
+        "frl_apartment_indoor_plant_02-015",
+        "frl_apartment_indoor_plant_02-016",
+        "frl_apartment_rug_02-018",
+        "frl_apartment_table_03-019",
+        "frl_apartment_cushion_01-020",
+        "frl_apartment_chair_01-021",
+        "frl_apartment_chair_01-022",
+        "frl_apartment_towel-023",
+        "frl_apartment_lamp_01-024",
+        "frl_apartment_stool_02-025",
+        "frl_apartment_remote-control_01-026",
+        "frl_apartment_remote-control_01-027",
+        "frl_apartment_tv_object-028",
+        "frl_apartment_tv_screen-029",
+        "frl_apartment_wall_cabinet_02-030",
+        "frl_apartment_picture_04-031",
+        "frl_apartment_book_02-032",
+        "frl_apartment_book_03-033",
+        "frl_apartment_book_04-034",
+        "frl_apartment_book_06-035",
+        "frl_apartment_book_05-036",
+        "frl_apartment_book_01-037",
+        "frl_apartment_book_05-038",
+        "frl_apartment_book_01-039",
+        "frl_apartment_book_01-040",
+        "frl_apartment_book_01-041",
+        "frl_apartment_book_05-042",
+        "frl_apartment_book_02-043",
+        "frl_apartment_book_06-044",
+        "frl_apartment_book_04-045",
+        "frl_apartment_book_04-046",
+        "frl_apartment_book_03-047",
+        "frl_apartment_book_03-048",
+        "frl_apartment_bowl_07-050",
+        "frl_apartment_pan_01-052",
+        "frl_apartment_chair_04-056",
+        "frl_apartment_indoor_plant_01-058",
+        "frl_apartment_table_01-059",
+        "frl_apartment_monitor-060",
+        "frl_apartment_camera_02-061",
+        "frl_apartment_plate_01-062",
+        "frl_apartment_cup_03-063",
+        "frl_apartment_cup_01-064",
+        "frl_apartment_plate_02-065",
+        "frl_apartment_bowl_06-066",
+        "frl_apartment_cup_02-067",
+        "frl_apartment_sponge_dish-068",
+        "frl_apartment_kitchen_utensil_02-069",
+        "frl_apartment_small_appliance_01-070",
+        "frl_apartment_kitchen_utensil_04-071",
+        "frl_apartment_kitchen_utensil_03-072",
+        "frl_apartment_kitchen_utensil_03-073",
+        "frl_apartment_kitchen_utensil_03-074",
+        "frl_apartment_kitchen_utensil_03-075",
+        "frl_apartment_kitchen_utensil_03-076",
+        "frl_apartment_kitchen_utensil_03-077",
+        "frl_apartment_kitchen_utensil_03-078",
+        "frl_apartment_kitchen_utensil_03-079",
+        "frl_apartment_kitchen_utensil_06-080",
+        "frl_apartment_choppingboard_02-081",
+        "frl_apartment_picture_03-082",
+        "frl_apartment_knifeblock-083",
+        "frl_apartment_kitchen_utensil_08-084",
+        "frl_apartment_kitchen_utensil_09-085",
+        "frl_apartment_small_appliance_02-086",
+        "frl_apartment_setupbox-087",
+        "frl_apartment_picture_02-088",
+        "frl_apartment_handbag-089",
+        "frl_apartment_rack_01-090",
+        "frl_apartment_umbrella-091",
+        "frl_apartment_shoe_01-092",
+        "frl_apartment_shoe_02-093",
+        "frl_apartment_shoe_03-094",
+        "frl_apartment_shoe_04-095",
+        "frl_apartment_cloth_02-096",
+        "frl_apartment_picture_01-097",
+        "frl_apartment_beanbag-098",
+        "frl_apartment_beanbag-099",
+        "frl_apartment_bike_02-100",
+        "frl_apartment_cloth_01-103",
+        "frl_apartment_cloth_03-104",
+        "frl_apartment_shoebox_01-105",
+        "frl_apartment_monitor_stand-106",
+        "frl_apartment_box-107",
+        "frl_apartment_box-108",
+        "frl_apartment_book_01-109",
+        "frl_apartment_book_01-110",
+        "frl_apartment_book_01-111",
+        "frl_apartment_tvstand-112"
+      ],
+      "center_error_m": {
+        "n": 3,
+        "mean": 0.175,
+        "median": 0.164,
+        "p90": 0.273,
+        "max": 0.3
+      },
+      "size_abs_error_l_m": {
+        "n": 3,
+        "mean": 0.598,
+        "median": 0.593,
+        "p90": 0.806,
+        "max": 0.86
+      },
+      "size_abs_error_w_m": {
+        "n": 3,
+        "mean": 0.16,
+        "median": 0.114,
+        "p90": 0.241,
+        "max": 0.273
+      },
+      "size_abs_error_h_m": {
+        "n": 3,
+        "mean": 0.601,
+        "median": 0.588,
+        "p90": 0.748,
+        "max": 0.787
       },
       "yaw_error_reliable_deg": {
         "n": 2,
-        "mean": 40.964,
-        "median": 40.964,
-        "p90": 43.93,
-        "max": 44.672
+        "mean": 26.865,
+        "median": 26.865,
+        "p90": 39.832,
+        "max": 43.073
       },
-      "class_accuracy": 0.25,
-      "false_alarms": 9
+      "class_accuracy": 0.333,
+      "false_alarms": 11
     },
     "dynamics": {
       "skipped": "no object with id 'trash' in this scene"
@@ -2244,44 +2389,44 @@
     "persistence": {
       "schema": 1,
       "saved": "_map_roundtrip.json",
-      "entries": 23,
-      "reloaded_entries": 23,
+      "entries": 18,
+      "reloaded_entries": 18,
       "ids_match": true,
-      "max_center_diff_m": 0.000583
+      "max_center_diff_m": 0.000616
     },
-    "elapsed_s": 0.3
+    "elapsed_s": 0.2
   },
   "query_performance": {
     "entries": 1000,
     "query_all": {
       "iters": 2000,
-      "median_us": 52.61,
-      "p90_us": 62.22,
-      "max_us": 440.99
+      "median_us": 53.87,
+      "p90_us": 78.25,
+      "max_us": 855.08
     },
     "query_near": {
       "iters": 2000,
-      "median_us": 60.86,
-      "p90_us": 71.48,
-      "max_us": 489.55
+      "median_us": 62.86,
+      "p90_us": 77.03,
+      "max_us": 339.37
     },
     "query_by_kind": {
       "iters": 2000,
-      "median_us": 44.89,
-      "p90_us": 53.55,
-      "max_us": 194.54
+      "median_us": 46.33,
+      "p90_us": 76.12,
+      "max_us": 424.99
     },
     "query_at": {
       "iters": 2000,
-      "median_us": 241.75,
-      "p90_us": 266.26,
-      "max_us": 796.44
+      "median_us": 213.23,
+      "p90_us": 238.86,
+      "max_us": 871.67
     },
     "nearest": {
       "iters": 2000,
-      "median_us": 64.46,
-      "p90_us": 81.95,
-      "max_us": 374.18
+      "median_us": 59.92,
+      "p90_us": 69.85,
+      "max_us": 403.45
     }
   },
   "persistence_1000": {
@@ -2293,6 +2438,6 @@
     "max_center_diff_m": 0.000695
   },
   "meta": {
-    "total_s": 7.7
+    "total_s": 8.1
   }
 }

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-13 22:48:26",
+  "generated_at": "2026-12-14 04:14:28",
   "summary": {
     "frames": 10,
     "rejected": 9,
     "n_accepted": 1,
     "cumulative_dyaw_deg": 0.0,
-    "map_points": 16501,
+    "map_points": 10084,
     "search_range_deg": [
       -10.0,
       10.0
@@ -22,18 +22,18 @@
         -0.96
       ],
       "travel_m": 0.0,
-      "n_frame_points": 2188,
+      "n_frame_points": 1299,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": true,
       "rejected": false,
       "score": null,
       "reason": "bootstrap_empty_map",
-      "mode": null,
+      "mode": "cloud",
       "best_deg": null,
       "second_deg": null,
-      "audit_true_eps_deg": 0.129,
-      "map_points_after": 2188
+      "audit_true_eps_deg": 0.099,
+      "map_points_after": 1299
     },
     {
       "frame": 1,
@@ -42,18 +42,18 @@
         -3.66
       ],
       "travel_m": 2.72,
-      "n_frame_points": 1948,
+      "n_frame_points": 1140,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": null,
-      "reason": "no_wall_lines",
-      "mode": null,
-      "best_deg": null,
-      "second_deg": null,
-      "audit_true_eps_deg": 0.454,
-      "map_points_after": 4071
+      "score": 0.6296,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": 0.146,
+      "map_points_after": 2411
     },
     {
       "frame": 2,
@@ -62,18 +62,18 @@
         3.84
       ],
       "travel_m": 10.24,
-      "n_frame_points": 1588,
+      "n_frame_points": 946,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": null,
-      "reason": "no_wall_lines",
-      "mode": null,
-      "best_deg": null,
-      "second_deg": null,
-      "audit_true_eps_deg": 0.78,
-      "map_points_after": 5656
+      "score": 0.2616,
+      "reason": "rejected_weak_score",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": -3.0,
+      "audit_true_eps_deg": 0.193,
+      "map_points_after": 3356
     },
     {
       "frame": 3,
@@ -82,18 +82,18 @@
         -7.86
       ],
       "travel_m": 22.04,
-      "n_frame_points": 715,
+      "n_frame_points": 402,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.069,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 2.75,
-      "second_deg": -0.25,
-      "audit_true_eps_deg": 1.102,
-      "map_points_after": 6364
+      "score": 0.5963,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": 0.238,
+      "map_points_after": 3754
     },
     {
       "frame": 4,
@@ -102,18 +102,18 @@
         -0.06
       ],
       "travel_m": 31.04,
-      "n_frame_points": 2205,
+      "n_frame_points": 1267,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.0785,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": -3.25,
-      "second_deg": -0.25,
-      "audit_true_eps_deg": 1.421,
-      "map_points_after": 8538
+      "score": 0.4602,
+      "reason": "rejected_weak_score",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": 0.28,
+      "map_points_after": 5011
     },
     {
       "frame": 5,
@@ -122,18 +122,18 @@
         2.04
       ],
       "travel_m": 33.81,
-      "n_frame_points": 2058,
+      "n_frame_points": 1238,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.0,
+      "score": 0.4906,
       "reason": "rejected_weak_score",
-      "mode": "point_to_map_lines",
-      "best_deg": 10.0,
-      "second_deg": 7.0,
-      "audit_true_eps_deg": 1.742,
-      "map_points_after": 10550
+      "mode": "cloud",
+      "best_deg": 0.5,
+      "second_deg": 4.0,
+      "audit_true_eps_deg": 0.323,
+      "map_points_after": 6237
     },
     {
       "frame": 6,
@@ -142,18 +142,18 @@
         3.84
       ],
       "travel_m": 35.82,
-      "n_frame_points": 1648,
+      "n_frame_points": 1002,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.0308,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 0.75,
-      "second_deg": -3.25,
-      "audit_true_eps_deg": 2.07,
-      "map_points_after": 11693
+      "score": 0.9241,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": 0.369,
+      "map_points_after": 6974
     },
     {
       "frame": 7,
@@ -162,18 +162,18 @@
         -0.66
       ],
       "travel_m": 41.58,
-      "n_frame_points": 2130,
+      "n_frame_points": 1315,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.2706,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 6.5,
-      "second_deg": 3.5,
-      "audit_true_eps_deg": 2.392,
-      "map_points_after": 13460
+      "score": 0.881,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": 0.417,
+      "map_points_after": 8149
     },
     {
       "frame": 8,
@@ -182,18 +182,18 @@
         -1.26
       ],
       "travel_m": 44.94,
-      "n_frame_points": 2132,
+      "n_frame_points": 1253,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.2826,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": -1.5,
-      "second_deg": 5.5,
-      "audit_true_eps_deg": 2.707,
-      "map_points_after": 14889
+      "score": 0.9522,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": 0.455,
+      "map_points_after": 9046
     },
     {
       "frame": 9,
@@ -202,18 +202,18 @@
         -0.36
       ],
       "travel_m": 46.21,
-      "n_frame_points": 2150,
+      "n_frame_points": 1295,
       "applied_dyaw_deg": 0.0,
       "cumulative_dyaw_deg": 0.0,
       "accepted": false,
       "rejected": true,
-      "score": 0.3214,
-      "reason": "rejected_ambiguous",
-      "mode": "point_to_map_lines",
-      "best_deg": 5.0,
-      "second_deg": 1.0,
-      "audit_true_eps_deg": 3.037,
-      "map_points_after": 16501
+      "score": 0.9155,
+      "reason": "rejected_no_improvement",
+      "mode": "cloud",
+      "best_deg": 0.0,
+      "second_deg": 3.0,
+      "audit_true_eps_deg": 0.501,
+      "map_points_after": 10084
     }
   ]
 }

@@ -1,0 +1,2140 @@
+{
+  "manifest": {
+    "generated_at": "2026-12-13 16:03:14",
+    "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench_map.py --dataset all",
+    "sim_only": true,
+    "dataset": "all",
+    "captured_now": false,
+    "truth_objects": [
+      "sofa",
+      "table",
+      "chair-1",
+      "chair-2",
+      "cabinet",
+      "fridge",
+      "box",
+      "plant",
+      "trash",
+      "person"
+    ],
+    "excluded_from_truth": [
+      "door-north (no geometry in this build; D15)"
+    ],
+    "map_config": {
+      "center_gate_min_m": 0.3,
+      "center_gate_max_m": 0.8,
+      "center_gate_size_frac": 0.5,
+      "size_ratio_min": 0.7,
+      "size_ratio_max": 1.4,
+      "size_abs_slack_m": 0.15,
+      "height_abs_slack_m": 0.2,
+      "yaw_gate_deg": 15.0,
+      "yaw_elongated_aspect": 1.2,
+      "require_same_class_or_other": true,
+      "min_confidence": 0.0,
+      "ema_alpha_seen": 0.5,
+      "ema_alpha_min": 0.35,
+      "confirm_hits": 2,
+      "stale_miss_updates": 4,
+      "forget_miss_updates": 10,
+      "stale_after_s": 120.0,
+      "forget_after_s": 300.0,
+      "consolidate": true,
+      "merge_center_max_m": 0.7,
+      "merge_center_size_frac": 0.6,
+      "merge_height_rel": 0.25,
+      "merge_dim_ratio_range": [
+        0.55,
+        1.8
+      ],
+      "merge_thin_width_m": 0.22,
+      "merge_thin_yaw_deg": 20.0,
+      "merge_thin_height_m": 0.15,
+      "merge_thin_gate_frac": 1.6,
+      "spatial_cell_m": 0.5,
+      "free_area_margin_m": 1.0,
+      "occupied_pad_m": 0.05
+    },
+    "schema": 1,
+    "dynamics": {
+      "remove_object": "trash",
+      "remove_frame": 5,
+      "add_frame": 3,
+      "add_target_xy": [
+        -3.0,
+        -0.8
+      ]
+    }
+  },
+  "clean_reference_map_points": 17088,
+  "clean_alignment": {
+    "theta_deg": 0.063,
+    "theta_rad": 0.0011068672839506172,
+    "dx": 0.0,
+    "dy": -0.017,
+    "residual_p50_m": 0.025,
+    "residual_p90_m": 0.393,
+    "wall_inlier_frac": 0.896,
+    "wall_points": 10927
+  },
+  "drift_reference_map_points": 21126,
+  "drift_alignment": {
+    "theta_deg": 2.236,
+    "theta_rad": 0.03902975638341627,
+    "dx": 0.035,
+    "dy": -0.044,
+    "residual_p50_m": 0.122,
+    "residual_p90_m": 0.52,
+    "wall_inlier_frac": 0.796,
+    "wall_points": 12805
+  },
+  "clean": {
+    "frames": 10,
+    "sensor_updates": [
+      {
+        "frame": 0,
+        "detections": 4,
+        "entries": 4,
+        "confirmed": 0,
+        "new_ids": [
+          "obj-0001",
+          "obj-0002",
+          "obj-0003",
+          "obj-0004"
+        ],
+        "removed_ids": []
+      },
+      {
+        "frame": 1,
+        "detections": 5,
+        "entries": 5,
+        "confirmed": 4,
+        "new_ids": [
+          "obj-0005"
+        ],
+        "removed_ids": []
+      },
+      {
+        "frame": 2,
+        "detections": 6,
+        "entries": 7,
+        "confirmed": 5,
+        "new_ids": [
+          "obj-0006",
+          "obj-0007",
+          "obj-0008",
+          "obj-0009"
+        ],
+        "removed_ids": [
+          "obj-0006",
+          "obj-0007"
+        ]
+      },
+      {
+        "frame": 3,
+        "detections": 9,
+        "entries": 9,
+        "confirmed": 8,
+        "new_ids": [
+          "obj-0010",
+          "obj-0011",
+          "obj-0012",
+          "obj-0013"
+        ],
+        "removed_ids": [
+          "obj-0010",
+          "obj-0013"
+        ]
+      },
+      {
+        "frame": 4,
+        "detections": 10,
+        "entries": 10,
+        "confirmed": 9,
+        "new_ids": [
+          "obj-0014",
+          "obj-0015",
+          "obj-0016",
+          "obj-0017"
+        ],
+        "removed_ids": [
+          "obj-0015",
+          "obj-0016",
+          "obj-0017"
+        ]
+      },
+      {
+        "frame": 5,
+        "detections": 10,
+        "entries": 10,
+        "confirmed": 9,
+        "new_ids": [
+          "obj-0018",
+          "obj-0019"
+        ],
+        "removed_ids": [
+          "obj-0019",
+          "obj-0018"
+        ]
+      },
+      {
+        "frame": 6,
+        "detections": 10,
+        "entries": 10,
+        "confirmed": 9,
+        "new_ids": [
+          "obj-0020"
+        ],
+        "removed_ids": [
+          "obj-0020"
+        ]
+      },
+      {
+        "frame": 7,
+        "detections": 11,
+        "entries": 11,
+        "confirmed": 9,
+        "new_ids": [
+          "obj-0021",
+          "obj-0022"
+        ],
+        "removed_ids": [
+          "obj-0021"
+        ]
+      },
+      {
+        "frame": 8,
+        "detections": 11,
+        "entries": 11,
+        "confirmed": 10,
+        "new_ids": [
+          "obj-0023",
+          "obj-0024"
+        ],
+        "removed_ids": [
+          "obj-0024",
+          "obj-0023"
+        ]
+      },
+      {
+        "frame": 9,
+        "detections": 11,
+        "entries": 11,
+        "confirmed": 10,
+        "new_ids": [
+          "obj-0025"
+        ],
+        "removed_ids": [
+          "obj-0025"
+        ]
+      }
+    ],
+    "map": {
+      "entries_total": 10,
+      "entries_confirmed": 10,
+      "entries_tentative": 0,
+      "entries_stale": 1,
+      "truth_observed": 10,
+      "truth_with_entry": 10,
+      "missed_ids": [],
+      "duplicate_truth_ids": [],
+      "duplicate_entry_rate": 0.0,
+      "extra_entries": 0,
+      "wrong_merge_entry_ids": [],
+      "wrong_merge_rate": 0.0,
+      "unmatched_entry_ids": [],
+      "unmatched_entry_rate": 0.0,
+      "entries": [
+        {
+          "id": "obj-0001",
+          "kind": "other",
+          "subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 10,
+          "center": [
+            4.019,
+            0.399
+          ],
+          "size_lwh": [
+            0.903,
+            0.358,
+            1.65
+          ],
+          "yaw_deg": -0.38,
+          "claims": [
+            "cabinet"
+          ]
+        },
+        {
+          "id": "obj-0002",
+          "kind": "other",
+          "subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 10,
+          "center": [
+            3.849,
+            -1.444
+          ],
+          "size_lwh": [
+            0.837,
+            0.408,
+            1.702
+          ],
+          "yaw_deg": -38.06,
+          "claims": [
+            "fridge"
+          ]
+        },
+        {
+          "id": "obj-0003",
+          "kind": "other",
+          "subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 10,
+          "center": [
+            0.127,
+            2.156
+          ],
+          "size_lwh": [
+            0.504,
+            0.251,
+            1.485
+          ],
+          "yaw_deg": -2.84,
+          "claims": [
+            "person"
+          ]
+        },
+        {
+          "id": "obj-0005",
+          "kind": "other",
+          "subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 9,
+          "center": [
+            -4.05,
+            -1.821
+          ],
+          "size_lwh": [
+            0.495,
+            0.446,
+            1.193
+          ],
+          "yaw_deg": -0.14,
+          "claims": [
+            "plant"
+          ]
+        },
+        {
+          "id": "obj-0008",
+          "kind": "other",
+          "subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 8,
+          "center": [
+            2.828,
+            1.821
+          ],
+          "size_lwh": [
+            0.424,
+            0.276,
+            0.4
+          ],
+          "yaw_deg": -44.48,
+          "claims": [
+            "trash"
+          ]
+        },
+        {
+          "id": "obj-0009",
+          "kind": "cube",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 8,
+          "center": [
+            2.455,
+            -1.084
+          ],
+          "size_lwh": [
+            0.545,
+            0.28,
+            0.25
+          ],
+          "yaw_deg": -18.01,
+          "claims": [
+            "box"
+          ]
+        },
+        {
+          "id": "obj-0011",
+          "kind": "table",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 14,
+          "center": [
+            -1.741,
+            0.954
+          ],
+          "size_lwh": [
+            0.822,
+            0.176,
+            0.648
+          ],
+          "yaw_deg": 15.06,
+          "claims": [
+            "table"
+          ]
+        },
+        {
+          "id": "obj-0012",
+          "kind": "chair",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 7,
+          "center": [
+            -2.299,
+            0.872
+          ],
+          "size_lwh": [
+            0.499,
+            0.451,
+            0.792
+          ],
+          "yaw_deg": -0.22,
+          "claims": [
+            "chair-2"
+          ]
+        },
+        {
+          "id": "obj-0014",
+          "kind": "other",
+          "subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 6,
+          "center": [
+            -3.116,
+            2.029
+          ],
+          "size_lwh": [
+            1.926,
+            0.691,
+            0.6
+          ],
+          "yaw_deg": 13.57,
+          "claims": [
+            "sofa"
+          ]
+        },
+        {
+          "id": "obj-0022",
+          "kind": "chair",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 3,
+          "center": [
+            -1.597,
+            2.005
+          ],
+          "size_lwh": [
+            0.479,
+            0.097,
+            0.815
+          ],
+          "yaw_deg": -0.17,
+          "claims": [
+            "chair-1"
+          ]
+        }
+      ],
+      "center_error_m": {
+        "n": 10,
+        "mean": 0.162,
+        "median": 0.123,
+        "p90": 0.29,
+        "max": 0.344
+      },
+      "size_error_l_m": {
+        "n": 10,
+        "mean": -0.02,
+        "median": 0.023,
+        "p90": 0.09,
+        "max": 0.115
+      },
+      "size_error_w_m": {
+        "n": 10,
+        "mean": -0.186,
+        "median": -0.127,
+        "p90": -0.007,
+        "max": 0.011
+      },
+      "size_error_h_m": {
+        "n": 10,
+        "mean": -0.147,
+        "median": -0.13,
+        "p90": -0.098,
+        "max": -0.085
+      },
+      "size_abs_error_l_m": {
+        "n": 10,
+        "mean": 0.093,
+        "median": 0.065,
+        "p90": 0.142,
+        "max": 0.388
+      },
+      "size_abs_error_w_m": {
+        "n": 10,
+        "mean": 0.188,
+        "median": 0.127,
+        "p90": 0.39,
+        "max": 0.634
+      },
+      "size_abs_error_h_m": {
+        "n": 10,
+        "mean": 0.147,
+        "median": 0.13,
+        "p90": 0.222,
+        "max": 0.235
+      },
+      "yaw_error_reliable_deg": {
+        "n": 4,
+        "mean": 5.087,
+        "median": 3.173,
+        "p90": 10.582,
+        "max": 13.574
+      },
+      "n_yaw_reliable": 4,
+      "class_correct": 10,
+      "class_total": 10,
+      "class_accuracy": 1.0,
+      "confusion_matrix": {
+        "cube": {
+          "cube": 1,
+          "chair": 0,
+          "table": 0,
+          "other": 0
+        },
+        "chair": {
+          "cube": 0,
+          "chair": 2,
+          "table": 0,
+          "other": 0
+        },
+        "table": {
+          "cube": 0,
+          "chair": 0,
+          "table": 1,
+          "other": 0
+        },
+        "other": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 6
+        }
+      },
+      "per_object": [
+        {
+          "truth_id": "chair-2",
+          "truth_kind": "chair",
+          "truth_class": "chair",
+          "entry_id": "obj-0012",
+          "pred_class": "chair",
+          "pred_subkind": null,
+          "status": "confirmed",
+          "seen_count": 7,
+          "n_points": 122,
+          "center_error_m": 0.028,
+          "size_error_lwh_m": [
+            0.039,
+            -0.009,
+            -0.108
+          ],
+          "yaw_error_deg": -0.27,
+          "yaw_reliable": false,
+          "pred_center": [
+            -2.3,
+            0.87
+          ],
+          "pred_size_lwh_m": [
+            0.5,
+            0.45,
+            0.79
+          ]
+        },
+        {
+          "truth_id": "person",
+          "truth_kind": "person",
+          "truth_class": "other",
+          "entry_id": "obj-0003",
+          "pred_class": "other",
+          "pred_subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 10,
+          "n_points": 300,
+          "center_error_m": 0.051,
+          "size_error_lwh_m": [
+            -0.056,
+            0.011,
+            -0.235
+          ],
+          "yaw_error_deg": -2.75,
+          "yaw_reliable": true,
+          "pred_center": [
+            0.13,
+            2.16
+          ],
+          "pred_size_lwh_m": [
+            0.5,
+            0.25,
+            1.48
+          ]
+        },
+        {
+          "truth_id": "cabinet",
+          "truth_kind": "cabinet",
+          "truth_class": "other",
+          "entry_id": "obj-0001",
+          "pred_class": "other",
+          "pred_subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 10,
+          "n_points": 961,
+          "center_error_m": 0.081,
+          "size_error_lwh_m": [
+            -0.017,
+            -0.112,
+            -0.19
+          ],
+          "yaw_error_deg": -0.43,
+          "yaw_reliable": true,
+          "pred_center": [
+            4.02,
+            0.4
+          ],
+          "pred_size_lwh_m": [
+            0.9,
+            0.36,
+            1.65
+          ]
+        },
+        {
+          "truth_id": "plant",
+          "truth_kind": "plant",
+          "truth_class": "other",
+          "entry_id": "obj-0005",
+          "pred_class": "other",
+          "pred_subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 9,
+          "n_points": 175,
+          "center_error_m": 0.111,
+          "size_error_lwh_m": [
+            -0.105,
+            -0.114,
+            -0.107
+          ],
+          "yaw_error_deg": -0.14,
+          "yaw_reliable": false,
+          "pred_center": [
+            -4.05,
+            -1.82
+          ],
+          "pred_size_lwh_m": [
+            0.5,
+            0.45,
+            1.19
+          ]
+        },
+        {
+          "truth_id": "trash",
+          "truth_kind": "trash",
+          "truth_class": "other",
+          "entry_id": "obj-0008",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 8,
+          "n_points": 93,
+          "center_error_m": 0.117,
+          "size_error_lwh_m": [
+            0.074,
+            -0.044,
+            -0.16
+          ],
+          "yaw_error_deg": -44.48,
+          "yaw_reliable": false,
+          "pred_center": [
+            2.83,
+            1.82
+          ],
+          "pred_size_lwh_m": [
+            0.42,
+            0.28,
+            0.4
+          ]
+        },
+        {
+          "truth_id": "box",
+          "truth_kind": "box",
+          "truth_class": "cube",
+          "entry_id": "obj-0009",
+          "pred_class": "cube",
+          "pred_subkind": null,
+          "status": "confirmed",
+          "seen_count": 8,
+          "n_points": 68,
+          "center_error_m": 0.128,
+          "size_error_lwh_m": [
+            0.115,
+            -0.14,
+            -0.1
+          ],
+          "yaw_error_deg": 43.34,
+          "yaw_reliable": false,
+          "pred_center": [
+            2.46,
+            -1.08
+          ],
+          "pred_size_lwh_m": [
+            0.54,
+            0.28,
+            0.25
+          ]
+        },
+        {
+          "truth_id": "chair-1",
+          "truth_kind": "chair",
+          "truth_class": "chair",
+          "entry_id": "obj-0022",
+          "pred_class": "chair",
+          "pred_subkind": null,
+          "status": "confirmed",
+          "seen_count": 3,
+          "n_points": 38,
+          "center_error_m": 0.197,
+          "size_error_lwh_m": [
+            0.019,
+            -0.363,
+            -0.085
+          ],
+          "yaw_error_deg": -0.08,
+          "yaw_reliable": false,
+          "pred_center": [
+            -1.6,
+            2.01
+          ],
+          "pred_size_lwh_m": [
+            0.48,
+            0.1,
+            0.82
+          ]
+        },
+        {
+          "truth_id": "fridge",
+          "truth_kind": "fridge",
+          "truth_class": "other",
+          "entry_id": "obj-0002",
+          "pred_class": "other",
+          "pred_subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 10,
+          "n_points": 505,
+          "center_error_m": 0.275,
+          "size_error_lwh_m": [
+            0.087,
+            -0.292,
+            -0.148
+          ],
+          "yaw_error_deg": -38.11,
+          "yaw_reliable": false,
+          "pred_center": [
+            3.85,
+            -1.44
+          ],
+          "pred_size_lwh_m": [
+            0.84,
+            0.41,
+            1.7
+          ]
+        },
+        {
+          "truth_id": "sofa",
+          "truth_kind": "sofa",
+          "truth_class": "other",
+          "entry_id": "obj-0014",
+          "pred_class": "other",
+          "pred_subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 6,
+          "n_points": 335,
+          "center_error_m": 0.284,
+          "size_error_lwh_m": [
+            0.026,
+            -0.159,
+            -0.22
+          ],
+          "yaw_error_deg": 13.57,
+          "yaw_reliable": true,
+          "pred_center": [
+            -3.12,
+            2.03
+          ],
+          "pred_size_lwh_m": [
+            1.93,
+            0.69,
+            0.6
+          ]
+        },
+        {
+          "truth_id": "table",
+          "truth_kind": "table",
+          "truth_class": "table",
+          "entry_id": "obj-0011",
+          "pred_class": "table",
+          "pred_subkind": null,
+          "status": "confirmed",
+          "seen_count": 14,
+          "n_points": 90,
+          "center_error_m": 0.344,
+          "size_error_lwh_m": [
+            -0.388,
+            -0.634,
+            -0.112
+          ],
+          "yaw_error_deg": 3.6,
+          "yaw_reliable": true,
+          "pred_center": [
+            -1.74,
+            0.95
+          ],
+          "pred_size_lwh_m": [
+            0.82,
+            0.18,
+            0.65
+          ]
+        }
+      ]
+    },
+    "single_pass_reference": {
+      "n_detections": 11,
+      "n_matched": 10,
+      "missed_ids": [],
+      "center_error_m": {
+        "n": 10,
+        "mean": 0.195,
+        "median": 0.119,
+        "p90": 0.409,
+        "max": 0.574
+      },
+      "size_abs_error_l_m": {
+        "n": 10,
+        "mean": 0.097,
+        "median": 0.069,
+        "p90": 0.149,
+        "max": 0.396
+      },
+      "size_abs_error_w_m": {
+        "n": 10,
+        "mean": 0.187,
+        "median": 0.124,
+        "p90": 0.394,
+        "max": 0.669
+      },
+      "size_abs_error_h_m": {
+        "n": 10,
+        "mean": 0.139,
+        "median": 0.125,
+        "p90": 0.22,
+        "max": 0.22
+      },
+      "yaw_error_reliable_deg": {
+        "n": 4,
+        "mean": 6.734,
+        "median": 1.608,
+        "p90": 16.651,
+        "max": 23.0
+      },
+      "class_accuracy": 1.0,
+      "false_alarms": 1
+    },
+    "dynamics": {
+      "removal": {
+        "frame_index": 8,
+        "points_removed": 24,
+        "stale_latency_frames": 4,
+        "removed_latency_frames": 10,
+        "trace": [
+          {
+            "frame": 0,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 1,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 2,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 3,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 4,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 5,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 6,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 7,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 8,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 9,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 10,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 11,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 12,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 13,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 14,
+            "live_entries": 0,
+            "entries": 0
+          },
+          {
+            "frame": 15,
+            "live_entries": 0,
+            "entries": 0
+          },
+          {
+            "frame": 16,
+            "live_entries": 0,
+            "entries": 0
+          },
+          {
+            "frame": 17,
+            "live_entries": 0,
+            "entries": 0
+          }
+        ]
+      },
+      "addition": {
+        "frame_index": 8,
+        "target_xy": [
+          -3.0,
+          -0.8
+        ],
+        "new_object_size_lwh": [
+          0.5,
+          0.5,
+          0.8
+        ],
+        "confirmed_latency_frames": 2,
+        "trace": [
+          {
+            "frame": 0,
+            "entries_near_target": 0,
+            "confirmed_near_target": 0
+          },
+          {
+            "frame": 1,
+            "entries_near_target": 0,
+            "confirmed_near_target": 0
+          },
+          {
+            "frame": 2,
+            "entries_near_target": 0,
+            "confirmed_near_target": 0
+          },
+          {
+            "frame": 3,
+            "entries_near_target": 1,
+            "confirmed_near_target": 0
+          },
+          {
+            "frame": 4,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 5,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 6,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 7,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 8,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 9,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 10,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 11,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 12,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 13,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 14,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 15,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 16,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 17,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          }
+        ]
+      },
+      "note": "same-viewpoint repetition isolates map dynamics from viewpoint coverage; the removal point cloud is the real frame with the trash bin's points deleted (pad 0.15 m); the addition point cloud is the real frame plus box-surface samples at a free spot"
+    },
+    "persistence": {
+      "schema": 1,
+      "saved": "_map_roundtrip.json",
+      "entries": 11,
+      "reloaded_entries": 11,
+      "ids_match": true,
+      "max_center_diff_m": 0.00054
+    },
+    "elapsed_s": 0.3
+  },
+  "drift": {
+    "frames": 10,
+    "sensor_updates": [
+      {
+        "frame": 0,
+        "detections": 4,
+        "entries": 4,
+        "confirmed": 0,
+        "new_ids": [
+          "obj-0001",
+          "obj-0002",
+          "obj-0003",
+          "obj-0004"
+        ],
+        "removed_ids": []
+      },
+      {
+        "frame": 1,
+        "detections": 8,
+        "entries": 8,
+        "confirmed": 4,
+        "new_ids": [
+          "obj-0005",
+          "obj-0006",
+          "obj-0007",
+          "obj-0008",
+          "obj-0009"
+        ],
+        "removed_ids": [
+          "obj-0006"
+        ]
+      },
+      {
+        "frame": 2,
+        "detections": 7,
+        "entries": 10,
+        "confirmed": 6,
+        "new_ids": [
+          "obj-0010",
+          "obj-0011",
+          "obj-0012"
+        ],
+        "removed_ids": [
+          "obj-0010"
+        ]
+      },
+      {
+        "frame": 3,
+        "detections": 9,
+        "entries": 15,
+        "confirmed": 8,
+        "new_ids": [
+          "obj-0013",
+          "obj-0014",
+          "obj-0015",
+          "obj-0016",
+          "obj-0017"
+        ],
+        "removed_ids": []
+      },
+      {
+        "frame": 4,
+        "detections": 11,
+        "entries": 15,
+        "confirmed": 12,
+        "new_ids": [
+          "obj-0018",
+          "obj-0019",
+          "obj-0020",
+          "obj-0021"
+        ],
+        "removed_ids": [
+          "obj-0018",
+          "obj-0020",
+          "obj-0021",
+          "obj-0019"
+        ]
+      },
+      {
+        "frame": 5,
+        "detections": 10,
+        "entries": 16,
+        "confirmed": 11,
+        "new_ids": [
+          "obj-0022",
+          "obj-0023",
+          "obj-0024",
+          "obj-0025",
+          "obj-0026",
+          "obj-0027"
+        ],
+        "removed_ids": [
+          "obj-0023",
+          "obj-0022",
+          "obj-0026",
+          "obj-0024",
+          "obj-0025"
+        ]
+      },
+      {
+        "frame": 6,
+        "detections": 10,
+        "entries": 17,
+        "confirmed": 11,
+        "new_ids": [
+          "obj-0028",
+          "obj-0029",
+          "obj-0030",
+          "obj-0031"
+        ],
+        "removed_ids": [
+          "obj-0028",
+          "obj-0029",
+          "obj-0031"
+        ]
+      },
+      {
+        "frame": 7,
+        "detections": 10,
+        "entries": 20,
+        "confirmed": 11,
+        "new_ids": [
+          "obj-0032",
+          "obj-0033",
+          "obj-0034",
+          "obj-0035"
+        ],
+        "removed_ids": [
+          "obj-0032"
+        ]
+      },
+      {
+        "frame": 8,
+        "detections": 10,
+        "entries": 21,
+        "confirmed": 11,
+        "new_ids": [
+          "obj-0036",
+          "obj-0037",
+          "obj-0038"
+        ],
+        "removed_ids": [
+          "obj-0036",
+          "obj-0037"
+        ]
+      },
+      {
+        "frame": 9,
+        "detections": 12,
+        "entries": 25,
+        "confirmed": 12,
+        "new_ids": [
+          "obj-0039",
+          "obj-0040",
+          "obj-0041",
+          "obj-0042",
+          "obj-0043"
+        ],
+        "removed_ids": [
+          "obj-0039"
+        ]
+      }
+    ],
+    "map": {
+      "entries_total": 12,
+      "entries_confirmed": 12,
+      "entries_tentative": 6,
+      "entries_stale": 7,
+      "truth_observed": 8,
+      "truth_with_entry": 9,
+      "missed_ids": [
+        "chair-1"
+      ],
+      "duplicate_truth_ids": [],
+      "duplicate_entry_rate": 0.0,
+      "extra_entries": 0,
+      "wrong_merge_entry_ids": [],
+      "wrong_merge_rate": 0.0,
+      "unmatched_entry_ids": [
+        "obj-0015",
+        "obj-0027",
+        "obj-0033",
+        "obj-0034"
+      ],
+      "unmatched_entry_rate": 0.333,
+      "entries": [
+        {
+          "id": "obj-0001",
+          "kind": "other",
+          "subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 7,
+          "center": [
+            3.945,
+            0.376
+          ],
+          "size_lwh": [
+            1.13,
+            0.379,
+            1.61
+          ],
+          "yaw_deg": -3.1,
+          "claims": [
+            "cabinet"
+          ]
+        },
+        {
+          "id": "obj-0002",
+          "kind": "other",
+          "subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 9,
+          "center": [
+            3.908,
+            -1.345
+          ],
+          "size_lwh": [
+            0.787,
+            0.556,
+            1.747
+          ],
+          "yaw_deg": -4.85,
+          "claims": [
+            "fridge"
+          ]
+        },
+        {
+          "id": "obj-0003",
+          "kind": "other",
+          "subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 10,
+          "center": [
+            0.199,
+            2.24
+          ],
+          "size_lwh": [
+            0.708,
+            0.298,
+            1.451
+          ],
+          "yaw_deg": -19.29,
+          "claims": [
+            "person"
+          ]
+        },
+        {
+          "id": "obj-0005",
+          "kind": "chair",
+          "subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 7,
+          "center": [
+            -3.985,
+            -1.948
+          ],
+          "size_lwh": [
+            0.562,
+            0.419,
+            1.138
+          ],
+          "yaw_deg": -6.44,
+          "claims": [
+            "plant"
+          ]
+        },
+        {
+          "id": "obj-0011",
+          "kind": "other",
+          "subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 8,
+          "center": [
+            2.893,
+            1.721
+          ],
+          "size_lwh": [
+            0.658,
+            0.513,
+            0.4
+          ],
+          "yaw_deg": -25.91,
+          "claims": [
+            "trash"
+          ]
+        },
+        {
+          "id": "obj-0012",
+          "kind": "other",
+          "subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 8,
+          "center": [
+            2.4,
+            -0.966
+          ],
+          "size_lwh": [
+            0.625,
+            0.312,
+            0.25
+          ],
+          "yaw_deg": -13.47,
+          "claims": [
+            "box"
+          ]
+        },
+        {
+          "id": "obj-0014",
+          "kind": "other",
+          "subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 7,
+          "center": [
+            -2.16,
+            0.581
+          ],
+          "size_lwh": [
+            0.921,
+            0.673,
+            0.84
+          ],
+          "yaw_deg": 5.8,
+          "claims": [
+            "chair-2"
+          ]
+        },
+        {
+          "id": "obj-0015",
+          "kind": "other",
+          "subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 3,
+          "center": [
+            0.098,
+            -3.214
+          ],
+          "size_lwh": [
+            1.044,
+            0.197,
+            1.71
+          ],
+          "yaw_deg": -4.47,
+          "claims": []
+        },
+        {
+          "id": "obj-0027",
+          "kind": "chair",
+          "subkind": null,
+          "status": "confirmed",
+          "seen_count": 2,
+          "center": [
+            -4.301,
+            3.148
+          ],
+          "size_lwh": [
+            0.54,
+            0.119,
+            0.9
+          ],
+          "yaw_deg": -8.39,
+          "claims": []
+        },
+        {
+          "id": "obj-0033",
+          "kind": "other",
+          "subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 2,
+          "center": [
+            -2.972,
+            1.694
+          ],
+          "size_lwh": [
+            1.918,
+            0.291,
+            0.6
+          ],
+          "yaw_deg": -11.24,
+          "claims": []
+        },
+        {
+          "id": "obj-0034",
+          "kind": "other",
+          "subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 2,
+          "center": [
+            -4.596,
+            -2.766
+          ],
+          "size_lwh": [
+            0.647,
+            0.243,
+            1.717
+          ],
+          "yaw_deg": 2.26,
+          "claims": []
+        },
+        {
+          "id": "obj-0035",
+          "kind": "other",
+          "subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 3,
+          "center": [
+            -0.859,
+            1.268
+          ],
+          "size_lwh": [
+            1.019,
+            0.239,
+            0.684
+          ],
+          "yaw_deg": 12.86,
+          "claims": [
+            "table"
+          ]
+        }
+      ],
+      "center_error_m": {
+        "n": 9,
+        "mean": 0.3,
+        "median": 0.234,
+        "p90": 0.613,
+        "max": 0.647
+      },
+      "size_error_l_m": {
+        "n": 9,
+        "mean": 0.127,
+        "median": 0.148,
+        "p90": 0.339,
+        "max": 0.461
+      },
+      "size_error_w_m": {
+        "n": 9,
+        "mean": -0.128,
+        "median": -0.108,
+        "p90": 0.197,
+        "max": 0.213
+      },
+      "size_error_h_m": {
+        "n": 9,
+        "mean": -0.153,
+        "median": -0.16,
+        "p90": -0.073,
+        "max": -0.06
+      },
+      "size_abs_error_l_m": {
+        "n": 9,
+        "mean": 0.178,
+        "median": 0.191,
+        "p90": 0.339,
+        "max": 0.461
+      },
+      "size_abs_error_w_m": {
+        "n": 9,
+        "mean": 0.231,
+        "median": 0.144,
+        "p90": 0.562,
+        "max": 0.571
+      },
+      "size_abs_error_h_m": {
+        "n": 9,
+        "mean": 0.153,
+        "median": 0.16,
+        "p90": 0.238,
+        "max": 0.269
+      },
+      "yaw_error_reliable_deg": {
+        "n": 4,
+        "mean": 8.746,
+        "median": 7.192,
+        "p90": 16.811,
+        "max": 19.197
+      },
+      "n_yaw_reliable": 4,
+      "class_correct": 5,
+      "class_total": 9,
+      "class_accuracy": 0.556,
+      "confusion_matrix": {
+        "cube": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 1
+        },
+        "chair": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 1
+        },
+        "table": {
+          "cube": 0,
+          "chair": 0,
+          "table": 0,
+          "other": 1
+        },
+        "other": {
+          "cube": 0,
+          "chair": 1,
+          "table": 0,
+          "other": 5
+        }
+      },
+      "per_object": [
+        {
+          "truth_id": "person",
+          "truth_kind": "person",
+          "truth_class": "other",
+          "entry_id": "obj-0003",
+          "pred_class": "other",
+          "pred_subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 10,
+          "n_points": 353,
+          "center_error_m": 0.107,
+          "size_error_lwh_m": [
+            0.148,
+            0.058,
+            -0.269
+          ],
+          "yaw_error_deg": -19.2,
+          "yaw_reliable": true,
+          "pred_center": [
+            0.2,
+            2.24
+          ],
+          "pred_size_lwh_m": [
+            0.71,
+            0.3,
+            1.45
+          ]
+        },
+        {
+          "truth_id": "plant",
+          "truth_kind": "plant",
+          "truth_class": "other",
+          "entry_id": "obj-0005",
+          "pred_class": "chair",
+          "pred_subkind": "plant",
+          "status": "confirmed",
+          "seen_count": 7,
+          "n_points": 172,
+          "center_error_m": 0.118,
+          "size_error_lwh_m": [
+            -0.038,
+            -0.141,
+            -0.162
+          ],
+          "yaw_error_deg": -6.44,
+          "yaw_reliable": false,
+          "pred_center": [
+            -3.99,
+            -1.95
+          ],
+          "pred_size_lwh_m": [
+            0.56,
+            0.42,
+            1.14
+          ]
+        },
+        {
+          "truth_id": "cabinet",
+          "truth_kind": "cabinet",
+          "truth_class": "other",
+          "entry_id": "obj-0001",
+          "pred_class": "other",
+          "pred_subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 7,
+          "n_points": 974,
+          "center_error_m": 0.157,
+          "size_error_lwh_m": [
+            0.21,
+            -0.091,
+            -0.23
+          ],
+          "yaw_error_deg": -3.14,
+          "yaw_reliable": true,
+          "pred_center": [
+            3.95,
+            0.38
+          ],
+          "pred_size_lwh_m": [
+            1.13,
+            0.38,
+            1.61
+          ]
+        },
+        {
+          "truth_id": "trash",
+          "truth_kind": "trash",
+          "truth_class": "other",
+          "entry_id": "obj-0011",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 8,
+          "n_points": 126,
+          "center_error_m": 0.18,
+          "size_error_lwh_m": [
+            0.308,
+            0.193,
+            -0.16
+          ],
+          "yaw_error_deg": -25.91,
+          "yaw_reliable": false,
+          "pred_center": [
+            2.89,
+            1.72
+          ],
+          "pred_size_lwh_m": [
+            0.66,
+            0.51,
+            0.4
+          ]
+        },
+        {
+          "truth_id": "box",
+          "truth_kind": "box",
+          "truth_class": "cube",
+          "entry_id": "obj-0012",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 8,
+          "n_points": 75,
+          "center_error_m": 0.234,
+          "size_error_lwh_m": [
+            0.195,
+            -0.108,
+            -0.1
+          ],
+          "yaw_error_deg": -42.12,
+          "yaw_reliable": false,
+          "pred_center": [
+            2.4,
+            -0.97
+          ],
+          "pred_size_lwh_m": [
+            0.62,
+            0.31,
+            0.25
+          ]
+        },
+        {
+          "truth_id": "fridge",
+          "truth_kind": "fridge",
+          "truth_class": "other",
+          "entry_id": "obj-0002",
+          "pred_class": "other",
+          "pred_subkind": "cabinet",
+          "status": "confirmed",
+          "seen_count": 9,
+          "n_points": 593,
+          "center_error_m": 0.305,
+          "size_error_lwh_m": [
+            0.037,
+            -0.144,
+            -0.103
+          ],
+          "yaw_error_deg": -4.9,
+          "yaw_reliable": false,
+          "pred_center": [
+            3.91,
+            -1.34
+          ],
+          "pred_size_lwh_m": [
+            0.79,
+            0.56,
+            1.75
+          ]
+        },
+        {
+          "truth_id": "chair-2",
+          "truth_kind": "chair",
+          "truth_class": "chair",
+          "entry_id": "obj-0014",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 7,
+          "n_points": 216,
+          "center_error_m": 0.348,
+          "size_error_lwh_m": [
+            0.461,
+            0.213,
+            -0.06
+          ],
+          "yaw_error_deg": 5.75,
+          "yaw_reliable": false,
+          "pred_center": [
+            -2.16,
+            0.58
+          ],
+          "pred_size_lwh_m": [
+            0.92,
+            0.67,
+            0.84
+          ]
+        },
+        {
+          "truth_id": "table",
+          "truth_kind": "table",
+          "truth_class": "table",
+          "entry_id": "obj-0035",
+          "pred_class": "other",
+          "pred_subkind": "trash",
+          "status": "confirmed",
+          "seen_count": 3,
+          "n_points": 84,
+          "center_error_m": 0.604,
+          "size_error_lwh_m": [
+            -0.191,
+            -0.571,
+            -0.076
+          ],
+          "yaw_error_deg": 1.4,
+          "yaw_reliable": true,
+          "pred_center": [
+            -0.86,
+            1.27
+          ],
+          "pred_size_lwh_m": [
+            1.02,
+            0.24,
+            0.68
+          ]
+        },
+        {
+          "truth_id": "sofa",
+          "truth_kind": "sofa",
+          "truth_class": "other",
+          "entry_id": "obj-0033",
+          "pred_class": "other",
+          "pred_subkind": "sofa",
+          "status": "confirmed",
+          "seen_count": 2,
+          "n_points": 352,
+          "center_error_m": 0.647,
+          "size_error_lwh_m": [
+            0.018,
+            -0.559,
+            -0.22
+          ],
+          "yaw_error_deg": -11.24,
+          "yaw_reliable": true,
+          "pred_center": [
+            -2.97,
+            1.69
+          ],
+          "pred_size_lwh_m": [
+            1.92,
+            0.29,
+            0.6
+          ]
+        }
+      ]
+    },
+    "single_pass_reference": {
+      "n_detections": 12,
+      "n_matched": 8,
+      "missed_ids": [
+        "plant"
+      ],
+      "center_error_m": {
+        "n": 8,
+        "mean": 0.379,
+        "median": 0.339,
+        "p90": 0.635,
+        "max": 0.649
+      },
+      "size_abs_error_l_m": {
+        "n": 8,
+        "mean": 0.236,
+        "median": 0.204,
+        "p90": 0.415,
+        "max": 0.499
+      },
+      "size_abs_error_w_m": {
+        "n": 8,
+        "mean": 0.329,
+        "median": 0.33,
+        "p90": 0.544,
+        "max": 0.567
+      },
+      "size_abs_error_h_m": {
+        "n": 8,
+        "mean": 0.14,
+        "median": 0.13,
+        "p90": 0.235,
+        "max": 0.27
+      },
+      "yaw_error_reliable_deg": {
+        "n": 3,
+        "mean": 10.384,
+        "median": 12.188,
+        "p90": 17.06,
+        "max": 18.277
+      },
+      "class_accuracy": 0.625,
+      "false_alarms": 4
+    },
+    "dynamics": {
+      "removal": {
+        "frame_index": 0,
+        "points_removed": 21,
+        "stale_latency_frames": 4,
+        "removed_latency_frames": 10,
+        "trace": [
+          {
+            "frame": 0,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 1,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 2,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 3,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 4,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 5,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 6,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 7,
+            "live_entries": 1,
+            "entries": 1
+          },
+          {
+            "frame": 8,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 9,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 10,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 11,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 12,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 13,
+            "live_entries": 0,
+            "entries": 1
+          },
+          {
+            "frame": 14,
+            "live_entries": 0,
+            "entries": 0
+          },
+          {
+            "frame": 15,
+            "live_entries": 0,
+            "entries": 0
+          },
+          {
+            "frame": 16,
+            "live_entries": 0,
+            "entries": 0
+          },
+          {
+            "frame": 17,
+            "live_entries": 0,
+            "entries": 0
+          }
+        ]
+      },
+      "addition": {
+        "frame_index": 0,
+        "target_xy": [
+          -3.0,
+          -0.8
+        ],
+        "new_object_size_lwh": [
+          0.5,
+          0.5,
+          0.8
+        ],
+        "confirmed_latency_frames": 2,
+        "trace": [
+          {
+            "frame": 0,
+            "entries_near_target": 0,
+            "confirmed_near_target": 0
+          },
+          {
+            "frame": 1,
+            "entries_near_target": 0,
+            "confirmed_near_target": 0
+          },
+          {
+            "frame": 2,
+            "entries_near_target": 0,
+            "confirmed_near_target": 0
+          },
+          {
+            "frame": 3,
+            "entries_near_target": 1,
+            "confirmed_near_target": 0
+          },
+          {
+            "frame": 4,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 5,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 6,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 7,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 8,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 9,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 10,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 11,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 12,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 13,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 14,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 15,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 16,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          },
+          {
+            "frame": 17,
+            "entries_near_target": 1,
+            "confirmed_near_target": 1
+          }
+        ]
+      },
+      "note": "same-viewpoint repetition isolates map dynamics from viewpoint coverage; the removal point cloud is the real frame with the trash bin's points deleted (pad 0.15 m); the addition point cloud is the real frame plus box-surface samples at a free spot"
+    },
+    "persistence": {
+      "schema": 1,
+      "saved": "_map_roundtrip.json",
+      "entries": 25,
+      "reloaded_entries": 25,
+      "ids_match": true,
+      "max_center_diff_m": 0.000648
+    },
+    "elapsed_s": 0.3
+  },
+  "query_performance": {
+    "entries": 1000,
+    "query_all": {
+      "iters": 2000,
+      "median_us": 51.79,
+      "p90_us": 57.03,
+      "max_us": 280.61
+    },
+    "query_near": {
+      "iters": 2000,
+      "median_us": 65.22,
+      "p90_us": 94.64,
+      "max_us": 422.13
+    },
+    "query_by_kind": {
+      "iters": 2000,
+      "median_us": 46.28,
+      "p90_us": 72.71,
+      "max_us": 208.78
+    },
+    "query_at": {
+      "iters": 2000,
+      "median_us": 216.7,
+      "p90_us": 240.89,
+      "max_us": 929.18
+    },
+    "nearest": {
+      "iters": 2000,
+      "median_us": 71.23,
+      "p90_us": 89.3,
+      "max_us": 394.93
+    }
+  },
+  "persistence_1000": {
+    "schema": 1,
+    "saved": "_map_roundtrip.json",
+    "entries": 1000,
+    "reloaded_entries": 1000,
+    "ids_match": true,
+    "max_center_diff_m": 0.000695
+  },
+  "meta": {
+    "total_s": 2.6
+  }
+}

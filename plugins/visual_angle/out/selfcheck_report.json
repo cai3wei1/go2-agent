@@ -784,6 +784,47 @@
         }
       ],
       "note": "estimate_angle is the orchestration helper: mode A allows a single family when require_two_families=False (explicit), mode B/auto requires two families and self-calibrates f"
+    },
+    "T7_d24_fields": {
+      "rows": [
+        {
+          "case": "A single family",
+          "available": true,
+          "psi_deg": 20.000000000000004,
+          "psi_ambiguous": true,
+          "facing": null,
+          "usable_for_turning": false,
+          "pass": true
+        },
+        {
+          "case": "A two families",
+          "available": true,
+          "psi_deg": 20.000000000000004,
+          "psi_ambiguous": false,
+          "facing": "wall",
+          "usable_for_turning": true,
+          "pass": true
+        },
+        {
+          "case": "B two families",
+          "available": true,
+          "psi_deg": 20.000000000000004,
+          "psi_ambiguous": false,
+          "facing": "wall",
+          "usable_for_turning": true,
+          "pass": true
+        },
+        {
+          "case": "A reference = smaller |psi|",
+          "available": true,
+          "psi_deg": -9.99999999999999,
+          "psi_ambiguous": false,
+          "facing": "wall",
+          "usable_for_turning": true,
+          "pass": true
+        }
+      ],
+      "note": "D24 (2026-12-13, lead-approved): psi_deg is folded; psi_ambiguous must be True for a single-family result; facing is 'wall' when two families corroborate (vision only sees walls in front, 'away' can only come from the D18 lidar prior); psi_ambiguous=True must never be used as a directed angle for turning."
     }
   },
   "failures": [],

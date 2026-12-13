@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "generated_at": "2026-12-13 15:29:29",
+    "generated_at": "2026-12-13 16:03:11",
     "command": "/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench.py --dataset all",
     "sim_only": true,
     "seed": 20260101,
@@ -531,10 +531,10 @@
       "timings_ms": {
         "to_world": 0.0,
         "height_crop": 0.16,
-        "wall_removal": 2.52,
-        "dbscan": 12.29,
-        "obb_classify": 2.58,
-        "total": 17.55
+        "wall_removal": 2.55,
+        "dbscan": 39.22,
+        "obb_classify": 2.79,
+        "total": 44.72
       },
       "wall_lines": [
         {
@@ -637,15 +637,15 @@
     },
     "timing_ms": {
       "repeats": 5,
-      "total_ms_median": 11.19,
-      "total_ms_min": 10.26,
+      "total_ms_median": 12.11,
+      "total_ms_min": 11.99,
       "stages_ms_median": {
         "to_world": 0.0,
         "height_crop": 0.17,
-        "wall_removal": 2.09,
-        "dbscan": 6.25,
-        "obb_classify": 2.52,
-        "total": 11.18
+        "wall_removal": 2.18,
+        "dbscan": 7.13,
+        "obb_classify": 2.71,
+        "total": 12.1
       }
     },
     "metrics": {
@@ -1438,9 +1438,9 @@
           "to_world": 0.0,
           "height_crop": 0.17,
           "wall_removal": 0.0,
-          "dbscan": 66.28,
-          "obb_classify": 2.92,
-          "total": 69.37
+          "dbscan": 67.63,
+          "obb_classify": 3.3,
+          "total": 71.1
         },
         "wall_lines": []
       },
@@ -1906,11 +1906,11 @@
       "n_clusters_filtered": 17,
       "timings_ms": {
         "to_world": 0.0,
-        "height_crop": 0.19,
+        "height_crop": 0.23,
         "wall_removal": 7.51,
-        "dbscan": 5.23,
-        "obb_classify": 4.37,
-        "total": 17.3
+        "dbscan": 5.9,
+        "obb_classify": 5.73,
+        "total": 19.37
       },
       "wall_lines": [
         {
@@ -2301,15 +2301,15 @@
     },
     "timing_ms": {
       "repeats": 5,
-      "total_ms_median": 18.69,
-      "total_ms_min": 16.87,
+      "total_ms_median": 18.33,
+      "total_ms_min": 18.09,
       "stages_ms_median": {
         "to_world": 0.0,
-        "height_crop": 0.2,
-        "wall_removal": 8.03,
-        "dbscan": 5.5,
-        "obb_classify": 4.76,
-        "total": 18.68
+        "height_crop": 0.22,
+        "wall_removal": 7.49,
+        "dbscan": 5.56,
+        "obb_classify": 4.72,
+        "total": 18.32
       }
     },
     "metrics": {
@@ -3077,9 +3077,9 @@
           "to_world": 0.0,
           "height_crop": 0.2,
           "wall_removal": 0.0,
-          "dbscan": 50.45,
-          "obb_classify": 3.49,
-          "total": 54.14
+          "dbscan": 54.3,
+          "obb_classify": 3.36,
+          "total": 57.87
         },
         "wall_lines": []
       },
@@ -3464,6 +3464,6 @@
     }
   },
   "meta": {
-    "total_s": 1.8
+    "total_s": 1.9
   }
 }

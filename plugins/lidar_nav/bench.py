@@ -901,6 +901,106 @@ def write_markdown(results: dict) -> None:
     (OUT / "metrics.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _load_clean_capture_for_sweep(args) -> list[dict]:
+    if CLEAN_CAPTURE.exists() and not args.recapture:
+        return load_capture(CLEAN_CAPTURE)
+    if not service_available():
+        raise SystemExit(f"no cached {CLEAN_CAPTURE} and 8800 unreachable")
+    world, truth = load_truth()
+    poses, _ = select_poses(world, truth, max_poses=args.max_poses)
+    params_orig = http_get("/sim/params").get("params")
+    rec = _capture_round("clean", poses, copy.deepcopy(params_orig),
+                         args.settle, CLEAN_CAPTURE)
+    try:
+        http_put("/sim/params", params_orig)
+        http_post("/sim/reset", {"x": 0.0, "y": 0.0, "yaw_deg": 0.0})
+    except Exception:  # noqa: BLE001
+        pass
+    return rec
+
+
+def run_drift_sweep(args) -> None:
+    """D23: injected yaw error -> {matched, centre error, false alarms, fit rotation}.
+
+    This is a MODELING-INJECTED drift, not natural accumulation: the same real per-pose
+    clean clouds are re-stored by the simulator's own rule
+    `p_world = t + R(-eps) (p_true - t)` (apps/sim/lidar.py:203 uses the believed pose to
+    place each point), with a constant eps per pose.  The mechanism and the magnitude
+    are the same as the drifting live map, but the sweep is deterministic and free of
+    the incidental session history, which is what D23 asks for.
+    """
+    levels = [float(v) for v in str(args.drift_levels).split(",") if v.strip()]
+    records = _load_clean_capture_for_sweep(args)
+    world, truth = load_truth()
+    per_pose = []
+    for r in records:
+        w = body_to_world(r["body"], Pose(float(r["odom"][0]), float(r["odom"][1]),
+                                          float(r["odom"][2])))
+        t = (float(r["true"][0]), float(r["true"][1]))
+        per_pose.append((_rot_about(w, float(r["eps_rad"]), t), t))
+
+    cfg = PerceptionConfig()
+    rows = []
+    for eps_deg in levels:
+        eps = math.radians(eps_deg)
+        chunks = [_rot_about(pts, -eps, t) for pts, t in per_pose]
+        merged = dedupe_voxels(np.concatenate(chunks, axis=0), 0.05)
+        align = estimate_room_alignment(merged)
+        dets, diag = perceive_world(merged, cfg)
+        ev = evaluate(dets, truth, align)
+        row = {
+            "injected_yaw_error_deg": eps_deg,
+            "map_points": int(len(merged)),
+            "fitted_rotation_deg": align["theta_deg"],
+            "wall_residual_p50_m": align["residual_p50_m"],
+            "n_wall_lines": int(diag.n_wall_lines),
+            "matched": ev["n_matched_one_to_one"],
+            "missed_ids": ev["missed_ids"],
+            "false_alarms": len(ev["false_alarms"]),
+            "center_error_m": ev["center_error_m"],
+            "size_abs_error_l_m": ev["size_abs_error_l_m"],
+            "size_abs_error_w_m": ev["size_abs_error_w_m"],
+            "class_correct": ev["class_correct"],
+            "class_total": ev["class_total"],
+        }
+        rows.append(row)
+        print(f"  eps={eps_deg:5.2f} deg  map={len(merged):6d}  "
+              f"fit_rot={align['theta_deg']:+6.2f} deg  "
+              f"wall_res={align['residual_p50_m']:.3f} m  "
+              f"matched={ev['n_matched_one_to_one']}/10  "
+              f"center_med={ev['center_error_m']['median']} m  "
+              f"FA={len(ev['false_alarms'])}")
+    out = {
+        "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "command": " ".join([sys.executable] + sys.argv),
+        "input_capture": CLEAN_CAPTURE.name,
+        "note": ("MODELING-INJECTED drift (D23), not natural accumulation: each per-pose "
+                 "clean cloud is stored with a constant odometry yaw error eps by the "
+                 "simulator rule p_world = t + R(-eps)(p_true - t) "
+                 "(apps/sim/lidar.py:203). Same mechanism and magnitude as the live "
+                 "dirty map, deterministic and sweepable."),
+        "levels_deg": levels,
+        "rows": rows,
+    }
+    (OUT / "drift_sweep.json").write_text(
+        json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    lines = ["# D23 漂移角 vs 感知精度（建模注入，非自然累积）", "",
+             "机制：固定每个位姿的里程计偏航误差 eps，按仿真器写入规则 "
+             "`p_world = t + R(-eps)(p_true - t)`（apps/sim/lidar.py:203）重建地图；"
+             "数据为同一组真实仿真雷达点云。", "",
+             "| 注入 eps (°) | 拟合旋转 (°) | 墙残差 p50 (m) | 匹配 | 中心误差中位 (m) | "
+             "虚警 | 分类正确 |",
+             "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['injected_yaw_error_deg']:.2f} | "
+                     f"{r['fitted_rotation_deg']:+.2f} | "
+                     f"{r['wall_residual_p50_m']:.3f} | {r['matched']}/10 | "
+                     f"{r['center_error_m']['median']} | {r['false_alarms']} | "
+                     f"{r['class_correct']}/{r['class_total']} |")
+    (OUT / "drift_sweep.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"[drift-sweep] wrote {OUT/'drift_sweep.json'} and {OUT/'drift_sweep.md'}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dataset", choices=["clean", "drift", "all"], default="all")
@@ -910,7 +1010,15 @@ def main() -> None:
     ap.add_argument("--recapture", action="store_true",
                     help="ignore cached capture and re-run the simulator rounds")
     ap.add_argument("--seed", type=int, default=SIM_SEED)
+    ap.add_argument("--drift-sweep", action="store_true",
+                    help="run only the D23 drift-angle vs accuracy sweep (offline)")
+    ap.add_argument("--drift-levels", default="0.5,2,5,10,15",
+                    help="comma separated injected yaw-error levels, degrees")
     args = ap.parse_args()
+
+    if args.drift_sweep:
+        run_drift_sweep(args)
+        return
 
     t_start = time.time()
     world, truth = load_truth()

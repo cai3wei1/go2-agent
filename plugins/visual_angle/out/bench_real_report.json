@@ -1,0 +1,3373 @@
+{
+  "script": "plugins/visual_angle/bench_real.py",
+  "run_command": "myenv/bin/python plugins/visual_angle/bench_real.py",
+  "seed": 20260101,
+  "source": "/mnt/c/Users/Lenovo/Desktop/pytest/图像处理/视觉robot",
+  "n_images": 20,
+  "data_source_label": "REAL_PHOTOS (gallery) -- no ground-truth yaw, no EXIF focal length; absolute accuracy NOT claimed here (stage 4 = ReplicaCAD bench, D25)",
+  "angle_definition": "D17/D24: psi=atan2(n x h, n.h) folded to (-90,90]; psi_ambiguous / facing reported separately",
+  "config": {
+    "max_side": 1200,
+    "blur_ksize": 0,
+    "lsd_refine": 1,
+    "min_len_ratio": 0.028,
+    "metric_len_levels": [
+      0.05,
+      0.08,
+      0.12
+    ],
+    "pair_angle_min_deg": 2.0,
+    "vp_tol_ratio": 0.004,
+    "vp_cand_range": 4.0,
+    "max_lines_for_vp": 90,
+    "dedupe_ratio": 0.03,
+    "max_candidates": 60,
+    "min_cand_support_ratio": 0.06,
+    "min_cand_inliers": 2,
+    "row_match_ratio": 0.04,
+    "row_tol_ratio": 0.03,
+    "f_over_w_min": 0.25,
+    "f_over_w_max": 1.5,
+    "max_abs_pitch_deg": 35.0,
+    "f_known_tol_ratio": 0.25,
+    "max_support_overlap": 0.25,
+    "refine_iters": 3,
+    "min_structural_lines": 12,
+    "allow_single_family": true,
+    "min_family_inliers": 3,
+    "min_family_len_ratio": 0.1,
+    "strict_coverage": 0.25,
+    "strict_sigma_psi_deg": 2.0,
+    "strict_sigma_f_over_f": 0.15,
+    "ransac_iters": 600,
+    "ransac_pair_limit": 2000,
+    "ransac_seed": 20260101
+  },
+  "strict_thresholds": {
+    "coverage": 0.25,
+    "sigma_psi_deg": 2.0,
+    "sigma_f_over_f": 0.15
+  },
+  "images": [
+    {
+      "name": "image 1.png",
+      "w": 1024,
+      "h": 683,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": 42.70198738269906,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 1.0,
+        "strict_usable": true,
+        "sigma_psi_deg": 0.008,
+        "sigma_f_over_f": 0.00016,
+        "f_px": 472.289,
+        "f_over_w": 0.4612,
+        "pitch_deg": 0.7063,
+        "n_lines_total": 1884,
+        "n_lines_structural": 470,
+        "n_lines_ge5pct": 181,
+        "n_lines_ge8pct": 86,
+        "n_families": 2,
+        "n_inliers": [
+          29,
+          26
+        ],
+        "coverage": 0.5719,
+        "consistency_deg": 0.0,
+        "latency_ms": 98.76,
+        "vps": [
+          [
+            947.88,
+            347.33
+          ],
+          [
+            0.18,
+            347.33
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.57418634496124,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4607,
+          "sigma_psi_deg": 0.0069,
+          "latency_ms": 63.14
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.68587148851373,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4609,
+          "sigma_psi_deg": 0.0083,
+          "latency_ms": 60.06
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.691287151634235,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4608,
+          "sigma_psi_deg": 0.0074,
+          "latency_ms": 62.82
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.67475693464576,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4615,
+          "sigma_psi_deg": 0.0083,
+          "latency_ms": 63.83
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.64758398215791,
+          "psi_ambiguous": false,
+          "f_over_w": 0.463,
+          "sigma_psi_deg": 0.0087,
+          "latency_ms": 53.83
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.70073582595898,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4586,
+          "sigma_psi_deg": 0.0121,
+          "latency_ms": 49.09
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.73736978869804,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4643,
+          "sigma_psi_deg": 0.0109,
+          "latency_ms": 53.77
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.67602218629724,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4963,
+          "sigma_psi_deg": 0.0081,
+          "latency_ms": 54.3
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 9,
+        "psi_circ_sd_mod180_deg": 0.043,
+        "f_over_w_sd": 0.0117,
+        "variant_solve_rate": 1.0
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 42.7755789656633,
+        "f_over_w": 0.4626,
+        "latency_ms": 68.56,
+        "delta_psi_vs_mode_b_deg": 0.074,
+        "delta_psi_f_minus5pct_deg": -1.439,
+        "delta_psi_f_plus5pct_deg": 1.373
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          -47.138,
+          42.859
+        ],
+        "delta_psi_deg": 0.157,
+        "matched_probe_family": 1,
+        "probe_f_over_w": 0.4626,
+        "f_over_w_delta": -0.0014
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 41.68698495397693,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 105 local pairs, best RANSAC score 4906)",
+        "delta_psi_vs_default_deg": -1.015
+      },
+      "wall_clock_ms": 914.9
+    },
+    {
+      "name": "image 2.png",
+      "w": 844,
+      "h": 1024,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": -34.95776024927426,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 1.0,
+        "strict_usable": true,
+        "sigma_psi_deg": 0.0146,
+        "sigma_f_over_f": 0.00034,
+        "f_px": 605.983,
+        "f_over_w": 0.718,
+        "pitch_deg": 5.4216,
+        "n_lines_total": 1817,
+        "n_lines_structural": 326,
+        "n_lines_ge5pct": 149,
+        "n_lines_ge8pct": 82,
+        "n_families": 2,
+        "n_inliers": [
+          32,
+          20
+        ],
+        "coverage": 0.6498,
+        "consistency_deg": 0.0,
+        "latency_ms": 103.07,
+        "vps": [
+          [
+            -3.55,
+            569.51
+          ],
+          [
+            1292.69,
+            569.51
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -34.905636776099406,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7187,
+          "sigma_psi_deg": 0.0215,
+          "latency_ms": 97.4
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -35.793670685093254,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7211,
+          "sigma_psi_deg": 0.0059,
+          "latency_ms": 88.69
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -35.82571340520885,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7068,
+          "sigma_psi_deg": 0.005,
+          "latency_ms": 88.42
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -35.82500616080513,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7224,
+          "sigma_psi_deg": 0.0059,
+          "latency_ms": 76.88
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -35.815905291860865,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7032,
+          "sigma_psi_deg": 0.0049,
+          "latency_ms": 52.21
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -35.63522115227394,
+          "psi_ambiguous": false,
+          "f_over_w": 0.684,
+          "sigma_psi_deg": 0.0072,
+          "latency_ms": 43.79
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -35.99960242736528,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7045,
+          "sigma_psi_deg": 0.0086,
+          "latency_ms": 56.03
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -34.75913351590457,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7957,
+          "sigma_psi_deg": 0.0172,
+          "latency_ms": 67.76
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 9,
+        "psi_circ_sd_mod180_deg": 0.455,
+        "f_over_w_sd": 0.0311,
+        "variant_solve_rate": 1.0
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -34.80309979087227,
+        "f_over_w": 0.7181,
+        "latency_ms": 86.02,
+        "delta_psi_vs_mode_b_deg": 0.155,
+        "delta_psi_f_minus5pct_deg": 1.365,
+        "delta_psi_f_plus5pct_deg": -1.321
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          55.042,
+          -34.96
+        ],
+        "delta_psi_deg": 0.003,
+        "matched_probe_family": 1,
+        "probe_f_over_w": 0.7181,
+        "f_over_w_delta": -0.0001
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -35.94940337467344,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 28 local pairs, best RANSAC score 9391)",
+        "delta_psi_vs_default_deg": -0.992
+      },
+      "wall_clock_ms": 1113.5
+    },
+    {
+      "name": "image 3.png",
+      "w": 1024,
+      "h": 688,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": -44.18731441847395,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.8799,
+        "strict_usable": true,
+        "sigma_psi_deg": 0.0062,
+        "sigma_f_over_f": 0.00018,
+        "f_px": 496.337,
+        "f_over_w": 0.4847,
+        "pitch_deg": 2.2255,
+        "n_lines_total": 1395,
+        "n_lines_structural": 313,
+        "n_lines_ge5pct": 139,
+        "n_lines_ge8pct": 75,
+        "n_families": 2,
+        "n_inliers": [
+          20,
+          12
+        ],
+        "coverage": 0.2612,
+        "consistency_deg": 0.0001,
+        "latency_ms": 55.85,
+        "vps": [
+          [
+            29.18,
+            363.27
+          ],
+          [
+            1023.01,
+            363.27
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -44.63906422980301,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4932,
+          "sigma_psi_deg": 0.0125,
+          "latency_ms": 48.6
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -44.64950392303506,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4922,
+          "sigma_psi_deg": 0.0083,
+          "latency_ms": 50.61
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -44.641524489085064,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4923,
+          "sigma_psi_deg": 0.0063,
+          "latency_ms": 54.67
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -44.637024829480985,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4922,
+          "sigma_psi_deg": 0.0085,
+          "latency_ms": 53.87
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -44.686249635544584,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4917,
+          "sigma_psi_deg": 0.0113,
+          "latency_ms": 41.29
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -44.83005738613184,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4897,
+          "sigma_psi_deg": 0.017,
+          "latency_ms": 36.98
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -44.61069574886387,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4924,
+          "sigma_psi_deg": 0.0092,
+          "latency_ms": 50.73
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -44.03221154294248,
+          "psi_ambiguous": false,
+          "f_over_w": 0.5179,
+          "sigma_psi_deg": 0.0078,
+          "latency_ms": 50.47
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 9,
+        "psi_circ_sd_mod180_deg": 0.244,
+        "f_over_w_sd": 0.0093,
+        "variant_solve_rate": 1.0
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -44.16009373341742,
+        "f_over_w": 0.4842,
+        "latency_ms": 60.32,
+        "delta_psi_vs_mode_b_deg": 0.027,
+        "delta_psi_f_minus5pct_deg": 1.459,
+        "delta_psi_f_plus5pct_deg": -1.408
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          45.833,
+          -44.165
+        ],
+        "delta_psi_deg": 0.022,
+        "matched_probe_family": 1,
+        "probe_f_over_w": 0.4842,
+        "f_over_w_delta": 0.0005
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -44.18731441847395,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 78 local pairs, best RANSAC score 3632)",
+        "delta_psi_vs_default_deg": 0.0
+      },
+      "wall_clock_ms": 762.5
+    },
+    {
+      "name": "image 4.png",
+      "w": 860,
+      "h": 573,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": -44.19395239841827,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.7885,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0165,
+        "sigma_f_over_f": 0.00049,
+        "f_px": 946.079,
+        "f_over_w": 1.1001,
+        "pitch_deg": -6.1909,
+        "n_lines_total": 1511,
+        "n_lines_structural": 291,
+        "n_lines_ge5pct": 131,
+        "n_lines_ge8pct": 52,
+        "n_families": 2,
+        "n_inliers": [
+          9,
+          8
+        ],
+        "coverage": 0.1812,
+        "consistency_deg": 0.0,
+        "latency_ms": 52.98,
+        "vps": [
+          [
+            1408.79,
+            183.87
+          ],
+          [
+            -495.22,
+            183.87
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 41.13254273272256,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3219,
+          "sigma_psi_deg": 0.0125,
+          "latency_ms": 48.55
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 41.260682159703315,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3077,
+          "sigma_psi_deg": 0.0082,
+          "latency_ms": 47.58
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 41.26860550748033,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3157,
+          "sigma_psi_deg": 0.0109,
+          "latency_ms": 45.64
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 41.18654454894112,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3134,
+          "sigma_psi_deg": 0.0129,
+          "latency_ms": 42.02
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 41.17166192650793,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3104,
+          "sigma_psi_deg": 0.0132,
+          "latency_ms": 40.8
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 44.69995945831758,
+          "psi_ambiguous": false,
+          "f_over_w": 0.9898,
+          "sigma_psi_deg": 0.0086,
+          "latency_ms": 34.13
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 41.198170202983356,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3166,
+          "sigma_psi_deg": 0.0126,
+          "latency_ms": 45.19
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 41.28086821901338,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3288,
+          "sigma_psi_deg": 0.0085,
+          "latency_ms": 40.95
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 9,
+        "psi_circ_sd_mod180_deg": 20.278,
+        "f_over_w_sd": 0.3225,
+        "variant_solve_rate": 1.0
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -44.04062275373466,
+        "f_over_w": 1.1001,
+        "latency_ms": 47.4,
+        "delta_psi_vs_mode_b_deg": 0.153,
+        "delta_psi_f_minus5pct_deg": 1.467,
+        "delta_psi_f_plus5pct_deg": -1.398
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          -44.195,
+          45.808
+        ],
+        "delta_psi_deg": 0.001,
+        "matched_probe_family": 0,
+        "probe_f_over_w": 1.1001,
+        "f_over_w_delta": 0.0
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 41.25631138559709,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 45 local pairs, best RANSAC score 1707)",
+        "delta_psi_vs_default_deg": 85.45
+      },
+      "wall_clock_ms": 640.0
+    },
+    {
+      "name": "image 5.png",
+      "w": 683,
+      "h": 1024,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": -42.93274981553722,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.5671,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0032,
+        "sigma_f_over_f": 0.00012,
+        "f_px": 218.9,
+        "f_over_w": 0.3205,
+        "pitch_deg": 24.6719,
+        "n_lines_total": 1022,
+        "n_lines_structural": 294,
+        "n_lines_ge5pct": 169,
+        "n_lines_ge8pct": 121,
+        "n_families": 2,
+        "n_inliers": [
+          6,
+          3
+        ],
+        "coverage": 0.1521,
+        "consistency_deg": 0.0015,
+        "latency_ms": 69.57,
+        "vps": [
+          [
+            117.41,
+            612.54
+          ],
+          [
+            600.43,
+            612.54
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.17234132907846,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2729,
+          "sigma_psi_deg": 0.0107,
+          "latency_ms": 54.15
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -42.98766102947812,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3204,
+          "sigma_psi_deg": 0.004,
+          "latency_ms": 53.76
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.89812213726934,
+          "psi_ambiguous": false,
+          "f_over_w": 0.267,
+          "sigma_psi_deg": 0.0102,
+          "latency_ms": 60.03
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -42.89301548272188,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3398,
+          "sigma_psi_deg": 0.0066,
+          "latency_ms": 52.38
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.9051894210453,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2694,
+          "sigma_psi_deg": 0.0108,
+          "latency_ms": 59.12
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 44.87496987847443,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3625,
+          "sigma_psi_deg": 0.0068,
+          "latency_ms": 37.36
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.01957317999012,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2847,
+          "sigma_psi_deg": 0.0099,
+          "latency_ms": 60.85
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 44.05753442570643,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2978,
+          "sigma_psi_deg": 0.0095,
+          "latency_ms": 59.34
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 9,
+        "psi_circ_sd_mod180_deg": 42.181,
+        "f_over_w_sd": 0.0339,
+        "variant_solve_rate": 1.0
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -43.003649765486365,
+        "f_over_w": 0.3215,
+        "latency_ms": 59.2,
+        "delta_psi_vs_mode_b_deg": -0.071,
+        "delta_psi_f_minus5pct_deg": 1.467,
+        "delta_psi_f_plus5pct_deg": -1.4
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          47.139,
+          -43.019
+        ],
+        "delta_psi_deg": 0.086,
+        "matched_probe_family": 1,
+        "probe_f_over_w": 0.3215,
+        "f_over_w_delta": -0.001
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -42.93274981553722,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 10 local pairs, best RANSAC score 3141)",
+        "delta_psi_vs_default_deg": 0.0
+      },
+      "wall_clock_ms": 811.9
+    },
+    {
+      "name": "image 6.png",
+      "w": 860,
+      "h": 573,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": 30.478051034485524,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.7983,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0356,
+        "sigma_f_over_f": 0.0009,
+        "f_px": 602.922,
+        "f_over_w": 0.7011,
+        "pitch_deg": -2.232,
+        "n_lines_total": 1177,
+        "n_lines_structural": 385,
+        "n_lines_ge5pct": 177,
+        "n_lines_ge8pct": 91,
+        "n_families": 2,
+        "n_inliers": [
+          7,
+          8
+        ],
+        "coverage": 0.1888,
+        "consistency_deg": 0.0,
+        "latency_ms": 39.01,
+        "vps": [
+          [
+            785.11,
+            263.0
+          ],
+          [
+            -595.23,
+            263.0
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 31.109323998231023,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6836,
+          "sigma_psi_deg": 0.0301,
+          "latency_ms": 33.68
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 29.908881345539736,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7176,
+          "sigma_psi_deg": 0.0115,
+          "latency_ms": 33.38
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 30.54901708040904,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6993,
+          "sigma_psi_deg": 0.0364,
+          "latency_ms": 34.13
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 30.40374548395978,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7031,
+          "sigma_psi_deg": 0.0374,
+          "latency_ms": 35.94
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 30.74648062003376,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6581,
+          "sigma_psi_deg": 0.0266,
+          "latency_ms": 32.73
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 31.358859272869584,
+          "psi_ambiguous": false,
+          "f_over_w": 0.5768,
+          "sigma_psi_deg": 0.0224,
+          "latency_ms": 30.53
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 31.352326891928186,
+          "psi_ambiguous": false,
+          "f_over_w": 0.5782,
+          "sigma_psi_deg": 0.0217,
+          "latency_ms": 29.97
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 29.963693512984914,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6041,
+          "sigma_psi_deg": 0.0094,
+          "latency_ms": 32.86
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 9,
+        "psi_circ_sd_mod180_deg": 0.51,
+        "f_over_w_sd": 0.0566,
+        "variant_solve_rate": 1.0
+      },
+      "mode_a_check": {
+        "available": false,
+        "reason": "family_support_low",
+        "psi_deg": null,
+        "f_over_w": null,
+        "latency_ms": 38.52,
+        "delta_psi_vs_mode_b_deg": null,
+        "delta_psi_f_minus5pct_deg": null,
+        "delta_psi_f_plus5pct_deg": null
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          -59.531,
+          30.471
+        ],
+        "delta_psi_deg": 0.007,
+        "matched_probe_family": 1,
+        "probe_f_over_w": 0.7013,
+        "f_over_w_delta": -0.0002
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 30.478051034485524,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 21 local pairs, best RANSAC score 2339)",
+        "delta_psi_vs_default_deg": 0.0
+      },
+      "wall_clock_ms": 497.3
+    },
+    {
+      "name": "image copy 2.png",
+      "w": 1200,
+      "h": 809,
+      "base": {
+        "available": false,
+        "reason": "pitch_out_of_range",
+        "mode": "B_self_calibrated",
+        "psi_deg": null,
+        "psi_ambiguous": true,
+        "facing": null,
+        "usable_for_turning": false,
+        "confidence": 0.0,
+        "strict_usable": false,
+        "sigma_psi_deg": null,
+        "sigma_f_over_f": null,
+        "f_px": null,
+        "f_over_w": null,
+        "pitch_deg": null,
+        "n_lines_total": 2665,
+        "n_lines_structural": 594,
+        "n_lines_ge5pct": 258,
+        "n_lines_ge8pct": 65,
+        "n_families": 0,
+        "n_inliers": [],
+        "coverage": 0.0,
+        "consistency_deg": null,
+        "latency_ms": 107.17,
+        "vps": [
+          null,
+          null
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 86.27
+        },
+        {
+          "name": "jpeg_q85",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 94.49
+        },
+        {
+          "name": "noise_sigma2",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 76.46
+        },
+        {
+          "name": "noise_sigma5",
+          "available": false,
+          "reason": "pitch_out_of_range",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 98.36
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": false,
+          "reason": "pitch_out_of_range",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 73.98
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -25.560116213941704,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4616,
+          "sigma_psi_deg": 0.0234,
+          "latency_ms": 66.84
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -24.523634565230005,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4256,
+          "sigma_psi_deg": 0.041,
+          "latency_ms": 74.27
+        },
+        {
+          "name": "crop_5pct",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 77.5
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 2,
+        "psi_circ_sd_mod180_deg": 0.518,
+        "f_over_w_sd": 0.0255,
+        "variant_solve_rate": 0.25
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -24.666806503533326,
+        "f_over_w": 0.4162,
+        "latency_ms": 103.16,
+        "delta_psi_vs_mode_b_deg": null,
+        "delta_psi_f_minus5pct_deg": -2.4,
+        "delta_psi_f_plus5pct_deg": -1.077
+      },
+      "probe_comparison": null,
+      "solver_check": {
+        "available": false,
+        "reason": "no_orthogonal_pair",
+        "psi_deg": null,
+        "solver_debug": "ransac+local_exhaustive",
+        "delta_psi_vs_default_deg": null
+      },
+      "wall_clock_ms": 1267.4
+    },
+    {
+      "name": "image copy.png",
+      "w": 474,
+      "h": 315,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": -28.633869025818147,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.9075,
+        "strict_usable": true,
+        "sigma_psi_deg": 0.0192,
+        "sigma_f_over_f": 0.00061,
+        "f_px": 302.078,
+        "f_over_w": 0.6373,
+        "pitch_deg": -1.4033,
+        "n_lines_total": 541,
+        "n_lines_structural": 160,
+        "n_lines_ge5pct": 109,
+        "n_lines_ge8pct": 45,
+        "n_families": 2,
+        "n_inliers": [
+          8,
+          10
+        ],
+        "coverage": 0.2894,
+        "consistency_deg": 0.0003,
+        "latency_ms": 24.32,
+        "vps": [
+          [
+            790.44,
+            150.03
+          ],
+          [
+            72.02,
+            150.03
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -29.57391566117198,
+          "psi_ambiguous": false,
+          "f_over_w": 0.648,
+          "sigma_psi_deg": 0.0185,
+          "latency_ms": 21.74
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -28.57387751462394,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6354,
+          "sigma_psi_deg": 0.02,
+          "latency_ms": 27.77
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -28.993014464578813,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6539,
+          "sigma_psi_deg": 0.0212,
+          "latency_ms": 25.44
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -29.641466231276205,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6493,
+          "sigma_psi_deg": 0.0131,
+          "latency_ms": 24.95
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -28.66727881135143,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6304,
+          "sigma_psi_deg": 0.0132,
+          "latency_ms": 20.83
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -28.765117104456728,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6754,
+          "sigma_psi_deg": 0.0156,
+          "latency_ms": 20.11
+        },
+        {
+          "name": "scale_0.7",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 21.83
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -28.19861014712918,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6886,
+          "sigma_psi_deg": 0.0223,
+          "latency_ms": 20.82
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 8,
+        "psi_circ_sd_mod180_deg": 0.468,
+        "f_over_w_sd": 0.0203,
+        "variant_solve_rate": 0.875
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -28.777800132657266,
+        "f_over_w": 0.6422,
+        "latency_ms": 23.14,
+        "delta_psi_vs_mode_b_deg": -0.144,
+        "delta_psi_f_minus5pct_deg": 1.25,
+        "delta_psi_f_plus5pct_deg": -1.242
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          -28.597,
+          61.4
+        ],
+        "delta_psi_deg": 0.037,
+        "matched_probe_family": 0,
+        "probe_f_over_w": 0.6421,
+        "f_over_w_delta": -0.0048
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -28.103151580533197,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 136 local pairs, best RANSAC score 1401)",
+        "delta_psi_vs_default_deg": 0.531
+      },
+      "wall_clock_ms": 328.8
+    },
+    {
+      "name": "image(1).png",
+      "w": 1024,
+      "h": 727,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": -34.54415452066295,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.6306,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0134,
+        "sigma_f_over_f": 0.00046,
+        "f_px": 271.27,
+        "f_over_w": 0.2649,
+        "pitch_deg": 14.8526,
+        "n_lines_total": 1366,
+        "n_lines_structural": 273,
+        "n_lines_ge5pct": 89,
+        "n_lines_ge8pct": 38,
+        "n_families": 2,
+        "n_inliers": [
+          5,
+          4
+        ],
+        "coverage": 0.1477,
+        "consistency_deg": 0.0336,
+        "latency_ms": 63.22,
+        "vps": [
+          [
+            318.56,
+            436.12
+          ],
+          [
+            919.67,
+            436.12
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -34.64693511254992,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2656,
+          "sigma_psi_deg": 0.013,
+          "latency_ms": 48.02
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -34.56666123043745,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2651,
+          "sigma_psi_deg": 0.013,
+          "latency_ms": 51.13
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -34.613595955120815,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2655,
+          "sigma_psi_deg": 0.013,
+          "latency_ms": 91.3
+        },
+        {
+          "name": "noise_sigma5",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 112.83
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -34.83354795090269,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2657,
+          "sigma_psi_deg": 0.0116,
+          "latency_ms": 54.78
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -32.95688217243634,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2524,
+          "sigma_psi_deg": 0.0092,
+          "latency_ms": 53.04
+        },
+        {
+          "name": "scale_0.7",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 56.0
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.859208241831354,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4141,
+          "sigma_psi_deg": 0.0196,
+          "latency_ms": 58.09
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 7,
+        "psi_circ_sd_mod180_deg": 22.816,
+        "f_over_w_sd": 0.0572,
+        "variant_solve_rate": 0.75
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -41.207130268038505,
+        "f_over_w": 0.3137,
+        "latency_ms": 77.02,
+        "delta_psi_vs_mode_b_deg": -6.663,
+        "delta_psi_f_minus5pct_deg": null,
+        "delta_psi_f_plus5pct_deg": -1.389
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          -41.231,
+          48.797
+        ],
+        "delta_psi_deg": 6.687,
+        "matched_probe_family": 0,
+        "probe_f_over_w": 0.3137,
+        "f_over_w_delta": -0.0488
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -38.439358022774755,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 66 local pairs, best RANSAC score 2094)",
+        "delta_psi_vs_default_deg": -3.895
+      },
+      "wall_clock_ms": 948.1
+    },
+    {
+      "name": "image(10).png",
+      "w": 600,
+      "h": 450,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": 42.791824846583246,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 1.0,
+        "strict_usable": true,
+        "sigma_psi_deg": 0.0119,
+        "sigma_f_over_f": 0.00026,
+        "f_px": 223.373,
+        "f_over_w": 0.3723,
+        "pitch_deg": -14.6716,
+        "n_lines_total": 449,
+        "n_lines_structural": 166,
+        "n_lines_ge5pct": 65,
+        "n_lines_ge8pct": 37,
+        "n_families": 2,
+        "n_inliers": [
+          20,
+          8
+        ],
+        "coverage": 0.4333,
+        "consistency_deg": 0.0,
+        "latency_ms": 29.72,
+        "vps": [
+          [
+            513.76,
+            166.52
+          ],
+          [
+            50.58,
+            166.52
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 40.99013383863154,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3988,
+          "sigma_psi_deg": 0.0193,
+          "latency_ms": 27.89
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.794182477879694,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3723,
+          "sigma_psi_deg": 0.0119,
+          "latency_ms": 24.55
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.906263692843595,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3717,
+          "sigma_psi_deg": 0.0115,
+          "latency_ms": 21.96
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.438003122926425,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3695,
+          "sigma_psi_deg": 0.0176,
+          "latency_ms": 25.82
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.30394423671062,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3643,
+          "sigma_psi_deg": 0.0175,
+          "latency_ms": 23.48
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.84999102786769,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3699,
+          "sigma_psi_deg": 0.012,
+          "latency_ms": 18.7
+        },
+        {
+          "name": "scale_0.7",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 23.68
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 42.7530165458469,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4001,
+          "sigma_psi_deg": 0.0094,
+          "latency_ms": 27.33
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 8,
+        "psi_circ_sd_mod180_deg": 0.649,
+        "f_over_w_sd": 0.0139,
+        "variant_solve_rate": 0.875
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 39.72959049508303,
+        "f_over_w": 0.3724,
+        "latency_ms": 28.64,
+        "delta_psi_vs_mode_b_deg": -3.062,
+        "delta_psi_f_minus5pct_deg": null,
+        "delta_psi_f_plus5pct_deg": 4.404
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          -47.209,
+          42.813
+        ],
+        "delta_psi_deg": 0.021,
+        "matched_probe_family": 1,
+        "probe_f_over_w": 0.3724,
+        "f_over_w_delta": -0.0001
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 39.48089710282143,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 105 local pairs, best RANSAC score 2081)",
+        "delta_psi_vs_default_deg": -3.311
+      },
+      "wall_clock_ms": 364.5
+    },
+    {
+      "name": "image(2).png",
+      "w": 1024,
+      "h": 636,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": 13.799162452658834,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.7904,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0174,
+        "sigma_f_over_f": 0.00129,
+        "f_px": 371.874,
+        "f_over_w": 0.3632,
+        "pitch_deg": -1.735,
+        "n_lines_total": 1311,
+        "n_lines_structural": 368,
+        "n_lines_ge5pct": 158,
+        "n_lines_ge8pct": 68,
+        "n_families": 2,
+        "n_inliers": [
+          8,
+          7
+        ],
+        "coverage": 0.1826,
+        "consistency_deg": 0.0,
+        "latency_ms": 67.23,
+        "vps": [
+          [
+            -1002.79,
+            306.74
+          ],
+          [
+            603.38,
+            306.74
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": false,
+          "reason": "pitch_out_of_range",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 51.02
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 14.435476208312533,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3461,
+          "sigma_psi_deg": 0.035,
+          "latency_ms": 49.04
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 13.838204832769392,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3614,
+          "sigma_psi_deg": 0.0241,
+          "latency_ms": 47.47
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 26.156518696590965,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7238,
+          "sigma_psi_deg": 0.0078,
+          "latency_ms": 44.35
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 44.066415938159594,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4192,
+          "sigma_psi_deg": 0.007,
+          "latency_ms": 40.19
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 34.79
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 27.869944355651615,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7688,
+          "sigma_psi_deg": 0.0124,
+          "latency_ms": 39.23
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 14.253274033402846,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3679,
+          "sigma_psi_deg": 0.0123,
+          "latency_ms": 38.43
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 7,
+        "psi_circ_sd_mod180_deg": 10.628,
+        "f_over_w_sd": 0.1847,
+        "variant_solve_rate": 0.75
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 13.794329020888,
+        "f_over_w": 0.3634,
+        "latency_ms": 52.79,
+        "delta_psi_vs_mode_b_deg": -0.005,
+        "delta_psi_f_minus5pct_deg": -0.665,
+        "delta_psi_f_plus5pct_deg": 0.661
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          13.806,
+          -76.205
+        ],
+        "delta_psi_deg": 0.007,
+        "matched_probe_family": 0,
+        "probe_f_over_w": 0.3634,
+        "f_over_w_delta": -0.0002
+      },
+      "solver_check": {
+        "available": false,
+        "reason": "family_support_low",
+        "psi_deg": null,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 10 local pairs, best RANSAC score 2099)",
+        "delta_psi_vs_default_deg": null
+      },
+      "wall_clock_ms": 682.5
+    },
+    {
+      "name": "image(3).png",
+      "w": 1100,
+      "h": 690,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": -41.32266531627038,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.5487,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0093,
+        "sigma_f_over_f": 0.00031,
+        "f_px": 314.093,
+        "f_over_w": 0.2855,
+        "pitch_deg": 33.0842,
+        "n_lines_total": 1276,
+        "n_lines_structural": 282,
+        "n_lines_ge5pct": 133,
+        "n_lines_ge8pct": 80,
+        "n_families": 2,
+        "n_inliers": [
+          8,
+          3
+        ],
+        "coverage": 0.1363,
+        "consistency_deg": 0.0037,
+        "latency_ms": 49.88,
+        "vps": [
+          [
+            220.45,
+            549.59
+          ],
+          [
+            976.37,
+            549.59
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 45.32
+        },
+        {
+          "name": "jpeg_q85",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 44.59
+        },
+        {
+          "name": "noise_sigma2",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 44.75
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -41.33957793748799,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2864,
+          "sigma_psi_deg": 0.0088,
+          "latency_ms": 50.74
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": false,
+          "reason": "pitch_out_of_range",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 43.08
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -40.77926337149115,
+          "psi_ambiguous": false,
+          "f_over_w": 0.2831,
+          "sigma_psi_deg": 0.007,
+          "latency_ms": 39.99
+        },
+        {
+          "name": "scale_0.7",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 46.47
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -41.371376020989985,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3014,
+          "sigma_psi_deg": 0.008,
+          "latency_ms": 43.02
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 4,
+        "psi_circ_sd_mod180_deg": 0.245,
+        "f_over_w_sd": 0.0083,
+        "variant_solve_rate": 0.375
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -43.70837742312152,
+        "f_over_w": 0.3139,
+        "latency_ms": 47.83,
+        "delta_psi_vs_mode_b_deg": -2.386,
+        "delta_psi_f_minus5pct_deg": 1.209,
+        "delta_psi_f_plus5pct_deg": -88.806
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          46.065,
+          -43.967
+        ],
+        "delta_psi_deg": 2.645,
+        "matched_probe_family": 1,
+        "probe_f_over_w": 0.3139,
+        "f_over_w_delta": -0.0284
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -40.18983339037042,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 1 local pairs, best RANSAC score 1626)",
+        "delta_psi_vs_default_deg": 1.133
+      },
+      "wall_clock_ms": 658.6
+    },
+    {
+      "name": "image(4).png",
+      "w": 1024,
+      "h": 683,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": 19.14379912555997,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.8497,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0084,
+        "sigma_f_over_f": 0.00044,
+        "f_px": 721.541,
+        "f_over_w": 0.7046,
+        "pitch_deg": -1.7367,
+        "n_lines_total": 1355,
+        "n_lines_structural": 153,
+        "n_lines_ge5pct": 78,
+        "n_lines_ge8pct": 48,
+        "n_families": 2,
+        "n_inliers": [
+          10,
+          8
+        ],
+        "coverage": 0.2324,
+        "consistency_deg": 0.0,
+        "latency_ms": 61.13,
+        "vps": [
+          [
+            -1567.5,
+            319.6
+          ],
+          [
+            762.59,
+            319.6
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 13.294962272983257,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4449,
+          "sigma_psi_deg": 0.0117,
+          "latency_ms": 45.39
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 18.83137389722573,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7158,
+          "sigma_psi_deg": 0.0082,
+          "latency_ms": 47.52
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 19.287748256200647,
+          "psi_ambiguous": false,
+          "f_over_w": 0.705,
+          "sigma_psi_deg": 0.009,
+          "latency_ms": 47.51
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 19.93150911357615,
+          "psi_ambiguous": false,
+          "f_over_w": 0.68,
+          "sigma_psi_deg": 0.012,
+          "latency_ms": 43.4
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 19.804893615752867,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6824,
+          "sigma_psi_deg": 0.0086,
+          "latency_ms": 51.34
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 12.592541246427853,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4718,
+          "sigma_psi_deg": 0.0157,
+          "latency_ms": 59.73
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 12.956367524863321,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4611,
+          "sigma_psi_deg": 0.0257,
+          "latency_ms": 57.92
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 20.22751525381517,
+          "psi_ambiguous": false,
+          "f_over_w": 0.7397,
+          "sigma_psi_deg": 0.0109,
+          "latency_ms": 61.09
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 9,
+        "psi_circ_sd_mod180_deg": 3.138,
+        "f_over_w_sd": 0.1241,
+        "variant_solve_rate": 1.0
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 19.16377560534054,
+        "f_over_w": 0.7055,
+        "latency_ms": 72.78,
+        "delta_psi_vs_mode_b_deg": 0.02,
+        "delta_psi_f_minus5pct_deg": -0.838,
+        "delta_psi_f_plus5pct_deg": 0.824
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          19.127,
+          -70.87
+        ],
+        "delta_psi_deg": 0.017,
+        "matched_probe_family": 0,
+        "probe_f_over_w": 0.7055,
+        "f_over_w_delta": -0.0009
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 19.15185136813714,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 120 local pairs, best RANSAC score 2336)",
+        "delta_psi_vs_default_deg": 0.008
+      },
+      "wall_clock_ms": 801.2
+    },
+    {
+      "name": "image(5).png",
+      "w": 1024,
+      "h": 683,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": 35.70255826813033,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.9934,
+        "strict_usable": true,
+        "sigma_psi_deg": 0.0153,
+        "sigma_f_over_f": 0.00034,
+        "f_px": 559.63,
+        "f_over_w": 0.5465,
+        "pitch_deg": -0.2188,
+        "n_lines_total": 1404,
+        "n_lines_structural": 358,
+        "n_lines_ge5pct": 142,
+        "n_lines_ge8pct": 69,
+        "n_families": 2,
+        "n_inliers": [
+          24,
+          7
+        ],
+        "coverage": 0.3912,
+        "consistency_deg": 0.0,
+        "latency_ms": 55.19,
+        "vps": [
+          [
+            914.18,
+            339.38
+          ],
+          [
+            -266.74,
+            339.38
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -41.94216218311137,
+          "psi_ambiguous": false,
+          "f_over_w": 0.342,
+          "sigma_psi_deg": 0.0157,
+          "latency_ms": 51.2
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 35.64853662741818,
+          "psi_ambiguous": false,
+          "f_over_w": 0.5443,
+          "sigma_psi_deg": 0.014,
+          "latency_ms": 50.22
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 35.81122711786042,
+          "psi_ambiguous": false,
+          "f_over_w": 0.5416,
+          "sigma_psi_deg": 0.0202,
+          "latency_ms": 49.73
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 35.321259233093194,
+          "psi_ambiguous": false,
+          "f_over_w": 0.564,
+          "sigma_psi_deg": 0.0124,
+          "latency_ms": 48.44
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 35.541707257788346,
+          "psi_ambiguous": false,
+          "f_over_w": 0.5469,
+          "sigma_psi_deg": 0.0106,
+          "latency_ms": 52.11
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 35.719235128278,
+          "psi_ambiguous": false,
+          "f_over_w": 0.5464,
+          "sigma_psi_deg": 0.016,
+          "latency_ms": 33.44
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 35.66317619423226,
+          "psi_ambiguous": false,
+          "f_over_w": 0.5469,
+          "sigma_psi_deg": 0.0132,
+          "latency_ms": 43.77
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 35.1152578992021,
+          "psi_ambiguous": false,
+          "f_over_w": 0.598,
+          "sigma_psi_deg": 0.0072,
+          "latency_ms": 46.64
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 9,
+        "psi_circ_sd_mod180_deg": 19.694,
+        "f_over_w_sd": 0.0729,
+        "variant_solve_rate": 1.0
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 35.75003208900005,
+        "f_over_w": 0.5429,
+        "latency_ms": 56.52,
+        "delta_psi_vs_mode_b_deg": 0.047,
+        "delta_psi_f_minus5pct_deg": -1.397,
+        "delta_psi_f_plus5pct_deg": 1.352
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          -54.093,
+          35.908
+        ],
+        "delta_psi_deg": 0.205,
+        "matched_probe_family": 1,
+        "probe_f_over_w": 0.5429,
+        "f_over_w_delta": 0.0036
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -41.34139807204104,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 153 local pairs, best RANSAC score 3777)",
+        "delta_psi_vs_default_deg": -77.044
+      },
+      "wall_clock_ms": 713.3
+    },
+    {
+      "name": "image(6).png",
+      "w": 1024,
+      "h": 683,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": 26.036816200328115,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.8367,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0188,
+        "sigma_f_over_f": 0.00067,
+        "f_px": 454.053,
+        "f_over_w": 0.4434,
+        "pitch_deg": 2.4404,
+        "n_lines_total": 627,
+        "n_lines_structural": 164,
+        "n_lines_ge5pct": 86,
+        "n_lines_ge8pct": 34,
+        "n_families": 2,
+        "n_inliers": [
+          9,
+          8
+        ],
+        "coverage": 0.2208,
+        "consistency_deg": 0.0011,
+        "latency_ms": 41.64,
+        "vps": [
+          [
+            -418.27,
+            360.58
+          ],
+          [
+            734.01,
+            360.58
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 26.645366929171384,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4456,
+          "sigma_psi_deg": 0.0219,
+          "latency_ms": 37.52
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 26.673203060455208,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4446,
+          "sigma_psi_deg": 0.0206,
+          "latency_ms": 35.1
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 25.23956445531079,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4381,
+          "sigma_psi_deg": 0.0159,
+          "latency_ms": 35.9
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 28.618253609381952,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4724,
+          "sigma_psi_deg": 0.0156,
+          "latency_ms": 35.75
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 28.59511195350071,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4726,
+          "sigma_psi_deg": 0.0172,
+          "latency_ms": 30.07
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 28.268264297819535,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4781,
+          "sigma_psi_deg": 0.0245,
+          "latency_ms": 26.93
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 26.58706321978395,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4125,
+          "sigma_psi_deg": 0.0163,
+          "latency_ms": 32.84
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 26.70020107896256,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4777,
+          "sigma_psi_deg": 0.0246,
+          "latency_ms": 34.31
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 9,
+        "psi_circ_sd_mod180_deg": 1.119,
+        "f_over_w_sd": 0.0226,
+        "variant_solve_rate": 1.0
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 25.573120037291375,
+        "f_over_w": 0.4372,
+        "latency_ms": 40.1,
+        "delta_psi_vs_mode_b_deg": -0.464,
+        "delta_psi_f_minus5pct_deg": -0.946,
+        "delta_psi_f_plus5pct_deg": 0.947
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          26.328,
+          -63.677
+        ],
+        "delta_psi_deg": 0.291,
+        "matched_probe_family": 0,
+        "probe_f_over_w": 0.4372,
+        "f_over_w_delta": 0.0062
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 27.0382041779317,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 45 local pairs, best RANSAC score 2848)",
+        "delta_psi_vs_default_deg": 1.001
+      },
+      "wall_clock_ms": 524.0
+    },
+    {
+      "name": "image(7).png",
+      "w": 600,
+      "h": 450,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": 37.733686399987,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.5253,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0305,
+        "sigma_f_over_f": 0.00083,
+        "f_px": 241.395,
+        "f_over_w": 0.4023,
+        "pitch_deg": -17.6619,
+        "n_lines_total": 535,
+        "n_lines_structural": 161,
+        "n_lines_ge5pct": 75,
+        "n_lines_ge8pct": 29,
+        "n_families": 2,
+        "n_inliers": [
+          4,
+          6
+        ],
+        "coverage": 0.0803,
+        "consistency_deg": 0.0487,
+        "latency_ms": 32.89,
+        "vps": [
+          [
+            495.69,
+            148.87
+          ],
+          [
+            -27.38,
+            148.87
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 37.65116521668152,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4021,
+          "sigma_psi_deg": 0.0387,
+          "latency_ms": 32.58
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 37.73264211262172,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4018,
+          "sigma_psi_deg": 0.0287,
+          "latency_ms": 29.66
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 37.750728500546835,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4016,
+          "sigma_psi_deg": 0.0252,
+          "latency_ms": 30.9
+        },
+        {
+          "name": "noise_sigma5",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 31.96
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 37.920352897647184,
+          "psi_ambiguous": false,
+          "f_over_w": 0.402,
+          "sigma_psi_deg": 0.0137,
+          "latency_ms": 26.42
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 38.410945131443064,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3774,
+          "sigma_psi_deg": 0.0452,
+          "latency_ms": 23.5
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 38.40279961485687,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3974,
+          "sigma_psi_deg": 0.0463,
+          "latency_ms": 27.79
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 38.02029034989776,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4253,
+          "sigma_psi_deg": 0.0162,
+          "latency_ms": 30.67
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 8,
+        "psi_circ_sd_mod180_deg": 0.284,
+        "f_over_w_sd": 0.0129,
+        "variant_solve_rate": 0.875
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 38.267147589927376,
+        "f_over_w": 0.3986,
+        "latency_ms": 33.26,
+        "delta_psi_vs_mode_b_deg": 0.533,
+        "delta_psi_f_minus5pct_deg": -1.403,
+        "delta_psi_f_plus5pct_deg": 1.383
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          -52.096,
+          37.924
+        ],
+        "delta_psi_deg": 0.19,
+        "matched_probe_family": 1,
+        "probe_f_over_w": 0.3986,
+        "f_over_w_delta": 0.0037
+      },
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 37.733686399987,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 66 local pairs, best RANSAC score 1997)",
+        "delta_psi_vs_default_deg": 0.0
+      },
+      "wall_clock_ms": 428.6
+    },
+    {
+      "name": "image(8).png",
+      "w": 600,
+      "h": 450,
+      "base": {
+        "available": true,
+        "reason": "ok",
+        "mode": "B_self_calibrated",
+        "psi_deg": 43.95202914416383,
+        "psi_ambiguous": false,
+        "facing": "wall",
+        "usable_for_turning": true,
+        "confidence": 0.6108,
+        "strict_usable": false,
+        "sigma_psi_deg": 0.0069,
+        "sigma_f_over_f": 0.00014,
+        "f_px": 242.621,
+        "f_over_w": 0.4044,
+        "pitch_deg": 11.0915,
+        "n_lines_total": 369,
+        "n_lines_structural": 137,
+        "n_lines_ge5pct": 70,
+        "n_lines_ge8pct": 31,
+        "n_families": 2,
+        "n_inliers": [
+          4,
+          3
+        ],
+        "coverage": 0.1948,
+        "consistency_deg": 0.0011,
+        "latency_ms": 23.55,
+        "vps": [
+          [
+            43.55,
+            272.54
+          ],
+          [
+            538.35,
+            272.54
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.90509613537124,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3355,
+          "sigma_psi_deg": 0.0079,
+          "latency_ms": 25.58
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.95207810338796,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4044,
+          "sigma_psi_deg": 0.0069,
+          "latency_ms": 22.17
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.9626680781775,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4045,
+          "sigma_psi_deg": 0.0074,
+          "latency_ms": 25.1
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.97106635705444,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4043,
+          "sigma_psi_deg": 0.0077,
+          "latency_ms": 22.3
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.95407738523884,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4055,
+          "sigma_psi_deg": 0.0085,
+          "latency_ms": 25.92
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 8.841869274685878,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3746,
+          "sigma_psi_deg": 0.0423,
+          "latency_ms": 18.41
+        },
+        {
+          "name": "scale_0.7",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 22.46
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 43.921052594616405,
+          "psi_ambiguous": false,
+          "f_over_w": 0.359,
+          "sigma_psi_deg": 0.0072,
+          "latency_ms": 25.41
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 8,
+        "psi_circ_sd_mod180_deg": 11.325,
+        "f_over_w_sd": 0.0271,
+        "variant_solve_rate": 0.875
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 43.938710587749235,
+        "f_over_w": 0.4042,
+        "latency_ms": 24.47,
+        "delta_psi_vs_mode_b_deg": -0.013,
+        "delta_psi_f_minus5pct_deg": -1.509,
+        "delta_psi_f_plus5pct_deg": null
+      },
+      "probe_comparison": {
+        "probe_psi_candidates_deg": [
+          44.001,
+          -46.006
+        ],
+        "delta_psi_deg": 0.049,
+        "matched_probe_family": 0,
+        "probe_f_over_w": 0.4042,
+        "f_over_w_delta": 0.0002
+      },
+      "solver_check": {
+        "available": false,
+        "reason": "pitch_out_of_range",
+        "psi_deg": null,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 15 local pairs, best RANSAC score 1311)",
+        "delta_psi_vs_default_deg": null
+      },
+      "wall_clock_ms": 340.4
+    },
+    {
+      "name": "image(9).png",
+      "w": 600,
+      "h": 450,
+      "base": {
+        "available": false,
+        "reason": "family_support_low",
+        "mode": "B_self_calibrated",
+        "psi_deg": null,
+        "psi_ambiguous": true,
+        "facing": null,
+        "usable_for_turning": false,
+        "confidence": 0.0,
+        "strict_usable": false,
+        "sigma_psi_deg": null,
+        "sigma_f_over_f": null,
+        "f_px": 217.45577254685017,
+        "f_over_w": null,
+        "pitch_deg": -10.802258300892111,
+        "n_lines_total": 497,
+        "n_lines_structural": 187,
+        "n_lines_ge5pct": 93,
+        "n_lines_ge8pct": 44,
+        "n_families": 0,
+        "n_inliers": [
+          2,
+          2
+        ],
+        "coverage": 0.0,
+        "consistency_deg": null,
+        "latency_ms": 28.79,
+        "vps": [
+          [
+            -0.68,
+            183.21
+          ],
+          [
+            463.08,
+            183.21
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 21.78
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 36.21261682528478,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3653,
+          "sigma_psi_deg": 0.016,
+          "latency_ms": 21.62
+        },
+        {
+          "name": "noise_sigma2",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 38.19440287565751,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3877,
+          "sigma_psi_deg": 0.013,
+          "latency_ms": 22.43
+        },
+        {
+          "name": "noise_sigma5",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 38.04157910139866,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3887,
+          "sigma_psi_deg": 0.0156,
+          "latency_ms": 24.25
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 38.15160692010379,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3877,
+          "sigma_psi_deg": 0.0093,
+          "latency_ms": 20.66
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 37.40547256072596,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3773,
+          "sigma_psi_deg": 0.013,
+          "latency_ms": 21.16
+        },
+        {
+          "name": "scale_0.7",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 37.94285907151837,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3928,
+          "sigma_psi_deg": 0.0151,
+          "latency_ms": 21.59
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 37.93441740976174,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4228,
+          "sigma_psi_deg": 0.0169,
+          "latency_ms": 21.46
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 7,
+        "psi_circ_sd_mod180_deg": 0.652,
+        "f_over_w_sd": 0.0176,
+        "variant_solve_rate": 0.875
+      },
+      "mode_a_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 36.120991723427004,
+        "f_over_w": 0.3642,
+        "latency_ms": 23.72,
+        "delta_psi_vs_mode_b_deg": null,
+        "delta_psi_f_minus5pct_deg": -1.388,
+        "delta_psi_f_plus5pct_deg": null
+      },
+      "probe_comparison": null,
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": 35.67264954800457,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 78 local pairs, best RANSAC score 1816)",
+        "delta_psi_vs_default_deg": null
+      },
+      "wall_clock_ms": 326.5
+    },
+    {
+      "name": "image.png",
+      "w": 800,
+      "h": 533,
+      "base": {
+        "available": false,
+        "reason": "no_orthogonal_pair",
+        "mode": "B_self_calibrated",
+        "psi_deg": null,
+        "psi_ambiguous": true,
+        "facing": null,
+        "usable_for_turning": false,
+        "confidence": 0.0,
+        "strict_usable": false,
+        "sigma_psi_deg": null,
+        "sigma_f_over_f": null,
+        "f_px": null,
+        "f_over_w": null,
+        "pitch_deg": null,
+        "n_lines_total": 408,
+        "n_lines_structural": 123,
+        "n_lines_ge5pct": 72,
+        "n_lines_ge8pct": 41,
+        "n_families": 0,
+        "n_inliers": [],
+        "coverage": 0.0,
+        "consistency_deg": null,
+        "latency_ms": 29.63,
+        "vps": [
+          null,
+          null
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 26.47
+        },
+        {
+          "name": "jpeg_q85",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 25.71
+        },
+        {
+          "name": "noise_sigma2",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 27.67
+        },
+        {
+          "name": "noise_sigma5",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 31.68
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 24.91
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 30.19
+        },
+        {
+          "name": "scale_0.7",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 23.6
+        },
+        {
+          "name": "crop_5pct",
+          "available": false,
+          "reason": "no_orthogonal_pair",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 24.38
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 0,
+        "psi_circ_sd_mod180_deg": null,
+        "f_over_w_sd": null,
+        "variant_solve_rate": 0.0
+      },
+      "mode_a_check": null,
+      "probe_comparison": null,
+      "solver_check": {
+        "available": false,
+        "reason": "no_orthogonal_pair",
+        "psi_deg": null,
+        "solver_debug": "ransac+local_exhaustive",
+        "delta_psi_vs_default_deg": null
+      },
+      "wall_clock_ms": 311.3
+    },
+    {
+      "name": "test_pic.jpg",
+      "w": 1706,
+      "h": 1279,
+      "base": {
+        "available": false,
+        "reason": "family_support_low",
+        "mode": "B_self_calibrated",
+        "psi_deg": null,
+        "psi_ambiguous": true,
+        "facing": null,
+        "usable_for_turning": false,
+        "confidence": 0.0,
+        "strict_usable": false,
+        "sigma_psi_deg": null,
+        "sigma_f_over_f": null,
+        "f_px": 467.50765959894244,
+        "f_over_w": null,
+        "pitch_deg": -27.264246983222865,
+        "n_lines_total": 1667,
+        "n_lines_structural": 330,
+        "n_lines_ge5pct": 171,
+        "n_lines_ge8pct": 101,
+        "n_families": 0,
+        "n_inliers": [
+          4,
+          2
+        ],
+        "coverage": 0.0,
+        "consistency_deg": null,
+        "latency_ms": 66.29,
+        "vps": [
+          [
+            1173.17,
+            209.0
+          ],
+          [
+            117.35,
+            209.0
+          ]
+        ],
+        "n_vp_candidates": 60,
+        "pitch_source": "estimated_from_vps"
+      },
+      "variants": [
+        {
+          "name": "jpeg_q60",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 65.01
+        },
+        {
+          "name": "jpeg_q85",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -42.52169851924091,
+          "psi_ambiguous": false,
+          "f_over_w": 0.4068,
+          "sigma_psi_deg": 0.0055,
+          "latency_ms": 68.26
+        },
+        {
+          "name": "noise_sigma2",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 61.84
+        },
+        {
+          "name": "noise_sigma5",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 68.02
+        },
+        {
+          "name": "blur_sigma0.8",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -42.68916041819451,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3888,
+          "sigma_psi_deg": 0.0074,
+          "latency_ms": 56.96
+        },
+        {
+          "name": "blur_sigma1.6",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": -42.77497430707048,
+          "psi_ambiguous": false,
+          "f_over_w": 0.3889,
+          "sigma_psi_deg": 0.0087,
+          "latency_ms": 54.99
+        },
+        {
+          "name": "scale_0.7",
+          "available": false,
+          "reason": "family_support_low",
+          "psi_deg": null,
+          "psi_ambiguous": true,
+          "f_over_w": null,
+          "sigma_psi_deg": null,
+          "latency_ms": 58.99
+        },
+        {
+          "name": "crop_5pct",
+          "available": true,
+          "reason": "ok",
+          "psi_deg": 13.546129359220913,
+          "psi_ambiguous": false,
+          "f_over_w": 0.6692,
+          "sigma_psi_deg": 0.1335,
+          "latency_ms": 56.83
+        }
+      ],
+      "stability": {
+        "n_runs": 9,
+        "n_runs_with_result": 4,
+        "psi_circ_sd_mod180_deg": 24.474,
+        "f_over_w_sd": 0.1374,
+        "variant_solve_rate": 0.5
+      },
+      "mode_a_check": {
+        "available": false,
+        "reason": "family_support_low",
+        "psi_deg": null,
+        "f_over_w": null,
+        "latency_ms": 62.93,
+        "delta_psi_vs_mode_b_deg": null,
+        "delta_psi_f_minus5pct_deg": null,
+        "delta_psi_f_plus5pct_deg": null
+      },
+      "probe_comparison": null,
+      "solver_check": {
+        "available": true,
+        "reason": "ok",
+        "psi_deg": -42.623959814942005,
+        "solver_debug": "ransac+local_exhaustive (600 sampled + 36 local pairs, best RANSAC score 3198)",
+        "delta_psi_vs_default_deg": null
+      },
+      "wall_clock_ms": 1001.3
+    }
+  ],
+  "aggregate": {
+    "n_images": 20,
+    "available": 16,
+    "available_rate": 0.8,
+    "strict_usable": 6,
+    "strict_usable_rate": 0.3,
+    "usable_not_strict": 10,
+    "usable_not_strict_rate": 0.5,
+    "reasons": {
+      "ok": 16,
+      "pitch_out_of_range": 1,
+      "family_support_low": 2,
+      "no_orthogonal_pair": 1
+    },
+    "two_family_confirmed": 16,
+    "psi_ambiguous_true": 0,
+    "facing_wall": 16,
+    "consistency_deg": {
+      "n": 16,
+      "median": 0.0,
+      "mean": 0.006,
+      "min": 0.0,
+      "max": 0.049,
+      "p90": 0.019
+    },
+    "psi_circ_sd_mod180_deg": {
+      "n": 19,
+      "median": 0.652,
+      "mean": 8.406,
+      "min": 0.043,
+      "max": 42.181,
+      "p90": 23.148
+    },
+    "psi_circ_sd_available_only": {
+      "n": 16,
+      "median": 0.884,
+      "mean": 8.38,
+      "min": 0.043,
+      "max": 42.181,
+      "p90": 21.547
+    },
+    "variant_solve_rate": {
+      "n": 20,
+      "median": 0.875,
+      "mean": 0.8,
+      "min": 0.0,
+      "max": 1.0,
+      "p90": 1.0
+    },
+    "sigma_psi_deg": {
+      "n": 16,
+      "median": 0.014,
+      "mean": 0.015,
+      "min": 0.003,
+      "max": 0.036,
+      "p90": 0.025
+    },
+    "confidence": {
+      "n": 16,
+      "median": 0.818,
+      "mean": 0.795,
+      "min": 0.525,
+      "max": 1.0,
+      "p90": 1.0
+    },
+    "latency_ms": {
+      "n": 20,
+      "median": 54.085,
+      "mean": 54.994,
+      "min": 23.55,
+      "max": 107.17,
+      "p90": 99.191
+    },
+    "n_lines_total": {
+      "n": 20,
+      "median": 1293.5,
+      "mean": 1163.8,
+      "min": 369.0,
+      "max": 2665.0,
+      "p90": 1823.7
+    },
+    "n_lines_ge5pct": {
+      "n": 20,
+      "median": 132.0,
+      "mean": 127.25,
+      "min": 65.0,
+      "max": 258.0,
+      "p90": 177.4
+    },
+    "probe_delta_psi_deg": {
+      "n": 16,
+      "median": 0.043,
+      "mean": 0.652,
+      "min": 0.001,
+      "max": 6.687,
+      "p90": 1.468
+    },
+    "probe_f_over_w_delta": {
+      "n": 16,
+      "median": -0.0,
+      "mean": -0.004,
+      "min": -0.049,
+      "max": 0.006,
+      "p90": 0.004
+    },
+    "solver_check_n": 20,
+    "solver_check_available": 16,
+    "solver_check_delta_psi_deg": {
+      "n": 14,
+      "median": 0.0,
+      "mean": 0.133,
+      "min": -77.044,
+      "max": 85.45,
+      "p90": 1.093
+    },
+    "mode_a_check_n": 19,
+    "mode_a_check_available": 17,
+    "mode_a_vs_mode_b_delta_psi_deg": {
+      "n": 15,
+      "median": -0.005,
+      "mean": -0.787,
+      "min": -6.663,
+      "max": 0.533,
+      "p90": 0.154
+    },
+    "mode_a_f_minus5pct_delta_psi_deg": {
+      "n": 15,
+      "median": -0.838,
+      "mean": -0.251,
+      "min": -2.4,
+      "max": 1.467,
+      "p90": 1.464
+    },
+    "mode_a_f_plus5pct_delta_psi_deg": {
+      "n": 15,
+      "median": -1.077,
+      "mean": -5.806,
+      "min": -88.806,
+      "max": 4.404,
+      "p90": 1.379
+    },
+    "elapsed_s": 14.77
+  }
+}

@@ -37,6 +37,10 @@ ANGLE DEFINITION (D17, authoritative)
 D18 跨模态层负责还原这个 ±180° 分支（接口 ``disambiguate`` 已冻结，实现留到环节
 3/4）。本几何模块只输出 D17 的折叠值 (−90°, +90°]。
 
+输出字段（D24，见 AngleEstimate）：``psi_deg``（折叠值）、``psi_ambiguous``、
+``facing``；``usable_for_turning`` 只有在 ``psi_ambiguous=False`` 且 ``facing`` 非空时
+才为 True——**psi_ambiguous=True 时不得把 ψ 当有向角用于转向决策**。
+
 ================================================================================
 CAMERA MODEL AND THE VP COLUMN
 ================================================================================
@@ -51,6 +55,22 @@ CAMERA MODEL AND THE VP COLUMN
     u_vp - cx = f_eff * tan(delta),   delta = 迹线方向相对机体前方的方位差
 
 于是 (1) 给出 ψ。vp_from_psi 是它的反函数，用于往返自检与合成 GT。
+
+================================================================================
+D24: psi_deg 是折叠值，必须同时给出 psi_ambiguous / facing
+================================================================================
+* ``psi_deg``       折叠值，(−90°, +90°]（D17）。
+* ``psi_ambiguous`` 是否只能把方向确定到"差 180°"（即知道与法线的夹角，但不知道
+                   狗是朝着这面墙还是背对着它）。
+* ``facing``        "wall" | "away" | None，配套的朝向判定。
+规则（D24，2026-12-13 负责人批准）：
+  - 模式 A 单族（``psi_from_vp`` 单 VP） -> ``psi_ambiguous=True, facing=None``
+  - 模式 A 两族 / 模式 B（``estimate_angle`` 两族） -> ``psi_ambiguous=False, facing="wall"``
+    （视觉只能看见前方墙面，所以参考墙一定在相机前半球；"away" 只能由 D18 雷达
+     先验/多传感器给出——相机看不到身后的墙）
+  - D18 雷达先验到位后可以消除/改写歧义（``disambiguate``）。
+**``psi_ambiguous=True`` 时不得把 ψ 当有向角用于转向决策**（只能用于"对齐质量"或
+"需要更多证据"的判断）。``AngleEstimate.usable_for_turning`` 就是这个门禁。
 
 ================================================================================
 UNAVAILABLE (结构化，不返回数字)
@@ -115,9 +135,14 @@ class AngleEstimate:
     """Result of turning a vanishing point into the signed wall angle ψ (D17)."""
 
     available: bool
-    psi_deg: Optional[float]                 # signed ψ, (−90, +90]; None if unavailable
+    psi_deg: Optional[float]                 # folded ψ, (−90, +90]; None if unavailable
     reason: str                              # OK or one of the reason codes above
     detail: str = ""
+    # D24: 折叠值必须配这两个字段
+    psi_ambiguous: bool = True               # 只能确定到"差 180°"
+    facing: Optional[str] = None             # "wall" | "away" | None
+    n_families: int = 1                      # 本结果用了几族墙面方向（1 或 2）
+    reference_family: Optional[int] = None   # 返回的 ψ 对应 vps 里的第几族（0/1）
     # diagnostics -- numbers here are never an angle result
     f_px: Optional[float] = None
     f_eff_px: Optional[float] = None
@@ -135,6 +160,11 @@ class AngleEstimate:
     @property
     def is_usable(self) -> bool:
         return self.available and self.psi_deg is not None
+
+    @property
+    def usable_for_turning(self) -> bool:
+        """D24：psi_ambiguous=True 时禁止把 ψ 当有向角做转向决策。"""
+        return self.is_usable and (not self.psi_ambiguous) and self.facing is not None
 
 
 @dataclass(frozen=True)
@@ -371,12 +401,17 @@ def psi_from_vp(u: float, f: float, pitch: Optional[float],
         if math.isfinite(s_u) and s_u >= 0:
             sigma_psi = math.degrees(s_u * f_eff / (f_eff ** 2 + du ** 2))
 
+    # D24: a single wall family cannot tell "facing the wall" from "back to the
+    # wall" (h and -h produce the same vanishing points), so the folded psi is
+    # ambiguous and facing is unknown.  estimate_angle() clears this when two
+    # families corroborate the geometry.
     return AngleEstimate(
         available=True, psi_deg=psi, reason=OK,
         detail=pitch_note, f_px=f_px, f_eff_px=f_eff, pitch_deg=pitch_deg,
         pitch_assumed_zero=pitch_assumed_zero, posture=posture,
         roll_deg=float(roll_deg), delta_px=delta_px, u_offset_px=du,
-        sigma_psi_deg=sigma_psi)
+        sigma_psi_deg=sigma_psi, psi_ambiguous=True, facing=None,
+        n_families=1, reference_family=None)
 
 
 def vp_from_psi(psi_deg: float, f: float, pitch: Optional[float] = 0.0, *,
@@ -559,9 +594,10 @@ def estimate_angle(vps: Sequence[Optional[Sequence[float]]],
                    principal_point: tuple[float, float] = (0.0, 0.0),
                    width_px: Optional[float] = None,
                    sigma_vp_px: Optional[float] = None,
-                   sigma_u_px: Optional[float] = None,
+                   sigma_u_px=None,
                    require_pitch: bool = False,
-                   require_two_families: Optional[bool] = None) -> AngleEstimate:
+                   require_two_families: Optional[bool] = None,
+                   reference_family: Optional[int] = None) -> AngleEstimate:
     """Turn one or two detected wall-family VPs into the D17 signed angle ψ.
 
     * ``mode="A"``: f known (Go2: 95.33° + 1280 px -> 583.070 px).  One family is
@@ -622,29 +658,57 @@ def estimate_angle(vps: Sequence[Optional[Sequence[float]]],
                                  roll_deg=float(roll_deg))
         f_used = float(f_px)
 
-    est = psi_from_vp(obs[0][0], f_used, pitch_deg, posture,
-                      principal_x=principal_point[0], roll_deg=roll_deg,
-                      require_pitch=require_pitch, sigma_u_px=sigma_u_px)
-    if not est.available:
-        return est
-    # second family: only a diagnostic consistency check (orthogonality of the two
-    # VPs makes it hold by construction, so it can catch numeric problems but does
-    # NOT prove the right families were chosen -- see DESIGN.md 6.2)
+    # Evaluate each observed family.  With two families the returned psi refers to
+    # the REFERENCE family: by default the wall the dog is most nearly facing (the
+    # smaller |psi|); a caller (D18 lidar prior) can force one with reference_family.
+    fams = []
+    for k, vp in enumerate(obs):
+        e = psi_from_vp(vp[0], f_used, pitch_deg, posture,
+                        principal_x=principal_point[0], roll_deg=roll_deg,
+                        require_pitch=require_pitch,
+                        sigma_u_px=(sigma_u_px[k] if isinstance(sigma_u_px, (list, tuple))
+                                    else sigma_u_px))
+        if not e.available:
+            return e
+        fams.append(e)
+    if reference_family is None:
+        ref = min(range(len(fams)), key=lambda k: abs(fams[k].psi_deg))
+    else:
+        if not (0 <= int(reference_family) < len(fams)):
+            raise ValueError("reference_family out of range")
+        ref = int(reference_family)
+    est = fams[ref]
+
     if n_vps >= 2:
-        est2 = psi_from_vp(obs[1][0], f_used, pitch_deg, posture,
-                           principal_x=principal_point[0], roll_deg=roll_deg,
-                           require_pitch=require_pitch)
-        if est2.available:
-            diff = fold180_deg(est.psi_deg - est2.psi_deg)
-            consistent = abs(abs(diff) - 90.0) <= 5.0
-            if not consistent:
-                return AngleEstimate(
-                    available=False, psi_deg=None, reason=VPS_NOT_ORTHOGONAL,
-                    detail="两族角度差 %.2f° 不接近 90°（应差 90°）" % diff,
-                    posture=posture, f_px=est.f_px, f_eff_px=est.f_eff_px,
-                    pitch_deg=est.pitch_deg, pitch_assumed_zero=est.pitch_assumed_zero,
-                    roll_deg=est.roll_deg)
+        # orthogonality self-consistency: with two VPs the two folded psi must differ
+        # by 90 deg (folded).  This holds BY CONSTRUCTION once f is solved from the
+        # orthogonality constraint, so it only catches numerical problems -- it does
+        # NOT prove the right families were chosen (see DESIGN.md 6.2).
+        diff = fold180_deg(fams[0].psi_deg - fams[1].psi_deg)
+        consistent = abs(abs(diff) - 90.0) <= 5.0
+        if not consistent:
+            return AngleEstimate(
+                available=False, psi_deg=None, reason=VPS_NOT_ORTHOGONAL,
+                detail="两族角度差 %.2f° 不接近 90°（应差 90°）" % diff,
+                posture=posture, f_px=est.f_px, f_eff_px=est.f_eff_px,
+                pitch_deg=est.pitch_deg, pitch_assumed_zero=est.pitch_assumed_zero,
+                roll_deg=est.roll_deg, n_families=n_vps)
+        # D24: two families + visibility convention -> the direction is resolved:
+        # the measured wall faces the camera, so the dog is "facing" that wall.
+        # "away" can only come from an external sensor (D18) seeing a wall behind.
+        est = _replace(est, psi_ambiguous=False, facing="wall",
+                       n_families=n_vps, reference_family=ref)
+    else:
+        # D24: a single family leaves the facing/away (180 deg) ambiguity open
+        est = _replace(est, psi_ambiguous=True, facing=None,
+                       n_families=1, reference_family=0)
     return est
+
+
+def _replace(est: AngleEstimate, **changes) -> AngleEstimate:
+    """frozen dataclass replace without importing dataclasses.replace on py3.6."""
+    from dataclasses import replace as _dc_replace
+    return _dc_replace(est, **changes)
 
 
 # --------------------------------------------------------------------------
@@ -675,7 +739,9 @@ def disambiguate(candidates: Sequence[AngleEstimate],
     ----------
     candidates : sequence of AngleEstimate
         Candidate visual solutions.  Each one is a ψ for a *specific* wall family;
-        the D18 layer resolves both the family choice and the ±180° branch.
+        the D18 layer resolves both the family choice and the ±180° branch
+        (D24: it may also set ``facing="away"`` when the lidar proves the target
+        wall is behind the robot, and clear ``psi_ambiguous``).
     wall_directions : sequence of float
         Wall normal directions in the robot frame, degrees, CCW positive, as
         produced by the lidar wall-detection / mapping path (task 1).  This module

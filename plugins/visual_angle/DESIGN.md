@@ -1,10 +1,11 @@
 # 视觉消失点 → 墙面夹角估计插件 · 设计文档
 
-**阶段**：第一、二阶段。第一阶段（勘察与设计）的交付是 `probe/` 证据链 + 本文档；
-第二阶段（几何与标定）新增 `geometry.py` / `selfcheck.py` / `METRICS.md`（见第 8 节），
-本文件已按 `DECISIONS.md` 的 **D17（夹角定义）/D20（统计口径）/D21（俯仰来源）/D22（时序融合）/
-D18（跨模态）** 全部更正。真实照片的线段提取（环节 3）和完整评测（环节 4）仍未开始；
-`estimator.py` 等实现代码仍未写。
+**阶段**：第一、二、三阶段。第一阶段（勘察与设计）交付 `probe/` 证据链 + 本文档；
+第二阶段（几何与标定）交付 `geometry.py` / `selfcheck.py`（第 8 节）；
+第三阶段（真实照片线段提取与集成）交付 `estimator.py` / `bench_real.py` / `selfcheck_estimator.py`
+（第 9 节）。本文件已按 `DECISIONS.md` 的 **D17（夹角定义）/D18（跨模态）/D20（统计口径）/
+D21（俯仰来源）/D22（时序融合）/D24（三段式输出）/D25（ReplicaCAD 基准）** 全部更正。
+**环节 4（合成基准绝对精度评测）尚未开始**；`agent_adapter.py` / `WallAngleTracker` 仍未实现。
 
 **数据来源**：20 张图库室内照片，目录
 `/mnt/c/Users/Lenovo/Desktop/pytest/图像处理/视觉robot/`（20 张，0/20 带 EXIF，
@@ -27,6 +28,8 @@ D18（跨模态）** 全部更正。真实照片的线段提取（环节 3）和
 | 解出的方向稳定吗？ | **不完全**：同一张图在"基准 + 8 种扰动"里都能解出且折叠角圆标准差 ≤3° 的只有 **12/20**；合成偏航试验里 **31% 的 trial 会翻到另一对线**（\|误差\|>15°）。提线不是瓶颈，**"选对哪两族线"才是瓶颈** | `02`、`03`、`04-D` |
 | 精度量级（模式 B，焦距自标定） | 合成偏航 GT、**剔除恒等档 θ=0（D20）**后：段域池化 \|误差\| 中位 2.00°，≤2° 占 49.5%，>15°（翻族）36.9%；逐图中位误差 ≤2° 的图占 63%；稳定性中位 1.56°；f 误差 ±10% → 2.6–3.0°，主点 cx 偏 1% 图宽 → 0.65° | `03`、`04-A/B/D/G`、`METRICS.md` B 组 |
 | 精度量级（模式 A，焦距已知） | **只有统计下界**：由线段拟合残差传播得到 σψ 中位 0.007°、最大 0.014°（这是"只有随机噪声"时的下界，**不是**总误差；真实误差未测） | `04-C` |
+| **正式实现**在 20 张真实照片上的可用率（环节 3） | **16/20 可用（80%）**，严格可用 **6/20（30%）**；4 例失败的原因码：`pitch_out_of_range`、`family_support_low` ×2、`no_orthogonal_pair` | `bench_real_report.txt`、`METRICS.md` H 组 |
+| 正式实现的稳定性与耗时（环节 3） | ψ 圆标准差（模 180°，含 8 种扰动）：中位 **0.65°**（19 张，p90 23.1°，最大 42.2°）；单帧耗时中位 **51 ms**（≤1200 px，含 JPEG 解码，p90 89 ms） | 同上 |
 | 最大风险 | ①把非曼哈顿的家具/纹理方向当成第二族（翻族；剔除恒等档后 36.9% 的合成试验错 >15°）；②模式 B 的 f 估计与主点假设带来的系统误差；③真实 Go2 镜头畸变（95.33° 中心行 vs 86.64° 下沿）使直线弯曲，模型是理想针孔 | `03`、`04`、`calibration.py` |
 
 **最终夹角定义（D17，2026-12-13 负责人确认，取代第一阶段设计里的 fold90 语义）**：
@@ -248,6 +251,29 @@ h = 机体正前方（单位向量）
 `fold180` 把角度折到 (−90°, +90°]（−90° 与 +90° 是同一物理方向，取 +90°）。推导：
 `δ = ψ_h − θ_d`，法线方位 `θ_n = θ_d ± 90°`，所以 `ψ = ψ_h − θ_n = δ ∓ 90°`；两支相差 180°，
 折叠后相同。等价写法：`ψ = fold180( atan2(−f_eff, u_vp − cx) )`。
+
+**D24 三段式输出（2026-12-13 负责人批准，`geometry.AngleEstimate` 已实现）**：
+
+因为折叠值本身**分辨不出"正对墙"与"背对墙"**（差 180°），只输出 `psi_deg` 会让消费方
+把"背对墙"读成正对墙。所以接口必须同时给出三个字段：
+
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `psi_deg` | float \| None | 折叠值，\|ψ\| ≤ 90°（D17）；不可用为 None |
+| `psi_ambiguous` | bool | 是否只能确定到"差 180°" |
+| `facing` | `"wall"` \| `"away"` \| None | 配套的朝向判定 |
+
+规则（`geometry.py` 实现 + `selfcheck.py` T6/T7 断言）：
+
+* **模式 A 单族** → `psi_ambiguous=True, facing=None`（一个族的消失点区分不了正对/背对）；
+* **模式 A 两族 / 模式 B** → `psi_ambiguous=False, facing="wall"`。
+  判定依据是**可见性**：相机只能看到前方墙面的正面，所以被测量的参考墙一定在相机前半球，
+  狗是"朝着这面墙"的；`"away"` 只能来自外部传感器（D18 雷达看到身后的墙）。
+  两族时参考族默认取 `\|ψ\|` 较小者（狗更正对的那面墙，可用 `reference_family` 强制）。
+* **D18 雷达先验到位后**可以消除歧义（并给出 `facing="away"`）。
+* **铁律：`psi_ambiguous=True` 时不得把 ψ 当有向角用于转向决策。**
+  代码里对应 `AngleEstimate.usable_for_turning`（只有 `psi_ambiguous=False` 且 `facing` 非空
+  才为 True；`WallAngleResult.usable_for_turning` 直接透传）。
 
 **为什么必须折叠 mod 180°（以及代价）**：
 
@@ -690,45 +716,57 @@ max |u_projected - u_formula| = 0.000e+00 px（6 个位姿/族的组合，640×3
 | 参考实现的中心惩罚 | 丢最可用帧 | — | 代码审查结论（2.7） |
 | **得分 margin 不足以预测翻族** | 低 margin 不一定错 | — | **负结果**：低 margin 组 GT 最大误差中位 31.8°，高 margin 组 27.8°，**没有区分度**（`probe/04-E`）→ 需要更强的歧义检测（多帧/多候选一致性），不能只靠 margin |
 
-### 6.3 可用性判据（设计草案，阈值待环节 4 用 GT 标定）
+### 6.3 可用性判据（环节 3 已实现；阈值仍待环节 4 用 ReplicaCAD 真值标定）
 
-只有全部满足才输出角度；否则输出结构化不可用 + 原因码，**绝不硬给角度**。
-环节 2 已把其中的几何/姿态类判据写进 `geometry.py`（前缀 `G-`），线段与统计类判据留到环节 3/4。
+只有全部满足才输出角度；否则输出结构化不可用 + 稳定原因码，**绝不硬给角度**。
+判据分两层：几何/姿态层在 `geometry.py`，图像层在 `estimator.py`。
 
 ```
-硬门限（geometry.py 已实现，命中即 available=False + reason）:
-  G-P1. 姿态不是 standing                       -> posture_not_standing   (D21)
-  G-R1. |roll| > 3°                              -> roll_too_large        (阈值待标定)
-  G-V1. u 非有限 或 |u-cx| > 1e9 px              -> vp_at_infinity
-  G-F1. f 非有限或 <=0                           -> f_invalid
-  G-F2. 两 VP 解出 f^2 <= 0（不构成正交对）      -> vps_not_orthogonal
-  G-N1. 模式 B 只检测到一族                      -> one_family_only
-  G-P2. require_pitch=True 且 IMU pitch 不可用    -> pitch_unavailable
+几何/姿态层（geometry.py，命中即 available=False + reason）:
+  G-P1. 姿态不是 standing                        -> posture_not_standing   (D21)
+  G-R1. |roll| > 3°                               -> roll_too_large        (阈值待真机标定)
+  G-V1. u 非有限 或 |u-cx| > 1e9 px               -> vp_at_infinity
+  G-F1. f 非有限或 <=0                            -> f_invalid
+  G-F2. 两 VP 解出 f^2 <= 0（不构成正交对）        -> vps_not_orthogonal
+  G-N1. 模式 B 只检测到一族                        -> one_family_only
+  G-P2. require_pitch=True 且 IMU pitch 不可用      -> pitch_unavailable
         （默认 D21 回退 0 + pitch_assumed_zero=True，仍是 available）
-线段/统计门限（环节 3/4 实现，数值待标定）:
-  L1. 至少一族：>=2 条内点线、内点总长 >= 0.15·diag、两线夹角 >= 3°
-  L2. 模式 B：两族都有 >=3 条内点线，两族内点总长 >= 0.25·diag
-  L3. 两水平 VP 行差 |v1-v2| <= 0.04H（roll≈0）
-  L4. 模式 B：自标定 f/W ∈ [0.25, 1.5]，备选 VP 对 σf/f <= 0.15
-  L5. 传播不确定度 σψ <= 3°（暂定）
-  L6. 两族 ψ 之差接近 90°（数值自检：两族严格正交时恒成立，不能证明选对族）
-时序（D22：插件内部 WallAngleTracker；环节 3/4 实现）:
+图像层（estimator.py，本环节实现）:
+  E-L1. 结构线 < 12 条                            -> too_few_lines
+  E-V1. 去重后候选 VP < 2                          -> few_vp_candidates
+  E-V2. 找不到满足"同排/正交/支持"约束的两族 VP 对   -> no_orthogonal_pair
+  E-F1. 模式 B 自标定 f/W 不在 [0.25, 1.5]         -> f_out_of_range
+  E-P1. 模式 B 由 VP 行差估计的 |pitch| > 35°      -> pitch_out_of_range
+        （室内照片近水平；超限基本等于选错族——image copy 2 的 49.4° 因此被拦下）
+  E-S1. 任一族的 n_inliers < 3 或内点总长 < 0.10·diag -> family_support_low
+  E-R1. 细化失败（退化输入）                        -> refine_failed
+D24（结果可用时仍必须输出）:
+  psi_ambiguous=True -> 不得作有向角用于转向（usable_for_turning=False）
+两档可用性（`bench_real.py` 按此统计）:
+  可用     = available=True（返回 D24 三段式结果；模式 B 必然是两族、ambiguous=False）
+  严格可用 = 可用 且 两族各 >=3 内点 且 coverage >= 0.25 且 σψ <= 2°
+             且（模式 B）σf/f <= 0.15
+时序（D22：插件内部 WallAngleTracker，环节 4 实现）:
   T1. 连续 K 帧 ψ 的圆标准差 <= 3° 且中位与当帧偏差 <= 3°
-  T2. K 帧内发生过折叠边界跳变 / 翻族嫌疑 -> 标为不可用
-  T3. D18 雷达墙面方向先验：视觉候选必须与雷达方向一致（容差按雷达角不确定度），
-      不一致或无唯一最佳 -> 不可用 "ambiguous"（绝不猜）
+  T2. K 帧内折叠边界跳变 / 翻族嫌疑 -> 不可用 unstable
+  T3. D18 雷达墙面方向先验：视觉候选必须与雷达方向一致（容差按雷达不确定度），
+      不一致或无唯一最佳 -> 不可用 ambiguous（绝不猜）
 ```
 
-**根据阶段 1 数据定的警戒线**：`f/W` 超出 [0.25,1.5]、pitch 超出 ±20°、覆盖率 <0.2、
-结构线 <30 条（≥5% 对角线）→ 直接不可用。这些是**探查器的经验值，不是标定值**。
+**置信度（环节 3 实现，启发式、未标定）**：
+`conf = (min(1, n_inl_min/6))^0.4 × (min(1, coverage/0.40))^0.3 × (1/(1+(σψ/2°)^2))^0.3`
+（`estimator._confidence`）。它是 0–1 的启发式分数，**不是概率**；环节 4 用 ReplicaCAD 真值
+标定后才能解释其含义。阶段 1 的负结果（单帧得分 margin 不能预测翻族）导致 margin 只写进
+`debug`、**不参与置信度**。
 
 ---
 
-## 7. 接口设计（环节 2 已实现低层几何；图像→消失点估计器留到环节 3）
+## 7. 接口设计（环节 2–3 已实现几何与估计器；适配层仍为草案）
 
 所有接口为纯函数（无全局状态、无 I/O、不依赖机器人连接），只依赖 `numpy`/`cv2`，
-可在 WSL 与 Windows 下运行。**阶段 2 已经实现的是 `geometry.py`（本节目录 7.1–7.4）；
-`estimator.py`（图像 → 两族消失点）与 `agent_adapter.py` 仍是设计草案。**
+可在 WSL 与 Windows 下运行。**已实现：`geometry.py`（7.1）与 `estimator.py`（7.2）；
+仍为草案：时序 `WallAngleTracker`（7.3）、跨模态 `disambiguate`（7.4）、
+agent 适配层 `agent_adapter.py`（7.5）。**
 
 ### 7.1 低层几何接口（`geometry.py`，已实现）
 
@@ -797,25 +835,55 @@ principal_point / reason / detail`。
 * `psi_deg > 0` → 消失点在左（`selfcheck.py` T2 断言）；`psi_deg < 0` → 消失点在右；
 * 不可用时 `psi_deg is None`，调用方**必须**把结果当"没有信息"，不得转向。
 
-### 7.2 估计器接口（`estimator.py`，环节 3 实现）
+### 7.2 估计器接口（`estimator.py`，环节 3 已实现）
 
 ```python
-@dataclass
-class WallAngleResult:
-    geometry: AngleEstimate            # 直接复用 geometry 的结果（含可用性/原因码）
-    mode: str                          # "A_focal_known" | "B_self_calibrated"
-    vps: tuple[Optional[tuple[float, float]], ...]   # 检测到的各族 VP
-    n_lines_total: int                 # 结构线段数
-    n_inliers: tuple[int, ...]         # 每族内点数
-    coverage: float                    # 每族内点长度 / 结构线总长
-    confidence: float                  # 0..1，由 sigma/覆盖度/一致性/时序组合，环节 4 标定
-    latency_ms: float
-    debug: dict
+@dataclass(frozen=True)
+class EstimatorConfig:      # 全部可调参数集中在这里（见 METRICS.md H.1）
+    max_side: int = 1200
+    min_len_ratio: float = 0.028          # 结构线 >= ratio * 对角线
+    vp_tol_ratio: float = 0.004           # VP 内点距离
+    max_lines_for_vp: int = 90
+    max_candidates: int = 60
+    ransac_iters: int = 600               # 候选对空间 > ransac_pair_limit 时的采样数
+    ransac_pair_limit: int = 2000         # 默认候选规模下穷举（严格不差于采样）
+    min_family_inliers: int = 3
+    min_family_len_ratio: float = 0.10
+    allow_single_family: bool = True      # D24：模式 A 单族结果（ambiguous=True）
+    strict_coverage: float = 0.25
+    strict_sigma_psi_deg: float = 2.0
+    ...
 
-def estimate_wall_angle(image, *, mode="auto", f_px=None,
-                        imu_rpy_rad=None, posture="standing", roll_deg=0.0,
-                        principal_point=None, return_debug=False) -> WallAngleResult
+@dataclass(frozen=True)
+class WallAngleResult:      # D24 三段式 + 全部证据（便于论文/调试）
+    available: bool; reason: str
+    mode: str                             # "A_focal_known" | "B_self_calibrated"
+    psi_deg: float | None                 # 折叠值（D17），不可用为 None
+    psi_ambiguous: bool                   # D24
+    facing: str | None                    # D24："wall" | "away" | None
+    usable_for_turning: bool              # D24 门禁
+    confidence: float; strict_usable: bool
+    sigma_psi_deg: float | None; sigma_f_over_f: float | None
+    consistency_deg: float | None         # | |fold180(psi1-psi2)| - 90 |
+    f_px / f_over_w / pitch_deg / principal_point
+    vps: tuple[Optional[(u,v)], ...]
+    n_families: int
+    n_lines_total / n_lines_structural / n_inliers / family_len_ratio / coverage
+    latency_ms; debug
+
+def estimate_wall_angle(image, *, mode="auto", f_px=None, pitch_deg=None,
+                        imu_rpy_rad=None, posture="standing", roll_deg=None,
+                        principal_point=None, config=None,
+                        return_debug=False) -> WallAngleResult
 ```
+
+* `image`：JPEG/PNG bytes、文件路径、或 BGR/gray numpy 数组（agent 的 `frame_rgb()` 是 RGB，
+  需转换或直接传 gray）。
+* **D25 接口保证**：`mode="A"` 时 `f_px` 与 `pitch_deg` 都由外部给定（ReplicaCAD 基准给精确值，
+  真机给 95.33°/1280 px 推得的 f 与 IMU rpy 推得的 pitch），估计器内部只用它们做
+  行约束细化与已知-f 一致性筛选，不再自标定 f。
+* 模式 B：`f_px` 不给、`pitch_deg` 不给时，f 与 pitch 都由两族 VP 自标定/估计。
+* `posture`（D21）、`roll_deg`（默认 None -> 0，roll 由"两 VP 共行"检查兜底）。
 
 ### 7.3 时序接口（D22：插件内部实现）
 
@@ -867,9 +935,9 @@ def describe_wall_alignment(result: WallAngleResult, *, source_note: str) -> str
 
 * 纯函数、无全局可变状态；同输入应基本确定（LSD 确定，若引入 RANSAC 必须固定种子）；
 * 输入分辨率自适应：内部统一到长边 ≤1200 px，阈值按图像对角线归一化；
-* 耗时预算（阶段 1 实测）：探查估计器（LSD + 两族搜索 + 细化）**≈48 ms/帧**（≤1200 px，
-  WSL/CPU）；参考实现特征提取 55–193 ms + VP 搜索 10–24 ms。真机 5 Hz 取帧足够；
-* 依赖：仅 `cv2` + `numpy`（`scipy` 已装，阶段 3 需要时可用）。
+* 耗时（环节 3 实测，`bench_real.py`，20 张真实照片）：单帧中位 **51 ms**、p90 89 ms、
+  最大 103 ms（≤1200 px，含 JPEG 解码，WSL/CPU 无 GPU）——远低于 5 Hz 取帧周期（200 ms）；
+* 依赖：仅 `cv2` + `numpy`（`scipy` 已装但未使用）。
 
 ---
 
@@ -902,6 +970,7 @@ myenv/bin/python plugins/visual_angle/selfcheck.py      # 退出码 0 = 全部 P
 | T4 不可用 | inf/nan/1e12 的 VP、单族、同侧 VP、sitting/stand_down/prostrate、roll=10°、f=0、require_pitch 且无 pitch | **11/11** 返回正确 reason 且 `psi_deg is None`；D21 的 pitch=None 回退 0 + 标志可用 ✅ |
 | T5 合成偏航单应 | θ∈{0,±10,±20,±30}° × pitch∈{0,±10}° × ψ∈{−60,−20,20,60}°，1280×720，Go2 K，共 78 例 | ψ 平移必须 = +θ：最大偏差 **5.684e-14°**；有效像素比例 θ=0: **1.000**，±10°: **0.824**，±20°: **0.702/0.703**，±30°: **0.608/0.609** ✅ |
 | T6 `estimate_angle` 编排 | 8 例：模式 A 单族 / 模式 B 单族（应不可用）/ 模式 B 两族 / 模式 A 两族 / sitting / roll=10° / auto 带 f / auto 不带 f | **8/8 通过**：可用例 ψ=20.000000°，不可用例 `psi_deg=None` 且原因码正确 ✅ |
+| T7 **D24 三段式** | 单族/两族 × 模式 A/B、显式参考族 | 全部通过：单族 → `psi_ambiguous=True, facing=None, usable_for_turning=False`；两族/模式 B → `False, "wall", True`；参考族取 \|ψ\| 较小者（+80/−10 两族返回 −10）✅ |
 
 ### 8.3 `METRICS.md`
 
@@ -911,17 +980,140 @@ myenv/bin/python plugins/visual_angle/selfcheck.py      # 退出码 0 = 全部 P
 
 ---
 
-## 9. 复现方式与文件清单
+## 9. 环节 3 交付：真实照片上的线段提取与集成
+
+### 9.1 管线（`estimator.py`，已实现，参数全部集中在 `EstimatorConfig`）
+
+1. **解码与归一化**：JPEG/PNG bytes / 文件 / numpy → gray，长边缩到 ≤1200 px
+   （所有阈值按图像对角线归一化，600 px 与 1706 px 的照片共用一套参数）；
+2. **结构线提取**：LSD（`LSD_REFINE_STD`，亚像素、确定性），保留长度
+   ≥ `0.028·diag` 的线段（阶段 1 实测这样每图仍有中位 132 条 ≥5% 对角线的长线）；
+3. **候选消失点 + 投票**：所有线段对的交点做候选（线对夹角 ≥2°），候选的支持度
+   = 落到其 ±`0.004·diag` 内的线段**长度之和**（不是条数——长线投票权重大）；
+4. **候选去重**：支持度降序 + 候选间距 ≥`0.03·diag` 判为同一个 VP，最多保留 60 个；
+5. **两族求解（候选投票 → RANSAC → 最小二乘细化）**：
+   * 对候选对施加约束：两 VP 共行（`|Δv| ≤ 0.04·H`，roll≈0）；正交条件
+     `f² = −(v1−c)·(v2−c) > 0`；模式 B 的 `f/W ∈ [0.25,1.5]` / 模式 A 的已知 f 一致性
+     （隐含 f 与已知 f 差 ≤25%）；两族支持不重叠（重叠 ≤25%）；
+   * 在默认候选规模（60 → 1770 对）下**穷举**（～15 ms，严格不差于采样）；候选更多时走
+     **固定种子 RANSAC**（600 个采样对）找出盆地，再在候选短名单内穷举（`ransac+local_exhaustive`）；
+   * 赢家做**加权最小二乘细化**：模式 B 先自由 2D 细化，再由两 VP 行差估计 pitch/地平线行，
+     在该行上做 1D 约束细化并重解 f；模式 A 直接在已知地平线行上 1D 细化；
+   * 从法方程得到 VP 协方差 → `geometry.psi_from_vp` 传播 σψ；模式 B 再叠加 σf 项；
+6. **几何与 D24**：`geometry.estimate_angle(..., require_two_families=True)` 返回
+   `psi_deg / psi_ambiguous / facing` 三段式；模式 B 一定是两族 → `ambiguous=False, facing="wall"`；
+   模式 A 在找不到两族且 `allow_single_family=True` 时给出单族结果（`ambiguous=True, facing=None`，
+   按 D24 禁止用于转向）；
+7. **质量判定**：见 6.3 的 `E-*` 原因码；不满足就返回 `available=False + reason`，
+   `psi_deg=None`。
+
+与参考实现的关系：阶段 1 已评估 `vision.py` / `detect_vanishing_point.py`（DESIGN §2）。
+本实现**没有复制其 Canny+Hough+连续性/覆盖率三重校验的参数**，改用 LSD（阶段 1 实测在 20 张
+图上每图中位 1294 条、亚像素、确定性）；保留了它的两个思想：**线真实性（按长度/梯度加权、
+拒绝凑线）** 与 **RANSAC + 最小二乘细化**的求解结构。参考实现没有角度换算、没有 D24、
+也没有可用性语义，这些是本项目新增的。
+
+### 9.2 真实照片结果（20 张，**无绝对角度真值**，`bench_real.py`）
+
+| 指标 | 数值 | 说明 |
+|---|---|---|
+| 可用 | **16/20 = 80%** | 返回 D24 三段式结果 |
+| 严格可用 | **6/20 = 30%** | 两族各 ≥3 内点、coverage ≥0.25、σψ ≤2°、σf/f ≤0.15 |
+| 两族确认 | 16/16 可用结果都是两族 | 模式 B 必须两族；`psi_ambiguous=True` 出现 0 次 |
+| 失败原因码 | `pitch_out_of_range`×1、`family_support_low`×2、`no_orthogonal_pair`×1 | 见 9.3 |
+| LSD 线段数 | 中位 1294（369–2665） | 与阶段 1 一致 |
+| ≥5% 对角线的结构线 | 中位 132（65–258） | 同上 |
+| 两族一致性 \|\|fold180(ψ1−ψ2)\|−90\| | 中位 **0.0°**，最大 0.049° | 见 9.4（两族严格正交时恒成立，仅数值自检） |
+| 稳定性 ψ 圆标准差（模 180°，基准+8 扰动） | 中位 **0.652°**（n=19，p90 23.1°，最大 42.2°） | 分布双峰，见 9.4 |
+| 解析 σψ | 中位 **0.014°**，最大 0.036°（n=16） | **只是线拟合噪声的统计量，不是总误差** |
+| 置信度（启发式） | 中位 0.818，范围 0.525–1.0 | 未标定，见 6.3 |
+| 单帧耗时 | 中位 **51.1 ms**，p90 88.5 ms，最大 103.5 ms | ≤1200 px、含 JPEG 解码、WSL/CPU |
+| 8 扰动平均解出率 | 中位 0.875，均值 0.800 | 每图 8 种扰动 |
+
+逐图明细（LSD 数、≥5% 线数、两族内点、ψ、ambiguous、facing、置信度、σψ、覆盖率、
+严格可用、稳定性、耗时）在本插件 `out/bench_real_report.txt` 与 `METRICS.md` H.2；
+任何人不用改代码即可从该文件抄数。
+
+### 9.3 失败案例（4/20，全部返回结构化不可用）
+
+| 图 | 原因码 | 数据 | 解释 |
+|---|---|---|---|
+| `image copy 2.png` | `pitch_out_of_range` | 自标定 pitch=49.4°，f/W=0.2525 | 两族选择错误：把非水平结构当成了墙面族。pitch 合理性门限（±35°）把它拦下，**没有硬给角度** |
+| `image(9).png` | `family_support_low` | 两族内点 2/2 | 两个族的线都太短/太少；即使强解也会不可信 |
+| `test_pic.jpg` | `family_support_low` | 两族内点 4/2 | 同上（教室场景，墙线被人体/黑板打断） |
+| `image.png` | `no_orthogonal_pair` | 结构线 123 条 | 找不到同时满足"共行 + 正交 + 支持"的两族候选对 |
+
+这 4 例都没有输出角度（`psi_deg=None`），符合"不可用就不给数字"的纪律。
+
+### 9.4 稳定性、两族一致性与不确定度
+
+* **稳定性**：每图做 JPEG q60/q85、噪声 σ2/5、模糊 σ0.8/1.6、0.7× 缩放、5% 裁剪共 8 种扰动，
+  ψ 的**模 180° 圆标准差**中位 0.65°（n=19），p90 23.1°，最大 42.2°。分布是双峰的：
+  一半左右的图非常稳（≤1.2°），少数图（弱支持/低覆盖度）会整族跳变。可用帧内部的稳定性
+  （n=16）中位 0.88°。**不稳定的图与低 coverage/低内点数高度重合**，这正是 6.3 严格判据的意义。
+* **两族一致性**中位 0.0°、最大 0.049°。必须说明：一旦用两 VP 正交约束自标定 f，两族 ψ 之差
+  恒为 90°（数学恒等），所以这条**只能当数值自检**，不能当作"选对了族"的证据（阶段 1 的
+  负结果已说明单帧 margin 不能预测翻族，需要 D18/D22）。
+* **σψ** 中位 0.014°：这是"只有线段拟合随机噪声"时的统计量；**不包含** f 自标定误差、
+  主点假设、镜头畸变、翻族等系统项，**不是精度承诺**。
+
+### 9.5 与环节 1 探针的对比（同一批图）
+
+阶段 1 的探查估计器（`probe/02`）与环节 3 的正式实现共用同一套几何思想，但参数/实现独立。
+把探针的两个 VP 换算成 D17 的 ψ（`ψ = fold180(atan2(u−cx, f_eff) − 90°)`）后，取与正式实现
+ψ 最接近的那一族比较（两者可能选不同的参考族，折叠后相差 90° 属正常）：
+
+* ψ 差：中位 **0.043°**，p90 1.468°，最大 **6.687°**（`image(1).png`，该图第二族只有 4–5 条内点，
+  属低支持度帧，不是系统偏差）；
+* f/W 差：中位 0.000，最大 0.049。
+
+结论：正式实现与阶段 1 探针在**能解出的图上基本一致**，差异集中在低支持度帧，且没有系统偏移。
+
+### 9.6 模式 A 接线检查与 f 敏感度（为 D25 ReplicaCAD 基准准备）
+
+真实照片没有真值 f，但可以把探针自标定的 f 与估计的 pitch 当作**外部给定值**喂给模式 A，
+端到端检查模式 A 的代码路径（这正是 ReplicaCAD 基准会做的事）：
+
+* 19 张可检查的图里 **17 张**模式 A 能出结果；与模式 B 的 ψ 差：中位 **−0.005°**，
+  p90 0.154°，最大 0.533°（另有一张 −6.663°，同样是最低支持度的 `image(1)`）；
+* 把外部 f 人为偏 ±5%：ψ 变化中位 **0.84°（−5%）/ 1.08°（+5%）**，最大 2.4°/4.4°，
+  但有一帧出现整族跳变（−88.8°，属翻族）——提醒 D25 基准里 f 的标定误差会以 **~1°/5%** 的比例
+  进入角度，且翻族会让误差直接到 90°。
+
+### 9.7 求解器路径（穷举 vs RANSAC）
+
+默认配置下候选对空间 1770 对，直接穷举（质量保证）；把 `max_candidates=80` 强制走
+RANSAC+局部穷举再比：可用 16/20，与默认结果的 ψ 差中位 0.0°、p90 1.09°，
+但出现 2 次整族跳变（−77.0°、+85.5°）。因此 **RANSAC 只作为候选规模变大时的缩放手段，
+不作为默认路径**；正式实现的默认路径是穷举（在 60 候选规模下代价仅 ~15 ms）。
+
+### 9.8 本环节的结论边界
+
+本环节只有**真实照片**，没有真值角度、焦距靠自标定 → **绝对角度精度不在本环节声称**
+（`METRICS.md` H 与本文都写死）。本环节能证明的是：管线在真实照片上可跑、可复现、
+可用率/稳定性/不确定度可量化、失败时明确返回不可用，且模式 A 的接线已经为环节 4 的
+ReplicaCAD 合成基准（D25，真值 σ=0）准备好。
+
+---
+
+## 10. 复现方式与文件清单
 
 ```
 plugins/visual_angle/
-├── DESIGN.md                       ← 本文档（按 D17/D20/D21/D22/D18 更新）
+├── DESIGN.md                       ← 本文档（按 D17/D18/D20/D21/D22/D24/D25 更新）
 ├── METRICS.md                      ← 所有可引用数字的登记表（脚本+命令+输入+数值）
-├── geometry.py                     ← 环节 2：纯几何（D17 夹角、反函数、f 自标定、
-│                                     合成偏航单应、D18 接口冻结）
-├── selfcheck.py                    ← 环节 2：一条命令可复现的几何自检（固定种子）
-├── out/                            ← 环节 2 的自检输出（selfcheck_report.{json,txt}）
-├── (环节 3/4 待写)                  ← estimator.py / agent_adapter.py / WallAngleTracker
+├── geometry.py                     ← 环节 2：纯几何（D17 夹角 + D24 三段式、反函数、
+│                                     f 自标定、合成偏航单应、D18 接口冻结）
+├── selfcheck.py                    ← 环节 2：几何自检 T1–T7（固定种子，一条命令）
+├── estimator.py                    ← 环节 3：图像 → 结构线 → 候选投票 → RANSAC/穷举 →
+│                                     最小二乘细化 → D24 结果 + 质量门限（参数集中在
+│                                     EstimatorConfig）
+├── bench_real.py                   ← 环节 3：20 张真实照片 benchmark（固定种子，一条命令）
+├── selfcheck_estimator.py          ← 环节 3：合成线图单测（已知 VP，验证模式 A/B/D24/RANSAC）
+├── out/                            ← selfcheck_report / selfcheck_estimator_report /
+│                                     bench_real_report（json+txt）+ bench_overlays/
+├── (环节 4 待写)                    ← ReplicaCAD 评测（用 lead 的 render_bench）+ 绝对精度表
+├── (集成阶段待写)                    ← agent_adapter.py / WallAngleTracker（D19/D22）
 └── probe/                          ← 第一阶段证据脚本（只读输入，只写 out/）
     ├── 00_photo_inventory.py       20 张图清点 + EXIF 检查 + 接触表
     ├── 01_geometry_check.py        公式 vs 精确针孔投影（数学校验，不是性能评测）
@@ -935,7 +1127,15 @@ plugins/visual_angle/
 运行（在 `/home/student/go2-agent` 下，用项目自带 Python）：
 
 ```bash
-# 环节 2 几何自检（秒级，必须退出码 0）
+cd /home/student/go2-agent
+
+# 环节 3：真实照片 benchmark（一条命令，固定 seed=20260101，约 14 s）
+myenv/bin/python plugins/visual_angle/bench_real.py
+
+# 环节 3：估计器合成单测（约 1 s，退出码 0 = PASS）
+myenv/bin/python plugins/visual_angle/selfcheck_estimator.py
+
+# 环节 2：D17/D24 几何自检（约 1 s，退出码 0 = PASS）
 myenv/bin/python plugins/visual_angle/selfcheck.py
 
 # 环节 1 证据链（图库照片，约 22 s）
@@ -947,54 +1147,58 @@ myenv/bin/python plugins/visual_angle/probe/04_sensitivity_and_summary.py
 myenv/bin/python plugins/visual_angle/probe/05_reference_behavior.py
 ```
 
-一次全跑约 22 s（WSL/CPU，无 GPU；实测 6 个脚本合计 22.2 s）。
+一次全跑（环节 1–3）约 40 s（WSL/CPU，无 GPU）。
 
 脚本说明：
 
-* `02` 依赖"两正交水平 VP + 主点在中心 + roll≈0"的模型；它是**探查器**，不是最终实现；
-* `03` 导入 `02` 的函数（`importlib`），保证同一套估计器；
+* `estimator.py` 是**正式实现**；`probe/02` 是环节 1 的探查器，二者独立实现、结果在 9.5 对比；
+* `bench_real.py` 每次运行都从照片文件重新跑完整管线（含 JPEG 解码），固定随种子；
+* `03` 导入 `02` 的函数（`importlib`），保证环节 1 内部一致；
 * `04` 只读 `02`/`03` 的 JSON，所有汇总数字可一键重算；
 * `05` 从仓库外的绝对路径导入参考实现，仓库里没有任何参考实现的代码。
 
 ---
 
-## 10. 未测量项与需要 lead 决策的问题
+## 11. 未测量项与需要 lead 决策的问题
 
-### 10.1 本阶段没有测的（不能写进论文当结论）
+### 11.1 本阶段没有测的（不能写进论文当结论）
 
-1. **绝对角度精度**——没有真值角度，没有 EXIF 焦距（本阶段核心限制，已在开头原文声明）。
+1. **绝对角度精度**——真实照片没有真值角度、没有 EXIF 焦距（环节 3 持续限制，已在开头
+   原文声明）。绝对精度由环节 4 的 ReplicaCAD 合成基准（D25）测，两套表不得混表。
 2. **真机数据**——没有 Go2 实拍图；镜头畸变、运动模糊、曝光、噪声谱对角度的影响**未测量**。
-3. **真实照片上的线段提取**（环节 3）——阶段 1 的探查估计器不是最终实现；环节 2 只补了
-   纯几何与自检，没有碰图像检测。
-4. **仿真画面上的性能**——按要求本阶段不用仿真评测（01 只做公式校验）。
-5. **翻族检测的最终方案**——D18（雷达先验）+ D22（时序）给出方向，阈值与检出率**未标定**；
-   已发现单帧得分 margin 不能预测翻族（负结果，见 6.2）。
-6. **模式 B 的 f 自标定精度**——没有真值 f，只能用"敏感度 + 自一致性 + 合成噪声测试"给量级，
-   **未在真实照片上验证**。
-7. **参考实现与本设计的完整精度对比**——未做（两者都只能给 VP，没有角度 GT）。
+3. **同步的仿真/合成评测**——D25 的 `plugins/render_bench/` 由 lead 负责，本环节未拿到数据，
+   因此环节 3 **没有合成基准上的绝对误差**。
+4. **翻族检测的最终方案**——D18（雷达先验）+ D22（时序）给出方向，阈值与检出率**未标定**；
+   已发现单帧得分 margin 不能预测翻族（负结果，见 6.2/9.4），因此置信度公式里不含 margin。
+5. **模式 B 的 f 自标定精度**——没有真值 f，只能用"敏感度 + 自一致性 + 合成噪声测试（T3）"
+   给量级，**未在真实照片上验证**。
+6. **参考实现与本设计的完整精度对比**——未做（两者都只能给 VP，没有角度 GT）。
+7. **时序融合（D22）的效果**——`WallAngleTracker` 只在设计里（7.3），未实现、未评测。
+8. **agent 工具注册（D19）**——集成阶段由 lead 接入，本阶段未动 `apps/agent`。
 
-### 10.2 需要 lead 决定的问题（D17–D22 已解决的不再列）
+### 11.2 需要 lead 决定的问题（D17–D24 已解决的不再列）
 
-已解决（记录在此，便于追溯）：夹角定义 → D17；统计口径 → D20；俯仰来源与姿态门限 → D21；
-时序融合位置 → D22；跨模态先验方向 → D18；agent 工具注册 → D19（lead 集成阶段改）。
-本轮实现时按 D17 的公式 + 语义落地，并发现/处理了三个需要 lead 知情的小决策：
+已解决（记录在此，便于追溯）：夹角定义与折叠 → D17；折叠的歧义表达 → **D24（已批准）**；
+统计口径 → D20；俯仰来源与姿态门限 → D21（并扩展了 `pitch_out_of_range` 图像层门限）；
+时序融合位置 → D22；跨模态先验方向 → D18；数据源扩展（ReplicaCAD）→ D25；
+agent 工具注册 → D19（lead 集成阶段改）。
 
-1. **D17 的"折叠"是必须的**：`atan2(n×h,n·h)` 的自然范围是 (−180°,180°]，而 D17 声明
-   (−90°,90]；用单族消失点反解时只能得到 mod 180° 的值（墙在左/右、正对/背对不可区分，
-   见 3.2）。因此 `geometry.psi_from_vp` 输出的是折叠值；"墙在哪一侧"的 ±180° 分支由 D18
-   的外部先验恢复。**请确认这就是 D17 的本意。**
-2. **roll 容忍度暂定 3°**（`geometry.ROLL_TOL_DEG`），需要在真机上用 IMU roll 实测标定。
-3. **模式 A 的单族降级**：`geometry.estimate_angle(mode="A")` 默认允许单族出角度
-   （环节 2 要求里"只有一族线 → 不可用"在默认/B 模式下成立；A 模式显式
-   `require_two_families=False` 才允许）。若论文/接口要求"任何情况都必须两族"，请告知，
-   改一个默认值即可。
-4. **f 自标定的合理性区间** `f/W ∈ [0.25,1.5]`、`σf/f ≤ 0.15` 是探查器经验值，
-   环节 4 用 GT 标定后写死。
-5. **真机角度的参考真值方法**（`DECISIONS.md`"尚未确认"）：卷尺+铅垂线（首选）/ 预贴角度网格 /
+本轮实现按 D24 落地（`psi_deg / psi_ambiguous / facing`，`usable_for_turning` 门禁），
+仍需 lead 知情的决策/标定项：
+
+1. **roll 容忍度暂定 3°**（`geometry.ROLL_TOL_DEG`），需要在真机上用 IMU roll 实测标定。
+2. **f 自标定的合理性区间** `f/W ∈ [0.25,1.5]`、`σf/f ≤ 0.15`、`max_abs_pitch_deg=35°`
+   是阶段 1/3 的经验值（`image copy 2` 的 49.4° 因此被拦下），环节 4 用 ReplicaCAD 真值标定后写死。
+3. **模式 A 的单族降级**：`estimator.estimate_wall_angle(mode="A")` 在买不到两族时默认
+   允许单族返回（`psi_ambiguous=True, facing=None, usable_for_turning=False`，D24 合规）。
+   若接口要求"任何情况都必须两族"，把 `EstimatorConfig.allow_single_family` 置 False 即可。
+4. **真机角度的参考真值方法**（`DECISIONS.md`"尚未确认"）：卷尺+铅垂线（首选）/ 预贴角度网格 /
    两者互查——进真机阶段前必须定。
-6. **非站立姿态的字符串**：仿真 posture ∈ {standing, sitting, prostrate}，真机驱动上报的
+5. **非站立姿态的字符串**：仿真 posture ∈ {standing, sitting, prostrate}，真机驱动上报的
    posture 字符串（是否有 stand_down/lying 等）需要在真机上确认，`geometry` 目前把
    除 "standing" 外的一律判不可用（保守，符合 D21）。
+6. **环节 4 的两套表口径**：ReplicaCAD 表报绝对角误差（σ=0 真值）；真实照片表只报可用率/
+   稳定性/自洽性/不确定度。两表分开报、不混表（D25），本文档已按此预留结构。
 
 ---
 
@@ -1032,3 +1236,15 @@ myenv/bin/python plugins/visual_angle/probe/05_reference_behavior.py
 | 线段拟合残差 σ_px | 中位 1.81 px（1.06–3.03） | 同上 |
 | 参考实现（6 图）保留长线 | 40–60 条，耗时 55–193 ms | `05_reference_behavior.txt` |
 | 单图处理耗时（探查器） | 约 48 ms/帧（1200 px，WSL/CPU） | `02` 的 elapsed 8.55 s ÷ 180 次分析 |
+| **正式实现可用率（20 张真实照片）** | **16/20 = 80%** | `bench_real_report.txt` aggregate |
+| **正式实现严格可用率** | **6/20 = 30%** | 同上 |
+| **正式实现稳定性 ψ 圆标准差（模 180°）** | 中位 **0.652°**（n=19，p90 23.1°，最大 42.2°） | 同上 |
+| **正式实现单帧耗时** | 中位 **51.1 ms**，p90 88.5 ms（≤1200 px 含解码） | 同上 |
+| **正式实现解析 σψ** | 中位 **0.014°**，最大 0.036°（统计量，非总误差） | 同上 |
+| **正式实现两族一致性** | 中位 0.0°，最大 0.049°（数值自检） | 同上 |
+| **正式实现 vs 环节 1 探针 ψ 差** | 中位 0.043°，p90 1.468°，最大 6.687°（低支持度帧） | 同上 |
+| **正式实现 vs 探针 f/W 差** | 中位 0.000，最大 0.049 | 同上 |
+| **模式 A 接线检查（外部 f+pitch）** | 17/19 可用；vs 模式 B ψ 差中位 −0.005°，p90 0.154° | 同上 |
+| **模式 A f±5% 引起的 ψ 变化** | 中位 0.84°（−5%）/ 1.08°（+5°），最大 2.4°/4.4° | 同上 |
+| **RANSAC 路径 vs 默认穷举** | 可用 16/20；ψ 差中位 0.0°、p90 1.09°、最大 85.45°（翻族） | 同上 |
+| **估计器合成单测** | 5 组 10 项全 PASS（T1 ψ 15.544° vs 真值 15.345° 等） | `selfcheck_estimator_report.txt` |

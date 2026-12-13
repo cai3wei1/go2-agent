@@ -507,6 +507,66 @@ def test_estimate_angle() -> bool:
 
 
 # --------------------------------------------------------------------------
+# T7. D24: psi_ambiguous / facing rules
+# --------------------------------------------------------------------------
+def test_d24_fields() -> bool:
+    say()
+    say("T7. D24 三段式：psi_deg(折叠) + psi_ambiguous + facing")
+    say("    规则：单族 -> ambiguous=True/facing=None；两族(A)或模式B -> False/\"wall\"；")
+    say("          psi_ambiguous=True 时 usable_for_turning 必须为 False")
+    f = g.f_from_fov()
+    vp1 = g.vp_from_psi(20.0, f, 0.0)      # psi=+20
+    vp2 = g.vp_from_psi(-70.0, f, 0.0)     # perpendicular family (20-90)
+    rows = []
+
+    def run(name, res, amb, facing, turn=None):
+        ok = (res.available and res.psi_ambiguous == amb and res.facing == facing)
+        if turn is not None:
+            ok = ok and (res.usable_for_turning == turn)
+        rows.append({"case": name, "available": res.available,
+                     "psi_deg": res.psi_deg, "psi_ambiguous": res.psi_ambiguous,
+                     "facing": res.facing, "usable_for_turning": res.usable_for_turning,
+                     "pass": bool(ok)})
+        say("   %-32s psi=%-10s ambiguous=%-5s facing=%-6s turning=%-5s %s"
+            % (name, ("%.3f" % res.psi_deg) if res.psi_deg is not None else "None",
+               res.psi_ambiguous, res.facing, res.usable_for_turning,
+               "PASS" if ok else "FAIL"))
+        return ok
+
+    ok = True
+    r1 = g.estimate_angle([vp1], mode="A", f_px=f)
+    ok &= run("A single family", r1, True, None, False)
+    r2 = g.estimate_angle([vp1, vp2], mode="A", f_px=f)
+    ok &= run("A two families", r2, False, "wall", True)
+    r3 = g.estimate_angle([vp1, vp2], mode="B", width_px=1280)
+    ok &= run("B two families", r3, False, "wall", True)
+    # reference family = the one the dog faces most squarely (smaller |psi|)
+    vpa = g.vp_from_psi(80.0, f, 0.0)      # |psi|=80
+    vpb = g.vp_from_psi(-10.0, f, 0.0)     # |psi|=10, perpendicular to 80
+    r4 = g.estimate_angle([vpa, vpb], mode="A", f_px=f)
+    ok &= run("A reference = smaller |psi|", r4, False, "wall", True)
+    ok = ok and abs(g.fold180_deg(r4.psi_deg - (-10.0))) <= 1e-9
+    if abs(g.fold180_deg(r4.psi_deg - (-10.0))) > 1e-9:
+        say("   reference-family selection FAILED: psi=%r (expected -10)" % r4.psi_deg)
+    # explicit reference_family override
+    r5 = g.estimate_angle([vpa, vpb], mode="A", f_px=f, reference_family=0)
+    ok = ok and abs(g.fold180_deg(r5.psi_deg - 80.0)) <= 1e-9
+    say("   %-32s psi=%-10s (explicit reference_family=0) %s"
+        % ("A explicit reference family",
+           ("%.3f" % r5.psi_deg) if r5.psi_deg is not None else "None",
+           "PASS" if abs(g.fold180_deg(r5.psi_deg - 80.0)) <= 1e-9 else "FAIL"))
+    report["results"]["T7_d24_fields"] = {
+        "rows": rows,
+        "note": "D24 (2026-12-13, lead-approved): psi_deg is folded; psi_ambiguous "
+                "must be True for a single-family result; facing is 'wall' when two "
+                "families corroborate (vision only sees walls in front, 'away' can "
+                "only come from the D18 lidar prior); psi_ambiguous=True must never "
+                "be used as a directed angle for turning."}
+    return check("T7_d24_fields", ok, "%d/%d cases"
+                 % (sum(1 for r in rows if r["pass"]), len(rows)))
+
+
+# --------------------------------------------------------------------------
 # main
 # --------------------------------------------------------------------------
 def main() -> int:
@@ -522,11 +582,12 @@ def main() -> int:
     t4 = test_unavailable()
     t5 = test_homography()
     t6 = test_estimate_angle()
+    t7 = test_d24_fields()
     say()
-    ok = all([t1, t2, t3, t4, t5, t6])
+    ok = all([t1, t2, t3, t4, t5, t6, t7])
     say("RESULT: %s  (T1 roundtrip=%s T2 sign=%s T3 selfcal=%s T4 unavailable=%s "
-        "T5 homography=%s T6 estimate_angle=%s)"
-        % ("PASS" if ok else "FAIL", t1, t2, t3, t4, t5, t6))
+        "T5 homography=%s T6 estimate_angle=%s T7 D24=%s)"
+        % ("PASS" if ok else "FAIL", t1, t2, t3, t4, t5, t6, t7))
     report["pass"] = bool(ok)
     (OUT / "selfcheck_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")

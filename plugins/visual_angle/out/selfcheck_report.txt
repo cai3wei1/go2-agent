@@ -102,4 +102,13 @@ T6. estimate_angle 编排：模式 A 单族可用 / 模式 B 需两族 / 姿态�
    auto with f given == mode A        available=True  reason=ok                   psi=20.000000  PASS
    auto without f == mode B           available=False reason=one_family_only      psi=None       PASS
 
-RESULT: PASS  (T1 roundtrip=True T2 sign=True T3 selfcal=True T4 unavailable=True T5 homography=True T6 estimate_angle=True)
+T7. D24 三段式：psi_deg(折叠) + psi_ambiguous + facing
+    规则：单族 -> ambiguous=True/facing=None；两族(A)或模式B -> False/"wall"；
+          psi_ambiguous=True 时 usable_for_turning 必须为 False
+   A single family                  psi=20.000     ambiguous=True  facing=None   turning=False PASS
+   A two families                   psi=20.000     ambiguous=False facing=wall   turning=True  PASS
+   B two families                   psi=20.000     ambiguous=False facing=wall   turning=True  PASS
+   A reference = smaller |psi|      psi=-10.000    ambiguous=False facing=wall   turning=True  PASS
+   A explicit reference family      psi=80.000     (explicit reference_family=0) PASS
+
+RESULT: PASS  (T1 roundtrip=True T2 sign=True T3 selfcal=True T4 unavailable=True T5 homography=True T6 estimate_angle=True T7 D24=True)

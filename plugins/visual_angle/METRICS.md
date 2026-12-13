@@ -104,7 +104,7 @@ cd /home/student/go2-agent
 myenv/bin/python plugins/visual_angle/selfcheck.py     # 退出码 0 = 全部通过
 ```
 
-输出：`plugins/visual_angle/out/selfcheck_report.{json,txt}`；耗时 ≈0.7 s；共 6 组测试（T1–T6）。
+输出：`plugins/visual_angle/out/selfcheck_report.{json,txt}`；耗时 ≈0.7 s；共 7 组测试（T1–T7，T7 = D24 三段式）。
 
 | # | 测试 | 输入 | 结果 |
 |---|---|---|---|
@@ -123,6 +123,7 @@ myenv/bin/python plugins/visual_angle/selfcheck.py     # 退出码 0 = 全部通
 | D13 | T5 有效像素比例 | 同 D12，1280×720 | θ=0: **1.000**；±10°: **0.824**；±20°: **0.702/0.703**；±30°: **0.608/0.609** |
 | D14 | T5 符号约定 | θ>0 = 逆时针（左转）偏航 | ψ 平移 **+θ**（实测），与 D17"逆时针为正"一致 ✅ |
 | D15 | T6 `estimate_angle` 编排 | 8 个用例：模式 A 单族、模式 B 单族（应不可用）、模式 B 两族、模式 A 两族、sitting、roll=10°、auto 带/不带 f | **8/8 通过**；可用例 ψ=20.000000°（输入 ψ=20°），不可用例 `psi_deg=None` ✅ |
+| D16 | T7 **D24 三段式** | 单族/两族 × 模式 A/B、显式参考族 | **全部通过**：单族 → `psi_ambiguous=True, facing=None` 且 `usable_for_turning=False`；两族/模式 B → `False, "wall"` 且 `usable_for_turning=True`；参考族取 `\|ψ\|` 较小者（例：ψ=+80/−10 两族返回 −10）✅ |
 
 **D 组能证明**：几何公式、符号/范围、不可用判据在**合成已知输入**上是正确的（解析真值，σ=0）；
 解析不确定度传播与蒙特卡洛一致。
@@ -178,3 +179,127 @@ myenv/bin/python plugins/visual_angle/probe/05_reference_behavior.py
 
 所有输出在 `plugins/visual_angle/probe/out/`（阶段 1）与 `plugins/visual_angle/out/`（阶段 2），
 脚本固定随机种子（`selfcheck.py`：`20260101`；`02`：`12345`）。
+
+---
+
+---
+
+## H. 环节 3：真实照片上的线段提取与集成（数据源 P，**无绝对角度真值**）
+
+脚本：`estimator.py`（管线）、`bench_real.py`（本表）、`selfcheck_estimator.py`（合成单测）。
+
+```bash
+cd /home/student/go2-agent
+myenv/bin/python plugins/visual_angle/bench_real.py            # 本组全部指标，固定 seed=20260101
+myenv/bin/python plugins/visual_angle/selfcheck_estimator.py  # 合成线图单测
+```
+
+输入：`/mnt/c/Users/Lenovo/Desktop/pytest/图像处理/视觉robot/` 下 20 张图库照片（0/20 EXIF、无真值角度）。`estimator.estimate_wall_angle(mode="B")`，处理长边 ≤1200 px。D24：`psi_deg` 为折叠值，`psi_ambiguous`/`facing` 单独输出。
+
+### H.1 管线参数（全部集中在 `estimator.EstimatorConfig`）
+
+| 参数 | 值 | 说明 |
+|---|---|---|
+| `max_side` | 1200 | 处理长边上限 |
+| `min_len_ratio` | 0.028 | 结构线最短 = ratio × 图像对角线 |
+| `vp_tol_ratio` | 0.004 | VP 内点距离 = ratio × 对角线 |
+| `max_lines_for_vp` | 90 | 参与 VP 搜索的最长线段数 |
+| `max_candidates` | 60 | 去重后候选 VP 上限 |
+| `dedupe_ratio` | 0.03 | 候选 VP 去重距离 / 对角线 |
+| `pair_angle_min_deg` | 2.0 | 线对夹角下限 |
+| `row_match_ratio` | 0.04 | 两族 VP 共行容差 / 图像高（roll≈0） |
+| `f_over_w_min / max` | 0.25 / 1.50 | 模式 B 自标定 f/W 合理区间 |
+| `f_known_tol_ratio` | 0.25 | 模式 A：VP 对隐含 f 与已知 f 的容差 |
+| `ransac_iters / ransac_pair_limit` | 600 / 2000 | RANSAC 采样数 / 穷举阈值 |
+| `min_family_inliers / min_family_len_ratio` | 3 / 0.1 | 每族内点数 / 内点总长门槛 |
+| `strict_coverage / strict_sigma_psi_deg` | 0.25 / 2.0 | 严格可用门槛 |
+
+### H.2 每张图（`out/bench_real_report.txt` 同一数据）
+
+| 图 | 尺寸 | LSD 线 | ≥5%对角 | 族数 | 两族内点 | ψ(deg) | ambiguous | facing | 置信度 | σψ(deg) | 覆盖率 | 严格可用 | ψ稳定sd(deg) | 耗时(ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| image 1.png | 1024x683 | 1884 | 181 | 2 | 29/26 | 42.70 | False | wall | 1.00 | 0.008 | 0.572 | True | 0.043 | 98.76 |
+| image 2.png | 844x1024 | 1817 | 149 | 2 | 32/20 | -34.96 | False | wall | 1.00 | 0.015 | 0.650 | True | 0.455 | 103.07 |
+| image 3.png | 1024x688 | 1395 | 139 | 2 | 20/12 | -44.19 | False | wall | 0.88 | 0.006 | 0.261 | True | 0.244 | 55.85 |
+| image 4.png | 860x573 | 1511 | 131 | 2 | 9/8 | -44.19 | False | wall | 0.79 | 0.017 | 0.181 | False | 20.278 | 52.98 |
+| image 5.png | 683x1024 | 1022 | 169 | 2 | 6/3 | -42.93 | False | wall | 0.57 | 0.003 | 0.152 | False | 42.181 | 69.57 |
+| image 6.png | 860x573 | 1177 | 177 | 2 | 7/8 | 30.48 | False | wall | 0.80 | 0.036 | 0.189 | False | 0.51 | 39.01 |
+| image copy 2.png | 1200x809 | 2665 | 258 | 0 | — | — | True | — | 0.00 | — | 0.000 | False | 0.518 | 107.17 |
+| image copy.png | 474x315 | 541 | 109 | 2 | 8/10 | -28.63 | False | wall | 0.91 | 0.019 | 0.289 | True | 0.468 | 24.32 |
+| image(1).png | 1024x727 | 1366 | 89 | 2 | 5/4 | -34.54 | False | wall | 0.63 | 0.013 | 0.148 | False | 22.816 | 63.22 |
+| image(10).png | 600x450 | 449 | 65 | 2 | 20/8 | 42.79 | False | wall | 1.00 | 0.012 | 0.433 | True | 0.649 | 29.72 |
+| image(2).png | 1024x636 | 1311 | 158 | 2 | 8/7 | 13.80 | False | wall | 0.79 | 0.017 | 0.183 | False | 10.628 | 67.23 |
+| image(3).png | 1100x690 | 1276 | 133 | 2 | 8/3 | -41.32 | False | wall | 0.55 | 0.009 | 0.136 | False | 0.245 | 49.88 |
+| image(4).png | 1024x683 | 1355 | 78 | 2 | 10/8 | 19.14 | False | wall | 0.85 | 0.008 | 0.232 | False | 3.138 | 61.13 |
+| image(5).png | 1024x683 | 1404 | 142 | 2 | 24/7 | 35.70 | False | wall | 0.99 | 0.015 | 0.391 | True | 19.694 | 55.19 |
+| image(6).png | 1024x683 | 627 | 86 | 2 | 9/8 | 26.04 | False | wall | 0.84 | 0.019 | 0.221 | False | 1.119 | 41.64 |
+| image(7).png | 600x450 | 535 | 75 | 2 | 4/6 | 37.73 | False | wall | 0.53 | 0.030 | 0.080 | False | 0.284 | 32.89 |
+| image(8).png | 600x450 | 369 | 70 | 2 | 4/3 | 43.95 | False | wall | 0.61 | 0.007 | 0.195 | False | 11.325 | 23.55 |
+| image(9).png | 600x450 | 497 | 93 | 0 | 2/2 | — | True | — | 0.00 | — | 0.000 | False | 0.652 | 28.79 |
+| image.png | 800x533 | 408 | 72 | 0 | — | — | True | — | 0.00 | — | 0.000 | False | — | 29.63 |
+| test_pic.jpg | 1706x1279 | 1667 | 171 | 0 | 4/2 | — | True | — | 0.00 | — | 0.000 | False | 24.474 | 66.29 |
+
+未给出角度的图与原因码：`image copy 2.png` → `pitch_out_of_range`（pitch=49.4° 判为选错族）；`image(9).png` / `test_pic.jpg` → `family_support_low`（第二族只有 2 条内点）；`image.png` → `no_orthogonal_pair`。
+
+### H.3 汇总（20 张真实照片，无绝对真值）
+
+| 指标 | 数值 |
+|---|---|
+| 可用（返回 D24 结果） | 16/20 = 80.0% |
+| 严格可用（环节 1 判据） | 6/20 = 30.0% |
+| 仅可用（可用但不满足严格判据） | 10/20 = 50.0% |
+| 两族确认（available 且 n_families=2） | 16 |
+| psi_ambiguous=True 的结果数 | 0（全部可用结果都是两族 → D24 下 ambiguous=False） |
+| facing 分布 | wall=16，away=0，None=4 |
+| 两族一致性 \|\|fold180(ψ1−ψ2)\|−90\| (deg) | n=16, 中位 0.000, min 0.000, max 0.049（两族严格正交时恒成立，仅作数值自检） |
+| 稳定性 ψ 圆标准差（模 180°，含基准+8 扰动） | n=19, 中位 0.652, min 0.043, max 42.181 |
+| 稳定性（仅基准可用的 16 张） | n=16, 中位 0.884, min 0.043, max 42.181 |
+| 扰动解出率（每图 8 种扰动） | n=20, 中位 0.875, min 0.000, max 1.000 |
+| σψ 解析值 (deg) | n=16, 中位 0.014, min 0.003, max 0.036 |
+| 置信度（启发式，未标定） | n=16, 中位 0.818, min 0.525, max 1.000 |
+| 单帧耗时 (ms) | n=20, 中位 54.085, min 23.550, max 107.170 |
+| LSD 线段数 | n=20, 中位 1293.500, min 369.000, max 2665.000 |
+| ≥5% 对角线的结构线数 | n=20, 中位 132.000, min 65.000, max 258.000 |
+| 与环节 1 探针的 ψ 差（族匹配后，deg） | n=16, 中位 0.043, min 0.001, max 6.687 |
+| 与环节 1 探针的 f/W 差 | n=16, 中位 -0.000, min -0.049, max 0.006 |
+| 模式 A 接线检查（外部 f+pitch）：可用数 | 17/19 |
+| 模式 A vs 模式 B 的 ψ 差 (deg) | n=15, 中位 -0.005, min -6.663, max 0.533 |
+| 模式 A f −5% 引起的 ψ 变化 (deg) | n=15, 中位 -0.838, min -2.400, max 1.467 |
+| 模式 A f +5% 引起的 ψ 变化 (deg) | n=15, 中位 -1.077, min -88.806, max 4.404 |
+| RANSAC 路径可用数（80 候选，强制走 RANSAC） | 16/20 |
+| RANSAC 路径 vs 默认穷举的 ψ 差 (deg) | n=14, 中位 0.000, min -77.044, max 85.450 |
+| bench 总耗时 (s) | 14.77 |
+
+**怎么读这些数字（硬性限制）**：照片无真值角度、无 EXIF 焦距，`f` 由两族正交自标定。因此这里**没有绝对角度误差**；绝对精度由环节 4 的 ReplicaCAD 合成基准（D25）测，两套表不得混表。本表能证明：可用率、两族自洽性、稳定性、不确定度量级、以及同一批图上与环节 1 探针的一致性。
+
+**与环节 1 的差异解释**：族匹配后 ψ 差中位 0.043°、p90 1.47°、最大 6.69°（`image(1).png`，该图第二族只有 4–5 条内点，属低支持度帧；不是系统偏差）。f/W 差中位 0.000、最大 0.049。
+
+**置信度公式（启发式、未标定）**：`conf = (min(1,n_inl_min/6))^0.4 × (min(1,coverage/0.40))^0.3 × (1/(1+(σψ/2°)^2))^0.3`，见 `estimator._confidence`。**不是概率**，环节 4 用 ReplicaCAD 真值标定后才可解释。
+
+### H.4 估计器合成单测（`selfcheck_estimator.py`，数据源 S）
+
+合成 640×360 线图（f=291.535 px，VP 已知），验证估计器接线与 D24 路径；这是单测，不是真实照片精度证据。
+
+| 测试 | 数值 | 结果 |
+|---|---|---|
+| T1_mode_A_two_families | |dpsi|=0.199 deg (tol 0.5), f/W=0.4555 | PASS |
+| T1_D24_two_families | ambiguous=False facing=wall | PASS |
+| T2_mode_B_two_families | |dpsi|=0.090 deg, f/W err=-0.0032 | PASS |
+| T2_mode_B_D24 | ambiguous=False facing=wall | PASS |
+| T3_single_family_available | |dpsi|=0.041 deg (tol 1.0) | PASS |
+| T3_D24_single_family | ambiguous=True facing=None turning=False | PASS |
+| T4_too_few_lines | available=False reason=too_few_lines psi=None | PASS |
+| T4_posture_not_standing | available=False reason=posture_not_standing | PASS |
+| T5_ransac_path_used | solver='ransac+local_exhaustive (36 sampled + 36 local pairs, best RANSAC score 12088)' | PASS |
+| T5_ransac_result | |dpsi|=0.199 deg | PASS |
+
+数值细节：T1 两族模式 A → ψ=15.544°（解析真值 15.345°，\|Δψ\|=0.199°<0.5）；T2 模式 B 自标定 f/W=0.4523（真值 0.4555），ψ=15.435°；T3 单族模式 A → ψ=−74.614°（真值 −74.655°），`psi_ambiguous=True, facing=None, usable_for_turning=False`；T5 RANSAC 路径（80 候选）ψ=15.544°，|Δψ|=0.199°。
+
+### H.5 复现命令
+
+```bash
+cd /home/student/go2-agent
+myenv/bin/python plugins/visual_angle/bench_real.py             # 20 张真实照片，约 14 s
+myenv/bin/python plugins/visual_angle/selfcheck_estimator.py   # 合成单测，约 1 s
+myenv/bin/python plugins/visual_angle/selfcheck.py             # D17/D24 几何自检，约 1 s
+```

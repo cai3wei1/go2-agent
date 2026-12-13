@@ -1,6 +1,6 @@
 # bench.py 输出（自动生成，数字与 out/metrics.json 一致）
 
-- generated_at: 2026-12-13 15:29:29
+- generated_at: 2026-12-13 16:03:11
 - command: `/home/student/go2-agent/myenv/bin/python plugins/lidar_nav/bench.py --dataset all`
 
 ## clean
@@ -18,7 +18,7 @@
 - |W error| (m): mean 0.187 / median 0.124 / p90 0.394 / max 0.669
 - |H error| (m): mean 0.139 / median 0.125 / p90 0.220 / max 0.220
 - |yaw error| reliable (deg): mean 6.734 / median 1.608 / p90 16.651 / max 23.000
-- timing: 11.19 ms median
+- timing: 12.11 ms median
 
 confusion matrix (rows truth, cols pred):
 
@@ -100,7 +100,7 @@ OBB method comparison (same clusters):
 - |W error| (m): mean 0.329 / median 0.330 / p90 0.544 / max 0.567
 - |H error| (m): mean 0.140 / median 0.130 / p90 0.235 / max 0.270
 - |yaw error| reliable (deg): mean 10.384 / median 12.188 / p90 17.060 / max 18.277
-- timing: 18.69 ms median
+- timing: 18.33 ms median
 
 confusion matrix (rows truth, cols pred):
 

@@ -1,0 +1,48 @@
+{
+  "script": "plugins/visual_angle/selfcheck_estimator.py",
+  "run_command": "myenv/bin/python plugins/visual_angle/selfcheck_estimator.py",
+  "note": "synthetic line images with known vanishing points: a unit test for the estimator wiring, NOT real-photo accuracy evidence",
+  "results": {
+    "T1_mode_A_two_families": {
+      "pass": true,
+      "detail": "|dpsi|=0.199 deg (tol 0.5), f/W=0.4555"
+    },
+    "T1_D24_two_families": {
+      "pass": true,
+      "detail": "ambiguous=False facing=wall"
+    },
+    "T2_mode_B_two_families": {
+      "pass": true,
+      "detail": "|dpsi|=0.090 deg, f/W err=-0.0032"
+    },
+    "T2_mode_B_D24": {
+      "pass": true,
+      "detail": "ambiguous=False facing=wall"
+    },
+    "T3_single_family_available": {
+      "pass": true,
+      "detail": "|dpsi|=0.041 deg (tol 1.0)"
+    },
+    "T3_D24_single_family": {
+      "pass": true,
+      "detail": "ambiguous=True facing=None turning=False"
+    },
+    "T4_too_few_lines": {
+      "pass": true,
+      "detail": "available=False reason=too_few_lines psi=None"
+    },
+    "T4_posture_not_standing": {
+      "pass": true,
+      "detail": "available=False reason=posture_not_standing"
+    },
+    "T5_ransac_path_used": {
+      "pass": true,
+      "detail": "solver='ransac+local_exhaustive (36 sampled + 36 local pairs, best RANSAC score 12088)'"
+    },
+    "T5_ransac_result": {
+      "pass": true,
+      "detail": "|dpsi|=0.199 deg"
+    }
+  },
+  "pass": true
+}

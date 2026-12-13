@@ -292,16 +292,44 @@ def _ray_free_distance(boxes, x: float, y: float, dx: float, dy: float,
     return best
 
 
-def choose_spawn_yaw(world, x: float, y: float, n: int = 24) -> float:
-    """Heading that looks furthest into the flat, so the camera sees something."""
+def choose_spawn_yaw(world, x: float, y: float, n: int = 72,
+                     max_range: float = 20.0) -> float:
+    """Heading along the longest sight line that still ends inside the flat.
+
+    Looking "furthest" on its own is not enough: a ray that leaves through a window or
+    a doorway hits nothing, runs to the range cap and wins the comparison, so the
+    robot ends up facing out of the building. A direction only counts when the ray
+    actually terminates on a wall or a piece of furniture within max_range.
+    """
     boxes = world.boxes()
-    best = (-1.0, 0.0)
+    best = (-1.0, 0.0, 0.0)
     for k in range(n):
         yaw = 2.0 * math.pi * k / n
-        d = _ray_free_distance(boxes, x, y, math.cos(yaw), math.sin(yaw))
+        d = _ray_free_distance(boxes, x, y, math.cos(yaw), math.sin(yaw),
+                               max_range=max_range)
+        if d >= max_range - 1e-6:
+            # nothing in the way: the ray escaped, do not face that way
+            continue
         if d > best[0]:
-            best = (d, yaw)
+            best = (d, yaw, d)
+    if best[0] < 0.0:
+        # every direction escaped (degenerate scene): fall back to the widest
+        for k in range(n):
+            yaw = 2.0 * math.pi * k / n
+            d = _ray_free_distance(boxes, x, y, math.cos(yaw), math.sin(yaw),
+                                   max_range=max_range)
+            if d > best[0]:
+                best = (d, yaw, d)
     return best[1]
+
+# Start position for this apartment, picked from the top-down map: in the middle of the
+# eastern room, 1.03 m from the nearest object, with a long sight line. The automatic
+# grid search put the robot at (0.62, 1.89), wedged between the slanted partition and
+# the furniture, and its view was one wall 0.9 m away.
+# A hand-picked point is only used when it is actually free; see load_scene().
+PREFERRED_SPAWN = (2.60, 0.00)
+PREFERRED_MIN_CLEARANCE_M = 0.50
+
 
 def choose_spawn(world, lo, hi, step: float = 0.25,
                  min_clearance: float = 0.55) -> Pose:
@@ -398,9 +426,19 @@ def load_scene(scene: str = "apt_0", assets: Optional[Path] = None,
     world.walls = walls
     world.objects = objects
     world.invalidate()
-    spawn = choose_spawn(world, (float(lo[0]), float(lo[1])),
-                         (float(hi[0]), float(hi[1])))
-    spawn.yaw = choose_spawn_yaw(world, spawn.x, spawn.y)
+    prefer_xy = PREFERRED_SPAWN
+    prefer_clear = (_footprint_clearance(world.boxes(), prefer_xy[0], prefer_xy[1])
+                    if prefer_xy is not None else -1.0)
+    if prefer_xy is not None and prefer_clear >= PREFERRED_MIN_CLEARANCE_M:
+        spawn = Pose(float(prefer_xy[0]), float(prefer_xy[1]), 0.0)
+        spawn.yaw = choose_spawn_yaw(world, spawn.x, spawn.y, max_range=20.0)
+    else:
+        if prefer_xy is not None:
+            print(f"[replicacad] preferred spawn {prefer_xy} is not free "
+                  f"(clearance {prefer_clear:.2f} m); falling back to the search")
+        spawn = choose_spawn(world, (float(lo[0]), float(lo[1])),
+                             (float(hi[0]), float(hi[1])))
+        spawn.yaw = choose_spawn_yaw(world, spawn.x, spawn.y)
     world.spawn = spawn
     world.floor_bounds = ((float(lo[0]), float(lo[1])), (float(hi[0]), float(hi[1])))
     # Marks the world as backed by real geometry, so the camera renders the actual

@@ -104,6 +104,10 @@ export function ChatPanel({ sessionId, onError }: Props) {
   const [live, setLive] = useState<{ text: string; steps: ToolStep[] } | null>(null)
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
+  // The steer path is async and reads `busy` after an await, so it needs the live
+  // value rather than the one captured when the handler was created.
+  const busyRef = useRef(false)
+  busyRef.current = busy
   const [speak, setSpeak] = useState(false)
   /** Global brief/detailed switch. Brief is the default. */
   const [detail, setDetail] = useState(false)
@@ -153,9 +157,52 @@ export function ChatPanel({ sessionId, onError }: Props) {
     }
   }
 
+  // Interrupting: while a turn is running the panel used to refuse to send at all,
+  // so the only way to change the plan was to wait for it to finish. Now a message
+  // sent during a turn goes to /chat/steer, which stops the robot, cancels the turn
+  // and continues with the new instruction.
+  const steer = async (text: string) => {
+    if (!busyRef.current) return
+    setInput('')
+    setMessages((m) => [
+      ...m,
+      { id: nextId(), role: 'user', text, at: Date.now() },
+    ])
+    setMessages((m) => [
+      ...m,
+      { id: nextId(), role: 'system', text: '已插入新要求，正在中止上一条任务…', at: Date.now() },
+    ])
+    try {
+      const r = await api.steer(text, sessionId)
+      setMessages((m) => [
+        ...m,
+        {
+          id: nextId(),
+          role: 'assistant',
+          text: r.reply || '(模型没有返回文本)',
+          steps: r.steps,
+          needsConfirmation: r.needs_confirmation,
+          at: Date.now(),
+        },
+      ])
+      say(r.reply || '')
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e)
+      setMessages((m) => [
+        ...m,
+        { id: nextId(), role: 'system', text: `插入失败：${msg}`, at: Date.now() },
+      ])
+      onError?.(msg)
+    }
+  }
+
   const send = async (text: string, confirmDangerous = false) => {
     const trimmed = text.trim()
-    if (!trimmed || busy) return
+    if (!trimmed) return
+    if (busyRef.current) {
+      await steer(trimmed)
+      return
+    }
     setBusy(true)
     setInput('')
     setLive({ text: '', steps: [] })
@@ -357,8 +404,8 @@ export function ChatPanel({ sessionId, onError }: Props) {
               }
             }}
           />
-          <button className="primary" onClick={() => void send(input)} disabled={busy || !input.trim()}>
-            发送
+          <button className="primary" onClick={() => void send(input)} disabled={!input.trim()}>
+            {busy ? '插入' : '发送'}
           </button>
         </div>
       </div>

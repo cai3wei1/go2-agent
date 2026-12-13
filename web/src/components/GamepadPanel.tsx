@@ -195,6 +195,16 @@ export function GamepadPanel({ onActionDone, onError }: Props) {
     confirm = false,
   ) => {
     if (busyRef.current) return
+    // The sliders start at 0, but every motion action has a positive minimum
+    // (0.05 m, 0.05 m/s, 1 deg). Sending 0 would come back as a rejected action, so
+    // say why here instead of surfacing a driver error for something the panel
+    // itself allowed.
+    const zeroParam = Object.entries(params)
+      .find(([, v]) => typeof v === 'number' && v <= 0)
+    if (zeroParam) {
+      push(label, `${zeroParam[0]} 为 0，不会发出动作（最小有效值见滑杆提示）`, false)
+      return
+    }
     setBusy(label)
     setArmed(null)
     const started = Date.now()
@@ -328,13 +338,15 @@ export function GamepadPanel({ onActionDone, onError }: Props) {
         </div>
 
         <div className="sliders">
-          <Slider label="距离" value={distance} min={0.5} max={8} step={0.5}
+          <Slider label="距离" value={distance} min={0} max={8} step={0.1}
                   unit=" m" onChange={setDistance}
-                  hint="实测 5-8 米内偏差不明显，可以一次走完" />
-          <Slider label="角度" value={degrees} min={15} max={180} step={15}
-                  unit="°" onChange={setDegrees} hint="每次转向的角度" />
-          <Slider label="速度" value={speed} min={0.1} max={0.5} step={0.05}
-                  unit=" m/s" onChange={setSpeed} hint="行走速度，安全上限 0.5 m/s" />
+                  hint="最小有效值 0.05 m；可以分多次小步走，方便贴近目标" />
+          <Slider label="角度" value={degrees} min={0} max={180} step={5}
+                  unit="°" onChange={setDegrees}
+                  hint="最小有效值 1°；要精细对准就用小角度多次转" />
+          <Slider label="速度" value={speed} min={0} max={0.5} step={0.02}
+                  unit=" m/s" onChange={setSpeed}
+                  hint="最小有效值 0.05 m/s；慢速适合狭窄处和精确停位" />
         </div>
 
         {loadError ? (

@@ -46,6 +46,22 @@ export const api = {
       '/api/robot/actions',
     ),
 
+  /**
+   * Interrupt whatever this session is doing and ask for something else instead.
+   * The backend stops the robot first, so a walk in progress does not carry on
+   * after the instruction that started it has been replaced.
+   */
+  steer: (message: string, sessionId: string, confirmDangerous = false) =>
+    getJson<ChatResponse>('/api/chat/steer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message,
+        session_id: sessionId,
+        confirm_dangerous: confirmDangerous,
+      }),
+    }),
+
   chat: (message: string, sessionId: string, confirmDangerous = false) =>
     getJson<ChatResponse>('/api/chat', {
       method: 'POST',

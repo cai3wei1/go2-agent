@@ -1,0 +1,924 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --panel-2: #1e222b;
+  --line: #2a2f3a;
+  --text: #e7eaf0;
+  --muted: #8b93a7;
+  --accent: #3b82f6;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --radius: 8px;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---- layout ---------------------------------------------------------------
+ *
+ * Three columns, driven by a measured problem with the previous four-quadrant
+ * grid.
+ *
+ * The camera is a fixed 1280x720 (16:9) feed. In the old layout its panel was
+ * about 2.6:1, so ~43% of its width rendered as black bars -- 760 px of dead
+ * space -- while the conversation, the densest text on the page, was squeezed
+ * into the narrowest column at half height. Both faults came from the same
+ * decision: the video was given a shape it could not fill, and the text was
+ * given the space left over.
+ *
+ * The fix is not to stretch the video (cropping would cost the operator real
+ * field of view) but to stop forcing the shape. The video column is sized so the
+ * 16:9 picture fills it, the gamepad takes a fixed width, and the conversation
+ * gets everything else at full height.
+ *
+ *   ┌──────────────┬──────────┬─────────────┐
+ *   │  video       │ gamepad  │  chat       │
+ *   ├──────────────┤          │             │
+ *   │  telemetry   │          │             │
+ *   └──────────────┴──────────┴─────────────┘
+ */
+
+.app {
+  display: grid;
+  /* video | gamepad (fixed) | chat (takes the remainder) */
+  grid-template-columns: minmax(360px, 1.35fr) 372px minmax(340px, 1fr);
+  /* The video row is a share of the height rather than auto, and the telemetry
+   * row gets what is left with its own scrollbar. With `auto` the telemetry
+   * column -- four gauges plus twelve tiles -- grew past the viewport and squeezed
+   * the video instead, because the chat column spans both rows and pins the total
+   * height. Sharing the rows keeps the video at a usable size on a 900 px-tall
+   * screen and lets the parameters scroll inside their panel. */
+  grid-template-rows: minmax(300px, 1.25fr) minmax(220px, 1fr);
+  gap: 10px;
+  padding: 10px;
+  height: 100vh;
+  grid-template-areas:
+    'video     gamepad  chat'
+    'telemetry gamepad  chat';
+}
+
+.area-video { grid-area: video; min-height: 0; }
+.area-telemetry { grid-area: telemetry; min-height: 0; }
+.area-gamepad { grid-area: gamepad; min-height: 0; }
+.area-chat { grid-area: chat; min-height: 0; }
+
+/* Medium: the gamepad column is the first thing to go, because the video and the
+ * conversation are what a session is actually spent looking at. Chat keeps its
+ * full height. */
+@media (max-width: 1500px) {
+  .app {
+    grid-template-columns: minmax(320px, 1fr) minmax(330px, 1fr);
+    grid-template-rows: minmax(0, auto) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'video     chat'
+      'telemetry chat'
+      'gamepad   chat';
+  }
+}
+
+/* Narrow: stack everything. The page scrolls, because at this width there is no
+ * arrangement that fits. */
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: 'video' 'gamepad' 'telemetry' 'chat';
+    height: auto;
+  }
+  .area-chat { min-height: 70vh; }
+}
+
+/* ---- panel chrome ------------------------------------------------------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.panel-head strong { color: var(--text); font-weight: 600; }
+
+.panel-head-right { display: flex; align-items: center; gap: 8px; }
+
+.panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 12px;
+}
+
+/* ---- video -------------------------------------------------------------- */
+
+.video-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.video-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+.video-empty {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+  line-height: 1.7;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.pill.ok { color: var(--ok); border-color: #1d4d2b; }
+.pill.warn { color: var(--warn); border-color: #5a4108; }
+.pill.bad { color: var(--bad); border-color: #5c1f1f; }
+
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* ---- telemetry grid ----------------------------------------------------- */
+
+/* ---- gauges -------------------------------------------------------------
+ * The four values that have a meaningful position in a range. Given their own
+ * row and a real size, because reading "22%" off an arc takes no thought while
+ * finding it among eleven tiles does.
+ */
+
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gauge {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.gauge svg { display: block; width: 100%; max-width: 118px; height: auto; }
+
+.gauge-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-top: -14px;   /* pull the number up into the arc's gap */
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-value { font-size: 21px; font-weight: 600; line-height: 1; }
+.gauge-unit { font-size: 11px; color: var(--muted); }
+.gauge-note { font-size: 10.5px; margin-top: 2px; }
+
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.tile {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 9px;
+  min-width: 0;
+}
+
+.tile .k { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+.tile .v { font-size: 14px; font-variant-numeric: tabular-nums; word-break: break-all; }
+.tile .unit { font-size: 11px; color: var(--muted); }
+.tile.missing { opacity: 0.55; }
+.tile.missing .v { font-size: 12px; color: var(--muted); }
+
+.note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+}
+
+/* ---- gamepad ------------------------------------------------------------ */
+
+/* Emergency stop: full width and taller than a normal button, because it is the
+ * one control that must be findable without looking. */
+button.estop.big { width: 100%; padding: 12px; font-size: 14px; margin-bottom: 10px; }
+
+/* Direction pad and turn column side by side: the pad is a ring around a round
+ * stop, the turns sit beside it. Previously the pad was a 3x3 grid with two
+ * empty corners and turning was a separate full-width row. */
+.pad-wrap { display: flex; gap: 10px; align-items: center; }
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  width: 186px;
+  flex: 0 0 auto;
+}
+.dp { padding: 9px 0; font-size: 15px; line-height: 1; position: relative; }
+.dp.up    { grid-area: 1 / 2; }
+.dp.left  { grid-area: 2 / 1; }
+.dp.mid   { grid-area: 2 / 2; border-radius: 50%; font-size: 13px; font-weight: 600; }
+.dp.right { grid-area: 2 / 3; }
+.dp.down  { grid-area: 3 / 2; }
+
+/* Small key hint in the corner of each direction button, so the shortcuts are
+ * discoverable without a separate legend. */
+.dp-key {
+  position: absolute;
+  right: 5px;
+  bottom: 3px;
+  font-size: 9px;
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.turn-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+}
+.turn { width: 100%; padding: 11px 0; font-size: 17px; line-height: 1; position: relative; }
+.turn-hint { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---- sliders ------------------------------------------------------------- *
+ * Label and value share a line directly above the track. They used to be at
+ * opposite ends of a 400 px row, which made it hard to tell which number
+ * belonged to which slider. */
+.sliders { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 2px; }
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11.5px;
+  margin-bottom: 2px;
+}
+.slider-label { color: var(--muted); }
+.slider-value { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.slider input[type='range'] { width: 100%; accent-color: var(--accent); }
+
+/* ---- recent action log --------------------------------------------------- *
+ * Uses the height that was previously empty, and shows the measured result of
+ * each command rather than only that it was sent. */
+.action-log {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 116px;
+  overflow-y: auto;
+  font-size: 11.5px;
+}
+
+.log-line {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  min-width: 0;
+}
+.log-line.bad { border-color: #5c1f1f; }
+.log-label { color: var(--text); flex: 0 0 auto; font-weight: 600; }
+.log-detail { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-line.bad .log-detail { color: var(--bad); }
+
+/* ---- full action grid ----------------------------------------------------
+ * Every action the driver exposes gets a button. Three per row keeps the labels
+ * readable at this column width. */
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.action-grid button {
+  padding: 7px 4px;
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A dangerous action is visually distinct BEFORE it is pressed, so a mis-click is
+ * recognisable as a mistake. The armed state changes colour and border, which is
+ * the only signal that the next click will actually fire it. */
+button.danger {
+  background: #2a1414;
+  border-color: #5c1f1f;
+  color: #fca5a5;
+}
+button.danger:hover:not(:disabled) { background: #3a1818; border-color: #b91c1c; }
+button.danger.armed {
+  background: #b91c1c;
+  border-color: #ef4444;
+  color: #fff;
+  font-weight: 600;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.hint.running { color: var(--accent); margin-top: 8px; }
+
+/* ---- auth ---------------------------------------------------------------
+ * Anchored to the top-right of the video panel's header. The video header is the
+ * only strip that is always on screen, and login state changes what gets saved,
+ * so it has to be visible rather than one click away. */
+
+.auth-slot {
+  position: fixed;
+  top: 20px;
+  right: 396px;          /* clears the gamepad column on the wide layout */
+  z-index: 40;
+}
+
+@media (max-width: 1500px) {
+  .auth-slot { right: 16px; }
+  .auth-slot .auth-btn { background: var(--panel); }
+}
+
+.auth { position: relative; display: flex; align-items: center; gap: 10px; }
+
+button.auth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 99px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+button.auth-btn:hover:not(:disabled) { background: var(--panel-2); }
+
+.auth-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.auth-btn .dot.ok { background: var(--ok); }
+.auth-btn .role {
+  font-size: 10px;
+  color: var(--warn);
+  border: 1px solid #5a4108;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.auth-note {
+  font-size: 11.5px;
+  color: var(--ok);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.auth-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 288px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-row { display: flex; justify-content: space-between; font-size: 12px; gap: 12px; }
+.auth-row .k { color: var(--muted); }
+.auth-row .v { color: var(--text); font-weight: 600; }
+
+.auth-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+}
+.auth-hint strong { color: var(--text); }
+
+.auth-field { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; }
+.auth-field span { color: var(--muted); }
+.auth-field input {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 7px 9px;
+  font-size: 13px;
+  font-family: inherit;
+}
+.auth-field input:focus { outline: none; border-color: var(--accent); }
+
+.auth-error {
+  font-size: 11.5px;
+  color: var(--bad);
+  background: #2a1010;
+  border: 1px solid #5c1f1f;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.pad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pad-row { display: flex; gap: 6px; margin-bottom: 6px; }
+.pad-row > button { flex: 1; min-width: 0; }
+
+button {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s, border-color 0.12s;
+}
+button:hover:not(:disabled) { background: #262b36; border-color: #3a4150; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.primary { background: #1d4ed8; border-color: #2563eb; }
+button.primary:hover:not(:disabled) { background: #2563eb; }
+button.estop { background: #7f1d1d; border-color: #b91c1c; font-weight: 600; }
+button.estop:hover:not(:disabled) { background: #b91c1c; }
+button.ghost { background: transparent; }
+
+.section-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 10px 0 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hint { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+/* ---- battery -------------------------------------------------------------
+   Battery is a run-out-of-time quantity, not an orientation reading, so it gets
+   a bar of its own above the numeric grid rather than a tile among equals.
+   The colour bands match the wording used in TelemetryPanel. */
+
+.battery {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  flex-wrap: wrap;
+}
+
+.battery-main { display: flex; align-items: baseline; gap: 2px; }
+
+.battery-pct {
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.battery-pct .sign { font-size: 14px; color: var(--muted); margin-left: 2px; }
+
+.battery-bar {
+  flex: 1 1 120px;
+  min-width: 100px;
+  height: 10px;
+  background: #0d0f13;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.battery-fill { height: 100%; transition: width 0.4s ease, background 0.4s ease; }
+.battery-fill.good { background: var(--ok); }
+.battery-fill.mid  { background: var(--warn); }
+.battery-fill.low  { background: var(--bad); }
+
+.battery-detail {
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* A reading old enough that it should not be treated as current. Lowstate is
+   periodic, so this is a real possibility rather than a theoretical one. */
+.battery-detail .aged { color: var(--warn); }
+
+/* ---- chat --------------------------------------------------------------- */
+
+.chat-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.chat-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msg {
+  /* The panel is now a full column, so a bubble spanning most of it is
+   * comfortable to read. It was 88% of a ~440 px column before -- about 390 px,
+   * which is narrower than a comfortable line length for Chinese text. */
+  max-width: 760px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  word-break: break-word;
+}
+.msg.user { align-self: flex-end; background: #1e3a8a; }
+.msg.assistant { align-self: flex-start; background: var(--panel-2); border: 1px solid var(--line); }
+.msg.system { align-self: center; background: transparent; color: var(--muted); font-size: 11.5px; }
+
+/* Collapsed long replies keep their first lines so they stay identifiable. */
+.msg-text { white-space: pre-wrap; }
+.msg-text.clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.msg-text.expanded { white-space: pre-wrap; }
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.mini-info { color: var(--muted); }
+
+button.mini {
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--line);
+}
+button.mini:disabled { color: var(--muted); }
+
+.steps { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.step {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+  word-break: break-word;
+  line-height: 1.6;
+}
+.step.call { color: #93c5fd; }
+.step.result { color: #86efac; }
+.step .dim { color: var(--muted); }
+
+/* Per-step elapsed time, from the server's clock rather than arrival time. */
+.step-t {
+  margin-left: 6px;
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* The ellipsis shown while the next step is still running. */
+.step.pending { color: var(--accent); animation: pulse 1.1s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+/* ---- timeline ------------------------------------------------------------
+ * Detailed mode renders every event in the order it happened, with nothing
+ * collapsed. Each kind gets a header so the sequence reads as a story rather
+ * than a wall of monospace. */
+
+.step { margin-bottom: 10px; }
+
+.step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+/* Full content. A long tool result gets its own scroll box so it cannot push the
+ * rest of the conversation off screen -- the content is complete and reachable,
+ * not trimmed. */
+.step-body {
+  margin: 0;
+  padding: 7px 9px;
+  background: #0d0f13;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  max-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* Reasoning: always open, violet, prose rather than monospace. */
+.step.reasoning .step-head { color: #c4b5fd; }
+.reasoning-text {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #d8d4e8;
+  border-color: #3b2f5c;
+  background: #15111f;
+}
+
+/* A reply: the agent speaking, distinct from tool chatter. */
+.step.reply .step-head { color: var(--ok); }
+.reply-text {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--panel-2);
+  border-color: #2a3f2e;
+}
+
+.step.call .step-head { color: #93c5fd; }
+.step.call .dim { color: var(--muted); font-weight: 400; }
+.step.result .step-head { color: #86efac; }
+
+/* Per-step elapsed time, from the server's clock rather than arrival time. */
+.step-t {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+/* Shown while the next step is still running. */
+.step.pending { color: var(--accent); animation: pulse 1.1s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+.msg.live { border-style: dashed; border-color: #3a4150; }
+
+/* Tool output can be long JSON; give it its own scroll box so one result cannot
+ * push the rest of the conversation off screen. */
+.step-result {
+  margin: 4px 0 8px;
+  padding: 6px 8px;
+  background: #0d0f13;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.chat-input {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--line);
+  padding: 8px 10px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.chat-input textarea {
+  flex: 1;
+  resize: none;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  min-height: 38px;
+  max-height: 120px;
+}
+
+.chat-input textarea:focus { outline: none; border-color: var(--accent); }
+
+.chat-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chat-toolbar label,
+.chat-opt { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+
+/* ---- segmented control --------------------------------------------------
+ * Two mutually exclusive view modes. A segmented control rather than a checkbox
+ * because "brief" and "detailed" are alternatives, not on/off -- and because the
+ * current mode has to be readable at a glance, which a checkbox label is not. */
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.seg button {
+  border: none;
+  border-radius: 0;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button:hover:not(:disabled) { background: #262b36; }
+.seg button.on {
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+}
+
+.confirm-bar {
+  margin: 0 10px 8px;
+  padding: 8px 10px;
+  border: 1px solid #7c2d12;
+  background: #2a1608;
+  border-radius: 6px;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.error-bar {
+  margin: 0 10px 8px;
+  padding: 7px 10px;
+  border: 1px solid #7f1d1d;
+  background: #2a0d0d;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #fca5a5;
+}
+
+/* ---- lidar radar ---------------------------------------------------------
+ * Closed by default. When open it takes the width of the panel and a fixed height,
+ * because a picture that resizes with its content is harder to read than one that
+ * does not. */
+.radar-collapsed { margin-top: 10px; }
+
+.radar-toggle {
+  font-size: 11px;
+  padding: 4px 10px;
+  background: #17223a;
+  border: 1px solid #2b3a5c;
+  color: #9fb3d1;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.radar-toggle:hover { background: #1f2c48; color: #cfe0f5; }
+
+.radar {
+  margin-top: 10px;
+  border: 1px solid #24314d;
+  border-radius: 8px;
+  padding: 8px;
+  background: #0e1626;
+}
+
+.radar-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.radar-title { font-size: 11.5px; color: #cbd8ea; font-weight: 600; }
+.radar-head .hint { flex: 1; font-size: 10.5px; }
+.radar-head .radar-toggle { margin-left: auto; }
+
+/* The canvas MUST stay square. The first version set `width: 100%` with
+ * `max-height: 280px`, and on a wide panel the max-height won: the element became
+ * 1024x280 while the bitmap inside was square, so the browser stretched it and every
+ * range ring rendered as an ellipse -- making the same distance look different in
+ * different directions. Capping the WIDTH and driving height from the aspect ratio
+ * removes the conflict entirely. */
+.radar-canvas {
+  width: min(100%, 340px);
+  aspect-ratio: 1 / 1;
+  display: block;
+  margin: 0 auto;
+  background: #080d16;
+  border-radius: 6px;
+}
+
+.radar-note {
+  margin-top: 6px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #7e8ea8;
+}
+
+/* ---- simulation banner ---------------------------------------------------
+ * Deliberately loud, and it stays. A virtual dog answers every command, reports a
+ * battery and a lidar, and renders a camera feed, so nothing about the interface
+ * reveals the difference -- the only defence is saying it out loud. */
+.sim-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #1a1300;
+  background: repeating-linear-gradient(
+    45deg, #f5b301, #f5b301 14px, #ffc933 14px, #ffc933 28px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Push the layout down so the banner never covers the video header. */
+.app:has(.sim-banner) { padding-top: 26px; }

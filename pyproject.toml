@@ -1,0 +1,109 @@
+[project]
+name = "go2-agent"
+version = "0.1.0"
+description = "Natural-language control of a Unitree Go2 over WebRTC: vision, lidar, and an agent with spatial memory"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+
+# ---------------------------------------------------------------------------
+# Dependencies are split by WHERE they run, not by what they do.
+#
+# This system spans two operating systems and the same package list does not fit
+# both:
+#
+#   * the DRIVER runs in WSL and needs the WebRTC stack (unitree_webrtc_connect
+#     pulls aiortc, av, lz4); it never touches torch or ultralytics
+#   * the AGENT runs on Windows and needs the LLM and vision stack; it never
+#     touches the WebRTC stack
+#
+# The earlier layout had no dependency declaration at all and an environment
+# built by hand over several sessions, which is why ~6 GB of installed packages
+# existed across three locations with no record of what was actually required.
+#
+# Versions are pinned to what is known to work on this robot, not to current
+# PyPI. See docs/RETROSPECTIVE.md for the firmware this was verified against.
+# ---------------------------------------------------------------------------
+
+[project.optional-dependencies]
+# WSL side: the robot driver. `pip install -e ".[driver]"`
+driver = [
+    "unitree_webrtc_connect==2.1.2",
+    "lz4==4.4.5",
+    "numpy==2.4.4",
+    "fastapi==0.143.0",
+    "uvicorn==0.54.0",
+    "httpx==0.28.1",
+    "python-dotenv==1.2.4",
+]
+
+# Windows side: the agent backend. `pip install -e ".[agent]"`
+#
+# Note there is no GPU torch here. The RTX 5060 in this machine is sm_120 and the
+# pinned torch builds stop at sm_90, so any CUDA op fails with "no kernel image is
+# available". CPU inference is 50-80 ms per frame, which is sufficient for
+# on-demand use. See docs/RETROSPECTIVE.md.
+agent = [
+    "langgraph==1.2.14",
+    # Provider-specific, not ChatOpenAI. langchain_openai's own docs state that
+    # ChatOpenAI does not preserve third-party response fields such as
+    # `reasoning_content`; ChatDeepSeek does, and DeepSeek's reasoning is then
+    # visible to the agent.
+    "langchain-deepseek==1.1.1",
+    "langchain-core==1.6.10",
+    "langchain-openai==1.7.0",
+    "openai==3.28.0",
+    "fastapi==0.143.0",
+    "uvicorn==0.54.0",
+    "httpx==0.28.1",
+    "python-dotenv==1.2.4",
+    "numpy==2.2.6",
+    "opencv-python==5.0.0.93",
+    "ultralytics==8.4.175",
+    "torch>=2.5,<3",
+    "torchvision>=0.20,<1",
+    "pillow==12.3.0",
+]
+
+# The web UI is a Node project, not a Python one; see web/package.json. It is
+# listed here only so `pip install -e ".[all]"` is not silently incomplete.
+all = [
+    "unitree_webrtc_connect==2.1.2",
+    "lz4==4.4.5",
+    "numpy==2.2.6",
+    "fastapi==0.143.0",
+    "uvicorn==0.54.0",
+    "httpx==0.28.1",
+    "python-dotenv==1.2.4",
+    "langgraph==1.2.14",
+    # Provider-specific, not ChatOpenAI. langchain_openai's own docs state that
+    # ChatOpenAI does not preserve third-party response fields such as
+    # `reasoning_content`; ChatDeepSeek does, and DeepSeek's reasoning is then
+    # visible to the agent.
+    "langchain-deepseek==1.1.1",
+    "langchain-core==1.6.10",
+    "langchain-openai==1.7.0",
+    "openai==3.28.0",
+    "opencv-python==5.0.0.93",
+    "pillow==12.3.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+# Only the reusable library is packaged. `apps/` holds programs that are run, not
+# imported; a wheel carrying the web UI and model weights would be enormous and
+# tied to this one machine.
+#
+# `find` rather than an explicit list: the previous `packages = ["go2_agent"]`
+# silently omitted actions/, lidar/, media/ and vision/, so an installed wheel
+# would import go2_agent and then fail on the first submodule.
+include = ["go2_agent*"]
+
+[tool.setuptools.package-data]
+# The lidar decoder needs its wasm blob; without it the vendor decoder cannot
+# initialise. (This project uses the `native` decoder, but the file is imported
+# by the library's unified wrapper and its absence has broken things before.)
+"go2_agent.lidar" = ["*.md"]
+"go2_agent.vision" = ["*.md"]

@@ -1,0 +1,21 @@
+{
+  "_comment": "模板文件。复制成 auth.json 再填真实密码：cp auth.json.example auth.json",
+  "_note": "下面以 _ 开头的说明字段会被程序忽略。注意：程序保存 auth.json 时只写 users 和 tokens，所以这些说明在第一次保存后会消失——这是正常的，不是丢了配置。",
+  "_warning": "密码以明文存储（按用户要求）。auth.json 一旦泄漏等于所有密码泄漏：不要提交到版本库、不要放进共享备份。它已在 .gitignore 里。",
+  "_schema": {
+    "users.<用户名>.password": "明文密码",
+    "users.<用户名>.scheme": "认证方式，目前只支持 plaintext",
+    "users.<用户名>.role": "admin 或 operator",
+    "users.<用户名>.created_at": "创建时间，Unix 时间戳（浮点）",
+    "tokens.<sha256>": "登录后由程序签发的 bearer token，不要手工填"
+  },
+  "users": {
+    "admin": {
+      "password": "change-me",
+      "scheme": "plaintext",
+      "role": "admin",
+      "created_at": 0
+    }
+  },
+  "tokens": {}
+}
